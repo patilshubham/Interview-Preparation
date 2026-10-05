@@ -1,0 +1,667 @@
+# OAuth 2.0, Authentication, and Authorization
+
+## 1. Prerequisites
+
+- HTTP and HTTPS fundamentals
+- Cookies, headers, redirects, and status codes
+- REST API fundamentals
+- Basic cryptography
+  - Symmetric and asymmetric keys
+  - Hashing and digital signatures
+- JSON and Base64url encoding
+- Browser security basics
+  - Same-origin policy
+  - CORS
+  - CSRF
+  - XSS
+- ASP.NET Core middleware and dependency injection basics
+
+## 2. Beginner
+
+- Identity fundamentals
+  - Identity
+  - Credentials
+  - Principal
+  - Claims
+  - Authentication
+  - Authorization
+  - Delegated authorization
+  - Federation
+  - Single Sign-On
+- Authentication factors
+  - Knowledge, possession, and inherence factors
+  - Multi-factor authentication
+  - Passwordless authentication
+  - Step-up authentication
+- Authorization models
+  - Role-Based Access Control
+  - Claims-based authorization
+  - Attribute-Based Access Control
+  - Resource-based authorization
+  - Least privilege
+  - Deny by default
+- OAuth 2.0 purpose
+  - Delegated access
+  - OAuth as an authorization framework
+  - OAuth versus authentication
+  - OpenID Connect for authentication
+- OAuth roles
+  - Resource Owner
+  - Client
+  - Authorization Server
+  - Resource Server
+- Client types
+  - Public clients
+  - Confidential clients
+  - First-party and third-party clients
+  - Browser, native, and server applications
+- OAuth endpoints
+  - Authorization endpoint
+  - Token endpoint
+  - Redirect URI
+  - Discovery metadata
+  - JSON Web Key Set endpoint
+- OAuth artifacts
+  - Authorization code
+  - Access token
+  - Refresh token
+  - Client credentials
+  - Scope
+  - Consent
+- Common OAuth flows
+  - Authorization Code with PKCE
+  - Client Credentials
+  - Device Authorization
+  - Refresh Token
+  - Choosing flows by client capability
+- OpenID Connect fundamentals
+  - ID token
+  - UserInfo endpoint
+  - Standard identity claims
+  - Scopes `openid`, `profile`, and `email`
+  - Authentication session
+- Token fundamentals
+  - Bearer tokens
+  - JSON Web Tokens
+  - Opaque tokens
+  - Token lifetime
+  - Audience and issuer
+- Basic API behavior
+  - Sending access tokens in the Authorization header
+  - `401 Unauthorized`
+  - `403 Forbidden`
+  - Authentication challenge
+  - Insufficient permissions
+- Core security rules
+  - HTTPS everywhere
+  - Exact redirect-URI matching
+  - PKCE for authorization-code clients
+  - `state` for request correlation and CSRF protection
+  - `nonce` for OpenID Connect replay protection
+  - No client secret in browser or native applications
+  - No tokens in URLs or logs
+  - Avoiding Implicit and Resource Owner Password Credentials grants
+
+## 3. Intermediate
+
+- Authorization Code with PKCE internals
+  - Authorization request
+  - Code verifier and code challenge
+  - Authorization response
+  - Back-channel code exchange
+  - One-time and short-lived authorization codes
+- OpenID Connect flow details
+  - Authentication request
+  - ID-token validation
+  - `state` versus `nonce`
+  - Authorization Code flow response
+  - UserInfo claims
+  - Authentication Context and Authentication Methods claims
+- Token types and intended use
+  - Access token for resource access
+  - ID token for client authentication state
+  - Refresh token for renewal
+  - Authorization code for exchange
+  - Avoiding token-type substitution
+- JWT structure
+  - JOSE header
+  - Payload claims
+  - Signature
+  - Registered and custom claims
+  - Signed versus encrypted tokens
+  - JWT versus JWS and JWE
+- Access-token validation
+  - Trusted issuer
+  - Intended audience
+  - Signature and allowed algorithms
+  - Expiration and not-before time
+  - Token type
+  - Scope or permission claims
+  - Clock skew
+  - Rejecting malformed or incomplete tokens
+- Signing keys
+  - Asymmetric signing
+  - Key identifiers
+  - JWKS retrieval and caching
+  - Key rotation
+  - Unknown-key refresh
+  - Fail-closed behavior
+- Opaque-token validation
+  - Token introspection
+  - Active status
+  - Introspection authentication
+  - Caching trade-offs
+  - Authorization-server dependency
+- Refresh-token security
+  - Rotation
+  - Reuse detection
+  - Revocation
+  - Absolute and inactivity lifetimes
+  - Client binding
+  - Secure storage
+- Revocation and logout
+  - Token revocation endpoint
+  - Short-lived access tokens
+  - Local application sign-out
+  - Identity-provider session sign-out
+  - Front-channel and back-channel logout
+  - Limits of JWT revocation
+- Consent and scopes
+  - Scope design around delegated capabilities
+  - Incremental consent
+  - Least-privilege requests
+  - User consent versus administrator consent
+  - Scope versus application permission
+- API authorization
+  - Scope checks
+  - Role and permission checks
+  - Resource ownership
+  - Policy-based authorization
+  - Separating coarse and fine-grained decisions
+- Browser application patterns
+  - Authorization Code with PKCE for SPAs
+  - Backend for Frontend
+  - Server-side token storage
+  - Secure, HttpOnly, SameSite cookies
+  - CSRF protection for cookie-authenticated requests
+  - XSS risk for browser-held tokens
+- Native and mobile applications
+  - System browser
+  - Claimed HTTPS redirect URI
+  - Custom URI scheme risks
+  - PKCE
+  - Platform secure storage
+- Service-to-service authentication
+  - Client Credentials
+  - Workload identity
+  - Managed identity
+  - Certificate or private-key credentials
+  - No end-user identity in Client Credentials
+- ASP.NET Core authentication
+  - Authentication middleware
+  - Authentication schemes
+  - Cookie handler
+  - OpenID Connect handler
+  - JWT Bearer handler
+  - Default authenticate, challenge, and forbid schemes
+  - Middleware ordering
+- ASP.NET Core authorization
+  - `[Authorize]`
+  - Roles and policies
+  - Claims requirements
+  - Custom requirements and handlers
+  - Resource-based authorization
+  - Fallback policy
+  - `Challenge` versus `Forbid`
+
+## 4. Advanced
+
+- OAuth 2.0 threat model
+  - Authorization-code interception
+  - Redirect-URI manipulation
+  - Login CSRF
+  - Authorization-response injection
+  - Mix-up attacks
+  - Access-token replay
+  - Refresh-token theft
+  - Open redirectors
+  - Token leakage through URLs, logs, referrers, or telemetry
+  - Consent phishing
+- OAuth 2.0 Security Best Current Practice
+  - Authorization Code with PKCE
+  - Exact redirect-URI matching
+  - Sender-constrained tokens where justified
+  - Refresh-token rotation or sender constraint
+  - Avoiding deprecated grants
+  - Audience restriction
+- Sender-constrained access tokens
+  - Demonstrating Proof of Possession
+  - Mutual TLS certificate binding
+  - Replay-risk reduction
+  - Key lifecycle and deployment trade-offs
+  - Sender constraint versus bearer tokens
+- Advanced request protection
+  - Pushed Authorization Requests
+  - Signed authorization requests
+  - Request integrity and confidentiality
+  - High-assurance client use cases
+- Token exchange and delegation
+  - On-behalf-of access
+  - Token exchange
+  - Delegation versus impersonation
+  - Audience downscoping
+  - Preserving user and service identity
+  - Avoiding unrestricted token forwarding
+- Claims and authorization design
+  - Stable subject identifiers
+  - Pairwise subject identifiers
+  - Roles versus permissions
+  - Tenant and organization claims
+  - Claims transformation
+  - Dynamic policy data
+  - Stale-claim risk
+  - Token-size limits
+- Fine-grained authorization
+  - RBAC, ABAC, and relationship-based models
+  - Policy Decision Point
+  - Policy Enforcement Point
+  - Centralized policy with local enforcement
+  - Decision caching and invalidation
+  - Explainable authorization decisions
+- Multi-tenant identity
+  - Tenant-specific versus shared issuers
+  - Issuer validation
+  - Tenant membership and role boundaries
+  - Cross-tenant access
+  - Home-realm discovery
+  - Tenant isolation beyond token claims
+- Federation
+  - OpenID Connect federation concepts
+  - Identity-provider brokering
+  - SAML-to-OIDC federation
+  - Account linking
+  - Just-in-time provisioning
+  - Federation trust lifecycle
+- Session management
+  - Application session versus identity-provider session
+  - Session fixation prevention
+  - Idle and absolute timeouts
+  - Reauthentication
+  - Step-up authentication
+  - Concurrent-session policy
+  - Global sign-out limitations
+- Key and secret lifecycle
+  - Signing versus encryption keys
+  - Client-secret rotation
+  - Certificate rotation
+  - Overlapping key validity
+  - Hardware-backed keys
+  - Emergency key rollover
+  - Trust-store and cache refresh
+- API and gateway patterns
+  - Token validation at gateway and service
+  - Gateway token exchange
+  - External versus internal audiences
+  - User context propagation
+  - Service identity propagation
+  - Preventing gateway-only authorization
+- Performance and reliability
+  - Local JWT validation versus introspection
+  - JWKS caching
+  - Authorization-decision caching
+  - Identity-provider outage behavior
+  - Token endpoint rate limits
+  - Refresh storms
+  - Authentication dependency timeouts
+- Observability and audit
+  - Authentication and authorization events
+  - Correlation without token logging
+  - Failed-validation reason categories
+  - Consent and privilege changes
+  - Token issuance and revocation audit
+  - Privacy-aware telemetry
+- Testing
+  - Valid and invalid issuer or audience
+  - Expired and not-yet-valid tokens
+  - Missing and insufficient permissions
+  - Signing-key rollover
+  - Revocation and refresh-token reuse
+  - Cross-tenant access
+  - Authorization-policy unit and integration tests
+  - Browser redirect and CSRF tests
+
+## 5. Expert / Senior
+
+- Identity boundary design
+  - Workforce, customer, partner, and workload identities
+  - Identity domains and trust boundaries
+  - Centralized identity provider
+  - Application-owned profiles versus identity data
+  - Authoritative identity sources
+- Authorization architecture
+  - Authentication provider versus business authorization
+  - Coarse-grained scopes at API boundaries
+  - Fine-grained domain rules near protected resources
+  - Central policy services where justified
+  - Policy versioning and rollout
+  - Authorization decision auditability
+- Token architecture
+  - JWT versus opaque access tokens
+  - Token contents and privacy
+  - Audience-specific tokens
+  - Short lifetime versus revocation needs
+  - Token exchange between trust zones
+  - Sender constraint for high-risk APIs
+- Browser and frontend architecture
+  - SPA with public OAuth client
+  - Backend for Frontend
+  - Traditional server-side session
+  - XSS versus CSRF trade-offs
+  - Cross-domain application constraints
+  - Token storage and renewal strategy
+- Service identity architecture
+  - Static client credentials versus workload identity
+  - Certificate-based identity
+  - Identity at workload, service, or environment level
+  - Delegated user calls
+  - Background processing without user context
+  - Least-privilege service permissions
+- Identity-provider resilience
+  - Runtime dependency mapping
+  - Cached keys and local validation
+  - Login versus API availability
+  - Safe degradation boundaries
+  - Regional failover
+  - Recovery after key or configuration corruption
+- Authorization consistency
+  - Immediate privilege revocation
+  - Stale tokens and cached decisions
+  - High-risk operation rechecks
+  - Event-driven invalidation
+  - Session and token termination
+  - Emergency access revocation
+- Identity security operations
+  - Compromised client response
+  - Signing-key compromise response
+  - Refresh-token replay investigation
+  - Credential rotation
+  - Detection and alerting
+  - Forensic audit trails
+- Protocol and product evaluation
+  - Standards compliance
+  - Supported security profiles
+  - Key-management capabilities
+  - Multi-tenancy model
+  - Extensibility boundaries
+  - Portability and vendor lock-in
+  - Operational maturity
+- Legacy modernization
+  - Basic or custom authentication to OIDC
+  - Long-lived API keys to workload identity
+  - Implicit flow to Authorization Code with PKCE
+  - Embedded login to system-browser redirect
+  - Incremental application migration
+  - Coexistence and rollback
+
+## 6. Senior / Architect
+
+- Enterprise identity architecture
+  - Identity domains and authorities
+  - Federation topology
+  - Customer, workforce, partner, and machine identity separation
+  - Trust boundaries
+  - Identity lifecycle ownership
+  - Tenant and organization model
+- Zero Trust architecture
+  - Explicit authentication and authorization
+  - Short-lived credentials
+  - Workload identity
+  - Continuous risk signals
+  - Least privilege
+  - Network location as insufficient trust
+- Authorization platform strategy
+  - Shared policy language and tooling
+  - Domain-owned authorization rules
+  - Policy Decision and Enforcement Points
+  - Relationship and attribute data ownership
+  - Decision latency and availability
+  - Governance without central bottlenecks
+- Token and trust-zone architecture
+  - External and internal token audiences
+  - Token exchange at boundaries
+  - Sender-constrained tokens for high-value APIs
+  - Key hierarchy and rotation
+  - Data minimization
+  - Trust-domain isolation
+- API and microservices architecture
+  - Gateway authentication
+  - Service-level token validation
+  - End-user and workload identity propagation
+  - Delegation chains
+  - Asynchronous-message identity context
+  - Avoiding bearer-token propagation everywhere
+- Multi-region identity
+  - Authorization-server availability
+  - Globally distributed validation keys
+  - Session and revocation consistency
+  - Key rotation across regions
+  - Regional data residency
+  - Disaster recovery
+- Security governance
+  - Approved OAuth flows and client types
+  - Redirect-URI registration
+  - Client onboarding and ownership
+  - Scope and permission governance
+  - Key and secret standards
+  - Threat modeling and security review
+  - Incident-response ownership
+- Identity observability
+  - Authentication success and failure metrics
+  - Authorization-denial trends
+  - Token endpoint latency and errors
+  - Refresh-token reuse alerts
+  - Key-rotation health
+  - End-to-end audit correlation
+- Migration and interoperability
+  - OIDC and SAML coexistence
+  - Legacy session bridging
+  - API-key migration
+  - Multiple identity-provider consolidation
+  - Contract and claim compatibility
+  - Phased trust migration
+- Architecture outcomes
+  - Security
+  - User experience
+  - Availability
+  - Revocation speed
+  - Developer usability
+  - Compliance
+  - Cost and operational complexity
+
+## 7. Scenario-Based Interview Questions
+
+### Flow and Protocol Troubleshooting
+
+- An SPA receives an authorization code, but the token endpoint rejects its exchange. How would you diagnose redirect URI, PKCE, client, and code-lifetime issues?
+- Login intermittently fails with a `state` mismatch. Which browser, cookie, proxy, and concurrent-login behaviors would you investigate?
+- An ID token is valid, but the API rejects it. Why should the client obtain and send an access token instead?
+- A mobile application uses an embedded webview and stores a client secret in the package. How would you redesign the flow?
+- Users are redirected repeatedly between the application and identity provider. How would you diagnose cookie policy, callback handling, proxy headers, and session state?
+- Authentication succeeds, but the callback loses its correlation cookie behind a load balancer. Which HTTPS and forwarded-header settings would you inspect?
+- A Device Authorization client polls too quickly and receives errors. How should it respect interval, expiration, and user-decision responses?
+- A login callback accepts an arbitrary return URL. What attack is possible, and how would redirect validation change?
+
+### Token Validation and Key Failures
+
+- An API accepts a correctly signed token issued for another API. Which validation check is missing?
+- A multi-tenant API accepts a token from an unapproved tenant. How should issuer and tenant authorization be enforced?
+- All API requests fail immediately after an identity-provider signing-key rollover. How should JWKS caching and unknown-key refresh work?
+- An attacker changes a JWT algorithm or supplies an untrusted key reference. How would strict algorithm and key-source configuration prevent acceptance?
+- Servers reject valid tokens for several minutes because their clocks differ. How would you fix time synchronization without allowing excessive clock skew?
+- A JWT has not expired, but the user's access was revoked. Which short-lifetime, introspection, event, or high-risk recheck strategies could apply?
+- A token becomes too large for proxy headers after hundreds of roles are added. How would you redesign permissions and claims?
+- An opaque-token introspection endpoint slows down, causing every API request to stall. How would you balance caching, revocation freshness, and availability?
+
+### Browser, Session, and Token Security
+
+- An XSS vulnerability steals access and refresh tokens from browser storage. Would a Backend for Frontend reduce the exposure, and what risks remain?
+- A BFF stores tokens server-side but cookie-authenticated POST requests are vulnerable to CSRF. Which defenses are required?
+- A user signs out of one application but remains signed in at the identity provider and other applications. Which sessions and logout mechanisms are involved?
+- Refresh-token reuse is detected after rotation. Which token family should be revoked, and what should the user experience be?
+- Access tokens appear in application logs and tracing tags. How would you contain the incident and prevent recurrence?
+- A public client uses a shared secret that has been extracted. Why can the secret not establish that application's identity?
+- A native application's custom redirect URI can be claimed by another installed application. Which redirect and PKCE protections reduce the risk?
+- A cookie works in development but is not sent in a cross-site production flow. How would you reason about `SameSite`, `Secure`, domains, and browser rules?
+
+### Authorization Decisions
+
+- A user can edit any invoice because the API checks only an `invoice.write` scope. Where should resource ownership be enforced?
+- A user receives `403` despite having a valid access token. How would you separate authentication, scope, role, tenant, and resource-policy failures?
+- Role changes take hours to affect active users because roles are embedded in long-lived JWTs. How would you improve revocation freshness?
+- Multiple services interpret the same role differently. Would scopes, permissions, domain policies, or a central policy service create clearer boundaries?
+- A gateway validates tokens and authorizes routes, but internal services trust every forwarded request. What bypass risk exists?
+- A support engineer needs temporary elevated access to one tenant. How would you design approval, expiration, step-up authentication, and audit?
+- A relationship-based rule checks whether a user belongs to a document's owning team. Where should the relationship data and decision logic live?
+- An administrator permission must be removed immediately during an incident. Which token, session, cache, and policy controls would you use?
+
+### Service-to-Service and Distributed Systems
+
+- A background worker needs to call an API with no signed-in user. Which grant and identity should it use?
+- Service A forwards the user's broad access token to every downstream service. How would audience-specific token exchange reduce exposure?
+- A service uses Client Credentials but attempts to audit actions as the end user. What identity information is missing?
+- Static client secrets are copied into hundreds of deployments. How would workload or managed identity change credential lifecycle?
+- A queue message triggers a privileged action hours after the user's token expires. How should authorization context and business approval be represented?
+- An API Gateway goes down whenever the identity provider is unavailable, even for requests with locally verifiable tokens. Which runtime dependencies are unnecessary?
+- Service and user identities are combined into one ambiguous claim set. How would you preserve delegation and distinguish the actor from the subject?
+- An internal API trusts network location instead of validating tokens. How would a Zero Trust design change this boundary?
+
+### Production, Performance, and Incident Response
+
+- The token endpoint receives a traffic spike when many access tokens expire simultaneously. How would lifetime variation, refresh coordination, and caching help?
+- Authentication latency increases only for federated customers. How would distributed traces isolate the external identity-provider dependency?
+- A signing private key may have been exposed. What must be rotated, revoked, investigated, and communicated?
+- A leaked confidential-client secret is used from an unexpected region. How would you contain the client without disrupting unrelated applications?
+- Authorization checks call a central policy service on every request and add unacceptable latency. Which local enforcement and caching trade-offs would you evaluate?
+- Identity logs contain email addresses, token claims, and client secrets. How would you redesign telemetry for security and privacy?
+- An identity-provider regional outage prevents new logins. Which existing sessions and API calls can safely continue?
+- A certificate rotation breaks mutual-TLS-bound access tokens. How would overlapping trust and coordinated rollout prevent the outage?
+
+### Senior and Architect Decisions
+
+- A company must choose JWT or opaque access tokens for high-risk APIs requiring rapid revocation. Which security, latency, and availability trade-offs matter?
+- A new browser application can use SPA tokens, a BFF, or a server-side session. How would threat model and deployment constraints determine the choice?
+- Business permissions change frequently across dozens of services. Which authorization decisions should be centralized, and which should remain local?
+- A SaaS platform serves enterprise tenants with separate identity providers. How would federation, tenant routing, issuer trust, and account linking work?
+- A merger introduces several identity providers and incompatible role models. How would you phase federation and authorization migration?
+- An enterprise wants one access token valid for every internal API. What blast-radius, audience, and least-privilege problems would you raise?
+- A global platform requires active-active identity services. How would you handle keys, sessions, revocation, and data residency?
+- Teams use OAuth terminology inconsistently and deploy insecure flows. Which platform defaults, policies, testing, and governance would you establish?
+
+## 8. Common Interview Questions
+
+### Fundamentals
+
+- What is the difference between authentication and authorization?
+- What is delegated authorization?
+- What problem does OAuth 2.0 solve?
+- Why is OAuth 2.0 not an authentication protocol?
+- What does OpenID Connect add to OAuth 2.0?
+- What are the OAuth 2.0 roles?
+- What is the difference between a public and confidential client?
+- How do first-party and third-party clients differ?
+- What are scopes and consent?
+- How do roles, claims, scopes, and permissions differ?
+- What is federation?
+- How do Single Sign-On and federation differ?
+- How do `401 Unauthorized` and `403 Forbidden` differ?
+
+### Flows and Clients
+
+- How does Authorization Code with PKCE work?
+- What problem does PKCE solve?
+- How do `state`, `nonce`, and a PKCE verifier differ?
+- When should Client Credentials be used?
+- Why does Client Credentials not represent a user?
+- When is Device Authorization appropriate?
+- What is a refresh token?
+- Why should refresh tokens be rotated?
+- Why are Implicit and Resource Owner Password Credentials grants avoided?
+- Why can a SPA or mobile application not keep a client secret?
+- Why should native applications use the system browser?
+- How do a SPA, BFF, and server-rendered application differ in token handling?
+
+### Tokens and Validation
+
+- How do access, ID, and refresh tokens differ?
+- Why should an ID token not be sent to an API?
+- What is a bearer token?
+- How do JWT and opaque access tokens differ?
+- What are the three parts of a JWT?
+- Is a JWT encrypted by default?
+- What claims must an API validate?
+- Why are issuer and audience validation both required?
+- What are `exp`, `nbf`, `iat`, `iss`, `aud`, `sub`, and `jti`?
+- What is JWKS?
+- How should an API handle signing-key rotation?
+- How do local JWT validation and introspection differ?
+- Why is immediate JWT revocation difficult?
+- What are sender-constrained tokens?
+- How do DPoP and mutual TLS reduce token replay?
+
+### Browser and Protocol Security
+
+- What attacks does HTTPS prevent in OAuth flows?
+- Why must redirect URIs be matched exactly?
+- How does `state` help prevent CSRF?
+- How does `nonce` help prevent replay?
+- Where should browser applications store tokens?
+- What security problem does the Backend for Frontend pattern address?
+- Why does a cookie-based BFF still need CSRF protection?
+- How do `HttpOnly`, `Secure`, and `SameSite` cookie attributes differ?
+- Why must tokens not appear in URLs or logs?
+- What is refresh-token reuse detection?
+- What is token substitution or audience confusion?
+- Why is CORS not an authentication or authorization mechanism?
+
+### Authorization Design
+
+- How do RBAC, ABAC, and relationship-based authorization differ?
+- What is claims-based authorization?
+- What is policy-based authorization?
+- What is resource-based authorization?
+- Where should fine-grained business authorization occur?
+- Should an API Gateway be the only authorization enforcement point?
+- How do you design scopes for least privilege?
+- When should permissions be embedded in tokens versus queried dynamically?
+- How do you handle stale roles or permissions in tokens?
+- What are Policy Decision and Policy Enforcement Points?
+- How should multi-tenant authorization be enforced?
+
+### ASP.NET Core and Implementation
+
+- How does ASP.NET Core authentication middleware work?
+- What is an authentication scheme?
+- How do Cookie, OpenID Connect, and JWT Bearer handlers differ?
+- Why does authentication middleware order matter?
+- What are default authenticate, challenge, and forbid schemes?
+- How do `[Authorize]`, roles, and policies differ?
+- How do custom authorization requirements and handlers work?
+- When is resource-based authorization needed?
+- What is a fallback authorization policy?
+- How do `Challenge` and `Forbid` differ?
+- How would you test authorization policies and token-validation failures?
+
+### Senior-Level Questions
+
+- How do you choose JWT versus opaque access tokens?
+- How do you design authentication and authorization for microservices?
+- How should user and service identities propagate across calls?
+- When should token exchange or on-behalf-of access be used?
+- How do you design for identity-provider outages?
+- How do you perform emergency signing-key rotation?
+- How do you support immediate privilege revocation?
+- How do you design identity for a multi-tenant SaaS platform?
+- What authorization logic belongs in an identity provider versus an application?
+- How do you migrate legacy authentication to OAuth 2.0 and OpenID Connect?
+- How do you evaluate an identity provider or authorization platform?
+- How do you balance security, user experience, availability, and operational complexity?

@@ -1,0 +1,627 @@
+# C# 14
+
+## 1. Prerequisites
+
+- Basic programming concepts
+  - Variables, expressions, control flow, and functions
+- Object-oriented programming fundamentals
+- Basic data structures and algorithmic complexity
+- .NET platform basics
+  - Runtime, SDK, and Base Class Library
+  - Projects, assemblies, and NuGet packages
+- Command-line and IDE debugging basics
+- Unit-testing fundamentals
+
+## 2. Beginner
+
+- C# program structure
+  - Projects and source files
+  - Namespaces
+  - `using` directives
+  - Top-level statements and `Main`
+- Built-in types
+  - Integral and floating-point types
+  - `decimal`
+  - `bool`, `char`, and `string`
+  - `object`
+  - Default values
+- Variables and constants
+  - Explicit types and `var`
+  - `const`
+  - `readonly` and `static readonly`
+  - Scope and definite assignment
+- Value types and reference types
+  - Assignment behavior
+  - Copying versus shared references
+  - `struct`, `class`, and `enum`
+  - Nullable value types
+  - Nullable reference types basics
+- Operators and expressions
+  - Arithmetic, comparison, and logical operators
+  - Null-conditional and null-coalescing operators
+  - Conditional operator
+  - Type testing and casting
+- Control flow
+  - `if` and `switch`
+  - Loops
+  - `break`, `continue`, and `return`
+- Methods
+  - Parameters and return values
+  - Method overloading
+  - Optional and named arguments
+  - `params`
+  - Passing by value
+  - `ref`, `out`, and `in`
+- Classes and objects
+  - Fields, properties, and methods
+  - Constructors
+  - Object and collection initializers
+  - Access modifiers
+  - Static and instance members
+  - `this` and `base`
+- Object-oriented features
+  - Encapsulation
+  - Abstraction
+  - Inheritance
+  - Polymorphism
+  - Interfaces
+  - Abstract and sealed classes
+  - `virtual`, `override`, and `new`
+- Core collections
+  - Arrays
+  - `List<T>`
+  - `Dictionary<TKey, TValue>`
+  - `HashSet<T>`
+  - Queue and stack
+  - Collection expressions
+  - Choosing by access pattern
+- Strings
+  - Immutability
+  - Interpolation
+  - Comparison and casing
+  - `StringBuilder`
+- Exception handling
+  - `try`, `catch`, and `finally`
+  - Throwing exceptions
+  - Custom exceptions basics
+  - Preserving stack traces
+- Resource cleanup
+  - `IDisposable`
+  - `using` statement and declaration
+- Current language baseline
+  - C# 14 with .NET 10
+  - Language version versus runtime version
+
+## 3. Intermediate
+
+- Generics
+  - Generic classes and methods
+  - Type constraints
+  - `where` clauses
+  - Generic collections
+  - Benefits over `object` and casting
+- Delegates and lambdas
+  - Delegate types
+  - `Action`, `Func`, and `Predicate`
+  - Lambda expressions
+  - Method groups
+  - Closures and captured variables
+  - Local functions
+- Events
+  - Publisher-subscriber pattern
+  - `event` versus delegate fields
+  - Subscription and unsubscription
+  - Event-handler lifetime
+- LINQ
+  - Method and query syntax
+  - Filtering, projection, ordering, grouping, and joins
+  - `IEnumerable<T>`
+  - Deferred execution
+  - Immediate materialization
+  - Multiple enumeration
+  - `Any`, `All`, `First`, `Single`, and their `OrDefault` variants
+  - Avoiding hidden quadratic work
+- Iterators
+  - `IEnumerable<T>` and `IEnumerator<T>`
+  - `yield return`
+  - Lazy sequence generation
+- Equality
+  - Reference equality versus value equality
+  - `Equals` and `GetHashCode`
+  - `IEquatable<T>`
+  - Equality operators
+  - Hash-based collection requirements
+  - `IComparable<T>` and `IComparer<T>` for ordering
+- Records
+  - Record classes and record structs
+  - Value-based equality
+  - Positional records
+  - `with` expressions
+  - Records with collection-typed members
+- Immutability
+  - Init-only and required properties
+  - Read-only fields and properties
+  - Immutable collections
+  - Defensive copying
+- Pattern matching
+  - Type, constant, relational, and property patterns
+  - List patterns
+  - Logical patterns
+  - Switch expressions
+  - Exhaustiveness
+- Tuples and deconstruction
+  - Value tuples
+  - Named tuple elements
+  - Deconstruction
+  - Discards
+  - Tuple versus dedicated type
+- Nullability
+  - Nullable-reference-type analysis
+  - Null-state flow
+  - Null-forgiving operator
+  - Guard clauses
+  - Nullable annotations in public contracts
+- Extension functionality
+  - Extension methods
+  - C# 14 extension members
+  - Resolution and discoverability trade-offs
+- Modern property syntax
+  - Auto-properties
+  - Init-only and required members
+  - Primary constructors
+  - C# 14 `field`-backed properties
+  - Null-conditional assignment
+- Attributes and reflection basics
+  - Applying and reading attributes
+  - Runtime type inspection
+  - Reflection cost and safety
+- Serialization basics
+  - Public contracts
+  - Constructor and property requirements
+  - Version-tolerant data models
+- Date and time
+  - `DateTime`, `DateTimeOffset`, `DateOnly`, and `TimeOnly`
+  - Local, UTC, and unspecified kinds
+  - Storing and comparing timestamps in UTC
+  - Time zones and daylight-saving transitions
+  - `TimeSpan` for durations
+  - `TimeProvider` for testable time
+- Asynchronous programming
+  - `Task` and `Task<T>`
+  - `async` and `await`
+  - Async exception behavior
+  - `Task.WhenAll` and `Task.WhenAny`
+  - Cancellation tokens
+  - Avoiding `async void`
+- Asynchronous streams
+  - `IAsyncEnumerable<T>`
+  - `await foreach`
+  - Async disposal
+
+## 4. Advanced
+
+- CLR execution model
+  - C# compilation to IL
+  - JIT and tiered compilation
+  - Assemblies and metadata
+  - Runtime type information
+- Memory model fundamentals
+  - Stack frames and managed heap
+  - Value placement versus value/reference semantics
+  - Boxing and unboxing
+  - Object lifetime and GC roots
+  - String interning
+- Garbage collection
+  - Generations
+  - Large Object Heap
+  - Finalization
+  - Server and workstation GC
+  - Allocation rate and collection pressure
+- Disposal pattern
+  - Deterministic versus nondeterministic cleanup
+  - `IDisposable` and `IAsyncDisposable`
+  - Finalizers
+  - `SafeHandle`
+  - Ownership of disposable resources
+- Async internals and pitfalls
+  - Compiler-generated state machines
+  - Synchronization context and task scheduler
+  - `ConfigureAwait`
+  - Sync-over-async deadlocks
+  - Unobserved and fire-and-forget tasks
+  - Cancellation as cooperative behavior
+  - `Task` versus `ValueTask`
+- Concurrency
+  - Threads versus tasks
+  - Race conditions
+  - Critical sections
+  - `lock` and `System.Threading.Lock`
+  - `Monitor`
+  - `SemaphoreSlim`
+  - `Interlocked`
+  - `volatile`
+  - Concurrent collections
+  - Channels
+  - Immutability and message passing
+- Thread-safety design
+  - Shared mutable state
+  - Atomicity and visibility
+  - Lock granularity
+  - Deadlocks and lock ordering
+  - Thread-safe initialization
+- Advanced generics
+  - Covariance and contravariance
+  - `class`, `struct`, `notnull`, `unmanaged`, and `new()` constraints
+  - Static abstract interface members
+  - Generic math
+  - Runtime representation and specialization trade-offs
+- LINQ providers
+  - `IEnumerable<T>` versus `IQueryable<T>`
+  - Delegates versus expression trees
+  - Query translation
+  - Client versus provider execution
+  - Avoiding unsupported or expensive translated expressions
+- Expression trees
+  - Code representation as data
+  - Building dynamic predicates
+  - Compilation and interpretation trade-offs
+- High-performance memory APIs
+  - `Span<T>` and `ReadOnlySpan<T>`
+  - `Memory<T>` and `ReadOnlyMemory<T>`
+  - `stackalloc`
+  - `ref struct`
+  - `ref` locals and returns
+  - `scoped` references
+  - Lifetime and escape restrictions
+  - C# 14 implicit span conversions
+- Struct design
+  - Mutable-struct pitfalls
+  - Read-only structs and members
+  - Defensive copies
+  - Passing large structs by value or reference
+  - Class versus struct trade-offs
+- Advanced equality
+  - Equality across inheritance hierarchies
+  - Record equality and inheritance
+  - Mutable dictionary keys
+  - Hash-code stability
+  - Floating-point equality
+- Exception design
+  - Exception filters
+  - Inner exceptions
+  - Rethrowing without losing stack information
+  - Exception versus result modeling
+  - Exceptions on hot paths
+- Dynamic code and metaprogramming
+  - `dynamic` binding
+  - Reflection
+  - Expression trees
+  - Source generators
+  - Roslyn analyzers
+  - Trimming and Native AOT compatibility
+- Interoperability
+  - Managed and unmanaged boundaries
+  - P/Invoke basics
+  - Marshalling
+  - Unsafe code and pointers
+  - Pinning managed memory
+- Performance analysis
+  - Benchmarking versus profiling
+  - Hidden allocations
+  - Boxing
+  - Delegate and closure allocations
+  - LINQ costs in hot paths
+  - String and collection allocations
+  - Pooling trade-offs
+  - BenchmarkDotNet
+
+## 5. Expert / Senior
+
+- Public API design
+  - Clear ownership and mutability
+  - Nullable contracts
+  - Exception and cancellation contracts
+  - Collection-interface selection
+  - Sync and async API pairs
+  - Avoiding ambiguous overloads
+- Library compatibility
+  - Source versus binary compatibility
+  - Additive and breaking changes
+  - Default interface members
+  - Type forwarding and assembly versioning
+  - Deprecation strategy
+- Advanced asynchronous design
+  - Structured ownership of tasks
+  - Bounded concurrency
+  - Backpressure
+  - Async streams
+  - Timeout and cancellation composition
+  - Retry-safe operations
+- High-performance design
+  - Allocation budgets
+  - Data layout and locality
+  - Pool ownership
+  - Zero-copy parsing
+  - Generic specialization
+  - Safe use of spans and unsafe code
+- Concurrency architecture
+  - Lock-based versus lock-free approaches
+  - Immutable snapshots
+  - Actor or channel-based ownership
+  - Contention measurement
+  - Correctness before optimization
+- Domain modeling in C#
+  - Entities and identity
+  - Value objects and equality
+  - Discriminated-union-style modeling
+  - Valid states and exhaustive pattern matching
+  - Preventing invalid construction
+- Compiler-assisted quality
+  - Nullable warnings
+  - Analyzers
+  - Source generators
+  - Code style and warning policies
+  - Treating selected warnings as errors
+- Runtime diagnostics
+  - CPU and allocation profiling
+  - GC and heap analysis
+  - Thread and contention analysis
+  - Dumps, traces, and runtime counters
+  - Diagnosing retained objects
+- Security-relevant language usage
+  - Safe parsing and validation
+  - Integer overflow
+  - Cryptographic secret handling
+  - Unsafe deserialization
+  - Reflection and dynamic invocation boundaries
+  - Avoiding accidental sensitive-data exposure
+- Modernization
+  - Enabling nullable reference types incrementally
+  - Replacing blocking APIs with async APIs
+  - Adopting records and patterns where they improve modeling
+  - Language-version and target-framework upgrades
+  - Removing obsolete abstractions without broad rewrites
+
+## 6. Senior / Architect
+
+- Language and paradigm selection
+  - Object-oriented design
+  - Functional techniques
+  - Data-oriented design
+  - Choosing by domain, workload, and team needs
+- Application boundary design
+  - Domain, application, and infrastructure responsibilities
+  - Dependency direction
+  - Shared contracts
+  - Avoiding framework types in core models where harmful
+- Concurrency and reliability standards
+  - Cancellation propagation
+  - Timeout ownership
+  - Bounded parallelism
+  - Thread-safe shared components
+  - Background-task ownership
+- Performance architecture
+  - Latency and allocation budgets
+  - Managed-memory strategy
+  - Native AOT and trimming suitability
+  - Performance regression testing
+  - Optimization boundaries
+- Library and platform governance
+  - Public API review
+  - Package ownership and versioning
+  - Supported target frameworks
+  - Analyzer and compiler-warning baselines
+  - Compatibility policy
+- Data and contract modeling
+  - Mutable versus immutable contracts
+  - Records, classes, and structs across boundaries
+  - Serialization compatibility
+  - Version-tolerant messages
+  - Avoiding shared domain models between services
+- Interoperability architecture
+  - Native library boundaries
+  - COM or platform-specific dependencies
+  - Cross-platform compatibility
+  - Isolation of unsafe code
+- Framework and runtime lifecycle
+  - C# language and .NET target alignment
+  - LTS and STS planning
+  - Upgrade cadence
+  - Third-party package compatibility
+  - Legacy .NET Framework migration
+- Engineering governance
+  - Code-review standards
+  - Static analysis
+  - Testability
+  - Architecture tests
+  - Measuring maintainability and runtime outcomes
+
+## 7. Scenario-Based Interview Questions
+
+### Debugging and Correctness
+
+- Two records contain equal-looking lists but compare as unequal. How would you explain and correct their equality semantics?
+- An object used as a `Dictionary` key can no longer be found after one property changes. Which equality contract was broken?
+- A derived method is not called through a base-class reference because it uses `new` instead of `override`. How would you diagnose it?
+- A nullable warning was silenced with `!`, and production later throws `NullReferenceException`. How would you redesign the contract and flow?
+- A LINQ query produces different results each time it is enumerated. How would deferred execution and mutable source data explain this?
+- A loop creates callbacks that all use an unexpected captured value. How would you inspect closure capture and variable lifetime?
+- A mutable struct property appears to change, but the original value remains unchanged. Where might an implicit copy occur?
+- A method catches and rethrows an exception with `throw ex`, losing useful stack information. What should change?
+- An event publisher remains alive for the entire process and retains thousands of subscribers. How would you find and fix the leak?
+- A collection is modified while another thread enumerates it. How would you choose between synchronization, snapshots, and concurrent collections?
+- Deserialization creates an object state that its constructors normally reject. How would you preserve invariants?
+- A scheduled job runs an hour early after a daylight-saving change, and timestamps disagree across servers. How would `DateTime`, `DateTimeOffset`, and UTC storage explain and fix it?
+
+### Async and Concurrency Failures
+
+- A UI or legacy server application deadlocks when code calls `.Result` on an async method. How would you explain and remove the deadlock?
+- An `async void` event handler throws and crashes the process. How would you handle errors and task ownership?
+- `Task.WhenAll` fails, but logs show only one exception. How would you inspect and report all failed operations?
+- A request starts thousands of tasks and overwhelms a downstream service. How would you add bounded concurrency and cancellation?
+- A cancellation token is accepted by a public API but ignored internally. What behavior should callers be able to rely on?
+- Two threads update a shared counter and lose increments. When would you use `lock` versus `Interlocked`?
+- Two code paths acquire the same locks in different orders and deadlock. How would you diagnose and prevent it?
+- A cache uses `ConcurrentDictionary`, but a compound check-then-update operation is still incorrect. What atomic operation or design is needed?
+- A producer outpaces consumers until memory is exhausted. How would a bounded channel provide backpressure?
+- A `ValueTask` is awaited more than once and behaves unexpectedly. When should an API return `ValueTask` at all?
+
+### Performance and Memory
+
+- A hot method allocates heavily because a value type is repeatedly passed through an interface. How would you identify boxing and evaluate alternatives?
+- A service spends substantial time in GC after a LINQ-heavy change. How would you profile before rewriting the query?
+- Repeated string concatenation makes a large export slow. When would interpolation, `StringBuilder`, or streaming be appropriate?
+- A large buffer is allocated for every request. Would you use pooling, stack allocation, spans, or ordinary arrays?
+- A pooled object containing sensitive or large state is returned without reset. What correctness and security problems can result?
+- A large struct is copied throughout a hot loop. How would you compare a class, read-only struct, and `in` or `ref` usage?
+- A `Span<T>` must survive an `await`. Why is that restricted, and what type should cross the asynchronous boundary?
+- A benchmark shows a dramatic speedup that production profiling does not. How would you validate benchmark design and workload realism?
+- Memory grows even though GC runs frequently. How would you use roots and retention paths to distinguish a leak from allocation pressure?
+
+### Design and API Decisions
+
+- You must model money with currency, equality, and validation. Would you choose a class, struct, record class, or record struct?
+- A library returns `List<T>` but callers should not mutate its state. Which return type and ownership strategy would you choose?
+- A behavior has one method and no state. Would you represent it with an interface, delegate, or abstract class?
+- A method can fail for an expected business reason or an unexpected technical error. Which cases should use results versus exceptions?
+- A public method performs potentially long work. How should cancellation, timeout, progress, and partial results appear in its contract?
+- Tests for expiry and scheduling logic fail intermittently because the code reads the system clock directly. How would you make time an injectable dependency?
+- A record contains arrays and `IReadOnlyList<T>` properties. How would you ensure structural equality and stable hash codes?
+- A base class was created only for code reuse and now constrains unrelated subclasses. How would composition improve the design?
+- An extension member conflicts with a newly added instance member or another namespace import. How would resolution and API evolution affect the design?
+- An API has many overloads that become ambiguous as optional parameters are added. How would you simplify it without breaking consumers?
+- A reflection-based library must support trimming and Native AOT. How would source generation or explicit metadata change the implementation?
+
+### Senior and Architect Decisions
+
+- A large codebase wants to enable nullable reference types. How would you phase the migration and prevent warning suppression from hiding defects?
+- Teams use inconsistent async, cancellation, exception, and logging conventions. Which rules should become shared platform guidance?
+- A latency-critical component proposes unsafe code. What evidence, isolation, tests, and fallback would you require?
+- A public NuGet package must evolve across several target frameworks. How would you manage compatibility and feature availability?
+- A service shares serialized C# domain types with many other services. What coupling and versioning risks would you address?
+- A codebase uses inheritance deeply and is difficult to change. How would you modernize it incrementally without rewriting behavior?
+- A high-throughput pipeline could use object-oriented, functional, or data-oriented design. Which workload measurements would guide the choice?
+- An analyzer rule improves safety but creates thousands of violations. How would you roll it out without normalizing suppressions?
+- A framework upgrade enables newer C# features but some consumers target older runtimes. How would language and target-framework constraints shape adoption?
+
+## 8. Common Interview Questions
+
+### Language and Type-System Fundamentals
+
+- What is the difference between value types and reference types?
+- Are value types always stored on the stack and reference types always on the heap?
+- What is boxing and unboxing?
+- What is the difference between `object`, `var`, and `dynamic`?
+- What is the difference between `const`, `readonly`, and `static readonly`?
+- What are nullable value types and nullable reference types?
+- What does the null-forgiving operator do?
+- What is the difference between `is`, `as`, and an explicit cast?
+- How do `ref`, `out`, and `in` parameters differ?
+- How do classes, structs, record classes, and record structs differ?
+- When should a struct be read-only?
+- Why are strings immutable?
+- When should `StringBuilder` be used?
+- What are collection expressions?
+- What is the difference between `DateTime`, `DateTimeOffset`, `DateOnly`, and `TimeOnly`?
+- Why should timestamps normally be stored and compared in UTC?
+- How do you make time-dependent code testable?
+
+### Object-Oriented and API Questions
+
+- What is the difference between an interface and an abstract class?
+- What is the difference between overloading and overriding?
+- What is the difference between `virtual`, `abstract`, `override`, `new`, and `sealed`?
+- How does runtime polymorphism work?
+- Why is composition often preferred over inheritance?
+- What is the difference between shallow and deep copying?
+- How do reference equality and value equality differ?
+- What contract must `Equals` and `GetHashCode` satisfy?
+- Why are mutable dictionary keys dangerous?
+- How do you define a custom sort order for a type?
+- How do records implement equality?
+- Why can collection properties make record equality surprising?
+- What are init-only and required properties?
+- What are primary constructors, and what do they not guarantee?
+- What problems do extension methods or extension members solve?
+
+### Generics, Delegates, Events, and LINQ
+
+- Why are generics preferable to using `object`?
+- What generic constraints are available?
+- What are covariance and contravariance?
+- What are static abstract interface members used for?
+- What is the difference between a delegate and an event?
+- How do `Action`, `Func`, and `Predicate` differ?
+- What is a closure?
+- How can closures create allocations or lifetime problems?
+- What is deferred execution in LINQ?
+- What causes multiple enumeration?
+- What is the difference between `IEnumerable<T>` and `IQueryable<T>`?
+- How do delegates and expression trees differ?
+- How do `First`, `Single`, `FirstOrDefault`, and `SingleOrDefault` differ?
+- When can LINQ hurt performance or hide expensive work?
+- How do iterators and `yield return` work conceptually?
+
+### Async and Concurrency
+
+- What do `async` and `await` do?
+- Does an async method automatically run on another thread?
+- What is the difference between a thread and a task?
+- What is the difference between `Task` and `ValueTask`?
+- Why should `async void` usually be avoided?
+- How are exceptions propagated from async methods?
+- How do `Task.WhenAll` and `Task.WhenAny` differ?
+- What is a synchronization context?
+- What does `ConfigureAwait` do?
+- What causes sync-over-async deadlocks?
+- How should cancellation tokens be designed and propagated?
+- What is a race condition?
+- What does `lock` guarantee?
+- How do `lock`, `Monitor`, `SemaphoreSlim`, and `Interlocked` differ?
+- What does `volatile` guarantee and not guarantee?
+- What are concurrent collections suitable for?
+- How do channels support producer-consumer workflows?
+
+### Memory, Runtime, and Performance
+
+- How does the .NET garbage collector work?
+- What are GC generations and the Large Object Heap?
+- What are GC roots?
+- What is the difference between disposal and finalization?
+- When should a type implement `IDisposable` or `IAsyncDisposable`?
+- What is `SafeHandle` used for?
+- What are `Span<T>` and `Memory<T>`?
+- Why can `Span<T>` not normally cross an async boundary?
+- What are `ref struct`, `stackalloc`, and scoped references?
+- What causes hidden allocations in C#?
+- How can boxing, closures, LINQ, and delegates affect hot paths?
+- When is object pooling useful or harmful?
+- What is the difference between benchmarking and profiling?
+- How do JIT, tiered compilation, trimming, and Native AOT differ?
+
+### Exceptions, Reflection, and Modern C#
+
+- When should exceptions be used instead of result types?
+- How do you rethrow an exception without losing its stack trace?
+- What are exception filters?
+- What is reflection, and what are its costs?
+- What is the difference between reflection and source generation?
+- What are attributes used for?
+- What risks does `dynamic` introduce?
+- What are expression trees used for?
+- Which C# 14 features are most relevant to everyday development?
+- How do C# language versions relate to target frameworks and SDK versions?
+
+### Senior-Level Questions
+
+- How do you design a stable public C# API?
+- How do nullable annotations affect API compatibility and usability?
+- How do you design thread-safe components without excessive locking?
+- How do you diagnose allocation pressure, contention, or retained objects?
+- When should high-performance code use spans, pooling, or unsafe code?
+- How do you version a widely consumed .NET library?
+- How do you design async APIs with correct cancellation and ownership?
+- When should C# code use object-oriented, functional, or data-oriented techniques?
+- How do analyzers and source generators improve large codebases?
+- How would you modernize a legacy C# codebase incrementally?
+- How do you balance readability, abstraction, safety, and performance?

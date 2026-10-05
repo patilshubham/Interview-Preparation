@@ -1,0 +1,784 @@
+# OWASP Top 10:2025
+
+## 1. Prerequisites
+
+- HTTP, HTTPS, cookies, headers, and status codes
+- Browser security basics
+  - Same-origin policy
+  - CORS
+  - CSRF
+  - Content Security Policy
+- Authentication, sessions, and authorization basics
+- SQL and database fundamentals
+- Encoding, hashing, encryption, and digital-signature basics
+- Web application and API architecture
+- Logging, monitoring, and CI/CD basics
+- ASP.NET Core middleware and dependency injection basics
+
+## 2. Beginner
+
+- OWASP Top 10 fundamentals
+  - Security-awareness document for web application risks
+  - Risk category versus individual vulnerability
+  - Threat, vulnerability, exploit, likelihood, and impact
+  - Confidentiality, integrity, and availability
+  - Attack surface and trust boundaries
+  - OWASP Top 10 versus a complete security standard
+- OWASP Top 10:2025 categories
+  - A01: Broken Access Control
+  - A02: Security Misconfiguration
+  - A03: Software Supply Chain Failures
+  - A04: Cryptographic Failures
+  - A05: Injection
+  - A06: Insecure Design
+  - A07: Authentication Failures
+  - A08: Software or Data Integrity Failures
+  - A09: Security Logging and Alerting Failures
+  - A10: Mishandling of Exceptional Conditions
+- A01: Broken Access Control
+  - Missing server-side authorization
+  - Insecure Direct Object Reference
+  - Horizontal and vertical privilege escalation
+  - Forced browsing
+  - Cross-tenant access
+  - CSRF
+  - Server-Side Request Forgery
+  - Deny by default
+  - Resource-level authorization
+  - Least privilege
+- A02: Security Misconfiguration
+  - Default accounts and credentials
+  - Debug features and detailed errors
+  - Unnecessary services, ports, pages, and features
+  - Missing security headers
+  - Overly permissive CORS
+  - Insecure cookie settings
+  - Cloud storage and IAM misconfiguration
+  - XML external entities
+  - Repeatable security hardening
+  - Configuration drift detection
+- A03: Software Supply Chain Failures
+  - Vulnerable, unsupported, or unmaintained components
+  - Direct and transitive dependencies
+  - Untrusted package sources
+  - Compromised build tools, repositories, or CI/CD
+  - Dependency and tool inventory
+  - Software Bill of Materials
+  - Software composition analysis
+  - Timely risk-based patching
+  - Trusted repositories and immutable artifacts
+- A04: Cryptographic Failures
+  - Sensitive-data classification
+  - Data in transit and at rest
+  - Plaintext transmission or storage
+  - Weak or obsolete algorithms
+  - Poor password storage
+  - Hard-coded or exposed keys
+  - Insecure randomness
+  - Key generation, storage, rotation, and revocation
+  - TLS and authenticated encryption
+  - Established cryptographic libraries
+- A05: Injection
+  - Untrusted data reaching an interpreter
+  - SQL and NoSQL injection
+  - Operating-system command injection
+  - LDAP and expression injection
+  - Cross-Site Scripting
+  - Parameterized queries
+  - Context-aware output encoding
+  - Safe APIs instead of command construction
+  - Allowlist validation
+- A06: Insecure Design
+  - Missing security controls in architecture or workflow
+  - Business-logic abuse
+  - Missing limits and abuse controls
+  - Threat modeling
+  - Abuse and misuse cases
+  - Secure design patterns
+  - Trust-boundary review
+  - Defense in depth
+  - Security requirements
+- A07: Authentication Failures
+  - Weak credential and recovery processes
+  - Credential stuffing and brute force
+  - User enumeration
+  - Missing multi-factor authentication
+  - Weak session identifiers
+  - Session fixation
+  - Missing session invalidation
+  - Secure password hashing
+  - Rate limiting and anomaly detection
+  - Proven identity frameworks
+- A08: Software or Data Integrity Failures
+  - Trusting code or data without integrity verification
+  - Unsigned software and updates
+  - Untrusted scripts, plugins, or content delivery networks
+  - Insecure deserialization
+  - Client-controlled trusted state
+  - Overposting or mass assignment
+  - Artifact and update signatures
+  - Trusted data sources
+  - Safe serialization formats and type handling
+- A09: Security Logging and Alerting Failures
+  - Missing authentication and authorization events
+  - Missing high-value transaction audit
+  - Insufficient context and correlation
+  - Log tampering
+  - Sensitive data in logs
+  - No alerting or response
+  - Centralized, protected logs
+  - Actionable alerts
+  - Retention and time synchronization
+- A10: Mishandling of Exceptional Conditions
+  - Missing or malformed-input handling
+  - Unchecked errors and return values
+  - Uncaught or ignored exceptions
+  - Failing open
+  - Partial transaction state
+  - Resource cleanup failures
+  - Sensitive error details
+  - Centralized exception handling
+  - Fail-secure behavior
+  - Resource limits and recovery
+- Foundational controls
+  - Server-side enforcement
+  - Input validation
+  - Output encoding
+  - Secure defaults
+  - Least privilege
+  - Defense in depth
+  - Safe failure
+  - Logging without sensitive data
+
+## 3. Intermediate
+
+- Access-control implementation
+  - Authentication versus authorization
+  - Role-, claims-, policy-, and resource-based authorization
+  - Ownership and tenant checks
+  - Authorization on every request path
+  - Denying unlisted actions
+  - Avoiding client-supplied authority
+  - File and URL path authorization
+  - Outbound URL allowlisting and egress restrictions
+- Session and browser protection
+  - Secure, HttpOnly, and SameSite cookies
+  - CSRF tokens
+  - Session rotation after authentication
+  - Session revocation
+  - Content Security Policy
+  - Safe redirect validation
+  - Avoiding sensitive data in browser storage
+- Secure configuration
+  - Environment-specific secrets and credentials
+  - Configuration as code
+  - Baseline hardening
+  - Minimal images and services
+  - Security headers
+  - CORS allowlists
+  - Production error behavior
+  - Automated configuration checks
+- Dependency and build security
+  - Lock files and reproducible dependency resolution
+  - Direct and transitive dependency visibility
+  - Vulnerability and malware scanning
+  - Package-source mapping
+  - Update and compatibility testing
+  - Repository and CI least privilege
+  - Protected branches and reviewed changes
+  - Build artifact provenance
+- Cryptographic implementation
+  - Password hashing versus encryption
+  - Salts and work factors
+  - Authenticated encryption
+  - Cryptographic random-number generation
+  - Key separation
+  - Secret vaults
+  - Certificate validation
+  - Rotation without outage
+  - Avoiding custom cryptography
+- Injection prevention by context
+  - SQL parameterization
+  - Safe dynamic query construction
+  - HTML, attribute, URL, JavaScript, and CSS encoding contexts
+  - Template auto-escaping
+  - Safe process invocation
+  - File-name and path handling
+  - Rich-text sanitization
+  - Validation as a secondary defense
+- Secure design practices
+  - Data-flow diagrams
+  - Trust-boundary identification
+  - Threat modeling
+  - Abuse-case analysis
+  - Security acceptance criteria
+  - Rate and resource limits
+  - Transaction and workflow invariants
+  - Secure design review
+- Authentication controls
+  - Password policy based on length and breach checks
+  - MFA and step-up authentication
+  - Generic authentication errors
+  - Login throttling without easy denial of service
+  - Secure password reset
+  - Session expiration and revocation
+  - Reauthentication for sensitive actions
+  - Identity-provider integration
+- Integrity controls
+  - Digital signatures and hashes
+  - Subresource Integrity
+  - Signed updates and artifacts
+  - Deserialization allowlists
+  - Avoiding arbitrary type activation
+  - Explicit request DTOs
+  - Server-controlled sensitive properties
+  - Anti-replay controls
+- Security logging and alerting
+  - Authentication failures and lockouts
+  - Authorization denials
+  - Administrative and sensitive-data actions
+  - Input-validation and integrity failures
+  - Correlation identifiers
+  - Log injection prevention
+  - Redaction and token exclusion
+  - Detection thresholds and runbooks
+- Exceptional-condition handling
+  - Local handling where recovery is possible
+  - Global fallback handling
+  - Generic client errors and internal diagnostics
+  - Transaction rollback
+  - Cancellation, timeout, and cleanup
+  - Rate limits, quotas, and bounded input
+  - Repeated-error aggregation
+  - Alerts for anomalous failures
+- ASP.NET Core controls
+  - Authentication and authorization middleware
+  - `[Authorize]` and policy authorization
+  - Resource-based authorization handlers
+  - Antiforgery protection
+  - Model validation and explicit DTOs
+  - EF Core parameterization
+  - Razor output encoding
+  - Data Protection APIs
+  - HTTPS redirection and HSTS
+  - Rate Limiting middleware
+  - `IExceptionHandler` and `ProblemDetails`
+  - Structured logging and redaction
+- Security testing
+  - Manual abuse-case testing
+  - Unit tests for authorization policies
+  - Integration tests across roles and tenants
+  - Static application security testing
+  - Dynamic application security testing
+  - Software composition analysis
+  - Secret and infrastructure scanning
+  - Dependency and configuration review
+
+## 4. Advanced
+
+- A01 advanced attack paths
+  - Broken Object Level Authorization in APIs
+  - Broken Function Level Authorization
+  - Property-level authorization
+  - Multi-step workflow bypass
+  - HTTP method and alternate-route bypass
+  - Encoded path and canonicalization issues
+  - SSRF through redirects and DNS rebinding
+  - Cloud metadata and internal-service access
+- A02 advanced misconfiguration
+  - Reverse-proxy and forwarded-header trust
+  - Cache-control for sensitive responses
+  - Host-header validation
+  - Request-size and upload limits
+  - Container and orchestrator security context
+  - Cloud IAM and public-resource exposure
+  - Development features in production
+  - Environment configuration drift
+- A03 advanced supply-chain security
+  - Dependency confusion and namespace attacks
+  - Typosquatting and malicious packages
+  - Compromised maintainer or build identity
+  - Build-agent and developer-workstation compromise
+  - SBOM generation and vulnerability correlation
+  - Artifact signing and provenance verification
+  - Hermetic or isolated builds
+  - Promotion instead of environment-specific rebuilds
+  - Patch prioritization and compensating controls
+  - Canary rollout for vendor updates
+- A04 advanced cryptography
+  - Algorithm agility
+  - Key hierarchy and envelope encryption
+  - Key-management service and hardware security modules
+  - Nonce and initialization-vector uniqueness
+  - Authenticated encryption and associated data
+  - Constant-time comparison
+  - Certificate and trust-chain validation
+  - Data retention and cryptographic deletion
+  - Emergency key-compromise response
+- A05 advanced injection
+  - Second-order injection
+  - Stored and DOM-based XSS
+  - Server-side template injection
+  - Header and log injection
+  - Query-language and expression injection
+  - Unicode and canonicalization bypasses
+  - Sanitization limitations
+  - Content Security Policy as defense in depth
+- A06 advanced design
+  - Security invariants
+  - Race conditions and time-of-check/time-of-use
+  - Replay and duplicate transaction abuse
+  - Economic and resource-exhaustion abuse
+  - Multi-tenant isolation model
+  - Trust minimization
+  - Secure state transitions
+  - Threat modeling architecture changes
+- A07 advanced authentication
+  - Credential-stuffing defenses
+  - Adaptive and risk-based authentication
+  - MFA fatigue and recovery risks
+  - Token and session replay
+  - Refresh-token rotation
+  - Federated-login threats
+  - Account-linking risks
+  - Authentication dependency failure
+- A08 advanced integrity
+  - Unsafe polymorphic deserialization
+  - Signed state and replay protection
+  - Build and deployment artifact verification
+  - Trusted update channels
+  - Third-party JavaScript trust
+  - Client-side data tampering
+  - Mass-assignment boundaries
+  - Integrity versus confidentiality
+- A09 advanced detection
+  - Security event taxonomy
+  - Tamper-evident and access-controlled logs
+  - Cross-service event correlation
+  - Alert quality and false-positive control
+  - Detection coverage and response time
+  - Log pipeline failure monitoring
+  - Audit-log separation
+  - Privacy and retention constraints
+- A10 advanced exceptional conditions
+  - Fail-open authorization or security controls
+  - Partial distributed operations
+  - Exception-driven resource leaks
+  - Error storms and log amplification
+  - Inconsistent retry and rollback behavior
+  - Cancellation and timeout propagation
+  - Concurrency and race failures
+  - Fault injection and stress testing
+- API-specific security
+  - Object-, function-, and property-level authorization
+  - Mass assignment
+  - Unrestricted resource consumption
+  - Pagination and query-complexity limits
+  - Safe file upload and download
+  - Schema and content-type validation
+  - Rate limiting by identity and resource
+  - API inventory and version retirement
+- Cloud-native security
+  - Workload identity
+  - Least-privilege IAM
+  - Network egress controls
+  - Secret injection and rotation
+  - Image and deployment scanning
+  - Admission policies
+  - Runtime detection
+  - Tenant and namespace isolation
+- Testing depth
+  - Security-focused code review
+  - Property-based and fuzz testing
+  - Dependency and configuration policy tests
+  - Penetration testing
+  - Red-team exercises
+  - Fault injection
+  - Production control verification
+  - Regression tests for disclosed vulnerabilities
+- Risk prioritization
+  - Exploitability and exposure
+  - Business and data impact
+  - Existing compensating controls
+  - Internet-facing versus internal reachability
+  - Remediation cost and urgency
+  - CVSS versus application context
+  - Risk acceptance ownership and expiration
+
+## 5. Expert / Senior
+
+- OWASP Top 10 application
+  - Awareness baseline rather than compliance checklist
+  - Mapping risks to application-specific threats
+  - Using OWASP ASVS for verifiable requirements
+  - Using the OWASP Testing Guide for test design
+  - Risk-based control selection
+  - Coverage beyond the Top 10
+- Secure SDLC integration
+  - Security requirements
+  - Threat modeling at design changes
+  - Secure coding standards
+  - Automated pipeline checks
+  - Risk-based manual review
+  - Production verification
+  - Vulnerability feedback into engineering
+- Security architecture
+  - Trust boundaries
+  - Identity and authorization architecture
+  - Data classification and protection
+  - Network and workload isolation
+  - Secrets and key management
+  - Detection and response architecture
+  - Secure failure modes
+- Authorization architecture
+  - Central identity with local domain authorization
+  - Resource and tenant boundaries
+  - Coarse- versus fine-grained policy
+  - Policy Decision and Enforcement Points
+  - Privilege revocation
+  - Auditable decisions
+- Supply-chain program
+  - Software and tool inventory
+  - SBOM ownership
+  - Trusted-source policy
+  - Build isolation
+  - Artifact provenance and signing
+  - Vulnerability response targets
+  - Vendor and dependency lifecycle
+  - End-of-support planning
+- Cryptographic governance
+  - Approved algorithms and libraries
+  - Centralized key management
+  - Rotation and revocation policy
+  - Data retention and deletion
+  - Certificate lifecycle
+  - Cryptographic inventory and agility
+- Security observability
+  - High-value event coverage
+  - Detection engineering
+  - Alert ownership and runbooks
+  - Audit integrity
+  - Incident correlation
+  - Metrics for detection and response
+- Vulnerability management
+  - Intake and validation
+  - Severity and business context
+  - Remediation ownership
+  - Service-level targets
+  - Compensating controls
+  - Exception expiration
+  - Verification and regression prevention
+- Performance and availability trade-offs
+  - Password-hashing work factor
+  - Central authorization latency
+  - Rate-limit consistency
+  - Cryptographic overhead
+  - Log volume and ingestion cost
+  - Security scanner pipeline time
+  - Fail-open versus fail-closed decisions
+- Security leadership
+  - Security champions
+  - Developer enablement
+  - Reference implementations
+  - Paved-road controls
+  - Incident learning
+  - Measuring risk reduction instead of tool counts
+
+## 6. Senior / Architect
+
+- Application security program architecture
+  - OWASP Top 10 as awareness input
+  - ASVS-based control baseline
+  - Risk tiers by application and data
+  - Threat-modeling standards
+  - Verification strategy
+  - Exception and risk-acceptance governance
+- Enterprise secure platform
+  - Secure service templates
+  - Identity and policy integration
+  - Secret and key-management services
+  - Standard error handling and audit logging
+  - Dependency and artifact controls
+  - Self-service security testing
+  - Secure defaults with measured adoption
+- Zero Trust application architecture
+  - Explicit identity
+  - Authorization at each trust boundary
+  - Least-privilege workload access
+  - Segmentation
+  - Short-lived credentials
+  - Continuous verification and monitoring
+- Multi-tenant architecture
+  - Tenant-aware identity and authorization
+  - Data partitioning and enforcement
+  - Encryption and key isolation
+  - Resource quotas
+  - Cross-tenant test strategy
+  - Tenant-specific auditability
+- Software supply-chain architecture
+  - Approved registries and mirrors
+  - CI/CD trust boundaries
+  - Ephemeral build workers
+  - Signed source, commits, artifacts, and attestations
+  - Immutable promotion
+  - Deployment verification
+  - Emergency dependency response
+- Data-protection architecture
+  - Classification and ownership
+  - Collection minimization
+  - Encryption boundaries
+  - Tokenization
+  - Key hierarchy
+  - Retention and deletion
+  - Backup and replica protection
+- Security resilience
+  - Safe behavior when identity, policy, key, or logging systems fail
+  - Abuse-resistant resource limits
+  - Degraded-mode authorization
+  - Regional key and policy availability
+  - Security control health monitoring
+  - Recovery and incident exercises
+- Governance and assurance
+  - Policy as code
+  - Architecture guardrails
+  - Automated evidence
+  - Independent penetration testing
+  - Security review based on change risk
+  - Executive risk reporting
+  - Regulatory mapping without checklist-only security
+- Modernization
+  - Legacy authentication and session migration
+  - Parameterization of unsafe data access
+  - Secret extraction and rotation
+  - Dependency and runtime upgrades
+  - Incremental authorization hardening
+  - Strangler migration with preserved controls
+- Architecture outcomes
+  - Reduced exploitability
+  - Limited blast radius
+  - Fast detection and containment
+  - Recoverability
+  - Developer usability
+  - Sustainable operational cost
+
+## 7. Scenario-Based Interview Questions
+
+### Broken Access Control and Authentication
+
+- A user changes `/api/orders/123` to `/api/orders/124` and reads another customer's order. How would you fix and regression-test the authorization boundary?
+- An administrator endpoint is hidden from the UI but remains callable by ordinary users. Which server-side control is missing?
+- A tenant identifier comes from a request header and is trusted by every query. How would you prevent cross-tenant access?
+- A file-download endpoint validates the user but not ownership of the requested file. Where should resource authorization occur?
+- An internal URL preview feature can request cloud metadata endpoints. Which validation and network controls would mitigate SSRF?
+- A password-reset endpoint reveals whether an email exists. How would you preserve usability while reducing enumeration?
+- Credential-stuffing traffic is distributed across thousands of IP addresses. Which identity-based, behavioral, and MFA controls would you combine?
+- A password change leaves existing sessions active. How would you decide which sessions and tokens to revoke?
+
+### Misconfiguration and Supply Chain
+
+- Production returns stack traces and framework versions after an unhandled error. Which configuration and exception controls would you change?
+- An API uses `Access-Control-Allow-Origin: *` with credentialed browser requests. How would you assess and correct the exposure?
+- A cloud storage bucket containing exports becomes public after an infrastructure change. How would prevention and drift detection work?
+- A critical NuGet dependency vulnerability has no compatible patch. How would you evaluate exploitability, compensating controls, and replacement?
+- A transitive package appears in production but no team knows why it is present. How would an SBOM and dependency graph support the response?
+- A package with a familiar name is downloaded from a public feed instead of the internal registry. How would source mapping and build policy prevent dependency confusion?
+- A CI token is used to publish a malicious artifact. Which identity, approval, provenance, and signing controls would contain the attack?
+- A trusted vendor update may be compromised. How would staged rollout and artifact verification limit blast radius?
+
+### Cryptography and Integrity
+
+- Passwords are stored with reversible encryption so support staff can retrieve them. How would you redesign storage and account recovery?
+- A database backup is encrypted, but the encryption key is stored beside it. What trust boundary must change?
+- A production signing key is found in source control history. What must be rotated, invalidated, investigated, and monitored?
+- Encryption uses a repeated nonce with an authenticated cipher. What security property is at risk, and how should nonce generation change?
+- An application downloads and executes updates without checking a signature. How would you establish update trust and rollback safety?
+- An API accepts serialized objects that specify arbitrary runtime types. How would you remove the unsafe deserialization path?
+- A request DTO binds an `IsAdmin` property that the UI never displays. How would explicit contracts and server-controlled fields prevent overposting?
+- A third-party script loaded by the application is modified upstream. Which trust, integrity, and isolation decisions would you revisit?
+
+### Injection and Input Handling
+
+- A developer escapes single quotes before concatenating a SQL query. Why is parameterization still required?
+- A reporting endpoint allows users to choose sort columns and directions. How would you support dynamic queries safely?
+- Razor normally encodes output, but one page uses raw HTML rendering for user content. How would you distinguish encoding from sanitization?
+- An API passes a user-supplied filename to a shell command. How would you remove the command-injection boundary?
+- Stored user input is safe when written but becomes executable in a later HTML or JavaScript context. How would contextual output handling prevent second-order injection?
+- A file upload uses the submitted filename as a storage path. Which path, content, size, and execution controls are needed?
+- Validation rejects obvious payloads but Unicode normalization bypasses the allowlist. Where should canonicalization occur?
+- A Content Security Policy blocks an XSS exploit in production. Why must the underlying injection flaw still be fixed?
+
+### Insecure Design and Exceptional Conditions
+
+- A coupon can be redeemed repeatedly through concurrent requests even though each request passes validation. Which invariant and concurrency control are missing?
+- A password-reset code has high entropy but unlimited attempts. Which design control is absent?
+- A payment workflow debits an account, then crashes before recording completion. How should transaction and recovery semantics work?
+- An authorization service times out and the application grants access so users are not blocked. When, if ever, is fail-open behavior acceptable?
+- Repeated malformed uploads leak file handles until the service stops responding. How would cleanup, limits, and stress testing expose and prevent this?
+- A global exception handler returns generic errors but silently swallows every exception. How would you preserve safe responses, rollback, logging, and alerting?
+- An application accepts unlimited report complexity, causing CPU and database exhaustion. Which resource and business limits belong in the design?
+- Retries repeat a non-idempotent transaction after an ambiguous timeout. How would idempotency and reconciliation prevent duplicate effects?
+
+### Logging, Detection, and Production Response
+
+- Account takeover occurred, but logs contain only successful HTTP status codes. Which security events and context were missing?
+- Logs contain bearer tokens, passwords, and personal data. How would you contain exposure and redesign redaction?
+- Attackers inject line breaks into a username and forge log entries. How should structured logging and encoding address this?
+- Authorization denials surge after a deployment. How would you distinguish an attack from a policy regression?
+- A critical alert fires thousands of times and responders ignore it. How would aggregation, thresholds, and runbooks improve actionability?
+- An attacker deletes local logs after compromising a server. How should log transport, access control, and integrity change?
+- The logging platform is unavailable. Should sensitive transactions continue, fail, or buffer audit records?
+- A scanner reports hundreds of findings with identical severity. How would you prioritize using reachability, exposure, and business impact?
+
+### .NET Implementation Decisions
+
+- An ASP.NET Core controller uses `[Authorize]` but does not check whether the user owns the resource. Which policy or handler design would you use?
+- An EF Core query is parameterized until a raw SQL fragment is added for filtering. How would you preserve safe dynamic behavior?
+- An ASP.NET Core application exposes Developer Exception Page in production. Which environment and middleware configuration failed?
+- Model binding updates every property on an entity received from the client. How would DTOs and explicit mapping prevent mass assignment?
+- A custom password hasher is fast but uses one SHA-256 operation. Which framework abstraction should replace it?
+- A service catches `Exception`, returns success, and continues after a failed authorization dependency. How would you redesign the failure path?
+- A Data Protection key ring is ephemeral across container restarts, invalidating every authentication cookie. How should key persistence and protection work?
+- A rate limiter uses in-memory counters across many instances. When is local limiting sufficient, and when is coordinated enforcement needed?
+
+### Senior and Architect Decisions
+
+- An organization treats passing an OWASP Top 10 scan as proof that an application is secure. How would you build a risk-based verification program?
+- Security controls add substantial latency to every request. How would you preserve enforcement while redesigning policy, key, and logging dependencies?
+- Hundreds of services implement authorization differently. Which controls should become platform capabilities, and which decisions must remain domain-owned?
+- A multi-tenant SaaS platform needs stronger isolation for a regulated customer. Which identity, data, key, compute, and audit boundaries would you evaluate?
+- A supply-chain incident affects a widely used package across the portfolio. How would inventory, ownership, containment, and coordinated recovery operate?
+- Teams disable pipeline security checks because they are slow and noisy. How would you improve signal, feedback speed, exception handling, and ownership?
+- A legacy application cannot be patched quickly and processes sensitive data. How would you combine segmentation, virtual patching, monitoring, and modernization?
+- A central authorization platform becomes unavailable. Which decisions can be cached or enforced locally without creating unsafe fail-open behavior?
+
+## 8. Common Interview Questions
+
+### OWASP and Risk Fundamentals
+
+- What is the OWASP Top 10?
+- What are the OWASP Top 10:2025 categories?
+- What changed between the 2021 and 2025 editions?
+- Is the OWASP Top 10 a security standard or compliance checklist?
+- How do threat, vulnerability, exploit, likelihood, and impact differ?
+- How do confidentiality, integrity, and availability relate to application security?
+- How would you prioritize two OWASP findings with the same technical severity?
+- What risks are not fully covered by the OWASP Top 10?
+- How do OWASP Top 10, ASVS, and the Web Security Testing Guide differ?
+- Why is a clean automated scan not proof of security?
+
+### A01 and A02
+
+- What is Broken Access Control?
+- How do authentication and authorization differ?
+- How do horizontal and vertical privilege escalation differ?
+- What is an Insecure Direct Object Reference?
+- How do you prevent Broken Object Level Authorization in an API?
+- Why must authorization be enforced server-side?
+- What is deny by default?
+- How does CSRF differ from XSS?
+- What is SSRF, and why are URL allowlists alone sometimes insufficient?
+- What is Security Misconfiguration?
+- Which HTTP security headers are most important?
+- Why is CORS not an authorization mechanism?
+- How should production error responses differ from internal logs?
+- How do configuration drift and insecure defaults create risk?
+
+### A03 and A04
+
+- What is a Software Supply Chain Failure?
+- How do direct and transitive dependencies differ?
+- What is an SBOM, and how is it used?
+- How do software composition analysis and static analysis differ?
+- What are dependency confusion and typosquatting?
+- How do artifact signing and provenance differ from vulnerability scanning?
+- How should a team respond when no patch exists for a vulnerable dependency?
+- What is a Cryptographic Failure?
+- How do hashing, encryption, and encoding differ?
+- Why should passwords be hashed rather than encrypted?
+- What are salts and password-hashing work factors?
+- Why is authenticated encryption preferred?
+- Why are hard-coded keys dangerous?
+- How should keys be stored, rotated, and revoked?
+- Why is custom cryptography risky?
+
+### A05 and A06
+
+- What is injection?
+- Why do parameterized queries prevent SQL injection?
+- Can an ORM still produce injection vulnerabilities?
+- How do input validation and output encoding differ?
+- Why is output encoding context-specific?
+- How do reflected, stored, and DOM-based XSS differ?
+- When is HTML sanitization required?
+- How do command injection and SQL injection differ?
+- What is second-order injection?
+- What is Insecure Design?
+- How does Insecure Design differ from an implementation defect?
+- What are threat modeling and abuse cases?
+- What is a trust boundary?
+- How do rate limits and quotas address design-level abuse?
+- What is defense in depth?
+
+### A07 and A08
+
+- What is an Authentication Failure?
+- How do brute force and credential stuffing differ?
+- How should login throttling avoid becoming a denial-of-service tool?
+- Why is MFA important, and what threats does it not eliminate?
+- What is session fixation?
+- When should sessions be rotated or invalidated?
+- How should password-reset flows be secured?
+- What is a Software or Data Integrity Failure?
+- How does A03 Supply Chain Failure differ from A08 Integrity Failure?
+- What is insecure deserialization?
+- Why is deserializing arbitrary types dangerous?
+- What are mass assignment and overposting?
+- How do digital signatures protect integrity?
+- What is Subresource Integrity?
+- How should software updates be verified?
+
+### A09 and A10
+
+- What is a Security Logging and Alerting Failure?
+- Which security events should an application log?
+- What sensitive data should never be logged?
+- What makes a security alert actionable?
+- How do operational logs and audit logs differ?
+- How do you protect logs from tampering?
+- What is Mishandling of Exceptional Conditions?
+- What does fail securely or fail closed mean?
+- When can catching a broad exception create a security problem?
+- How can error handling leak sensitive information?
+- How do exceptional conditions cause partial transactions or resource exhaustion?
+- What responsibilities belong in local versus global exception handling?
+- Why are timeouts, quotas, and resource limits security controls?
+
+### Testing and .NET
+
+- How do SAST, DAST, SCA, and penetration testing differ?
+- Which security controls should be covered by unit and integration tests?
+- How would you test authorization across roles, resources, and tenants?
+- How does ASP.NET Core policy-based authorization work?
+- When is resource-based authorization required in ASP.NET Core?
+- How does Razor help prevent XSS, and how can developers bypass that protection?
+- How does EF Core normally prevent SQL injection?
+- When can raw SQL in EF Core become unsafe?
+- How do ASP.NET Core Data Protection APIs differ from general-purpose encryption?
+- How should ASP.NET Core handle unhandled exceptions in production?
+- How do explicit request DTOs reduce overposting risk?
+- How would you test signing-key or Data Protection key rotation?
+
+### Senior-Level Questions
+
+- How do you integrate OWASP risks into a secure SDLC?
+- How do you turn threat-model findings into verifiable security requirements?
+- How do you establish secure defaults without blocking delivery teams?
+- How do you design centralized authorization without creating a runtime bottleneck?
+- How do you manage supply-chain risk across a large engineering organization?
+- How do you balance rapid patching against compatibility and availability risk?
+- How do you measure whether an application security program reduces risk?
+- How do you design security logging for detection, privacy, and cost?
+- How do you decide whether a security dependency should fail open or fail closed?
+- How do you design cross-tenant security tests for a SaaS platform?
+- How do you respond to compromised signing keys or build infrastructure?
+- How do you prioritize modernization of a legacy application with known security gaps?

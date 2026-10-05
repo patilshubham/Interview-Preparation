@@ -1,0 +1,774 @@
+# Web Platform, HTTP, and Networking Fundamentals
+
+## 1. Prerequisites
+
+- Basic client-server architecture
+- Binary and text encoding basics
+- IP addresses, ports, and URLs
+- Browser developer-tools basics
+- Web API and JSON fundamentals
+- Authentication and authorization basics
+- Command-line diagnostic basics
+
+## 2. Beginner
+
+- End-to-end request path
+  - Browser or client
+  - DNS resolver
+  - Network connection
+  - TLS termination
+  - CDN or edge
+  - Load balancer or reverse proxy
+  - Application server
+  - Database and dependencies
+  - Response path
+- Network layering
+  - Application layer
+  - Transport layer
+  - Internet layer
+  - Link layer at a high level
+  - Encapsulation
+  - End-to-end versus hop-by-hop behavior
+- IP and ports
+  - IPv4 and IPv6 awareness
+  - Public and private addresses
+  - Loopback
+  - Port numbers
+  - Socket endpoint
+  - Network Address Translation
+  - Client ephemeral ports
+- Domain Name System
+  - Domain names
+  - Resolver
+  - Authoritative name server
+  - A and AAAA records
+  - CNAME records
+  - Time to Live
+  - DNS caching
+- TCP fundamentals
+  - Connection-oriented transport
+  - Reliable ordered byte stream
+  - Three-way handshake
+  - Retransmission
+  - Flow control
+  - Connection close
+  - Latency cost
+- UDP fundamentals
+  - Connectionless datagrams
+  - No built-in delivery guarantee
+  - Lower protocol overhead
+  - DNS and QUIC use cases
+- TLS fundamentals
+  - Encryption in transit
+  - Server authentication
+  - Certificate
+  - Certificate authority
+  - Hostname validation
+  - Certificate chain
+  - TLS handshake
+- URL structure
+  - Scheme
+  - Host
+  - Port
+  - Path
+  - Query
+  - Fragment
+  - Origin
+  - Percent encoding
+- HTTP message model
+  - Request line or pseudo-headers
+  - Method
+  - Target
+  - Headers
+  - Body
+  - Response status
+  - Representation
+- HTTP methods
+  - GET
+  - HEAD
+  - POST
+  - PUT
+  - PATCH
+  - DELETE
+  - OPTIONS
+  - Safe methods
+  - Idempotent methods
+- HTTP status codes
+  - Informational responses
+  - Success responses
+  - Redirection
+  - Client errors
+  - Server errors
+  - `200`, `201`, `202`, and `204`
+  - `301`, `302`, `303`, `307`, and `308`
+  - `400`, `401`, `403`, `404`, `409`, `412`, `415`, `422`, and `429`
+  - `500`, `502`, `503`, and `504`
+- Common headers
+  - `Host`
+  - `Content-Type`
+  - `Accept`
+  - `Authorization`
+  - `Location`
+  - `Cache-Control`
+  - `ETag`
+  - `Last-Modified`
+  - `Vary`
+  - `Content-Encoding`
+  - `traceparent` and correlation identifiers
+- HTTP content
+  - Media types
+  - Character encoding
+  - JSON
+  - Form data
+  - File upload
+  - Content negotiation
+  - Compression
+- Cookies
+  - Name and value
+  - Domain and path
+  - Expiration
+  - Secure
+  - HttpOnly
+  - SameSite
+  - Cookie versus browser storage
+- Basic HTTP caching
+  - Browser cache
+  - Shared cache
+  - Freshness
+  - Validation
+  - `Cache-Control`
+  - `ETag`
+  - Avoiding sensitive-response caching
+- Browser security foundations
+  - Same-origin policy
+  - Cross-Origin Resource Sharing
+  - Cross-Site Request Forgery
+  - Cross-Site Scripting
+  - Content Security Policy at a high level
+  - Mixed content
+- Intermediaries
+  - Forward proxy
+  - Reverse proxy
+  - Load balancer
+  - API Gateway
+  - Content Delivery Network
+  - Web Application Firewall
+- Basic diagnostics
+  - Browser Network panel
+  - `curl`
+  - DNS lookup
+  - Connection test
+  - Response headers
+  - Server logs
+  - Correlation identifier
+
+## 3. Intermediate
+
+- DNS resolution
+  - Stub and recursive resolvers
+  - Root, top-level-domain, and authoritative servers
+  - Recursive and iterative lookup
+  - Positive and negative caching
+  - CNAME flattening or alias records
+  - Split-horizon DNS
+  - Propagation versus cached TTL
+- Additional DNS records
+  - MX
+  - TXT
+  - SRV
+  - CAA
+  - NS
+  - PTR
+  - Record-selection by use case
+- TCP behavior
+  - Sequence and acknowledgment numbers
+  - Round-trip time
+  - Congestion control at a conceptual level
+  - Receive and send windows
+  - Keep-alive
+  - Half-open connections
+  - Reset versus orderly close
+  - Head-of-line blocking
+- HTTP versions
+  - HTTP/1.1 persistent connections
+  - Pipelining limitations
+  - HTTP/2 streams and multiplexing
+  - Header compression
+  - HTTP/2 connection-level head-of-line effects
+  - HTTP/3 over QUIC
+  - Version negotiation
+  - Operational trade-offs
+- TLS behavior
+  - ClientHello and ServerHello
+  - Protocol and cipher negotiation
+  - Certificate validation
+  - Session resumption
+  - Server Name Indication
+  - Application-Layer Protocol Negotiation
+  - Mutual TLS
+  - Certificate rotation
+- HTTP semantics
+  - Resource identification
+  - Representation versus resource
+  - Conditional requests
+  - Range requests
+  - Idempotency keys
+  - Retry safety
+  - Asynchronous operations
+  - Redirect method behavior
+- Conditional requests
+  - Strong and weak ETags
+  - `If-None-Match`
+  - `If-Match`
+  - `If-Modified-Since`
+  - Optimistic concurrency
+  - `304 Not Modified`
+  - `412 Precondition Failed`
+- Cache behavior
+  - `max-age` and `s-maxage`
+  - `no-cache` versus `no-store`
+  - `public` versus `private`
+  - `must-revalidate`
+  - Stale-while-revalidate
+  - Cache key
+  - `Vary`
+  - Cache invalidation
+  - Immutable versioned assets
+- Compression and transfer
+  - `Content-Length`
+  - Chunked transfer in HTTP/1.1
+  - Streaming responses
+  - Gzip and Brotli
+  - Compression negotiation
+  - Compression trade-offs for small or sensitive responses
+- Browser request model
+  - Navigation
+  - Subresource requests
+  - Fetch and XMLHttpRequest
+  - Preflight requests
+  - Credentials mode
+  - Referrer policy
+  - Download and upload progress
+  - Request cancellation
+- CORS
+  - Simple requests
+  - Preflight
+  - Allowed origins
+  - Methods and headers
+  - Credentials
+  - Exposed headers
+  - Preflight caching
+  - CORS as browser policy, not authorization
+- Cookie and session security
+  - Session identifier
+  - Cookie scope
+  - Session rotation
+  - SameSite behavior
+  - CSRF tokens
+  - Cross-site authentication flows
+  - Session expiration and revocation
+- Browser loading and rendering
+  - HTML parsing
+  - DOM and CSSOM
+  - Render tree
+  - Layout
+  - Paint
+  - Compositing
+  - Parser-blocking scripts
+  - Deferred and asynchronous scripts
+- Resource hints
+  - Preload
+  - Prefetch
+  - Preconnect
+  - DNS prefetch
+  - Priority trade-offs
+  - Avoiding overuse
+- Reverse-proxy behavior
+  - Host routing
+  - Path routing
+  - TLS termination
+  - Forwarded headers
+  - Client IP propagation
+  - Request and response buffering
+  - Timeout layers
+  - Body-size limits
+- Load balancing
+  - Round robin
+  - Least connections
+  - Hash-based affinity
+  - Health checks
+  - Connection draining
+  - Session affinity trade-offs
+  - Layer 4 versus Layer 7
+- API Gateway and CDN
+  - Authentication and rate limiting
+  - Routing and transformation
+  - Edge caching
+  - Origin protection
+  - Cache-key design
+  - Purge and versioning
+  - Gateway versus reverse proxy
+- Real-time communication
+  - Polling
+  - Long polling
+  - Server-Sent Events
+  - WebSockets
+  - HTTP streaming
+  - Connection lifecycle
+  - Proxy timeout behavior
+- ASP.NET Core networking
+  - Kestrel
+  - Reverse-proxy hosting
+  - Forwarded Headers Middleware
+  - HTTPS redirection and HSTS
+  - Request body limits
+  - Response compression
+  - Output caching
+  - Cancellation through `RequestAborted`
+- .NET HTTP clients
+  - `HttpClient`
+  - Connection pooling
+  - DNS refresh
+  - `IHttpClientFactory`
+  - Handler lifetime
+  - Timeout and cancellation
+  - Streaming instead of buffering
+  - Avoiding socket exhaustion
+
+## 4. Advanced
+
+- Connection lifecycle and pooling
+  - Connection reuse
+  - Pool key
+  - Idle timeout
+  - Maximum connection lifetime
+  - DNS changes and stale connections
+  - Connection concurrency limits
+  - Ephemeral-port exhaustion
+  - Graceful shutdown
+- Network failure semantics
+  - Connect timeout
+  - Request timeout
+  - Read timeout
+  - Connection reset
+  - Partial response
+  - Ambiguous write outcome
+  - Retryable versus non-retryable failure
+  - Idempotency and reconciliation
+- Layered timeout budgets
+  - Browser or client timeout
+  - CDN timeout
+  - Gateway timeout
+  - Load-balancer timeout
+  - Application timeout
+  - Dependency timeout
+  - Cancellation propagation
+  - Avoiding zombie work
+- Advanced TLS
+  - Certificate path validation
+  - Revocation limitations
+  - Online Certificate Status Protocol
+  - Certificate pinning trade-offs
+  - Perfect forward secrecy
+  - TLS termination and re-encryption
+  - Mutual-TLS identity lifecycle
+  - Automated rotation
+- Proxy trust and security
+  - Trusted proxy boundaries
+  - Spoofed forwarded headers
+  - Host-header attacks
+  - Request smuggling
+  - Response splitting
+  - Open redirects
+  - Header-size limits
+  - Canonicalization
+- HTTP performance
+  - Connection setup cost
+  - Multiplexing
+  - Prioritization
+  - Header overhead
+  - Payload size
+  - Compression cost
+  - Streaming and backpressure
+  - Tail latency
+- CDN architecture
+  - Points of presence
+  - Origin shielding
+  - Cache hierarchy
+  - Signed URLs or cookies
+  - Dynamic-content acceleration
+  - Purge propagation
+  - Stale content during origin failure
+  - Regional origin selection
+- Advanced caching
+  - Surrogate keys
+  - Negative caching
+  - Cache poisoning
+  - Personalized-content leakage
+  - Authorization-aware caching
+  - Stampede prevention
+  - Revalidation collapse
+  - Cache observability
+- Browser storage and offline behavior
+  - Cookies
+  - `localStorage`
+  - `sessionStorage`
+  - IndexedDB
+  - Cache Storage
+  - Service Workers
+  - Offline consistency
+  - Sensitive-data restrictions
+- Browser isolation and security
+  - Content Security Policy
+  - Subresource Integrity
+  - Trusted Types
+  - Cross-Origin Resource Policy
+  - Cross-Origin Opener Policy
+  - Cross-Origin Embedder Policy
+  - Clickjacking protection
+  - Fetch Metadata headers
+- HTTP API resilience
+  - Safe retries
+  - Retry-After
+  - Rate-limit headers
+  - Idempotency records
+  - Circuit breaking
+  - Load shedding
+  - Backpressure
+  - Partial-result contracts
+- Real-time systems
+  - Heartbeats
+  - Reconnection
+  - Resume tokens
+  - Message ordering
+  - Duplicate messages
+  - Backpressure
+  - Horizontal scaling
+  - Presence and connection state
+- Observability
+  - DNS timing
+  - Connection timing
+  - TLS timing
+  - Time to first byte
+  - Server timing
+  - Distributed tracing headers
+  - Proxy and application correlation
+  - Network waterfall analysis
+- Packet and protocol diagnostics
+  - DNS query evidence
+  - TCP connection evidence
+  - TLS handshake evidence
+  - Packet capture where authorized
+  - Proxy access logs
+  - Load-balancer logs
+  - Distinguishing client, network, and server faults
+- Performance measurement
+  - Navigation Timing
+  - Resource Timing
+  - Core Web Vitals
+  - Synthetic monitoring
+  - Real User Monitoring
+  - Percentiles
+  - Regional and device segmentation
+
+## 5. Expert / Senior
+
+- Protocol selection
+  - HTTP request-response
+  - Server-Sent Events
+  - WebSockets
+  - gRPC
+  - Asynchronous messaging
+  - Latency, compatibility, and operational trade-offs
+- Edge architecture
+  - DNS
+  - CDN
+  - DDoS protection
+  - Web Application Firewall
+  - Global load balancing
+  - Origin routing
+  - Edge authentication constraints
+- API transport design
+  - HTTP semantics
+  - Cacheability
+  - Idempotency
+  - Conditional writes
+  - Streaming
+  - Cancellation
+  - Backward compatibility
+- Connection and capacity engineering
+  - Concurrent connections
+  - Request rate
+  - Bandwidth
+  - Connection pools
+  - Proxy limits
+  - Long-lived connection capacity
+  - Downstream connection budgets
+- Browser-platform strategy
+  - Supported browsers
+  - Progressive enhancement
+  - Rendering and performance budgets
+  - Offline requirements
+  - Security-header baseline
+  - Privacy and storage restrictions
+  - Accessibility integration
+- Network resilience
+  - Multi-origin routing
+  - Health-check design
+  - DNS failover limitations
+  - Graceful degradation
+  - Retry ownership
+  - Regional evacuation
+  - Failure testing
+- Troubleshooting leadership
+  - End-to-end request mapping
+  - Evidence by layer
+  - Shared timeline
+  - Ownership across edge, platform, and application teams
+  - Mitigation before complete diagnosis
+  - Regression prevention
+
+## 6. Senior / Architect
+
+- Global web architecture
+  - Authoritative DNS
+  - Anycast or global entry
+  - CDN
+  - Regional origins
+  - Traffic steering
+  - Health model
+  - Failover and failback
+- Trust boundaries
+  - Public edge
+  - Reverse proxy
+  - Application network
+  - Service-to-service traffic
+  - Administrative access
+  - Certificate and identity boundaries
+  - Data egress
+- Network segmentation
+  - Public and private subnets
+  - Ingress control
+  - Egress control
+  - Private service access
+  - Zero Trust principles
+  - Workload identity
+  - Auditability
+- Enterprise protocol standards
+  - TLS baseline
+  - HTTP version support
+  - Proxy-header conventions
+  - API error and retry semantics
+  - Correlation propagation
+  - Real-time protocol standards
+  - Deprecation policy
+- Performance architecture
+  - Latency budget by hop
+  - Edge caching
+  - Payload and compression budgets
+  - Connection reuse
+  - Origin capacity
+  - User-centric performance targets
+  - Cost trade-offs
+- Reliability architecture
+  - Redundant DNS and edge services
+  - Multi-zone origins
+  - Regional failover
+  - Dependency isolation
+  - Connection draining
+  - Timeout and retry budgets
+  - Disaster-recovery exercises
+- Governance outcomes
+  - Availability
+  - Security
+  - Compatibility
+  - User performance
+  - Diagnosability
+  - Cost
+  - Operational simplicity
+
+## 7. Scenario-Based Interview Questions
+
+### DNS and Connection Troubleshooting
+
+- A new deployment works by IP but fails by hostname. Which DNS record, resolver, certificate, and virtual-host checks would you perform?
+- A DNS record was changed, but some users still reach the old endpoint. How do TTLs and resolver caches explain it?
+- One region resolves a private service to its public address. Which split-DNS and resolver path should be inspected?
+- Clients intermittently receive connection resets during deployment. How should load-balancer draining and application shutdown coordinate?
+- A service creates a new HTTP client per request and eventually cannot open connections. How would pooling and ephemeral ports explain it?
+- A long-lived connection continues using an obsolete endpoint after DNS changes. Which pool lifetime should be bounded?
+- IPv4 clients work, but IPv6-capable clients fail. Which DNS, routing, listener, and firewall paths differ?
+- TCP connects successfully, but the request times out before receiving headers. Which later layers remain suspect?
+
+### TLS and Proxy Failures
+
+- A certificate is valid in a browser but rejected by a backend service. Which trust chain, hostname, SNI, and clock issues would you inspect?
+- Certificate rotation causes intermittent failures only on some instances. How would overlapping trust and rollout sequencing prevent it?
+- An application behind a proxy enters an HTTPS redirect loop. Which scheme and forwarded-header trust configuration is wrong?
+- Generated links use an internal hostname. Which Host and forwarded-host behavior should be corrected?
+- A client IP header can be spoofed by direct callers. Where should trusted proxies overwrite or sanitize it?
+- Mutual TLS works at the load balancer, but the application cannot identify the client. How should verified identity be propagated safely?
+- Requests with conflicting length headers behave differently across proxy and origin. Which request-smuggling risk exists?
+- A proxy returns `502`, `503`, or `504`. How would you distinguish bad upstream response, unavailable upstream, and timeout?
+
+### HTTP Semantics and Caching
+
+- A retry after timeout creates two orders. Which method semantics and idempotency mechanism were missing?
+- A PUT endpoint performs a partial update and behaves differently on repetition. Which contract confusion exists?
+- A CDN caches one user's personalized response and serves it to another. Which cache-control and cache-key error caused it?
+- An API returns `304`, but the client displays stale incompatible data. Which validator or representation-version assumption is wrong?
+- A browser sends a preflight that fails although the API accepts the actual method. Which CORS response is incomplete?
+- Logout succeeds, but the Back button displays sensitive cached content. Which browser cache directives are required?
+- Static assets remain stale after rollback and redeployment. How would content-addressed filenames change release behavior?
+- A rate-limited client retries immediately and worsens overload. Which status, headers, and backoff behavior should coordinate?
+
+### Browser and Frontend Performance
+
+- A page has a fast backend response but poor Largest Contentful Paint. Which resource, rendering, and main-thread work would you inspect?
+- A script marked `async` executes before a dependency and breaks initialization. Would `defer`, modules, or bundling fit better?
+- Adding many preloads makes the page slower. How can resource priority and bandwidth contention explain it?
+- A service worker serves incompatible cached API data after an application upgrade. How should cache versioning and activation work?
+- A cross-site login callback loses its cookie. Which SameSite, Secure, domain, and redirect behavior matters?
+- Browser storage contains long-lived tokens stolen through XSS. Would HttpOnly cookies and a Backend for Frontend reduce exposure?
+- A WebSocket works locally but disconnects every minute in production. Which proxy idle timeout and heartbeat settings would you inspect?
+- A large download consumes server memory because every layer buffers it. Where should streaming be enabled?
+
+### Resilience and Scale
+
+- Retry policies exist in the browser, CDN, gateway, and service, producing a retry storm. Which layer should own each retry?
+- A slow downstream consumes every outbound connection and causes unrelated requests to fail. Which timeout, bulkhead, and pool controls apply?
+- Millions of WebSocket connections must survive regional traffic shifts. Which connection-state and reconnection strategy is needed?
+- DNS failover points traffic to a healthy region, but cached records delay recovery. How should failover expectations reflect TTL behavior?
+- Edge caching lowers origin load but serves stale authorization decisions. Which data should never use shared caching?
+- HTTP/2 multiplexes requests over one connection, yet packet loss increases all request latency. Would more connections or HTTP/3 help?
+- Compression reduces bandwidth but raises CPU and creates risk for secret-bearing responses. Where should it be disabled or tuned?
+- A global API has good average latency but poor P99 in one geography. Which DNS, edge, network, and origin timings would you compare?
+
+### ASP.NET Core and .NET
+
+- Kestrel records the proxy address instead of the client address. How should Forwarded Headers Middleware be configured safely?
+- `HttpClient` requests keep using an old service address after failover. Which handler or pooled-connection lifetime needs review?
+- A controller ignores `RequestAborted`, so expensive work continues after clients disconnect. How should cancellation propagate?
+- Large uploads exhaust application memory. Which request limits and streaming APIs should replace buffering?
+- An API returns compressed responses locally but not behind a reverse proxy. Which negotiation or proxy behavior should be inspected?
+- Cookies work on localhost but disappear in production. Which scheme, domain, SameSite, and proxy settings differ?
+- A streaming endpoint works in Kestrel but arrives as one buffered response through the gateway. Which intermediary setting is responsible?
+- Outbound requests hang longer than the endpoint's total latency budget. How should timeout layers be composed?
+
+### Senior and Architect Decisions
+
+- A team wants WebSockets for every live update. Which scale, ordering, fallback, and operational requirements would justify them?
+- A company uses one global CDN configuration for static, public API, and personalized content. How would cache policy be separated?
+- An API estate has inconsistent timeout, retry, and error semantics. Which platform standards should be introduced?
+- Active-active regions accept writes but clients can move between them. Which routing and consistency behavior must be explicit?
+- A security team wants mutual TLS for every browser-facing connection. Which trust and usability boundaries make that unsuitable?
+- A legacy application assumes direct client connectivity but must move behind several proxies. Which host, scheme, IP, and timeout assumptions need testing?
+- Edge services reduce latency but create provider dependence. Which capabilities and exit costs should guide the design?
+
+## 8. Common Interview Questions
+
+### Networking and DNS
+
+- What happens from typing a URL in the browser to seeing the rendered page?
+- How do IP addresses, ports, and sockets relate?
+- How do TCP and UDP differ?
+- How does the TCP three-way handshake work?
+- What are retransmission, flow control, and congestion control?
+- What causes a TCP reset?
+- What is Network Address Translation?
+- How does DNS resolution work?
+- How do A, AAAA, CNAME, TXT, MX, and SRV records differ?
+- What does DNS TTL control?
+- Why can a DNS change appear inconsistent?
+- How do public and private DNS differ?
+
+### TLS
+
+- What security properties does TLS provide?
+- How does a TLS handshake work at a high level?
+- How is a server certificate validated?
+- What are certificate authorities and certificate chains?
+- What are SNI and ALPN?
+- What is TLS session resumption?
+- What is mutual TLS?
+- How do TLS termination and end-to-end TLS differ?
+- How do you rotate certificates without downtime?
+
+### HTTP Fundamentals
+
+- What is the structure of an HTTP request and response?
+- How do safe and idempotent methods differ?
+- How do POST, PUT, and PATCH differ?
+- How do `200`, `201`, `202`, and `204` differ?
+- How do `301`, `302`, `303`, `307`, and `308` differ?
+- How do `400`, `401`, `403`, `404`, `409`, `412`, `422`, and `429` differ?
+- How do `500`, `502`, `503`, and `504` differ?
+- What is content negotiation?
+- How do media type and content encoding differ?
+- How do conditional requests support concurrency and caching?
+- How do range and streaming responses work?
+
+### HTTP Versions and Caching
+
+- How do HTTP/1.1, HTTP/2, and HTTP/3 differ?
+- What is HTTP head-of-line blocking?
+- What does HTTP/2 multiplexing provide?
+- Why does HTTP/3 use QUIC?
+- How do browser and shared caches differ?
+- How do `no-cache` and `no-store` differ?
+- How do `max-age` and `s-maxage` differ?
+- What are ETags?
+- What does `Vary` do?
+- How do immutable asset names simplify invalidation?
+- What are common cache-poisoning or data-leak risks?
+
+### Browser Security and Storage
+
+- What is an origin?
+- What does the same-origin policy protect?
+- How does CORS work?
+- Why is CORS not authorization?
+- What triggers a preflight request?
+- How do Secure, HttpOnly, and SameSite cookie attributes differ?
+- How do CSRF and XSS differ?
+- How do cookies, local storage, session storage, and IndexedDB differ?
+- What do Content Security Policy and Subresource Integrity provide?
+- What is a Service Worker?
+- Which data should not be stored in browser-accessible storage?
+
+### Intermediaries and Real-Time Communication
+
+- How do forward and reverse proxies differ?
+- How do Layer 4 and Layer 7 load balancers differ?
+- How do a load balancer, API Gateway, CDN, and WAF differ?
+- What are sticky sessions, and why can they be problematic?
+- How do health checks and connection draining work?
+- Which forwarded headers are commonly used?
+- How do polling, long polling, Server-Sent Events, and WebSockets differ?
+- How do proxies affect streaming and long-lived connections?
+- How do heartbeats and reconnection work for real-time clients?
+
+### Performance and Troubleshooting
+
+- What contributes to end-to-end web latency?
+- What are DNS, connection, TLS, server, and transfer timings?
+- Why is connection reuse important?
+- What causes socket or ephemeral-port exhaustion?
+- How do timeout and cancellation differ?
+- Why can automatic retries worsen an outage?
+- How do compression and payload size affect latency and CPU?
+- How do synthetic and Real User Monitoring differ?
+- How would you distinguish a DNS, network, proxy, and application failure?
+
+### .NET and Senior-Level Questions
+
+- Why is Kestrel commonly placed behind a reverse proxy?
+- How should ASP.NET Core trust forwarded headers?
+- Why should `HttpClient` normally be reused?
+- How does `IHttpClientFactory` manage handlers?
+- How do pooled connection lifetime and DNS refresh relate?
+- How should request cancellation propagate through ASP.NET Core?
+- How do you design timeout and retry budgets across multiple hops?
+- How do you choose an edge, routing, and caching architecture for a global application?
+- How do you support regional failover without unsafe retry or stale routing behavior?
+- How do you establish web protocol and security standards across teams?

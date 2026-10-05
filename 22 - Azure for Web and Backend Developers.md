@@ -1,0 +1,920 @@
+# Azure for Web and Backend Developers
+
+## 1. Prerequisites
+
+- HTTP, HTTPS, DNS, and TLS fundamentals
+- Linux and Windows process basics
+- IP addressing and CIDR basics
+- Web API and backend architecture fundamentals
+- Relational and NoSQL database basics
+- Containers and stateless application design
+- Authentication, OAuth 2.0, and OpenID Connect basics
+- Git, CI/CD, and infrastructure-as-code basics
+- Logging, metrics, tracing, and caching fundamentals
+
+## 2. Beginner
+
+- Azure global infrastructure
+  - Geographies
+  - Regions
+  - Availability Zones
+  - Region pairs
+  - Regional and global services
+  - Service limits and quotas
+- Resource hierarchy
+  - Microsoft Entra tenant
+  - Management group
+  - Subscription
+  - Resource group
+  - Resource
+  - Tags
+- Core cloud concepts
+  - Elasticity
+  - Scalability
+  - High availability
+  - Fault tolerance
+  - Managed services
+  - Consumption-based pricing
+  - Shared Responsibility Model
+- Identity and access basics
+  - Microsoft Entra ID
+  - Users, groups, applications, and service principals
+  - Managed identities
+  - Azure role-based access control
+  - Role assignments and scopes
+  - Least privilege
+  - Multi-factor authentication
+- Compute options
+  - App Service
+  - Azure Functions
+  - Azure Container Apps
+  - Azure Kubernetes Service
+  - Virtual Machines
+  - Choosing managed web hosting, functions, containers, or virtual machines
+- App Service fundamentals
+  - App Service plan
+  - Web App
+  - Runtime stack
+  - Application settings
+  - Deployment slots
+  - Scale up and scale out
+  - Health Check
+  - Managed identity
+- Azure Functions fundamentals
+  - Triggers and bindings
+  - Stateless execution
+  - Function App
+  - Hosting plans
+  - Execution timeout
+  - Cold starts
+  - Scaling
+  - Managed identity
+- Container fundamentals on Azure
+  - Azure Container Registry
+  - Container Apps environment
+  - Container App
+  - Revisions
+  - Ingress
+  - Scale rules
+  - Azure Kubernetes Service at a high level
+- Storage services
+  - Storage account
+  - Blob Storage
+  - Azure Files
+  - Queue Storage
+  - Table Storage
+  - Managed disks
+  - Storage selection by access pattern
+- Blob Storage fundamentals
+  - Containers, blobs, and virtual directories
+  - Block blobs
+  - Access tiers
+  - Versioning
+  - Lifecycle management
+  - Shared Access Signatures
+  - Public-access prevention
+  - Encryption at rest
+- Database and cache options
+  - Azure SQL Database
+  - Azure Database for PostgreSQL
+  - Azure Cosmos DB
+  - Azure Managed Redis
+  - Relational versus document or key-value workloads
+- Networking fundamentals
+  - Virtual Network
+  - Subnets
+  - Network Security Groups
+  - Route tables
+  - Public IP addresses
+  - NAT Gateway
+  - Private Endpoint
+- Traffic and API services
+  - Azure Front Door
+  - Application Gateway
+  - Azure Load Balancer
+  - API Management
+  - Azure DNS
+- Messaging and events
+  - Service Bus queues and topics
+  - Event Grid
+  - Event Hubs
+  - Queue Storage
+  - Queue versus publish-subscribe versus event stream
+- Configuration and secrets
+  - Application settings
+  - Azure App Configuration
+  - Key Vault
+  - Managed identities
+  - No secrets in source code
+- Monitoring and audit
+  - Azure Monitor
+  - Application Insights
+  - Log Analytics workspace
+  - Alerts
+  - Activity Log
+  - Health checks
+- Deployment fundamentals
+  - Immutable artifacts
+  - Container images
+  - Deployment slots or revisions
+  - Infrastructure as Code
+  - Bicep
+  - ARM templates
+  - Terraform as an alternative
+- Common web architecture
+  - Azure DNS
+  - Front Door
+  - App Service, Container Apps, or Functions
+  - API Management where justified
+  - Managed database
+  - Blob Storage
+  - Azure Monitor and Application Insights
+
+## 3. Intermediate
+
+- Compute selection
+  - App Service for managed web applications
+  - Container Apps for managed container workloads
+  - Functions for event-driven and bursty workloads
+  - AKS for Kubernetes control and ecosystem needs
+  - Virtual Machines for host-level control
+  - Operational control versus managed abstraction
+  - Startup latency, scaling, and cost
+- App Service in practice
+  - App Service plan tiers
+  - Always On
+  - Health Check
+  - Autoscale
+  - Deployment slots
+  - Slot-specific settings
+  - Managed certificates and custom domains
+  - VNet Integration
+  - Private Endpoint
+  - Filesystem and statelessness
+- Azure Container Apps
+  - Revisions and traffic splitting
+  - Internal and external ingress
+  - Scale to zero
+  - HTTP and event-driven scaling
+  - Jobs
+  - Secrets and managed identity
+  - Service discovery
+  - Graceful shutdown
+- Azure Functions application design
+  - Flex Consumption, Premium, and Dedicated hosting trade-offs
+  - Isolated worker model for .NET
+  - Trigger and binding behavior
+  - Host concurrency
+  - Retry policies
+  - Poison-message handling
+  - Durable Functions for stateful workflows
+  - Dependency and connection reuse
+  - VNet integration
+- API Management
+  - APIs, operations, and backends
+  - Products and subscriptions
+  - Authentication and JWT validation
+  - Rate-limit and quota policies
+  - Request and response transformation
+  - Caching
+  - Revisions and versions
+  - Policy execution cost and latency
+- Traffic routing
+  - Front Door for global HTTP entry and edge delivery
+  - Application Gateway for regional Layer 7 routing
+  - Load Balancer for Layer 4 traffic
+  - Web Application Firewall
+  - Health probes
+  - TLS termination
+  - Path- and host-based routing
+- Virtual networking
+  - Address-space planning
+  - Subnet delegation
+  - Network Security Groups
+  - User-defined routes
+  - NAT Gateway
+  - VNet peering
+  - Service Endpoints
+  - Private Endpoints
+  - Private DNS zones
+  - Outbound versus inbound private connectivity
+- Blob Storage application patterns
+  - Direct browser upload with SAS
+  - User Delegation SAS
+  - Multipart block upload
+  - Event Grid notifications
+  - ETags and conditional requests
+  - Versioning and soft delete
+  - Lifecycle and archival
+  - Storage firewall
+  - Managed-identity access
+- Azure SQL Database and PostgreSQL
+  - Compute and service tiers
+  - Zone redundancy
+  - Automated backups and point-in-time restore
+  - Geo-replication
+  - Connection pooling
+  - Transient-fault retries
+  - Microsoft Entra authentication
+  - Private connectivity
+  - Maintenance and failover behavior
+- Cosmos DB data modeling
+  - API and consistency-model selection
+  - Containers and items
+  - Logical and physical partitions
+  - Partition key
+  - Request Units
+  - Point read versus query
+  - Indexing policy
+  - Optimistic concurrency with ETags
+  - Transactional batch within a partition
+  - Time to Live
+  - Change Feed
+  - Hot partitions
+- Caching
+  - Front Door edge caching
+  - Azure Managed Redis
+  - Cache-aside pattern
+  - Expiration and invalidation
+  - Cache stampede prevention
+  - Session-state trade-offs
+- Service Bus
+  - Queues
+  - Topics and subscriptions
+  - Peek-lock receive mode
+  - Lock duration and renewal
+  - Dead-letter queue
+  - Delivery count
+  - Duplicate detection
+  - Sessions for ordered processing
+  - Scheduled messages
+  - Idempotent consumers
+- Event Grid and Event Hubs
+  - Event Grid for discrete event notification
+  - Push delivery and retry
+  - Event subscriptions and filtering
+  - Event Hubs for high-throughput streams
+  - Partitions and consumer groups
+  - Checkpointing
+  - Capture
+  - Service selection by delivery, ordering, and replay needs
+- Application identity
+  - System-assigned managed identity
+  - User-assigned managed identity
+  - App registrations and service principals
+  - Workload identity federation
+  - `DefaultAzureCredential`
+  - Avoiding client secrets
+- Application authentication
+  - Microsoft identity platform
+  - OpenID Connect and OAuth 2.0
+  - App Service authentication
+  - Microsoft Entra External ID for customer identity
+  - API scopes and app roles
+  - API-level authorization
+- Azure RBAC
+  - Role definition
+  - Role assignment
+  - Management, data, and control planes
+  - Scope inheritance
+  - Built-in versus custom roles
+  - RBAC versus application authorization
+- Key Vault and configuration
+  - Secrets, keys, and certificates
+  - RBAC access model
+  - Key Vault references
+  - App Configuration labels
+  - Feature flags
+  - Refresh and cache behavior
+  - Rotation strategy
+- Observability
+  - Application Insights telemetry
+  - Requests, dependencies, exceptions, and traces
+  - Distributed tracing
+  - OpenTelemetry
+  - Log Analytics and KQL
+  - Custom metrics
+  - Dashboards and alerts
+  - Correlation identifiers
+- Infrastructure and delivery
+  - Repeatable environments
+  - Bicep modules
+  - Parameters and outputs
+  - What-if deployments
+  - Deployment stacks or resource ownership
+  - Blue-green and canary release
+  - Database migration sequencing
+  - Rollback and roll-forward
+- .NET on Azure
+  - Azure SDK for .NET
+  - `Azure.Identity` and `DefaultAzureCredential`
+  - ASP.NET Core on App Service or Container Apps
+  - .NET isolated Azure Functions
+  - App Configuration and Key Vault providers
+  - EF Core with Azure SQL or PostgreSQL
+  - `Azure.Messaging.ServiceBus`
+  - `Azure.Storage.Blobs`
+  - `ILogger` and OpenTelemetry integration
+
+## 4. Advanced
+
+- Entra and Azure RBAC internals
+  - Tenant and subscription trust boundaries
+  - Application object versus service principal
+  - Managed-identity token acquisition
+  - Token audience and scope
+  - Role-assignment evaluation
+  - Deny assignments
+  - Custom roles
+  - Privileged Identity Management
+  - Cross-tenant access
+- Network architecture
+  - Hub-and-spoke topology
+  - Virtual WAN
+  - Centralized egress
+  - Azure Firewall
+  - Private Link
+  - Private DNS resolution
+  - Network Security Group flow logs
+  - Hybrid connectivity
+  - Cross-region connectivity
+  - SNAT port exhaustion
+- App Service and Container Apps scaling
+  - Instance warm-up
+  - Autoscale signal selection
+  - Per-app versus plan-level scaling
+  - Container Apps KEDA-based rules
+  - Revision traffic and rollback
+  - Downstream capacity protection
+  - Zone-redundant hosting
+  - Cold-start trade-offs
+- Functions internals and reliability
+  - Trigger-specific delivery semantics
+  - Host instance scaling
+  - Concurrency controls
+  - Batch processing
+  - Partial failure behavior
+  - Duplicate invocation
+  - Durable Functions orchestration determinism
+  - Storage-provider dependencies
+  - Idempotent activity design
+- Azure SQL performance and resilience
+  - Connection and worker limits
+  - Query Store
+  - Index and execution-plan analysis
+  - Read scale-out
+  - Elastic pools
+  - Failover groups
+  - Geo-replication lag
+  - Online schema evolution
+  - Retry and transaction boundaries
+  - Restore testing
+- Cosmos DB advanced design
+  - Hierarchical partition keys
+  - Synthetic partition keys
+  - Request Unit estimation
+  - Autoscale throughput
+  - Query fan-out
+  - Global secondary indexing alternatives
+  - Multi-region writes
+  - Conflict resolution
+  - Session-token propagation
+  - Change Feed Processor
+  - Integrated cache trade-offs
+- Event-driven reliability
+  - At-least-once delivery
+  - Idempotency keys
+  - Transactional Outbox
+  - Service Bus transactions
+  - Message ordering scope
+  - Lock-loss recovery
+  - Poison-message quarantine
+  - Schema evolution
+  - Replay and repair
+  - Eventual-consistency observability
+- Resilience patterns
+  - Timeout budgets
+  - Retry with exponential backoff and jitter
+  - Circuit Breaker
+  - Bulkhead
+  - Rate limiting
+  - Load shedding
+  - Queue-based load leveling
+  - Graceful degradation
+  - Zone-redundant design
+- Multi-region patterns
+  - Backup and restore
+  - Active-passive
+  - Active-active
+  - Front Door origin failover
+  - Data replication
+  - Conflict handling
+  - Recovery Time and Recovery Point Objectives
+  - Failover and failback testing
+- Security architecture
+  - Managed identities and workload federation
+  - Key Vault key and secret lifecycle
+  - Customer-managed keys
+  - Private Link
+  - WAF policies
+  - DDoS Protection
+  - Defender for Cloud
+  - Microsoft Sentinel integration
+  - Egress restrictions
+  - Just-in-time privileged access
+- Supply-chain security
+  - Container Registry scanning
+  - Dependency scanning
+  - Signed images and artifacts
+  - Federated CI/CD identity
+  - Protected deployment environments
+  - Immutable artifact promotion
+  - Software Bill of Materials
+- Observability at scale
+  - Service-level indicators and objectives
+  - Sampling and adaptive sampling
+  - High-cardinality controls
+  - Log Analytics table plans and retention
+  - Workspace topology
+  - Cross-resource correlation
+  - Deployment markers
+  - Alert fatigue prevention
+- Performance optimization
+  - End-to-end latency budgets
+  - Front Door caching
+  - Compression
+  - Connection reuse
+  - Asynchronous offloading
+  - Data locality
+  - Load and quota testing
+  - Tail-latency analysis
+- Cost optimization
+  - Cost Management and budgets
+  - Tags and cost allocation
+  - Reservations and Azure savings plan
+  - Consumption versus dedicated compute
+  - Cosmos DB Request Units
+  - SQL sizing and elastic pools
+  - Data egress and cross-region transfer
+  - NAT Gateway and Private Endpoint cost
+  - Log ingestion and retention
+  - Rightsizing from measured utilization
+- Advanced deployment
+  - Slot swaps and warm-up
+  - Container Apps revision traffic
+  - Front Door weighted origins
+  - Feature flags
+  - Backward-compatible API and schema changes
+  - Automated health evaluation
+  - Infrastructure rollback limits
+  - Disaster-recovery deployment parity
+- Troubleshooting method
+  - Request path from DNS to application
+  - Activity Log for control-plane changes
+  - Application Insights for workload behavior
+  - Network Watcher for connectivity
+  - Resource Health and Service Health
+  - Quotas and throttling
+  - Recent deployments and configuration drift
+  - Dependency and regional health
+
+## 5. Expert / Senior
+
+- Workload service selection
+  - App Service, Container Apps, Functions, AKS, and VMs
+  - Managed-service value versus portability
+  - Operational skill and ownership
+  - Startup and latency requirements
+  - Scaling and workload shape
+  - Cost and commitment model
+  - Exit and migration cost
+- Azure Well-Architected decision making
+  - Reliability
+  - Security
+  - Cost Optimization
+  - Operational Excellence
+  - Performance Efficiency
+  - Explicit trade-offs between pillars
+- Reliability engineering
+  - Failure-mode analysis
+  - Dependency criticality
+  - Zone and region failure
+  - Cell and blast-radius design
+  - Graceful degradation
+  - Recovery testing
+  - Quota and capacity planning
+  - Runbooks and game days
+- Data architecture
+  - Data ownership
+  - Consistency requirements
+  - Relational, document, cache, object, and stream selection
+  - Read scaling and caching
+  - Partition strategy
+  - Retention and archival
+  - Cross-region data protection
+  - Restore validation
+- Security engineering
+  - Identity-first access
+  - Subscription and resource-group isolation
+  - Least-privilege managed identities
+  - Central detection with workload ownership
+  - Data classification
+  - Key and secret lifecycle
+  - Threat modeling
+  - Incident containment
+- Platform engineering
+  - Subscription vending
+  - Network and identity foundations
+  - Approved Bicep or Terraform modules
+  - Deployment templates
+  - Observability defaults
+  - Security and cost guardrails
+  - Developer self-service
+  - Escape-hatch governance
+- Production readiness
+  - Service-level objectives
+  - Capacity and quota review
+  - Dependency failure behavior
+  - Backup and restore evidence
+  - Security review
+  - Cost forecast
+  - Operational ownership
+  - Rollback and recovery plan
+- Incident leadership
+  - Containment
+  - Evidence preservation
+  - Cross-service correlation
+  - Azure support escalation
+  - Customer communication
+  - Post-incident corrective actions
+  - Systemic prevention
+- FinOps collaboration
+  - Unit economics
+  - Cost attribution
+  - Architecture cost drivers
+  - Commitment utilization
+  - Waste elimination
+  - Performance-cost trade-offs
+  - Cost anomaly response
+- Modernization
+  - Rehost, refactor, rearchitect, rebuild, and replace
+  - Strangler migration
+  - Azure Migrate assessment
+  - Database migration and validation
+  - Dual-run and rollback
+  - Managed-service adoption
+  - Reducing operational risk incrementally
+
+## 6. Senior / Architect
+
+- Enterprise hierarchy
+  - Entra tenant strategy
+  - Management groups
+  - Subscriptions by workload and environment
+  - Resource-group ownership
+  - Azure Policy inheritance
+  - Central platform subscriptions
+  - Security and log-archive boundaries
+- Identity architecture
+  - Workforce federation
+  - Customer identity
+  - Managed workload identities
+  - Cross-tenant access
+  - Privileged Identity Management
+  - Break-glass access
+  - Central policy with subscription isolation
+- Landing-zone architecture
+  - Platform and application landing zones
+  - Policy and compliance baseline
+  - Network topology
+  - Identity integration
+  - Central monitoring
+  - Subscription vending
+  - Self-service deployment
+- Network architecture
+  - Hub-and-spoke or Virtual WAN
+  - Private Link service exposure
+  - Centralized or distributed egress
+  - Azure Firewall and WAF boundaries
+  - Private DNS architecture
+  - Hybrid connectivity
+  - Network segmentation
+  - DDoS protection
+- Web platform architecture
+  - Front Door edge tier
+  - API Management
+  - App Service, Container Apps, and Functions
+  - Domain-aligned data stores
+  - Asynchronous integration
+  - Shared observability
+  - Self-service delivery
+- Multi-region architecture
+  - Business RTO and RPO
+  - Regional service capabilities
+  - Front Door traffic routing
+  - Stateless compute replication
+  - Data replication
+  - Conflict strategy
+  - Failover orchestration
+  - Failback and regular exercises
+- Security architecture
+  - Preventive, detective, and responsive controls
+  - Organization-wide activity and diagnostic logs
+  - Defender for Cloud and Sentinel
+  - Key Vault ownership
+  - Data perimeter
+  - Workload and tenant isolation
+  - Supply-chain trust
+  - Incident-response access
+- Data platform architecture
+  - Operational versus analytical workloads
+  - Data ownership and sharing
+  - Streaming and batch ingestion
+  - Governance and cataloging
+  - Encryption and retention
+  - Data residency
+  - Backup isolation
+- Reliability architecture
+  - Availability targets by user journey
+  - Failure domains
+  - Bulkheads and cells
+  - Queue buffering
+  - Dependency degradation
+  - Regional evacuation
+  - Disaster-recovery validation
+- Governance
+  - Azure Policy
+  - Infrastructure modules
+  - Tagging and ownership
+  - Service and region restrictions
+  - Security and cost guardrails
+  - Architecture decision records
+  - Well-Architected reviews
+  - Exception ownership and expiration
+- Architecture outcomes
+  - Availability
+  - Security
+  - Performance
+  - Deployment autonomy
+  - Recovery capability
+  - Developer productivity
+  - Cost efficiency
+  - Operational complexity
+
+## 7. Scenario-Based Interview Questions
+
+### Compute and Deployment Failures
+
+- An ASP.NET Core API on App Service returns intermittent `503` responses during traffic spikes. How would you inspect plan capacity, autoscale, health, and downstream limits?
+- A deployment-slot swap moves a production connection string into staging. Which slot-setting and release controls were missing?
+- A Container App revision starts successfully but receives no traffic. Which ingress, target port, health probe, and traffic-weight settings would you inspect?
+- A Container App scales to zero and its first request violates the latency target. Would minimum replicas, prewarming, or another hosting model fit better?
+- A Function times out even though its own computation is quick. How would you investigate trigger behavior, dependencies, networking, and connection reuse?
+- Function scaling opens too many Azure SQL connections. Which host concurrency, pooling, and architectural controls would you apply?
+- A Durable Functions orchestration behaves differently during replay. Which nondeterministic code should move into activities?
+- An AKS proposal adds substantial operational work for a small API estate. Which App Service or Container Apps requirements should be evaluated first?
+
+### Networking and Request-Path Troubleshooting
+
+- An App Service with VNet Integration cannot be reached privately from the VNet. What misunderstanding exists between outbound integration and inbound Private Endpoint?
+- A service resolves a Private Endpoint to its public address. Which Private DNS link and name-resolution path would you inspect?
+- An application in a subnet cannot reach the internet after forced tunneling. How would routes, firewall policy, NAT, and DNS explain it?
+- Front Door marks an origin unhealthy while direct requests succeed. Which host header, certificate, path, and probe behavior would you verify?
+- Application Gateway returns `502` for healthy application instances. Which backend protocol, probe, DNS, and timeout evidence would you inspect?
+- Cloud clients intermittently exhaust outbound connections. How would SNAT ports, connection reuse, NAT Gateway, and private endpoints affect the diagnosis?
+- Network Security Groups allow a flow, but traffic is still blocked. Which routes, application listeners, firewall rules, and return path would you trace?
+- Front Door serves stale static assets after deployment. How would immutable asset names and cache policy change the release model?
+
+### Data and Storage Problems
+
+- Azure SQL CPU is low, but requests fail because the connection pool is exhausted. Which transaction, pooling, and application patterns would you inspect?
+- A geo-replicated Azure SQL secondary returns stale data after a write. Which consistency requirement should determine the read endpoint?
+- A failover group switches regions, but application errors continue. How should DNS, retries, pools, and idempotency behave?
+- A schema migration locks a large production table. How would expand-and-contract deployment reduce the risk?
+- Cosmos DB returns frequent `429` responses despite low average usage. How would partition keys, hot partitions, and Request Units explain it?
+- A Cosmos DB cross-partition query works in testing but becomes expensive in production. How would access patterns and partition design change?
+- Concurrent Cosmos DB updates overwrite each other. How would ETags and conditional writes prevent lost updates?
+- Users can download private blobs after a long-lived SAS leaks. How would user-delegation SAS, short expiry, scope, and revocation improve the design?
+- Large browser uploads overwhelm the web application. How would direct block-blob upload change the request path?
+
+### Messaging and Distributed Failures
+
+- A Service Bus consumer processes the same payment message twice. How would idempotency and lock duration address different causes?
+- A message lock expires during slow processing and another instance receives the message. How should renewal and handler duration be designed?
+- A dead-letter queue grows for hours without an alert. What telemetry, replay, and operator workflow should exist?
+- Topic subscribers need independent retries and filters. How should subscriptions be configured?
+- Event Grid delivers duplicate or out-of-order notifications. What assumptions must the handler avoid?
+- One Event Hubs partition is overloaded because a single customer produces most events. How would partition-key design change?
+- A database transaction commits, but its Service Bus event is never sent. How would a Transactional Outbox close the dual-write gap?
+- A Function retries a non-idempotent side effect after an ambiguous timeout. Where should idempotency be enforced?
+
+### Identity and Security Failures
+
+- Local development works with `DefaultAzureCredential`, but production receives `403`. Which credential source, managed identity, scope, and role assignment would you inspect?
+- An application has a Contributor role but cannot read Key Vault secrets. How do control-plane and data-plane permissions differ?
+- A system-assigned managed identity is lost when a resource is recreated. When would a user-assigned identity be safer?
+- A storage account is reachable publicly despite Private Endpoints. Which public network and firewall settings remain relevant?
+- A leaked service-principal secret is used from an unexpected location. How would you contain it and migrate to workload federation?
+- An API Management subscription key is treated as end-user authentication. What security boundary is missing?
+- A Key Vault firewall change blocks production during secret refresh. How would caching, private access, and rollout controls reduce impact?
+- A CI pipeline can assign itself broader Azure roles. Which deployment identity and role-assignment permissions should be restricted?
+
+### Observability, Reliability, and Cost
+
+- API latency rises, but average response time remains normal. How would Application Insights percentiles and dependency traces reveal tail latency?
+- Adaptive sampling hides rare critical failures. Which telemetry should remain unsampled or use separate metrics?
+- Log Analytics cost doubles after a release. How would table volume, verbosity, retention, and data-collection rules identify the cause?
+- An alert fires during every deployment and responders ignore it. How would thresholds, deployment annotations, and runbooks improve it?
+- A zone-redundant application still fails because every request depends on one non-zonal component. How would you find the hidden failure domain?
+- A queue buffers an outage but creates a massive recovery backlog. How would consumer scaling and downstream protection balance recovery speed?
+- A regional outage affects a critical API. How would RTO, RPO, data replication, and Front Door failover determine the response?
+- Cosmos DB and Application Insights dominate the monthly bill. Which usage and unit-cost metrics would you inspect first?
+
+### .NET Implementation Decisions
+
+- An ASP.NET Core service creates a new `BlobServiceClient` for every request. What connection and resource issues can client reuse prevent?
+- `DefaultAzureCredential` selects an unexpected developer credential locally. How would you make local identity behavior explicit without changing production code?
+- EF Core transient retries repeat an operation that also sends a Service Bus message. How would transaction and idempotency boundaries change?
+- A .NET isolated Function stores database and SDK clients in reusable services. Which state is safe across invocations?
+- A Container App ignores its termination signal and drops requests during revision rollout. How should ASP.NET Core graceful shutdown work?
+- A Service Bus processor abandons messages after cancellation and repeatedly redelivers them. How should settlement, lock renewal, and shutdown coordinate?
+- App Configuration refresh causes a burst of Key Vault requests. How should caching and refresh intervals be designed?
+- An ASP.NET Core API must choose between App Service, Container Apps, and Functions. Which workload and operational characteristics decide?
+
+### Senior and Architect Decisions
+
+- A team wants AKS mainly because it is considered the enterprise standard. Which requirements justify its operational complexity?
+- A company requires cloud portability. Which Azure managed-service benefits and migration costs would you make explicit?
+- A SaaS platform has a few very large tenants and thousands of small tenants. How would subscriptions, compute cells, data partitions, and queues limit noisy neighbors?
+- A workload requires `99.99%` availability, but its data tier is single-region. Which failure modes and costs must be addressed?
+- Teams create separate networks, gateways, identities, and logging without common controls. What should a landing zone and platform standardize?
+- An organization wants active-active multi-region writes for every service. Which workloads justify the conflict and operational complexity?
+- A legacy application must move to Azure without a long outage. How would rehost, managed-service adoption, and incremental refactoring be sequenced?
+- Security wants centralized controls while teams need deployment autonomy. Which tenant, subscription, policy, identity, and platform boundaries provide both?
+
+## 8. Common Interview Questions
+
+### Cloud and Identity Fundamentals
+
+- What are Azure geographies, regions, and Availability Zones?
+- How do high availability, fault tolerance, elasticity, and scalability differ?
+- What is the cloud Shared Responsibility Model?
+- How do tenants, management groups, subscriptions, resource groups, and resources relate?
+- What is Microsoft Entra ID?
+- How do users, applications, service principals, and managed identities differ?
+- How do system-assigned and user-assigned managed identities differ?
+- What is Azure RBAC?
+- How are role assignments inherited by scope?
+- How do Azure RBAC and Microsoft Entra roles differ?
+- How do control-plane and data-plane permissions differ?
+- Why are managed identities preferred over client secrets?
+
+### Compute and Traffic
+
+- How do App Service, Container Apps, Functions, AKS, and VMs differ?
+- When would you choose App Service?
+- When would you choose Container Apps over AKS?
+- What requirements justify AKS?
+- What are App Service plans and Web Apps?
+- How do App Service deployment slots work?
+- How do App Service scale up and scale out differ?
+- How do Azure Functions triggers and bindings work?
+- What causes Function cold starts?
+- How do Flex Consumption and Premium Function plans differ?
+- What is the .NET isolated worker model?
+- What are Container Apps revisions?
+- How does Container Apps scale to zero?
+- How do Front Door, Application Gateway, Load Balancer, and API Management differ?
+- Where should TLS termination occur?
+
+### Networking and Edge
+
+- What is an Azure Virtual Network?
+- How do Network Security Groups and route tables differ?
+- What makes a subnet publicly or privately reachable?
+- What does a NAT Gateway provide?
+- How do Service Endpoints and Private Endpoints differ?
+- What is Private Link?
+- How do VNet Integration and Private Endpoint differ for App Service?
+- How do VNet peering, hub-and-spoke, and Virtual WAN differ?
+- What is a Private DNS zone?
+- What causes SNAT port exhaustion?
+- What does Azure Front Door provide?
+- How do health probes affect traffic routing?
+- When is a Web Application Firewall needed?
+
+### Storage and Databases
+
+- How do Blob Storage, Azure Files, managed disks, and Table Storage differ?
+- What are Blob access tiers and lifecycle policies?
+- How do account-key, SAS, and managed-identity access differ?
+- What is a User Delegation SAS?
+- How do blob versioning and soft delete differ?
+- How do Azure SQL Database and Cosmos DB differ?
+- How do zone redundancy, geo-replication, and failover groups differ?
+- How should applications handle transient Azure SQL failures?
+- How do Cosmos DB partition keys work?
+- What are Request Units?
+- What causes a hot partition?
+- How do Cosmos DB consistency levels differ?
+- Why are point reads preferable when possible?
+- How do ETags support optimistic concurrency?
+- What is the Change Feed?
+- When should Azure Managed Redis be used?
+
+### Messaging and Events
+
+- How do Service Bus, Event Grid, Event Hubs, and Queue Storage differ?
+- How do Service Bus queues, topics, and subscriptions differ?
+- What is peek-lock delivery?
+- What happens when a message lock expires?
+- What is the dead-letter queue?
+- What are Service Bus sessions?
+- How does duplicate detection differ from consumer idempotency?
+- What delivery assumptions should Event Grid handlers make?
+- How do Event Hubs partitions and consumer groups work?
+- How does checkpointing work?
+- When should Durable Functions be used?
+- What problem does the Transactional Outbox solve?
+
+### Security and Observability
+
+- How do Key Vault and App Configuration differ?
+- What should be stored as a secret, key, or certificate?
+- How should Key Vault access be granted?
+- How do customer-managed and platform-managed encryption keys differ?
+- How do WAF and DDoS Protection differ?
+- What does Defender for Cloud provide?
+- How do Azure Monitor, Application Insights, and Log Analytics relate?
+- What is KQL used for?
+- How do metrics, logs, and traces differ?
+- What is distributed tracing?
+- How do Activity Log and application logs differ?
+- How do you investigate an Azure `403` response?
+- How do you keep secrets out of source code and CI/CD configuration?
+
+### Deployment, Reliability, and Cost
+
+- Why use Infrastructure as Code?
+- How do Bicep, ARM templates, and Terraform differ?
+- What does a Bicep what-if deployment show?
+- How do deployment slots, revisions, blue-green, and canary releases differ?
+- How do application and database deployments remain backward compatible?
+- What are RTO and RPO?
+- Why does zone redundancy not automatically provide disaster recovery?
+- What multi-region patterns are available on Azure?
+- How do retries with backoff and jitter help?
+- Why can retries make an outage worse?
+- What are common hidden single points of failure in Azure architectures?
+- What are common Azure cost drivers for backend systems?
+- How do reservations and Azure savings plans differ?
+- Why can data transfer, Private Endpoints, and Log Analytics become expensive?
+
+### .NET and Practical Implementation
+
+- How does `DefaultAzureCredential` find a credential?
+- Why should Azure SDK clients normally be reused?
+- How should ASP.NET Core retrieve configuration and secrets on Azure?
+- How do you deploy ASP.NET Core to App Service?
+- How do you deploy ASP.NET Core to Container Apps?
+- What trade-offs arise when hosting .NET APIs in Azure Functions?
+- How should EF Core connection pooling interact with Azure SQL limits?
+- How should a .NET Service Bus consumer handle duplicate delivery?
+- How do cancellation and graceful shutdown work in Container Apps?
+- How do `ILogger`, Application Insights, and OpenTelemetry integrate?
+- How would you test Azure integrations without mocking every SDK call?
+
+### Senior-Level Questions
+
+- How do you select Azure services for a new backend workload?
+- How do you apply the Azure Well-Architected pillars when they conflict?
+- How do you design tenant, subscription, and identity boundaries for autonomous teams?
+- How do you design a highly available web application on Azure?
+- When is multi-region architecture justified?
+- How do you design for downstream service and regional failure?
+- How do you secure a software supply chain on Azure?
+- How do you establish observability and operational ownership across subscriptions?
+- How do you prevent one tenant or workload from exhausting shared capacity?
+- How do you balance managed-service adoption with portability?
+- How do you prove backup and disaster-recovery plans actually work?
+- How do you optimize cost without weakening reliability or security?

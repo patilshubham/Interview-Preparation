@@ -1,0 +1,775 @@
+# Operating System Fundamentals for Backend Developers
+
+## 1. Prerequisites
+
+- Basic programming and data structures
+- C# async and concurrency fundamentals
+- Linux command-line basics
+- HTTP, TCP, ports, and sockets basics
+- Containers and Docker fundamentals
+- Basic CPU, memory, disk, and network metrics
+- Ability to inspect logs and running processes
+
+## 2. Beginner
+
+- Operating-system responsibilities
+  - Process execution
+  - CPU scheduling
+  - Memory management
+  - File and device access
+  - Networking
+  - Isolation and permissions
+  - Resource accounting
+- User mode and kernel mode
+  - Privileged operations
+  - System calls
+  - Context transition
+  - Application versus kernel responsibility
+  - Failure isolation
+- Processes
+  - Program versus process
+  - Process identifier
+  - Address space
+  - Executable and arguments
+  - Environment variables
+  - Current working directory
+  - Parent and child processes
+  - Exit status
+- Threads
+  - Threads within a process
+  - Shared process memory
+  - Per-thread stack
+  - Scheduling unit
+  - Concurrency versus parallelism
+  - Thread-safety requirements
+- Process memory
+  - Code
+  - Static data
+  - Heap
+  - Stack
+  - Virtual address space
+  - Managed heap versus native memory
+- CPU scheduling basics
+  - Runnable, running, blocked, and terminated states
+  - Time slicing
+  - Preemption
+  - Context switching
+  - CPU-bound versus I/O-bound work
+  - Multicore execution
+- Synchronization basics
+  - Race condition
+  - Critical section
+  - Mutual exclusion
+  - Lock
+  - Semaphore
+  - Atomic operation
+  - Deadlock at a high level
+- Files and directories
+  - Path
+  - File descriptor or handle
+  - Open, read, write, seek, and close
+  - File permissions
+  - Standard input, output, and error
+  - Buffered I/O
+  - Flush and durability distinction
+- Storage basics
+  - Block storage
+  - File system
+  - Page cache
+  - Sequential versus random I/O
+  - Local versus network storage
+  - Latency and throughput
+- Sockets
+  - Endpoint
+  - Listening socket
+  - Accepted connection
+  - TCP stream
+  - UDP datagram
+  - Blocking read and write
+  - Connection close
+- Inter-process communication
+  - Pipes
+  - Files
+  - Sockets
+  - Shared memory at a high level
+  - Signals or operating-system events
+  - Choosing explicit network protocols for distributed systems
+- Linux signals
+  - Process termination
+  - `SIGTERM`
+  - `SIGKILL`
+  - Interrupt
+  - Graceful shutdown
+  - Signal-handling limits
+- Permissions
+  - User and group identity
+  - Read, write, and execute permissions
+  - Process credentials
+  - Least privilege
+  - Running services as non-root
+- Basic service lifecycle
+  - Start
+  - Readiness
+  - Running
+  - Graceful stop
+  - Forced termination
+  - Restart
+  - Crash loop
+- Core resource metrics
+  - CPU utilization
+  - Load
+  - Memory usage
+  - Disk space
+  - Disk I/O
+  - Open files
+  - Network connections
+  - Process and thread count
+- .NET relationship
+  - .NET process
+  - Managed threads
+  - Thread pool
+  - Managed heap
+  - Garbage collector
+  - File and socket handles
+  - Runtime over operating-system primitives
+
+## 3. Intermediate
+
+- Process creation and execution
+  - Executable loading
+  - Parent-child relationship
+  - Environment inheritance
+  - Standard-stream redirection
+  - Exit-code handling
+  - Orphan and zombie concepts on Unix-like systems
+  - Service supervisors
+- Thread scheduling
+  - Runnable queues
+  - Preemption
+  - Priority
+  - Scheduler fairness
+  - Context-switch cost
+  - Affinity awareness
+  - Oversubscription
+- Thread pools
+  - Reusing worker threads
+  - Queueing work
+  - Hill-climbing or adaptive sizing at a conceptual level
+  - Starvation
+  - Blocking work in asynchronous servers
+  - Long-running work
+  - Measuring queue delay
+- Virtual memory
+  - Virtual pages
+  - Physical memory
+  - Page tables
+  - Page faults
+  - Demand paging
+  - Memory mapping
+  - Shared pages
+  - Process isolation
+- Memory pressure
+  - Working set
+  - Resident memory
+  - Anonymous and file-backed memory
+  - Swap or paging file
+  - Minor and major page faults
+  - Out-of-memory behavior
+  - Memory leak versus high allocation
+- Managed and native memory
+  - Garbage-collected heap
+  - Native allocations
+  - Thread stacks
+  - Memory-mapped files
+  - Socket and file buffers
+  - Runtime metadata
+  - Total process memory versus managed heap
+- Synchronization primitives
+  - Mutex
+  - Monitor
+  - Semaphore
+  - Reader-writer lock
+  - Condition variable or event
+  - Atomic compare-and-swap
+  - Spin waiting
+  - Choosing by contention and ownership
+- Concurrency failures
+  - Data race
+  - Lost update
+  - Deadlock
+  - Livelock
+  - Starvation
+  - Priority inversion at a conceptual level
+  - Unsafe publication
+- Deadlock conditions
+  - Mutual exclusion
+  - Hold and wait
+  - No preemption
+  - Circular wait
+  - Consistent lock ordering
+  - Reducing lock scope
+- File-system behavior
+  - Metadata
+  - Directory entries
+  - Inodes at a conceptual level
+  - Hard and symbolic links
+  - Atomic rename
+  - Temporary-file patterns
+  - File locking
+  - Permission and ownership inheritance
+- Durability
+  - Application buffer
+  - Runtime buffer
+  - Kernel page cache
+  - Device cache
+  - Flush and sync
+  - Atomicity versus durability
+  - Write-ahead logging concept
+- I/O models
+  - Blocking I/O
+  - Non-blocking I/O
+  - Readiness notification
+  - Completion-based asynchronous I/O
+  - Event loop
+  - Thread-per-request trade-offs
+  - Async I/O in .NET
+- Socket lifecycle
+  - Bind
+  - Listen
+  - Accept
+  - Connect
+  - Read and write
+  - Half-close
+  - Orderly close
+  - Reset
+- Connection resources
+  - File descriptors or handles
+  - Socket buffers
+  - Listen backlog
+  - Ephemeral ports
+  - Connection states
+  - `TIME_WAIT`
+  - Connection pooling
+  - Resource exhaustion
+- Name resolution
+  - Resolver configuration
+  - DNS lookup
+  - Host file
+  - Resolver caching
+  - Blocking resolution risks
+  - Stale addresses
+- Linux service behavior
+  - Foreground processes
+  - Standard streams for logs
+  - `systemd` concepts
+  - Exit and restart policy
+  - Environment and secret injection
+  - Resource limits
+- Resource limits
+  - Open-file limit
+  - Process and thread limits
+  - Address-space and memory limits
+  - CPU quotas
+  - Core dumps
+  - Disk quotas
+  - Failure symptoms
+- Containers and the OS
+  - Containers as isolated processes
+  - Linux namespaces
+  - Control groups
+  - Filesystem layers
+  - Capability restrictions
+  - Seccomp at a high level
+  - Shared host kernel
+- Container namespaces
+  - Process identifiers
+  - Network
+  - Mounts
+  - Hostname
+  - Inter-process communication
+  - User namespace
+  - Isolation boundaries
+- Control groups
+  - CPU quota
+  - Memory limit
+  - Process limit
+  - I/O accounting
+  - Out-of-memory termination
+  - Runtime awareness of limits
+- Basic diagnostics
+  - Process listing
+  - Resource-monitoring tools
+  - Open-file inspection
+  - Listening-port inspection
+  - Connection inspection
+  - Disk-space and inode inspection
+  - System and application logs
+  - Correlating timestamps
+- .NET diagnostics
+  - Thread-pool counters
+  - Garbage-collection counters
+  - Allocation rate
+  - Exception rate
+  - Process CPU and memory
+  - Dumps
+  - Traces
+  - Runtime counters
+
+## 4. Advanced
+
+- CPU behavior
+  - User time
+  - System time
+  - I/O wait
+  - Steal time in virtualized environments
+  - Run-queue pressure
+  - Context-switch rate
+  - Cache locality
+  - False sharing at a conceptual level
+- Scheduling and latency
+  - CPU saturation
+  - Tail latency
+  - Long-running threads
+  - Lock-holder preemption
+  - Timer resolution
+  - Noisy neighbors
+  - CPU quotas and throttling
+- Memory internals
+  - Copy-on-write
+  - Memory-mapped files
+  - Shared memory
+  - Page-cache interaction
+  - Fragmentation
+  - Large pages at a conceptual level
+  - NUMA awareness at a conceptual level
+  - Memory overcommit
+- Out-of-memory behavior
+  - Allocation failure
+  - Kernel out-of-memory selection
+  - Container-scoped OOM
+  - Managed exception versus process kill
+  - Crash evidence
+  - Headroom and limits
+  - Recovery strategy
+- Advanced synchronization
+  - Memory ordering
+  - Visibility
+  - Acquire and release semantics at a conceptual level
+  - Lock-free data-structure risks
+  - ABA problem awareness
+  - Contention profiling
+  - Immutable and message-passing alternatives
+- I/O multiplexing
+  - `select` and `poll` concepts
+  - `epoll` or `kqueue` readiness
+  - I/O completion ports
+  - Async runtime integration
+  - Avoiding one blocked thread per connection
+  - Readiness versus completion semantics
+- Backpressure
+  - Bounded queues
+  - Producer throttling
+  - Slow consumer
+  - Partial reads and writes
+  - Streaming
+  - Admission control
+  - Failure instead of unbounded buffering
+- File and storage failure modes
+  - Disk full
+  - Inode exhaustion
+  - Read-only filesystem
+  - Permission changes
+  - Slow or failed network mount
+  - Partial write
+  - Corrupt or stale data
+  - Safe temporary-file replacement
+- Socket failure modes
+  - Connection refused
+  - Connect timeout
+  - Read timeout
+  - Reset by peer
+  - Broken pipe
+  - DNS failure
+  - Port exhaustion
+  - Backlog overflow
+- Signals and shutdown
+  - Signal-safe constraints
+  - Cooperative cancellation
+  - Stop accepting new work
+  - Drain in-flight work
+  - Flush essential state
+  - Deadline before forced termination
+  - Idempotent cleanup
+- Container resource behavior
+  - CPU requests versus quotas
+  - Throttling
+  - Memory working set
+  - Page cache charged to cgroups
+  - Process limits
+  - Read-only filesystems
+  - Ephemeral storage
+  - Runtime detection of container limits
+- Isolation and security
+  - User and kernel attack surface
+  - Linux capabilities
+  - Privilege escalation
+  - Mount permissions
+  - Device access
+  - Host networking risks
+  - Container escape as a trust-boundary concern
+- Virtual machines versus containers
+  - Hypervisor boundary
+  - Separate guest kernel
+  - Startup and density
+  - Isolation strength
+  - Operational model
+  - Nested container workloads
+- Performance diagnostics
+  - CPU profiling
+  - Off-CPU or wait analysis
+  - Thread dumps
+  - Memory dumps
+  - Allocation profiling
+  - System-call tracing where authorized
+  - Disk and network latency
+  - Flame graphs at a conceptual level
+- Capacity reasoning
+  - CPU cores
+  - Memory headroom
+  - File descriptors
+  - Connection limits
+  - Queue length
+  - Disk throughput and latency
+  - Network bandwidth
+  - Per-instance concurrency
+- Time and clocks
+  - Wall clock
+  - Monotonic clock
+  - Clock synchronization
+  - Time-zone separation
+  - Timeout measurement
+  - Distributed timestamp limitations
+  - Leap and clock-adjustment awareness
+- .NET runtime interactions
+  - Thread-pool starvation
+  - Sync-over-async
+  - Server garbage collection
+  - Large Object Heap
+  - Pinned memory
+  - Native interop lifetime
+  - Socket and HTTP connection pools
+  - Container-aware runtime settings
+
+## 5. Expert / Senior
+
+- Backend resource model
+  - Request concurrency
+  - Threads
+  - Connections
+  - Memory per request
+  - Queueing
+  - File handles
+  - Downstream pools
+  - Bottleneck identification
+- Application lifecycle design
+  - Startup dependencies
+  - Readiness
+  - Graceful degradation
+  - Graceful shutdown
+  - Crash recovery
+  - Idempotent restart
+  - State externalization
+- Concurrency architecture
+  - Shared-memory synchronization
+  - Message passing
+  - Actor or queue-based ownership
+  - Immutability
+  - Bounded parallelism
+  - Backpressure
+  - Cancellation
+- Performance engineering
+  - Baseline workload
+  - CPU versus wait time
+  - Allocation and retention
+  - I/O latency
+  - Queue saturation
+  - Tail latency
+  - Evidence-driven tuning
+- Production debugging
+  - Timeline
+  - Resource saturation
+  - Process and runtime evidence
+  - Operating-system evidence
+  - Recent changes
+  - Mitigation
+  - Reproduction and regression prevention
+- Container workload design
+  - Resource requests and limits
+  - Non-root execution
+  - Writable-path requirements
+  - Signals and shutdown
+  - Health probes
+  - Ephemeral state
+  - Runtime telemetry
+- Stateful-service decisions
+  - Local disk
+  - Network block storage
+  - Shared file storage
+  - Managed database
+  - Replication and durability
+  - Backup and recovery
+  - Operational ownership
+- Reliability safeguards
+  - Resource limits
+  - Admission control
+  - Timeouts
+  - Bounded queues
+  - Bulkheads
+  - Process supervision
+  - Health and saturation alerts
+- Security hardening
+  - Least-privilege users
+  - Capability reduction
+  - Read-only filesystem
+  - Secret handling
+  - Patch lifecycle
+  - Audit logs
+  - Isolation appropriate to risk
+
+## 6. Senior / Architect
+
+- Runtime platform selection
+  - Virtual machine
+  - Container
+  - Function or managed application platform
+  - Isolation requirements
+  - Operational control
+  - Startup and scaling behavior
+  - Cost and team capability
+- Host and cluster capacity
+  - Workload resource profiles
+  - Overcommit policy
+  - Noisy-neighbor controls
+  - Reserved headroom
+  - Failure-domain capacity
+  - Autoscaling lag
+  - Cost efficiency
+- Process-isolation architecture
+  - Service boundaries
+  - Privilege boundaries
+  - Tenant isolation
+  - Sandboxing
+  - Dedicated hosts or nodes
+  - Kernel-sharing risk
+  - Compliance requirements
+- Storage architecture
+  - Durability target
+  - Consistency
+  - Locality
+  - Throughput and latency
+  - Failover
+  - Backup and restore
+  - Data ownership
+- Network and connection architecture
+  - Connection budgets
+  - Pool ownership
+  - Long-lived connections
+  - Egress limits
+  - Load-balancer behavior
+  - Regional routing
+  - Failure and retry semantics
+- Platform observability
+  - Host metrics
+  - Runtime metrics
+  - Workload metrics
+  - Saturation signals
+  - Process and kernel diagnostics
+  - Retention and privacy
+  - Incident tooling
+- Architecture outcomes
+  - Predictable performance
+  - Isolation
+  - Availability
+  - Recoverability
+  - Security
+  - Diagnosability
+  - Cost
+
+## 7. Scenario-Based Interview Questions
+
+### Processes, Threads, and CPU
+
+- A backend has low average CPU but high request latency and many runnable threads. Which scheduling and queueing evidence would you inspect?
+- CPU reaches 100 percent after traffic doubles, but adding threads makes throughput worse. How do context switching and contention explain it?
+- A service performs well on a developer machine but is heavily throttled in a container. Which CPU quota and runtime metrics would you compare?
+- One background task monopolizes thread-pool workers and HTTP requests stall. How would you separate or bound the work?
+- A process is alive but never scheduled enough to meet latency targets because of noisy neighbors. Which isolation or reservation controls apply?
+- A thread dump shows many threads waiting on one lock. How would you identify the lock owner and reduce contention?
+- A process creates a new thread per request and fails under load. Why is pooled or asynchronous execution more scalable?
+- A high-priority task waits on a lock held by lower-priority work. Which scheduling issue may be involved?
+
+### Memory and Resource Failures
+
+- Managed heap size is stable, but process memory continues growing. Which native, stack, mapped-file, and buffer categories would you inspect?
+- A container is OOM-killed without a managed out-of-memory exception. How does cgroup enforcement explain it?
+- A service swaps heavily and latency collapses before memory is fully exhausted. Which page-fault and working-set behavior matters?
+- Memory spikes only during large uploads. How would streaming and bounded buffers change the profile?
+- A process leaks file handles and eventually cannot open sockets. How would you identify handle ownership and missing disposal?
+- Thread count grows continuously while request rate remains stable. Which blocked work or lifecycle leak could cause it?
+- A memory dump shows objects retained by event handlers. How does reachability differ from allocation rate?
+- A large page cache makes host memory look full. How would you distinguish reclaimable cache from application pressure?
+
+### Files, Disk, and Persistence
+
+- An application reports disk full although the visible files are small. Which deleted-open files, logs, volumes, or inode limits would you inspect?
+- A process writes a configuration file and crashes midway, leaving it corrupt. How can temporary write plus atomic rename help?
+- A write call succeeds, but data is missing after a power failure. Which buffering and durability assumptions were wrong?
+- A network file share becomes slow and every request thread blocks. How would async design, timeouts, and dependency isolation help?
+- Multiple processes append to one file and records interleave. Which synchronization or logging architecture should replace it?
+- A container writes important state to its writable layer and loses it on replacement. Where should durable state live?
+- A database on network storage shows unpredictable latency. Which storage metrics and access patterns would you analyze?
+
+### Sockets and Network Resources
+
+- A service receives connection refused, timeout, and reset errors at different times. What does each reveal about the failure stage?
+- Outbound calls fail after a traffic spike despite healthy dependencies. How would ephemeral ports and connection pooling explain it?
+- A server's listen backlog fills during startup and clients time out. Which readiness and accept-rate behavior should change?
+- Thousands of connections remain in `TIME_WAIT`. When is that normal, and when does connection churn become harmful?
+- A client times out, but the server continues expensive work. How should disconnect and cancellation propagate?
+- A process reaches its open-file limit during a traffic burst. Which sockets, files, and configured limits would you inspect?
+- DNS resolution blocks worker threads during an outage. Which caching and asynchronous-boundary choices matter?
+- Partial socket writes corrupt a custom protocol. Which assumption about write completion was wrong?
+
+### Concurrency and Shutdown
+
+- Two threads acquire the same locks in different orders and occasionally freeze. How would you prove and prevent deadlock?
+- A concurrent dictionary is used, but a check-then-act sequence still races. Which operation must become atomic?
+- A service receives `SIGTERM` while processing a queue message. How should cancellation, acknowledgment, and idempotency coordinate?
+- Forced termination occurs before logs and state flush. How should termination grace and shutdown priorities be designed?
+- A bounded queue is full during an outage. Should producers block, reject, shed, or persist work?
+- A retry loop ignores cancellation and prevents deployment completion. Where should cooperative cancellation be checked?
+- Lock-free code occasionally loses updates. What evidence would justify retaining it instead of using a simpler primitive?
+- Clock adjustment causes a timeout to run too long. Why should elapsed time use a monotonic clock?
+
+### Containers and Security
+
+- A container runs as root and a vulnerable process writes to mounted host paths. Which user, capability, and mount controls reduce impact?
+- A process works on a virtual machine but fails in a read-only container filesystem. Which writable paths should be explicit?
+- The runtime sees host memory rather than the container limit and chooses unsafe settings. Which runtime and cgroup compatibility should be checked?
+- A container reaches its process limit because an application spawns uncontrolled children. Which limit and design safeguard apply?
+- An attacker accesses a cloud metadata endpoint from a compromised process. Which network and workload-identity controls should contain it?
+- A container escape would expose workloads sharing the host kernel. When would stronger virtual-machine isolation be justified?
+
+### .NET Diagnostics
+
+- ASP.NET Core latency rises while CPU is low and thread-pool queue length grows. Which sync-over-async or blocking calls would you investigate?
+- Garbage-collection pauses increase after memory limits are lowered. How would heap size, allocation, and container headroom be tuned?
+- A dump contains many waiting tasks but few active threads. How would you distinguish normal async suspension from a stuck dependency?
+- A service allocates large buffers per request and pressures the Large Object Heap. Would streaming or pooling be appropriate?
+- A native library leaks memory that .NET counters do not explain. Which process-level evidence is needed?
+- Kestrel stops accepting connections before CPU or memory saturates. Which file-handle, socket, backlog, and connection limits would you inspect?
+- A `BackgroundService` prevents graceful process shutdown. How should cancellation and bounded completion work?
+
+### Senior and Architect Decisions
+
+- A platform team proposes moving all services from virtual machines to containers. Which isolation, state, operations, and cost factors should drive the decision?
+- A shared cluster has excellent utilization but poor tail latency. How would reservations, quotas, and dedicated capacity trade off?
+- A backend needs hundreds of thousands of mostly idle connections. Which I/O and connection architecture is required?
+- A stateful service requires extremely low local latency and regional recovery. How would storage locality and replication trade off?
+- Teams set resource limits without measurement, causing throttling and OOM failures. Which governance and feedback loop should replace guesswork?
+- An application can scale horizontally, but a host-level file or port limit caps each instance. How would capacity testing expose it?
+- Production incidents repeatedly require privileged host access. Which platform diagnostics should become safe self-service capabilities?
+
+## 8. Common Interview Questions
+
+### Processes and Threads
+
+- How do a program and process differ?
+- How do processes and threads differ?
+- What does a process address space contain?
+- What are user mode and kernel mode?
+- What is a system call?
+- What is a context switch?
+- How do concurrency and parallelism differ?
+- How do CPU-bound and I/O-bound work differ?
+- What is thread-pool starvation?
+- Why can adding threads reduce throughput?
+
+### Memory
+
+- What is virtual memory?
+- How do virtual and physical memory differ?
+- What is a page fault?
+- What is a process working set?
+- What is swap or a paging file?
+- How do stack and heap memory differ?
+- How do managed and native memory differ?
+- What is copy-on-write?
+- What is a memory-mapped file?
+- How do a memory leak and high allocation rate differ?
+- Why can a process use more memory than its managed heap?
+- What happens when a container exceeds its memory limit?
+
+### Concurrency
+
+- What is a race condition?
+- What is a critical section?
+- How do mutexes, semaphores, and reader-writer locks differ?
+- What is an atomic operation?
+- What four conditions enable deadlock?
+- How do deadlock, livelock, and starvation differ?
+- What is lock contention?
+- When is immutability preferable to locking?
+- Why is a thread-safe collection insufficient for every compound operation?
+- What risks make lock-free programming difficult?
+
+### Files and I/O
+
+- What is a file descriptor or handle?
+- How do buffered and unbuffered I/O differ?
+- Does a successful write guarantee durable storage?
+- What is the operating-system page cache?
+- How do blocking, non-blocking, and asynchronous I/O differ?
+- What are readiness- and completion-based I/O models?
+- Why is sequential I/O usually faster than random I/O?
+- What causes disk-full errors besides byte capacity?
+- How can an application replace a file atomically?
+
+### Sockets and Services
+
+- What is a socket?
+- What happens during bind, listen, accept, and connect?
+- What is a listen backlog?
+- How do connection refused, timeout, and reset differ?
+- What is `TIME_WAIT`?
+- What causes ephemeral-port exhaustion?
+- Why is connection pooling important?
+- What do `SIGTERM` and `SIGKILL` do?
+- What does graceful shutdown require?
+- Why should server processes write logs to standard output in containers?
+
+### Containers and Security
+
+- Are containers virtual machines?
+- What are Linux namespaces?
+- What are control groups?
+- How do CPU quotas and memory limits affect a process?
+- Why do containers share the host kernel?
+- What are Linux capabilities?
+- Why should application containers run as non-root?
+- What does a read-only root filesystem provide?
+- When is virtual-machine isolation preferable to containers?
+- Which state should never rely on a container's writable layer?
+
+### .NET and Senior-Level Questions
+
+- How does the .NET thread pool relate to operating-system threads?
+- How does async I/O reduce blocked-thread usage?
+- How does garbage collection affect process memory and latency?
+- How do Server GC and Workstation GC differ?
+- How do container limits affect the .NET runtime?
+- How do you investigate high CPU, high memory, thread starvation, and handle exhaustion?
+- How do you derive per-instance concurrency from resource limits?
+- How do you design bounded work and backpressure for a backend service?
+- How do you choose between virtual machines, containers, and managed application platforms?
+- How do you establish resource and isolation standards across a platform?

@@ -1,0 +1,649 @@
+# JavaScript and TypeScript
+
+## 1. Prerequisites
+
+- Basic programming and object-oriented concepts
+- HTML, DOM, CSS, and browser fundamentals
+- HTTP and JSON basics
+- Command-line and package-manager basics
+- Git and unit-testing fundamentals
+- Basic data structures and algorithmic complexity
+
+## 2. Beginner
+
+- JavaScript execution environments
+  - Browser runtime
+  - Node.js runtime
+  - ECMAScript language versus host APIs
+  - Strict mode
+  - Modules
+- Values and types
+  - Primitive values
+  - Objects
+  - `null` and `undefined`
+  - `typeof`
+  - Truthy and falsy values
+  - Type coercion
+  - `===` versus `==`
+  - `Object.is`
+- Variables and scope
+  - `const`, `let`, and `var`
+  - Block, function, and global scope
+  - Lexical scope
+  - Shadowing
+  - Hoisting
+  - Temporal Dead Zone
+  - Prefer immutable bindings by default
+- Functions
+  - Function declarations and expressions
+  - Arrow functions
+  - Parameters and default values
+  - Rest parameters
+  - Return values
+  - First-class functions
+  - Higher-order functions
+  - Callbacks
+- Objects
+  - Properties and methods
+  - Computed property names
+  - Object shorthand
+  - Destructuring
+  - Spread and rest syntax
+  - Optional chaining
+  - Nullish coalescing
+  - Shallow copying
+- Arrays and collections
+  - Array traversal
+  - `map`, `filter`, and `reduce`
+  - `find`, `some`, and `every`
+  - Mutating versus non-mutating methods
+  - `Map`
+  - `Set`
+  - Weak collections at a high level
+- Strings and numbers
+  - Template literals
+  - String immutability
+  - Unicode awareness
+  - Floating-point behavior
+  - `NaN`
+  - Safe integers
+  - `BigInt`
+- Object model
+  - Prototype chain
+  - Constructor functions
+  - Classes as prototype-based syntax
+  - Instance versus static members
+  - Private fields
+  - Composition over inheritance
+- Error handling
+  - `Error`
+  - `throw`
+  - `try`, `catch`, and `finally`
+  - Custom error classes
+  - Preserving useful error context
+  - Avoiding swallowed failures
+- Asynchronous JavaScript
+  - Promise states
+  - `then`, `catch`, and `finally`
+  - `async` and `await`
+  - Sequential versus concurrent awaits
+  - Promise rejection
+  - Basic cancellation with `AbortSignal`
+- Modules
+  - Named exports
+  - Default exports
+  - Static imports
+  - Dynamic imports
+  - Module scope
+  - Circular-dependency awareness
+- TypeScript purpose
+  - Static checking for JavaScript
+  - Erased types at runtime
+  - Type inference
+  - Compiler configuration
+  - Strict mode
+  - JavaScript interoperability
+- TypeScript fundamentals
+  - Primitive types
+  - Arrays and tuples
+  - Object types
+  - Function types
+  - Optional and readonly properties
+  - Union and intersection types
+  - Literal types
+  - Type aliases
+  - Interfaces
+  - Enums and union alternatives
+- Type safety basics
+  - `unknown` versus `any`
+  - `never`
+  - Type assertions
+  - Non-null assertions
+  - Avoiding assertions when narrowing is possible
+  - Runtime validation at untrusted boundaries
+
+## 3. Intermediate
+
+- Execution and scope
+  - Execution context
+  - Lexical environment
+  - Scope chain
+  - Closures
+  - Closure use cases
+  - Closure retention risks
+  - Module live bindings
+- Function invocation and `this`
+  - Default binding
+  - Method calls
+  - Explicit `call`, `apply`, and `bind`
+  - Constructor calls
+  - Arrow-function lexical `this`
+  - Lost method context
+- Prototypes and property behavior
+  - Prototype lookup
+  - Own versus inherited properties
+  - Property descriptors
+  - Enumerability
+  - Getters and setters
+  - `Object.create`
+  - Prototype pollution awareness
+- Equality and copying
+  - Reference identity
+  - Shallow versus deep copy
+  - Structured cloning
+  - JSON cloning limitations
+  - Immutable update patterns
+  - Custom equality requirements
+- Iteration
+  - Iterable and iterator protocols
+  - `for...of`
+  - Generators
+  - Async iterables
+  - Streaming data
+  - Lazy versus eager processing
+- Event loop
+  - Call stack
+  - Task queue
+  - Microtask queue
+  - Promise callbacks
+  - Timers
+  - Rendering opportunities
+  - Long-task impact
+- Promise composition
+  - `Promise.all`
+  - `Promise.allSettled`
+  - `Promise.race`
+  - `Promise.any`
+  - Error propagation
+  - Concurrency limiting
+  - Timeout and cancellation composition
+- Browser concurrency
+  - Main thread
+  - Web Workers
+  - Structured cloning and transferable objects
+  - Avoiding main-thread blocking
+  - Race conditions despite single-threaded execution
+- TypeScript narrowing
+  - `typeof` and `instanceof`
+  - Property checks
+  - Equality narrowing
+  - Control-flow analysis
+  - Discriminated unions
+  - User-defined type guards
+  - Assertion functions
+  - Exhaustive checking
+- TypeScript generics
+  - Generic functions and types
+  - Constraints
+  - `keyof`
+  - Indexed access types
+  - Generic defaults
+  - Inferring versus specifying type arguments
+  - Designing useful generic boundaries
+- Utility and derived types
+  - `Partial`
+  - `Required`
+  - `Readonly`
+  - `Pick`
+  - `Omit`
+  - `Record`
+  - `Exclude` and `Extract`
+  - Return and parameter types
+- Interfaces and type aliases
+  - Structural typing
+  - Declaration merging
+  - Extension and intersections
+  - Public library contracts
+  - Choosing by intent rather than dogma
+- TypeScript classes
+  - Access modifiers
+  - Abstract classes
+  - Parameter properties
+  - `implements`
+  - Override checking
+  - Runtime-private fields versus TypeScript `private`
+- Modules and packages
+  - ECMAScript modules
+  - CommonJS interoperability
+  - Type-only imports and exports
+  - Package exports
+  - Type declarations
+  - Module resolution
+  - Browser versus Node entry points
+  - Avoiding deep package imports
+- Testing JavaScript and TypeScript
+  - Pure-function tests
+  - Async tests
+  - Timer control
+  - DOM tests
+  - Boundary mocking
+  - Type-level tests where useful
+  - Avoiding implementation-bound tests
+- Code quality
+  - Linting
+  - Formatting
+  - Strict compiler options
+  - Unused-code detection
+  - Explicit boundary types
+  - Small functions and cohesive modules
+
+## 4. Advanced
+
+- Event-loop internals
+  - Microtask starvation
+  - Rendering delays
+  - Timer clamping
+  - Async stack traces
+  - Browser versus Node scheduling differences
+  - Backpressure for asynchronous producers
+  - Avoiding unbounded Promise concurrency
+- Memory management
+  - Reachability and garbage collection
+  - Strong and weak references
+  - Detached DOM trees
+  - Retained closures
+  - Event-listener leaks
+  - Timer and subscription leaks
+  - Heap snapshots and retaining paths
+- JavaScript performance
+  - Parsing, compilation, and execution cost
+  - Object-shape stability at a conceptual level
+  - Allocation pressure
+  - DOM batching
+  - Layout and paint triggers
+  - Long tasks
+  - Profiling before optimization
+  - Avoiding micro-optimizations without evidence
+- Metaprogramming
+  - Symbols
+  - Well-known symbols
+  - Proxy
+  - Reflect
+  - Decorators where platform or framework use justifies them
+  - Metadata and runtime cost
+  - Transparent-wrapper limitations
+- Robust async design
+  - Structured cancellation
+  - Deadlines and timeouts
+  - Retry safety
+  - Idempotency
+  - Partial failure
+  - Aggregating multiple failures
+  - Resource cleanup
+  - Async iterator cancellation
+- TypeScript advanced types
+  - Conditional types
+  - Distributive conditional types
+  - Mapped types
+  - Key remapping
+  - Template-literal types
+  - `infer`
+  - Recursive types with restraint
+  - `satisfies`
+  - Const assertions
+- Type relationships
+  - Assignability
+  - Variance
+  - Function-parameter variance
+  - Excess-property checks
+  - Type widening
+  - Nominal-branding patterns
+  - Type-system soundness limitations
+- Type-level design
+  - Making invalid states unrepresentable
+  - Discriminated state machines
+  - Branded identifiers
+  - Typed event maps
+  - Generic repository and service pitfalls
+  - Avoiding overly clever type programming
+  - Compiler-performance trade-offs
+- Runtime boundaries
+  - JSON as untrusted data
+  - Schema validation
+  - Parsing and transformation
+  - API-generated types
+  - Validation versus type assertion
+  - Versioned contracts
+  - Error reporting
+- Build and bundle behavior
+  - Transpilation
+  - Polyfills
+  - Tree shaking
+  - Side-effect metadata
+  - Code splitting
+  - Dynamic chunks
+  - Source maps
+  - Development versus production builds
+- Package and dependency design
+  - Public exports
+  - Semantic versioning
+  - Peer dependencies
+  - Duplicate runtime dependencies
+  - Lock files
+  - Package provenance
+  - Supply-chain security
+  - Deprecation strategy
+- Node.js backend considerations
+  - Event-driven I/O
+  - Event-loop blocking
+  - Worker threads
+  - Streams and backpressure
+  - Process signals
+  - Unhandled rejections
+  - Connection and resource cleanup
+  - CPU-bound workload placement
+- Security
+  - Cross-site scripting
+  - Prototype pollution
+  - Unsafe dynamic evaluation
+  - Regular-expression denial of service
+  - Dependency compromise
+  - Secret exposure in browser bundles
+  - Safe object merging
+  - Output encoding and sanitization boundaries
+- Diagnostics
+  - Browser developer tools
+  - Performance timeline
+  - Network waterfall
+  - Heap snapshots
+  - CPU profiles
+  - Node diagnostic reports
+  - Source-map-aware production errors
+
+## 5. Expert / Senior
+
+- Language and runtime judgment
+  - Simple constructs over clever syntax
+  - Explicit ownership of async work
+  - Predictable error propagation
+  - Resource cleanup
+  - Runtime cost awareness
+  - Compatibility requirements
+  - Evidence-driven optimization
+- Type-system strategy
+  - Strictness baseline
+  - Boundary typing
+  - Runtime schema validation
+  - Domain types
+  - Public library contracts
+  - Safe escape hatches
+  - Type complexity budget
+- API and library design
+  - Minimal stable surface
+  - Composition
+  - Cancellation and errors
+  - Backward compatibility
+  - Tree-shakable exports
+  - Framework independence where useful
+  - Documentation through types and examples
+- Asynchronous architecture
+  - Concurrency limits
+  - Backpressure
+  - Cancellation propagation
+  - Retry ownership
+  - Timeout budgets
+  - Idempotent operations
+  - Partial-result policy
+- Performance engineering
+  - User-centric metrics
+  - Main-thread budgets
+  - Bundle and dependency budgets
+  - Memory-leak investigation
+  - Node event-loop lag
+  - Capacity and load testing
+  - Cost versus latency
+- Monorepo and package boundaries
+  - Domain ownership
+  - Dependency direction
+  - Build graph
+  - Versioning strategy
+  - Shared code criteria
+  - Independent deployment
+  - Preventing accidental coupling
+- Migration strategy
+  - JavaScript to strict TypeScript
+  - CommonJS to ECMAScript modules
+  - Legacy async callbacks to Promises
+  - Framework-independent domain extraction
+  - Dependency and runtime upgrades
+  - Incremental compiler strictness
+  - Compatibility verification
+- Code review at scale
+  - Runtime correctness
+  - Type correctness
+  - Async failure paths
+  - Security boundaries
+  - Performance risks
+  - Maintainability
+  - Appropriate tests
+
+## 6. Senior / Architect
+
+- Language-platform standards
+  - Supported runtimes
+  - TypeScript configuration baseline
+  - Module format
+  - Browser support policy
+  - Compilation targets
+  - Polyfill strategy
+  - Upgrade cadence
+- Frontend and Node platform architecture
+  - Shared build tooling
+  - Package publishing
+  - Runtime configuration
+  - Observability
+  - Security defaults
+  - Performance budgets
+  - Developer self-service
+- Contract architecture
+  - OpenAPI or schema-derived types
+  - Runtime validation
+  - API and event compatibility
+  - Shared schema versus shared implementation
+  - Version ownership
+  - Consumer migration
+- Dependency governance
+  - Approved registries
+  - Lock-file policy
+  - Provenance and signing
+  - Vulnerability response
+  - Framework and runtime duplication
+  - Package lifecycle
+  - Emergency removal
+- Multi-team codebase strategy
+  - Monorepo versus multiple repositories
+  - Ownership boundaries
+  - Public package surfaces
+  - Dependency constraints
+  - Build and test impact
+  - Release autonomy
+  - Platform-team responsibilities
+- Architecture outcomes
+  - Runtime reliability
+  - Type safety
+  - Delivery speed
+  - User performance
+  - Security
+  - Upgradeability
+  - Cognitive load
+
+## 7. Scenario-Based Interview Questions
+
+### Runtime and Language Behavior
+
+- A loop schedules callbacks that all print the same unexpected value. Which scope and closure behavior caused it?
+- A method works when called through its object but fails when passed as a callback. How was `this` lost?
+- A check using `==` accepts values the developer did not expect. How would you make coercion explicit?
+- An object spread appears to clone state, but a nested change mutates the original. Which copy assumption failed?
+- A map lookup fails after an apparently identical object is reconstructed. How does reference identity affect the key?
+- A calculation occasionally produces `NaN` and contaminates later results. Where would you validate numeric input?
+- A Unicode-aware length limit rejects or truncates visible characters incorrectly. Which string representation issue matters?
+- A class hierarchy relies on TypeScript `private`, but runtime code can still access a field. Which privacy model was misunderstood?
+
+### Async and Event-Loop Failures
+
+- An `async` loop runs requests sequentially and misses its latency target. When should work run concurrently, and how would you bound it?
+- Thousands of Promises are created at once and overload a dependency. How would concurrency limiting and backpressure change the design?
+- A resolved Promise callback runs before a zero-delay timer. How do tasks and microtasks explain the order?
+- A recursive microtask chain freezes rendering despite no synchronous infinite loop. How would you yield safely?
+- A user cancels navigation, but old requests continue and overwrite current state. How should cancellation and result ownership work?
+- `Promise.all` rejects early while other operations keep running. Which cancellation or cleanup behavior is required?
+- A retry repeats a non-idempotent operation after an ambiguous timeout. Where should retry safety be established?
+- A Node service has low CPU but rising event-loop lag. Which synchronous work, callbacks, or garbage collection would you profile?
+
+### TypeScript Design
+
+- An API response is cast to a TypeScript interface and later causes a runtime failure. Why was the assertion insufficient?
+- A union of workflow states permits impossible property combinations. How would a discriminated union improve it?
+- A generic utility accepts almost every type but provides weak inference and unreadable errors. When should its abstraction be narrowed?
+- A shared identifier is represented by `string`, so user IDs and order IDs are accidentally swapped. Would branded types help?
+- A callback type accepts an unsafe parameter relationship. Which variance rule should be examined?
+- A mapped conditional type slows editor and compiler performance across the repository. How would you simplify the public contract?
+- A library change is source-compatible but breaks emitted runtime behavior. Why are type compatibility and runtime compatibility separate?
+- Two generated API clients define structurally identical but independently evolving types. Where should the contract source live?
+
+### Memory and Performance
+
+- Memory grows after repeatedly opening and closing a page. How would detached DOM nodes, listeners, timers, and subscriptions be investigated?
+- A closure retains a large response object long after the request completes. How would you find the retaining path?
+- A dashboard performs heavy calculation on the main thread and drops user input. Would chunking or a Web Worker fit better?
+- A package import adds hundreds of kilobytes despite using one function. Which exports, side effects, and tree-shaking behavior would you inspect?
+- A performance optimization reduces operations but causes more allocation and garbage collection. Which measurement determines the better implementation?
+- A Node endpoint processes large files by buffering them entirely. How would streams and backpressure change memory use?
+- Production errors are unreadable because source maps are missing or publicly exposed. How would you support diagnostics securely?
+
+### Modules, Packages, and Security
+
+- A circular import produces an undefined binding only during application startup. How would live bindings and initialization order explain it?
+- A package works in CommonJS but fails for ECMAScript-module consumers. Which exports and module-resolution settings need review?
+- Two packages load incompatible singleton runtime versions. Would peer dependencies or isolation be safer?
+- A transitive package executes malicious installation code. Which registry, lock-file, provenance, and CI controls would limit exposure?
+- User input is merged into a configuration object and modifies inherited properties. How would you prevent prototype pollution?
+- A browser bundle contains an API secret from an environment variable. Why can browser-delivered configuration never be secret?
+- A regular expression becomes exponentially slow on attacker-controlled input. Which safer validation approach would you use?
+
+### Senior and Architect Decisions
+
+- A large JavaScript codebase must adopt strict TypeScript without stopping feature delivery. How would you sequence the migration?
+- Teams want to share every type and utility in one package. Which ownership and coupling criteria should limit sharing?
+- A monorepo improves reuse but every change rebuilds the estate. How would dependency boundaries and affected-project analysis help?
+- A platform team proposes one complex generic API client for every backend. Would generated clients or smaller domain clients be clearer?
+- Browser and Node runtimes require different capabilities from one package. How would conditional exports and package boundaries be designed?
+- Framework upgrades are blocked by dozens of internal packages. Which compatibility and ownership model should change?
+- A type-level abstraction prevents many errors but is understood by few engineers. How would you evaluate its net value?
+
+## 8. Common Interview Questions
+
+### JavaScript Fundamentals
+
+- What are JavaScript's primitive types?
+- How do `null` and `undefined` differ?
+- How do `var`, `let`, and `const` differ?
+- What are hoisting and the Temporal Dead Zone?
+- How do `==`, `===`, and `Object.is` differ?
+- What are truthy and falsy values?
+- What is a closure?
+- How does lexical scope work?
+- How does `this` get its value?
+- How do arrow functions differ from ordinary functions?
+- How does the prototype chain work?
+- Are JavaScript classes the same as class-based inheritance in C#?
+- How do shallow and deep copies differ?
+
+### Collections and Iteration
+
+- How do objects, `Map`, and `Set` differ?
+- When are weak collections useful?
+- How do mutating and non-mutating array methods differ?
+- What do `map`, `filter`, and `reduce` do?
+- What are iterable and iterator protocols?
+- What is a generator?
+- How do async iterables support streaming?
+- What Unicode risks exist when treating strings as arrays of characters?
+
+### Async JavaScript
+
+- How does the JavaScript event loop work?
+- How do tasks and microtasks differ?
+- Why does a Promise callback run before a timer callback?
+- How do Promises and `async`/`await` relate?
+- How do `Promise.all`, `allSettled`, `race`, and `any` differ?
+- What happens to other work when `Promise.all` rejects?
+- How is asynchronous work cancelled?
+- How do you limit concurrency?
+- What is event-loop starvation?
+- When should a Web Worker or Node worker thread be used?
+
+### TypeScript Fundamentals
+
+- What does TypeScript provide at runtime?
+- How do type inference and explicit annotations differ?
+- How do interfaces and type aliases differ?
+- How do union and intersection types differ?
+- How do `any`, `unknown`, `never`, and `void` differ?
+- What is structural typing?
+- What is type narrowing?
+- What is a discriminated union?
+- What are user-defined type guards?
+- Why can a type assertion be unsafe?
+- Why is runtime validation still required?
+- What does strict TypeScript configuration protect against?
+
+### Advanced TypeScript
+
+- How do generic constraints work?
+- What do `keyof` and indexed access types provide?
+- What are mapped and conditional types?
+- What does `infer` do?
+- What does `satisfies` provide?
+- How do const assertions affect inference?
+- What is variance?
+- What are TypeScript's important soundness limitations?
+- When are branded types useful?
+- When does advanced type programming become harmful?
+
+### Modules, Performance, and Security
+
+- How do ECMAScript modules and CommonJS differ?
+- What are live module bindings?
+- Why can circular dependencies fail unexpectedly?
+- What are dynamic imports used for?
+- How do tree shaking and side-effect metadata work?
+- How do transpilation and polyfills differ?
+- What commonly causes JavaScript memory leaks?
+- How do you profile CPU, memory, and browser rendering?
+- What are prototype pollution and regular-expression denial of service?
+- Why must secrets never be embedded in frontend code?
+
+### Senior-Level Questions
+
+- How do you design a stable TypeScript library API?
+- How do you model invalid states out of a workflow?
+- How do you design cancellation and error propagation across async layers?
+- How do you migrate a large JavaScript codebase to TypeScript?
+- How do you govern dependencies and package boundaries in a monorepo?
+- How do you balance runtime validation with static typing?
+- How do you set browser and Node performance budgets?
+- How do you evaluate a complex generic abstraction?
+- How do you manage module-format and runtime upgrades across teams?
+- How do you secure the JavaScript package supply chain?

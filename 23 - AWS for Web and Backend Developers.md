@@ -1,0 +1,888 @@
+# AWS for Web and Backend Developers
+
+## 1. Prerequisites
+
+- HTTP, HTTPS, DNS, and TLS fundamentals
+- Linux process, file, and networking basics
+- IP addressing and CIDR basics
+- Web API and backend architecture fundamentals
+- Relational and NoSQL database basics
+- Containers and stateless application design
+- Authentication and authorization basics
+- Git, CI/CD, and infrastructure-as-code basics
+- Logging, metrics, tracing, and caching fundamentals
+
+## 2. Beginner
+
+- AWS global infrastructure
+  - Regions
+  - Availability Zones
+  - Edge locations
+  - Regional and global services
+  - Service quotas
+- Core cloud concepts
+  - Elasticity
+  - Scalability
+  - High availability
+  - Fault tolerance
+  - Managed services
+  - Consumption-based pricing
+  - Shared Responsibility Model
+- AWS account and identity basics
+  - Root user
+  - IAM users, groups, roles, and policies
+  - Principals, actions, resources, and conditions
+  - Least privilege
+  - Temporary credentials
+  - Multi-factor authentication
+  - AWS Security Token Service
+- Compute options
+  - Amazon EC2
+  - AWS Lambda
+  - Amazon ECS
+  - AWS Fargate
+  - Choosing virtual machines, containers, or functions
+- EC2 fundamentals
+  - Amazon Machine Images
+  - Instance families and sizes
+  - User data
+  - Security groups
+  - Elastic Block Store
+  - Instance roles
+  - Application Load Balancer
+  - Auto Scaling groups
+- Lambda fundamentals
+  - Event-driven execution
+  - Stateless handlers
+  - Execution role
+  - Memory and timeout
+  - Concurrency
+  - Cold starts
+  - Synchronous and asynchronous invocation
+- Container fundamentals on AWS
+  - Elastic Container Registry
+  - ECS cluster
+  - Task definition
+  - Task and service
+  - Fargate launch type
+  - Load-balanced service
+- Storage services
+  - Amazon S3 for objects
+  - Amazon EBS for block storage
+  - Amazon EFS for shared files
+  - Storage selection by access pattern
+- S3 fundamentals
+  - Buckets, objects, and keys
+  - Strong read-after-write consistency
+  - Storage classes
+  - Versioning
+  - Lifecycle rules
+  - Presigned URLs
+  - Block Public Access
+  - Server-side encryption
+- Database options
+  - Amazon RDS
+  - Amazon Aurora
+  - Amazon DynamoDB
+  - Amazon ElastiCache
+  - Relational versus key-value workloads
+- Networking fundamentals
+  - Virtual Private Cloud
+  - Public and private subnets
+  - Route tables
+  - Internet Gateway
+  - NAT Gateway
+  - Security groups
+  - Network ACLs
+  - Public and private IP addresses
+- Traffic and content delivery
+  - Route 53
+  - Application Load Balancer
+  - API Gateway
+  - CloudFront
+  - AWS Certificate Manager
+- Messaging and events
+  - Amazon SQS
+  - Amazon SNS
+  - Amazon EventBridge
+  - Queue versus publish-subscribe
+  - Asynchronous decoupling
+- Configuration and secrets
+  - Environment variables
+  - Systems Manager Parameter Store
+  - Secrets Manager
+  - AWS Key Management Service
+  - No credentials in source code
+- Monitoring and audit
+  - CloudWatch metrics
+  - CloudWatch Logs
+  - Alarms
+  - CloudTrail
+  - Health checks
+- Deployment fundamentals
+  - Immutable artifacts
+  - Container images
+  - Rolling deployments
+  - Infrastructure as Code
+  - CloudFormation
+  - AWS CDK
+  - Terraform as an alternative
+- Common web architecture
+  - Route 53
+  - CloudFront
+  - Load balancer or API Gateway
+  - Stateless application compute
+  - Managed database
+  - S3 object storage
+  - CloudWatch observability
+
+## 3. Intermediate
+
+- Compute selection
+  - EC2 for host-level control
+  - ECS with Fargate for managed containers
+  - Lambda for event-driven and bursty workloads
+  - Operational control versus managed abstraction
+  - Startup latency
+  - Scaling model
+  - Execution duration
+  - Cost profile
+- Load balancing
+  - Application Load Balancer for HTTP routing
+  - Network Load Balancer for transport-level traffic
+  - Target groups
+  - Health checks
+  - Host- and path-based routing
+  - TLS termination
+  - Sticky-session trade-offs
+- Auto Scaling
+  - Desired, minimum, and maximum capacity
+  - Target-tracking policies
+  - Request-, CPU-, and custom-metric scaling
+  - Scale-in protection
+  - Warm-up and cooldown
+  - Stateless service design
+- ECS and Fargate
+  - Task and execution roles
+  - Task networking
+  - Service discovery
+  - Secrets injection
+  - Health-check grace period
+  - Rolling and blue-green deployment
+  - Horizontal service scaling
+  - Graceful shutdown
+- Lambda application design
+  - Execution-environment reuse
+  - SDK client reuse
+  - Reserved and provisioned concurrency
+  - Event-source mappings
+  - Partial batch failure
+  - Destinations and dead-letter queues
+  - Idempotent handlers
+  - Lambda layers and deployment packages
+  - VPC connectivity trade-offs
+- API Gateway
+  - HTTP APIs versus REST APIs
+  - Routes and integrations
+  - Lambda proxy integration
+  - Request validation
+  - Authentication and authorization
+  - Throttling and quotas
+  - Custom domains
+  - CORS configuration
+- VPC networking
+  - CIDR planning
+  - Public route through Internet Gateway
+  - Private outbound route through NAT Gateway
+  - DNS resolution
+  - Security groups as stateful firewalls
+  - Network ACLs as stateless subnet controls
+  - VPC endpoints
+  - NAT availability and cost
+- Route 53 and CloudFront
+  - Alias records
+  - Routing policies
+  - Health checks
+  - CDN origins and behaviors
+  - Cache keys and policies
+  - Origin Access Control for S3
+  - TLS certificates
+  - Cache invalidation and immutable assets
+- S3 application patterns
+  - Direct browser upload with presigned URLs
+  - Multipart upload
+  - Event notifications
+  - Object metadata
+  - Versioning and recovery
+  - Lifecycle and archival
+  - Bucket policies versus identity policies
+  - Cross-origin access
+- RDS and Aurora
+  - Instance sizing and storage
+  - Multi-AZ deployment
+  - Read replicas
+  - Automated backups and point-in-time recovery
+  - Connection pooling
+  - RDS Proxy
+  - Parameter groups
+  - Maintenance windows
+  - Encryption and IAM authentication
+- DynamoDB data modeling
+  - Access-pattern-first design
+  - Partition and sort keys
+  - Item collections
+  - Query versus Scan
+  - Global secondary indexes
+  - On-demand versus provisioned capacity
+  - Strong versus eventual reads
+  - Conditional writes
+  - Transactions
+  - Time to Live
+  - DynamoDB Streams
+  - Hot partitions
+- Caching
+  - CloudFront edge caching
+  - ElastiCache for Redis
+  - Cache-aside pattern
+  - Time-to-live and invalidation
+  - Cache stampede prevention
+  - Session storage trade-offs
+- SQS
+  - Standard and FIFO queues
+  - At-least-once delivery
+  - Visibility timeout
+  - Long polling
+  - Dead-letter queue
+  - Redrive
+  - Message retention
+  - Idempotent consumers
+  - Ordering and deduplication
+- SNS, EventBridge, and Kinesis
+  - SNS fan-out
+  - EventBridge rule-based routing
+  - Event bus and archive
+  - Kinesis Data Streams for ordered high-throughput streams
+  - Service selection by delivery and replay needs
+- Step Functions
+  - Workflow state
+  - Task retries and catches
+  - Parallel and choice states
+  - Long-running orchestration
+  - Standard versus Express workflows
+  - Avoiding orchestration logic in Lambda chains
+- AWS credentials and SDK usage
+  - Default credential provider chain
+  - Local profiles
+  - Workload roles in AWS
+  - Signature Version 4
+  - Region and endpoint configuration
+  - Client reuse
+  - Timeouts, retries, and pagination
+  - Avoiding long-lived access keys
+- Authentication for applications
+  - Amazon Cognito user pools
+  - Federation with external identity providers
+  - JWT validation
+  - API Gateway authorizers
+  - Application-level authorization
+  - Cognito versus workforce IAM
+- Security controls
+  - Identity- and resource-based policies
+  - Explicit deny
+  - Encryption in transit and at rest
+  - Secrets rotation
+  - AWS WAF
+  - CloudTrail audit events
+  - IAM Access Analyzer
+- Observability
+  - Structured application logs
+  - Custom metrics
+  - Metric filters
+  - Dashboards and alarms
+  - Distributed tracing
+  - OpenTelemetry
+  - Correlation identifiers
+  - Synthetic and health checks
+- Infrastructure and delivery
+  - Repeatable environments
+  - Parameterized stacks
+  - Change sets or plans
+  - Drift detection
+  - Blue-green and canary release
+  - Database migration sequencing
+  - Rollback and roll-forward
+- .NET on AWS
+  - AWS SDK for .NET
+  - ASP.NET Core on ECS or Lambda
+  - Lambda annotations or hosting integration
+  - Configuration from Parameter Store or Secrets Manager
+  - EF Core with RDS or Aurora
+  - DynamoDB object persistence trade-offs
+  - `ILogger` integration with CloudWatch
+  - OpenTelemetry tracing
+
+## 4. Advanced
+
+- IAM policy evaluation
+  - Identity-based policies
+  - Resource-based policies
+  - Permissions boundaries
+  - Session policies
+  - Service Control Policies
+  - Explicit deny precedence
+  - Cross-account role assumption
+  - `PassRole` risk
+  - Attribute-based access control
+- Network architecture
+  - VPC peering limitations
+  - Transit Gateway
+  - PrivateLink
+  - Interface and gateway endpoints
+  - Centralized egress
+  - Private DNS
+  - Cross-account connectivity
+  - IPv4 address exhaustion
+  - Network flow logs
+- Serverless internals and scaling
+  - Regional concurrency quotas
+  - Burst scaling
+  - Downstream overload
+  - Event-source backpressure
+  - Batch size and parallelization
+  - Cold-start contributors
+  - Provisioned-concurrency trade-offs
+  - Idempotency and duplicate delivery
+- Container production operations
+  - Image size and startup time
+  - CPU and memory reservation
+  - Capacity-provider strategy
+  - Deployment circuit breaker
+  - Task-draining behavior
+  - Spot capacity interruption
+  - Runtime security
+  - Sidecar cost and complexity
+- Database performance
+  - RDS connection exhaustion
+  - Query plans and indexes
+  - Read-replica lag
+  - Failover behavior
+  - Aurora endpoints
+  - RDS Proxy transaction pinning
+  - Backup and restore testing
+  - Online schema evolution
+- DynamoDB advanced design
+  - Composite key patterns
+  - Single-table design where justified
+  - Sparse indexes
+  - Write sharding
+  - Optimistic concurrency
+  - Atomic counters
+  - Stream processing
+  - Global Tables
+  - Adaptive capacity limits
+  - Item-size and transaction limits
+- Event-driven reliability
+  - Transactional Outbox
+  - At-least-once processing
+  - Idempotency keys
+  - Ordering scope
+  - Poison-message quarantine
+  - Retry and dead-letter strategy
+  - Event schema evolution
+  - Replay and repair
+  - Eventual-consistency observability
+- Resilience patterns
+  - Timeout budgets
+  - Retry with exponential backoff and jitter
+  - Circuit Breaker
+  - Bulkhead
+  - Rate limiting
+  - Load shedding
+  - Queue-based load leveling
+  - Graceful degradation
+  - Multi-AZ design
+- Multi-region patterns
+  - Backup and restore
+  - Pilot light
+  - Warm standby
+  - Active-passive
+  - Active-active
+  - Route 53 or Global Accelerator failover
+  - Data replication and conflict handling
+  - Recovery Time and Recovery Point Objectives
+- Security architecture
+  - Workload identity
+  - KMS envelope encryption
+  - Key policies and grants
+  - Secret rotation
+  - WAF managed and custom rules
+  - Shield protections
+  - GuardDuty findings
+  - Security Hub aggregation
+  - VPC egress restrictions
+  - Private service access
+- Supply-chain security
+  - ECR image scanning
+  - Dependency scanning
+  - Signed images and artifacts
+  - Build-role least privilege
+  - Protected deployment roles
+  - Immutable artifact promotion
+  - Software Bill of Materials
+- Observability at scale
+  - Service-level indicators and objectives
+  - High-cardinality controls
+  - Trace sampling
+  - Embedded metrics
+  - Log retention and archival
+  - Cross-account observability
+  - Deployment correlation
+  - Alarm fatigue prevention
+- Performance optimization
+  - End-to-end latency budgets
+  - Edge caching
+  - Compression
+  - Connection reuse
+  - Asynchronous offloading
+  - Data locality
+  - Load testing and quota testing
+  - Tail-latency analysis
+- Cost optimization
+  - Cost allocation tags
+  - Cost Explorer and budgets
+  - Compute Savings Plans and Reserved Instances
+  - Spot capacity
+  - S3 lifecycle
+  - DynamoDB capacity mode
+  - NAT Gateway data-processing cost
+  - Cross-AZ and internet data transfer
+  - Log ingestion and retention cost
+  - Rightsizing from measured utilization
+- Advanced deployment
+  - Progressive delivery
+  - Weighted routing
+  - Feature flags
+  - Backward-compatible API and schema changes
+  - Automated health evaluation
+  - Infrastructure rollback limits
+  - Disaster-recovery deployment parity
+- Troubleshooting method
+  - Request path from DNS to application
+  - CloudTrail for control-plane changes
+  - CloudWatch for workload behavior
+  - VPC Flow Logs for network evidence
+  - Service quotas and throttling
+  - Recent deployments and configuration drift
+  - Dependency health and regional events
+
+## 5. Expert / Senior
+
+- Workload service selection
+  - Managed service value versus portability
+  - Lambda, containers, and EC2 trade-offs
+  - Relational, key-value, cache, and object storage
+  - Queue, event bus, and stream selection
+  - Operational skill and ownership
+  - Exit and migration cost
+- Well-Architected decision making
+  - Operational Excellence
+  - Security
+  - Reliability
+  - Performance Efficiency
+  - Cost Optimization
+  - Sustainability
+  - Explicit trade-offs between pillars
+- Reliability engineering
+  - Failure-mode analysis
+  - Dependency criticality
+  - Cell and blast-radius design
+  - Static stability
+  - Graceful degradation
+  - Recovery testing
+  - Quota and capacity planning
+  - Runbooks and game days
+- Data architecture
+  - Data ownership
+  - Consistency requirements
+  - Polyglot persistence with restraint
+  - Read scaling and caching
+  - Partition strategy
+  - Retention and archival
+  - Cross-region data protection
+  - Restore validation
+- Security engineering
+  - Identity-first access
+  - Multi-account isolation
+  - Least-privilege roles
+  - Central detection with local ownership
+  - Data classification
+  - Key and secret lifecycle
+  - Threat modeling
+  - Incident containment
+- Platform engineering
+  - Account vending
+  - Network and identity foundations
+  - Approved infrastructure modules
+  - Deployment templates
+  - Observability defaults
+  - Security guardrails
+  - Developer self-service
+  - Escape-hatch governance
+- Production readiness
+  - Service-level objectives
+  - Capacity and quota review
+  - Dependency failure behavior
+  - Backup and restore evidence
+  - Security review
+  - Cost forecast
+  - Operational ownership
+  - Rollback and recovery plan
+- Incident leadership
+  - Containment before diagnosis completeness
+  - Evidence preservation
+  - Cross-service correlation
+  - AWS Support escalation
+  - Customer communication
+  - Post-incident corrective actions
+  - Systemic prevention
+- FinOps collaboration
+  - Unit economics
+  - Cost attribution
+  - Architecture cost drivers
+  - Commitment utilization
+  - Waste elimination
+  - Performance-cost trade-offs
+  - Cost anomaly response
+- Modernization
+  - Rehost, replatform, refactor, repurchase, retain, and retire
+  - Strangler migration
+  - Database migration and validation
+  - Dual-run and rollback
+  - Managed-service adoption
+  - Reducing operational risk incrementally
+
+## 6. Senior / Architect
+
+- Multi-account architecture
+  - AWS Organizations
+  - Organizational units
+  - Workload and environment accounts
+  - Shared services
+  - Security and log-archive accounts
+  - Service Control Policies
+  - Delegated administration
+- Identity architecture
+  - Workforce federation
+  - IAM Identity Center
+  - Workload roles
+  - Cross-account access
+  - Break-glass access
+  - Permission boundaries
+  - Central policy with account isolation
+- Network architecture
+  - VPC-per-workload boundaries
+  - Hub-and-spoke connectivity
+  - Transit Gateway
+  - PrivateLink for service exposure
+  - Centralized or distributed egress
+  - DNS architecture
+  - Hybrid connectivity
+  - Network segmentation
+- Web platform architecture
+  - Edge protection and caching
+  - API and load-balancing tier
+  - Container and serverless compute
+  - Domain-aligned data stores
+  - Asynchronous integration
+  - Shared observability
+  - Self-service delivery
+- Multi-region architecture
+  - Business RTO and RPO
+  - Regional service capabilities
+  - Traffic routing
+  - Stateless compute replication
+  - Data replication
+  - Conflict strategy
+  - Failover orchestration
+  - Failback and regular exercises
+- Security architecture
+  - Preventive, detective, and responsive controls
+  - Organization-wide CloudTrail
+  - Central security findings
+  - KMS and secret ownership
+  - Data perimeter
+  - Workload and tenant isolation
+  - Supply-chain trust
+  - Incident-response access
+- Data platform architecture
+  - Operational versus analytical workloads
+  - Data ownership and sharing
+  - Streaming and batch ingestion
+  - Governance and cataloging
+  - Encryption and retention
+  - Data residency
+  - Backup isolation
+- Reliability architecture
+  - Availability targets by user journey
+  - Failure domains
+  - Bulkheads and cells
+  - Queue buffering
+  - Dependency degradation
+  - Regional evacuation
+  - Disaster-recovery validation
+- Governance
+  - Infrastructure modules and policies
+  - Tagging and ownership
+  - Service and region restrictions
+  - Security and cost guardrails
+  - Architecture decision records
+  - Well-Architected reviews
+  - Exception ownership and expiration
+- Architecture outcomes
+  - Availability
+  - Security
+  - Performance
+  - Deployment autonomy
+  - Recovery capability
+  - Developer productivity
+  - Cost efficiency
+  - Operational complexity
+
+## 7. Scenario-Based Interview Questions
+
+### Compute and Deployment Failures
+
+- An ASP.NET Core API on EC2 cannot keep up with traffic spikes. How would you evaluate Auto Scaling, ECS/Fargate, and Lambda alternatives?
+- New ECS tasks start but repeatedly fail the load balancer health check. Which container, port, path, timeout, and security-group settings would you inspect?
+- A rolling ECS deployment reduces healthy capacity and causes errors. How would minimum healthy percentage, health grace, and deployment rollback change?
+- A Lambda function times out even though its own computation is fast. How would you investigate downstream calls, DNS, VPC networking, and connection reuse?
+- Lambda concurrency spikes and exhausts the RDS connection limit. Which concurrency, pooling, RDS Proxy, and architecture controls would you use?
+- A Lambda deployment has acceptable warm latency but poor P99 cold starts. How would package size, initialization, memory, and provisioned concurrency affect it?
+- An application works locally with access keys but gets `AccessDenied` in ECS. Which task role and credential-chain issues would you inspect?
+- A blue-green release passes health checks but fails real business operations. Which readiness and synthetic checks should control promotion?
+
+### Networking and Request-Path Troubleshooting
+
+- A service in a private subnet cannot download an external dependency. How would route tables, NAT, DNS, and security controls explain it?
+- An application can reach AWS services only through an expensive NAT Gateway. Which VPC endpoints could remove that path?
+- An ALB returns `502` while targets appear healthy. Which application response, connection, timeout, protocol, and log evidence would you check?
+- Users receive intermittent DNS failures after a regional migration. How would TTL, health checks, routing policy, and resolver behavior affect diagnosis?
+- CloudFront serves stale JavaScript after a release. How would immutable asset names, cache policies, and invalidations fix the deployment model?
+- An API behind CloudFront receives the wrong host or client IP. Which forwarded headers and trust configuration would you inspect?
+- Two security groups appear to allow traffic, but connections still time out. How would you trace routes, NACLs, target listeners, and return paths?
+- NAT Gateway costs increase sharply after container scaling. How would you attribute traffic and redesign endpoints, caching, or egress?
+
+### Data and Storage Problems
+
+- RDS CPU is low, but requests fail because all connections are in use. How would pooling, transaction lifetime, concurrency, and RDS Proxy help?
+- An RDS read replica returns stale data immediately after a write. Which consistency requirement should determine endpoint selection?
+- A Multi-AZ database fails over and application errors continue for minutes. How should DNS, retries, connection pools, and transaction idempotency behave?
+- A schema migration locks a large production table. How would you use expand-and-contract deployment and online migration techniques?
+- A DynamoDB table throttles despite unused total capacity. How would you identify a hot partition and redesign the key?
+- A DynamoDB Scan works in testing but becomes slow and expensive in production. Which access pattern and index should replace it?
+- Concurrent workers overwrite each other's DynamoDB updates. How would conditional writes or optimistic concurrency prevent lost updates?
+- Users can download private S3 objects by guessing a public URL. How should Block Public Access, policies, CloudFront, and presigned URLs work?
+- Large browser uploads overload the web servers. How would direct multipart upload to S3 change the request path?
+
+### Messaging and Distributed Failures
+
+- An SQS consumer processes the same payment message twice. How would idempotency and visibility timeout address different causes?
+- Messages reappear while a slow consumer is still working. How should visibility extension and processing duration be coordinated?
+- A dead-letter queue grows for hours without an alert. What telemetry, redrive, and operator workflow should exist?
+- An SNS fan-out subscriber is unavailable. How do retry, queue subscription, and delivery durability affect the design?
+- EventBridge delivers events out of order. When is unordered routing acceptable, and when should SQS FIFO or Kinesis be used?
+- A Kinesis shard becomes hot because one customer generates most events. How would partition keys and shard capacity change?
+- An order is stored in RDS, but the event publishing it is lost. How would a Transactional Outbox close the dual-write gap?
+- A Step Functions workflow retries a non-idempotent Lambda and duplicates a side effect. Where should idempotency be enforced?
+
+### Security and Access Failures
+
+- A developer accidentally commits an AWS access key to a public repository. What immediate containment and investigation steps are required?
+- An S3 bucket policy allows public access despite an identity policy that appears restrictive. How does effective authorization get evaluated?
+- An application role can call `iam:PassRole` for powerful roles. What escalation path exists, and how would you restrict it?
+- A KMS-encrypted object produces `AccessDenied` even though S3 permissions are correct. Which key policy and role permissions must align?
+- A container needs one secret but receives permission to list every production secret. How would resource-scoped access and rotation improve this?
+- WAF blocks legitimate API requests after a managed-rule update. How would count mode, canary rollout, and rule telemetry reduce risk?
+- A compromised workload makes calls to unexpected external hosts. Which egress controls and network evidence would help contain it?
+- A cross-account deployment role is assumed by an unintended principal. Which trust-policy conditions should be reviewed?
+
+### Observability, Reliability, and Cost
+
+- API latency rises, but average CPU and request duration look normal. How would traces and percentile metrics expose tail latency?
+- CloudWatch costs grow faster than traffic. How would log volume, retention, dimensions, and trace sampling be optimized?
+- An alarm fires during every deployment and is routinely ignored. How would you redesign thresholds, deployment correlation, and runbooks?
+- A regional outage affects a critical API. How would RTO, RPO, data replication, traffic failover, and recovery testing determine the response?
+- A Multi-AZ architecture still fails because every component depends on one NAT Gateway or cache node. How would you find hidden single points of failure?
+- A queue absorbs an outage but creates a massive recovery backlog. How would consumer scaling and downstream protection balance recovery speed?
+- Monthly cost doubles after a new feature launch. How would tags, Cost Explorer, service metrics, and unit economics isolate the cause?
+- Reserved capacity reduces cost but usage is changing rapidly. How would you balance commitment coverage against flexibility?
+
+### .NET Implementation Decisions
+
+- An ASP.NET Core service creates a new AWS SDK client per request. What connection and resource issues can client reuse prevent?
+- EF Core transient retries repeat an operation that also publishes an SNS message. How would transaction and idempotency boundaries change?
+- A .NET Lambda keeps configuration and database clients in static fields. Which state is safe to reuse across invocations?
+- A container ignores the ECS shutdown signal and drops requests during deployments. How should ASP.NET Core graceful shutdown and target draining work?
+- Local development, CI, and production each use different credential mechanisms. How should the default credential chain preserve one code path?
+- A background .NET worker polls SQS but loses messages after exceptions. How should deletion, visibility, cancellation, and partial failures work?
+- A service logs full AWS request objects containing secrets or personal data. How would structured logging and redaction change?
+- An ASP.NET Core API must choose between ECS/Fargate and Lambda. Which traffic, latency, execution, deployment, and cost characteristics decide?
+
+### Senior and Architect Decisions
+
+- A startup wants EKS for a small API estate with no Kubernetes experience. Which simpler compute options should be evaluated first?
+- A company requires portability across clouds. Which AWS managed-service benefits and exit costs would you make explicit?
+- A SaaS platform has a few very large tenants and thousands of small tenants. How would accounts, data partitions, queues, and cells limit noisy neighbors?
+- A workload requires `99.99%` availability, but its database is single-region. Which failure modes and costs must be addressed?
+- Teams provision separate NAT Gateways, databases, and observability stacks with little governance. What should a platform standardize?
+- An organization wants active-active multi-region writes for all services. Which workloads actually justify the conflict and operational complexity?
+- A legacy application must migrate to AWS without a long outage. How would rehost, replatform, and incremental refactoring be sequenced?
+- Security wants centralized controls while teams need deployment autonomy. Which organization, account, policy, and platform boundaries provide both?
+
+## 8. Common Interview Questions
+
+### Cloud and IAM Fundamentals
+
+- What are AWS Regions, Availability Zones, and edge locations?
+- How do high availability, fault tolerance, elasticity, and scalability differ?
+- What is the AWS Shared Responsibility Model?
+- What is an AWS service quota?
+- How do IAM users, groups, and roles differ?
+- Why are IAM roles preferred for workloads?
+- What are temporary credentials and STS?
+- How are IAM policies evaluated?
+- What does explicit deny mean?
+- How do identity- and resource-based policies differ?
+- What is least privilege?
+- What is cross-account role assumption?
+- What is the risk of `iam:PassRole`?
+
+### Compute and Traffic
+
+- How do EC2, ECS/Fargate, and Lambda differ?
+- When would you choose EC2 over a managed compute service?
+- What are ECS tasks, task definitions, and services?
+- How do ECS task roles and execution roles differ?
+- What are Lambda cold starts?
+- How does Lambda concurrency work?
+- What are reserved and provisioned concurrency?
+- What state can be reused between Lambda invocations?
+- How do synchronous and asynchronous Lambda invocation differ?
+- How do Application and Network Load Balancers differ?
+- How do API Gateway and an Application Load Balancer differ?
+- How do target groups and health checks work?
+- How does an Auto Scaling group decide when to scale?
+- Why should web workloads be stateless?
+
+### Networking and Edge
+
+- What is a VPC?
+- How do public and private subnets differ?
+- What makes a subnet public?
+- What do route tables, Internet Gateways, and NAT Gateways do?
+- How do security groups and Network ACLs differ?
+- What are VPC endpoints?
+- How do gateway and interface endpoints differ?
+- How do VPC peering, Transit Gateway, and PrivateLink differ?
+- What does Route 53 provide?
+- What is CloudFront, and when should it be used?
+- How do cache keys and cache invalidation work?
+- What is Origin Access Control for S3?
+- Where should TLS terminate?
+
+### Storage and Databases
+
+- How do S3, EBS, and EFS differ?
+- What consistency model does S3 provide?
+- What are S3 versioning and lifecycle rules?
+- How do presigned URLs work?
+- How do bucket policies and IAM policies differ?
+- How do RDS and DynamoDB differ?
+- How do RDS Multi-AZ and read replicas differ?
+- What are automated backups and point-in-time recovery?
+- When is RDS Proxy useful?
+- How do Aurora reader and writer endpoints differ?
+- How do DynamoDB partition and sort keys work?
+- Why is DynamoDB modeled from access patterns?
+- How do Query and Scan differ?
+- What is a global secondary index?
+- How do on-demand and provisioned capacity differ?
+- What causes a DynamoDB hot partition?
+- How do conditional writes support concurrency?
+- When should ElastiCache be used?
+
+### Messaging and Events
+
+- How do SQS, SNS, EventBridge, and Kinesis differ?
+- What delivery guarantee does SQS provide?
+- How do Standard and FIFO SQS queues differ?
+- What is the SQS visibility timeout?
+- What is long polling?
+- What is a dead-letter queue?
+- Why must SQS consumers be idempotent?
+- How does SNS fan-out work?
+- When should EventBridge be used instead of SNS?
+- When is Kinesis appropriate?
+- What do Step Functions provide?
+- How should retries and poison messages be handled?
+- What problem does the Transactional Outbox solve?
+
+### Security and Observability
+
+- How do KMS, Secrets Manager, and Parameter Store differ?
+- What is envelope encryption?
+- How do KMS key policies and IAM policies interact?
+- How should application secrets be rotated?
+- What do AWS WAF and Shield protect?
+- What do CloudWatch and CloudTrail each record?
+- How do metrics, logs, and traces differ?
+- What should trigger a CloudWatch alarm?
+- What is distributed tracing?
+- How do GuardDuty and Security Hub differ?
+- How do you investigate an `AccessDenied` error?
+- How do you prevent credentials from reaching source code or container images?
+
+### Deployment, Reliability, and Cost
+
+- Why use Infrastructure as Code?
+- How do CloudFormation, CDK, and Terraform differ?
+- What is configuration drift?
+- How do rolling, blue-green, and canary deployments differ?
+- How do deployment and database migrations remain backward compatible?
+- What are RTO and RPO?
+- What disaster-recovery strategies does AWS support?
+- Why does Multi-AZ not automatically mean disaster recovery?
+- How do retries with backoff and jitter help?
+- Why can retries make an outage worse?
+- What are common hidden single points of failure in AWS architectures?
+- What are common AWS cost drivers for backend systems?
+- How do Savings Plans, Reserved Instances, and Spot capacity differ?
+- Why can NAT Gateway and cross-AZ traffic become expensive?
+
+### .NET and Practical Implementation
+
+- How does the AWS SDK for .NET obtain credentials?
+- Why should AWS SDK clients normally be reused?
+- How should ASP.NET Core retrieve configuration and secrets on AWS?
+- How do you run ASP.NET Core on ECS/Fargate?
+- What trade-offs arise when hosting ASP.NET Core on Lambda?
+- How should EF Core connection pooling interact with RDS Proxy?
+- How should a .NET SQS consumer handle duplicate delivery?
+- How do cancellation and graceful shutdown work in ECS tasks?
+- How do `ILogger` and OpenTelemetry integrate with AWS observability?
+- How would you test AWS integrations without coupling all tests to mocks?
+
+### Senior-Level Questions
+
+- How do you select AWS services for a new backend workload?
+- How do you apply the AWS Well-Architected pillars when they conflict?
+- How do you design account and IAM boundaries for autonomous teams?
+- How do you design a highly available web application on AWS?
+- When is multi-region architecture justified?
+- How do you design for downstream service and regional failure?
+- How do you secure a software supply chain on AWS?
+- How do you establish observability and operational ownership across accounts?
+- How do you prevent one tenant or workload from exhausting shared capacity?
+- How do you balance managed-service adoption with portability?
+- How do you prove backup and disaster-recovery plans actually work?
+- How do you optimize cost without weakening reliability or security?

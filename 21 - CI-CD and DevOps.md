@@ -1,0 +1,599 @@
+# CI/CD and DevOps
+
+## 1. Prerequisites
+
+- Git fundamentals
+  - Commits, branches, merges, tags, and pull requests
+- Software development lifecycle basics
+- Build, test, package, and deployment concepts
+- Command-line and scripting fundamentals
+- Linux and Windows process and filesystem basics
+- HTTP, DNS, TLS, and networking basics
+- Cloud and container fundamentals
+- Testing fundamentals
+- Basic .NET CLI usage
+  - `dotnet restore`, `build`, `test`, and `publish`
+
+## 2. Beginner
+
+- DevOps fundamentals
+  - Shared ownership between development and operations
+  - Automation
+  - Fast feedback
+  - Continuous improvement
+  - Collaboration and blameless learning
+  - DevOps versus a dedicated tool or job title
+- Continuous Integration
+  - Frequent integration
+  - Automated build and tests
+  - Fast failure feedback
+  - Keeping the main branch releasable
+- Continuous Delivery versus Continuous Deployment
+  - Deployable on demand
+  - Manual production approval
+  - Automatic production release
+- Basic CI/CD pipeline
+  - Source checkout
+  - Dependency restore
+  - Compile or build
+  - Automated tests
+  - Package
+  - Publish artifact
+  - Deploy
+  - Verify
+- Pipeline concepts
+  - Workflow or pipeline
+  - Stage
+  - Job
+  - Step or task
+  - Agent or runner
+  - Trigger
+  - Artifact
+  - Environment
+- Pipeline as code
+  - Version-controlled YAML
+  - Reviewable pipeline changes
+  - Reproducible execution
+- Source-control workflow
+  - Pull-request validation
+  - Branch protection
+  - Required checks
+  - Trunk-based development basics
+  - Short-lived branches
+- Build fundamentals
+  - Clean and repeatable builds
+  - Build versioning
+  - Build once and promote the same artifact
+  - Build failure visibility
+- Artifact fundamentals
+  - Immutable artifacts
+  - Artifact repositories
+  - Package and container registries
+  - Versioned releases
+- Environment fundamentals
+  - Development, test, staging, and production
+  - Configuration separated from code
+  - Environment-specific values
+  - Secrets separated from ordinary configuration
+  - Twelve-Factor App principles
+- Basic deployment strategies
+  - Recreate deployment
+  - Rolling deployment
+  - Manual approval and verification
+  - Rollback basics
+- Basic .NET pipeline
+  - Restore
+  - Build in Release configuration
+  - Unit tests
+  - Publish
+  - NuGet package or application artifact
+  - Container image when applicable
+- Basic operational feedback
+  - Deployment status
+  - Application logs
+  - Health checks
+  - Basic metrics and alerts
+
+## 3. Intermediate
+
+- Pipeline design
+  - Stage and job dependencies
+  - Conditions
+  - Variables and parameters
+  - Outputs between jobs
+  - Parallel jobs
+  - Matrix builds
+  - Timeouts
+  - Retry policies for infrastructure failures
+  - Concurrency and cancellation of superseded runs
+- Pipeline triggers
+  - Push and pull-request triggers
+  - Path filters
+  - Scheduled runs
+  - Manual runs
+  - Tag and release triggers
+- GitHub Actions
+  - Workflows, events, jobs, and steps
+  - Hosted and self-hosted runners
+  - Marketplace actions and version pinning
+  - Environments, approvals, variables, and secrets
+  - Reusable workflows
+  - OpenID Connect to cloud providers
+- Azure Pipelines
+  - Stages, jobs, steps, and tasks
+  - Microsoft-hosted and self-hosted agents
+  - Service connections
+  - Variable groups and secure files
+  - Environments, approvals, and checks
+  - YAML templates
+- Build efficiency
+  - Dependency caching
+  - Artifact reuse
+  - Incremental builds
+  - Parallel test execution
+  - Cache keys and invalidation
+  - Cache versus artifact
+- .NET build quality
+  - Locked or centrally managed NuGet dependencies
+  - Deterministic builds
+  - Compiler warnings as quality gates
+  - Unit and integration tests
+  - Code coverage
+  - Test-result publishing
+  - Static analysis and formatting checks
+- Test strategy in pipelines
+  - Unit tests on every change
+  - Integration and component tests
+  - End-to-end tests for critical paths
+  - Test isolation
+  - Flaky-test handling
+  - Test data and environment ownership
+- Release and artifact management
+  - Semantic versioning
+  - Commit-based and release versions
+  - Release notes
+  - Artifact retention
+  - Promotion across environments
+  - Traceability from commit to deployment
+- Deployment strategies
+  - Rolling
+  - Blue-green
+  - Canary
+  - Feature flags
+  - Rollback versus roll forward
+  - Post-deployment smoke tests
+- Database delivery
+  - Version-controlled migrations
+  - Backward-compatible schema changes
+  - Application and migration sequencing
+  - Migration ownership
+  - Backup and recovery considerations
+- Container delivery
+  - Multi-stage Docker builds
+  - Image tagging and digests
+  - Container registry
+  - Vulnerability scanning
+  - Promoting the same image across environments
+  - Health and readiness checks
+- Infrastructure as Code
+  - Declarative infrastructure
+  - Terraform, Bicep, or cloud-native templates
+  - Plan and apply workflow
+  - State management
+  - Modules
+  - Drift detection
+- Configuration and secrets
+  - Environment variables
+  - Secret managers
+  - Short-lived credentials
+  - Secret rotation
+  - Avoiding secrets in logs and artifacts
+- CI/CD security
+  - Least-privilege runner identity
+  - Protected environments
+  - Dependency scanning
+  - Static application security testing
+  - Container scanning
+  - Secret scanning
+  - Approval for sensitive changes
+- Observability and feedback
+  - Deployment annotations
+  - Logs, metrics, and traces
+  - Release health
+  - Alerts tied to user impact
+  - Linking incidents to deployments
+- Operational practices
+  - Runbooks
+  - Incident response
+  - Post-incident reviews
+  - Change records where required
+
+## 4. Advanced
+
+- Scalable pipeline architecture
+  - Reusable templates and workflows
+  - Organization-wide pipeline libraries
+  - Repository-specific extension points
+  - Monorepo selective builds
+  - Multi-repository dependency coordination
+  - Fan-out and fan-in stages
+  - Dynamic environments
+- Reproducible and hermetic builds
+  - Pinned toolchains and dependencies
+  - Isolated build environments
+  - Deterministic outputs
+  - Network access controls during builds
+  - Provenance metadata
+- Advanced caching
+  - Remote build caches
+  - Layer and package cache design
+  - Cache poisoning risks
+  - Cache isolation between trust levels
+  - Measuring cache effectiveness
+- Progressive delivery
+  - Traffic-based canaries
+  - Metric-based promotion
+  - Automated rollback
+  - Feature flags and kill switches
+  - Experiment and cohort control
+  - Separating deployment from release
+- Zero-downtime delivery
+  - Backward-compatible application changes
+  - Expand-and-contract database migrations
+  - Mixed-version compatibility
+  - Connection draining
+  - Graceful shutdown
+  - Stateful workload constraints
+- GitOps
+  - Desired state in Git
+  - Reconciliation
+  - Pull-based deployment
+  - Drift detection and correction
+  - Git history as deployment audit
+  - Secret-handling challenges
+- Container-orchestrator delivery
+  - Declarative workload definitions
+  - Readiness, liveness, and startup probes
+  - Resource requests and limits
+  - Rolling-update controls
+  - Helm or equivalent packaging
+  - Failed rollout diagnosis
+- Advanced Infrastructure as Code
+  - Remote state and locking
+  - State recovery
+  - Module versioning
+  - Policy as code
+  - Plan review
+  - Drift remediation
+  - Destructive-change protection
+- Software supply-chain security
+  - Software bill of materials
+  - Artifact signing
+  - Build provenance and attestations
+  - Dependency and action pinning
+  - Trusted builders
+  - Admission verification
+  - SLSA concepts
+- Identity and secretless delivery
+  - Workload identity federation
+  - OpenID Connect from CI systems
+  - Short-lived tokens
+  - Eliminating static cloud credentials
+  - Separation of build and deployment identities
+- Reliability engineering in delivery
+  - Deployment SLOs
+  - Error budgets
+  - Change-failure rate
+  - Automated health gates
+  - Failure-domain-aware rollout
+  - Disaster-recovery deployment tests
+- Environment strategy
+  - Ephemeral preview environments
+  - Production-like integration environments
+  - Environment drift
+  - Test-data privacy
+  - Cost and cleanup automation
+- Advanced .NET delivery
+  - SDK pinning with `global.json`
+  - Framework-dependent versus self-contained publishing
+  - Trimming and Native AOT pipelines
+  - NuGet package signing and publishing
+  - EF Core migration bundles
+  - Runtime and OS compatibility testing
+- Pipeline troubleshooting
+  - Works locally but fails in CI
+  - Runner image and toolchain drift
+  - Intermittent or flaky tests
+  - Stale or incorrect caches
+  - Artifact mismatch
+  - Runner disk and memory exhaustion
+  - Network, DNS, proxy, and certificate failures
+  - Hung jobs and orphaned processes
+
+## 5. Expert / Senior
+
+- Platform engineering
+  - Internal developer platforms
+  - Paved roads with escape hatches
+  - Self-service project and environment creation
+  - Standard delivery capabilities
+  - Product thinking for developer experience
+- Delivery architecture
+  - Central standards versus team autonomy
+  - Reusable capabilities without pipeline lock-in
+  - Multi-account and multi-subscription deployment
+  - Regional and tenant-aware release strategies
+- Value-stream optimization
+  - Lead time for changes
+  - Deployment frequency
+  - Change-failure rate
+  - Failed-deployment recovery time
+  - Queue time and handoff analysis
+- Pipeline reliability
+  - CI/CD service-level objectives
+  - Runner capacity and availability
+  - Registry and artifact-store resilience
+  - Safe retries and idempotent pipeline steps
+  - Recovery from partial deployment
+- Governance and compliance
+  - Policy as code
+  - Separation of duties
+  - Evidence collection
+  - Tamper-resistant audit trails
+  - Risk-based approvals
+  - Emergency-change process
+- Release safety
+  - Automated verification
+  - Progressive exposure
+  - Fast rollback or roll forward
+  - Database and message-contract compatibility
+  - Feature-flag lifecycle management
+- Security engineering
+  - CI/CD threat modeling
+  - Untrusted pull-request isolation
+  - Runner and credential compromise response
+  - Artifact integrity from source to production
+  - Dependency and base-image patch strategy
+- Cost engineering
+  - Runner utilization
+  - Cache and artifact storage
+  - Preview-environment cost
+  - Observability cost
+  - Build-versus-buy decisions
+- Operational excellence
+  - Deployment-related incident analysis
+  - Game days
+  - Recovery exercises
+  - Reducing manual and undocumented work
+  - Removing recurring pipeline toil
+- Modernization
+  - Classic or UI pipelines to pipeline as code
+  - Manual deployment to automated delivery
+  - Long-lived branches to trunk-based development
+  - Static credentials to workload identity
+  - Incremental adoption without stopping releases
+
+## 6. Senior / Architect
+
+- DevOps operating model
+  - Product-aligned team ownership
+  - Build-it-run-it responsibilities
+  - Platform, security, and SRE team boundaries
+  - Conway's Law
+  - Incentives aligned with delivery and reliability
+- Enterprise CI/CD architecture
+  - Standard pipeline stages and controls
+  - Shared templates and versioning
+  - Runner or agent topology
+  - Artifact and registry architecture
+  - Environment and promotion model
+  - Availability and disaster recovery
+- Cloud and environment architecture
+  - Account or subscription isolation
+  - Network and identity boundaries
+  - Development, test, and production separation
+  - Multi-region deployments
+  - Ephemeral environments
+- Deployment-platform strategy
+  - Virtual machines, containers, managed platforms, and serverless
+  - Kubernetes adoption criteria
+  - GitOps suitability
+  - Managed versus self-hosted CI/CD services
+- Security architecture
+  - Source-to-production trust chain
+  - Workload identity
+  - Secret and key management
+  - Supply-chain controls
+  - Privileged production access
+  - Compliance evidence
+- Observability and SRE architecture
+  - Common telemetry standards
+  - SLI and SLO ownership
+  - Deployment health gates
+  - Incident command and escalation
+  - Release and incident correlation
+- Data and state change architecture
+  - Schema compatibility policy
+  - Migration execution and ownership
+  - Backup and recovery validation
+  - Stateful rollback limitations
+- Business continuity
+  - CI/CD platform outage plan
+  - Artifact and source recovery
+  - Regional deployment failure
+  - Break-glass procedures
+  - Tested rollback and rebuild capability
+- Architecture governance
+  - Guardrails over manual gates
+  - Architecture decision records
+  - Technology lifecycle management
+  - Exception and risk ownership
+  - Measuring delivery outcomes
+- Transformation strategy
+  - Current-state value-stream mapping
+  - Bottleneck-first improvement
+  - Pilot teams and incremental rollout
+  - Skills and ownership changes
+  - Avoiding tool-only DevOps transformations
+
+## 7. Scenario-Based Interview Questions
+
+### Pipeline Debugging and Failures
+
+- A .NET solution builds locally but fails in CI because a different SDK is selected. How would you make the toolchain deterministic?
+- A pipeline intermittently fails tests that always pass locally. How would you distinguish test pollution, timing, resource limits, and environment differences?
+- Build time doubles after a repository restructure. How would you inspect dependency restore, cache keys, build context, and changed-file detection?
+- A stale cache causes an old dependency to appear in a release. How would you correct cache invalidation without disabling useful caching?
+- CI runners run out of disk space during Docker builds. How would you control layer, artifact, cache, and workspace cleanup?
+- A pipeline hangs after tests finish. How would you find leaked processes, open handles, or incomplete asynchronous work?
+- A private NuGet restore fails only on hosted runners. Which identity, source, proxy, and certificate settings would you inspect?
+- A deployment reports success, but the wrong artifact is running. How would you establish artifact identity and commit-to-deployment traceability?
+- Production configuration differs from staging even though the same artifact is used. How would you find and prevent environment drift?
+- A self-hosted agent becomes unavailable halfway through a deployment. How would pipeline idempotency and resumability affect recovery?
+
+### Deployment and Production Scenarios
+
+- A deployment passes smoke tests but error rate rises gradually as traffic increases. How would progressive delivery and health gates catch this?
+- A rolling deployment fails because the new application expects a schema that old instances cannot use. How would you redesign the migration sequence?
+- A rollback restores application code but cannot reverse a destructive database migration. What release strategy should have been used?
+- A canary looks healthy overall but fails for one customer segment. Which cohort metrics and rollout controls are needed?
+- A feature flag disables a release problem but remains permanently in the codebase. How would you govern flag ownership and removal?
+- An application ignores `SIGTERM`, causing dropped requests during rolling deployments. How would you coordinate readiness, draining, and shutdown?
+- Health checks pass while a critical downstream dependency is timing out. What should deployment verification and application telemetry measure?
+- A blue-green switch succeeds, but user sessions become invalid. Which state, key, and compatibility concerns would you investigate?
+- A release must be stopped worldwide after a critical vulnerability is found. How would you identify every deployed artifact and coordinate remediation?
+
+### Security and Supply-Chain Scenarios
+
+- A cloud credential is committed to the repository and used by CI. What containment, rotation, history, and identity changes are required?
+- A pull request from an external contributor can access repository secrets. How would you isolate untrusted workflow execution?
+- A popular third-party pipeline action is compromised. How would version pinning, provenance, and runner isolation reduce exposure?
+- An image scan finds a critical vulnerability after the image reaches production. How would you rebuild, verify, deploy, and prove remediation?
+- A pipeline downloads tools from the internet during every build. How would you improve integrity and reproducibility?
+- A team requests permanent production administrator credentials for deployment. How would you replace them with least-privilege short-lived identity?
+- Build artifacts can be modified after publication. Which immutability, signing, and verification controls are missing?
+- Compliance requires proof of who approved and deployed each release. How would you collect evidence without making delivery entirely manual?
+
+### Design and Trade-off Scenarios
+
+- A team wants a unique pipeline for every service. What should be standardized, and where should teams retain flexibility?
+- A monorepo contains hundreds of projects. How would you avoid rebuilding and testing everything for every change?
+- End-to-end tests take three hours and frequently fail. How would you rebalance the test strategy and quality gates?
+- Developers wait days for a shared test environment. Would you use ephemeral environments, service virtualization, or both?
+- A company chooses GitFlow with long-lived branches but needs daily releases. What branching model and migration would you recommend?
+- A team wants automatic production deployment for every commit. Which test quality, observability, rollback, and risk conditions must exist first?
+- Infrastructure changes and application changes require coordinated deployment. How would you structure pipeline dependencies and compatibility?
+- A database migration takes hours. How would you separate online schema changes, backfill, verification, and cleanup?
+- Multiple teams copy a central YAML template and modify it independently. How would you provide reusable workflows without blocking local needs?
+
+### Senior and Architect Decisions
+
+- Every team uses a different CI/CD product and security model. How would you consolidate capabilities without stopping delivery?
+- A central DevOps team is a bottleneck for all production releases. How would you redesign ownership and platform self-service?
+- The company must deploy to several cloud accounts and regions with strong isolation. How would you design identities, promotion, and controls?
+- Kubernetes is proposed mainly to standardize deployment. What workload, skills, cost, and operational evidence would justify it?
+- A regulated system requires approvals, but releases must remain frequent. How would you automate evidence and use risk-based gates?
+- CI/CD is unavailable during a production incident. Which artifacts, access paths, and break-glass procedures should remain available?
+- Deployment frequency improves while incidents also increase. Which DORA, SLO, test, and rollout signals would guide corrective action?
+- Platform standards lag behind framework releases and block upgrades. How would you version the paved road and let teams migrate safely?
+- Acquisition teams use incompatible repositories, clouds, and release processes. How would you sequence integration based on risk and value?
+- Leadership asks whether the DevOps transformation succeeded. Which delivery, reliability, security, cost, and developer-experience outcomes would you measure?
+
+## 8. Common Interview Questions
+
+### Fundamentals
+
+- What is DevOps?
+- What problems is DevOps intended to solve?
+- What is Continuous Integration?
+- What is the difference between Continuous Delivery and Continuous Deployment?
+- What are the typical stages of a CI/CD pipeline?
+- What is pipeline as code?
+- What is the difference between a stage, job, and step?
+- What is a build agent or runner?
+- What is an artifact?
+- Why should the same artifact be promoted across environments?
+- What is the difference between an artifact and a cache?
+- What makes a build reproducible?
+- What is trunk-based development?
+- How does trunk-based development differ from GitFlow?
+
+### Pipeline, Testing, and Release Questions
+
+- How do pull-request validation and branch protection work together?
+- How would you speed up a slow pipeline?
+- How should cache keys be designed?
+- How do you handle flaky tests?
+- Which tests should run on pull requests versus later pipeline stages?
+- How do matrix builds work?
+- How do reusable workflows or YAML templates reduce duplication?
+- How should pipeline failures be retried safely?
+- How do semantic versioning and release tags differ from build numbers?
+- What is the difference between deployment and release?
+- How do feature flags separate deployment from release?
+- How do rolling, blue-green, and canary deployments compare?
+- When should you roll back versus roll forward?
+- What should post-deployment verification include?
+- How do you perform a zero-downtime database migration?
+
+### Infrastructure, Containers, and Configuration
+
+- What is Infrastructure as Code?
+- What are the benefits and risks of Infrastructure as Code?
+- How do declarative and imperative automation differ?
+- What is infrastructure drift?
+- Why does Terraform or another stateful IaC tool require state locking?
+- How should destructive infrastructure changes be controlled?
+- Why should container images be immutable?
+- Why are image digests safer than mutable tags?
+- What should a container pipeline build, scan, and publish?
+- How do readiness and liveness checks affect deployments?
+- What configuration belongs in an artifact versus an environment?
+- What is the Twelve-Factor App methodology?
+- How should secrets be stored and supplied to pipelines?
+- Why are short-lived workload identities preferable to static credentials?
+- What is GitOps, and when is it useful?
+
+### Security, Reliability, and Observability
+
+- What is DevSecOps?
+- How do SAST, DAST, software-composition analysis, and secret scanning differ?
+- What is an SBOM?
+- What are artifact signing and build provenance?
+- How would you secure a self-hosted runner?
+- How should untrusted pull requests be isolated?
+- What is policy as code?
+- How do logs, metrics, and traces provide deployment feedback?
+- What are SLI, SLO, SLA, and error budget?
+- What is the difference between a health check and an SLO?
+- How do you prevent a bad deployment from becoming a widespread incident?
+- How should CI/CD systems recover from partial deployment failure?
+- What does a blameless post-incident review aim to achieve?
+
+### .NET and Platform Questions
+
+- What should a .NET CI pipeline do before publishing an application?
+- How does `global.json` improve SDK consistency?
+- Why use Release configuration in CI?
+- How should NuGet dependencies and private feeds be managed securely?
+- How do framework-dependent and self-contained deployments differ?
+- How would you publish and promote a NuGet package?
+- How should EF Core migrations be applied in a production pipeline?
+- What extra checks are needed for trimmed or Native AOT applications?
+- How do GitHub Actions and Azure Pipelines represent stages, jobs, secrets, and environments?
+- When should you use hosted versus self-hosted runners?
+
+### Senior-Level Questions
+
+- What are the DORA software-delivery metrics?
+- How do DORA metrics relate to business outcomes and reliability?
+- What is platform engineering, and how does it relate to DevOps?
+- What is a paved road, and why should it have escape hatches?
+- How do you balance centralized governance with team autonomy?
+- How do you design CI/CD for multiple accounts, regions, and environments?
+- How do you design a source-to-production software supply chain?
+- When is GitOps preferable to push-based deployment?
+- How would you modernize manual releases incrementally?
+- How do you measure and reduce developer wait time and delivery toil?
+- How do you decide whether to build or buy a CI/CD platform?
+- How do you prove that a DevOps initiative improved delivery, reliability, security, and cost?

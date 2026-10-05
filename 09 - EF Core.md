@@ -1,0 +1,562 @@
+# Entity Framework Core 10 (EF Core)
+
+## 1. Prerequisites
+
+- C# fundamentals
+  - Classes, generics, nullable reference types, and async programming
+- LINQ
+  - Lambdas, `IEnumerable<T>`, and expression trees
+- Relational database fundamentals
+  - Tables, keys, constraints, joins, and indexes
+  - Transactions and isolation
+- SQL query fundamentals
+- ASP.NET Core dependency injection and service lifetimes
+- Basic domain modeling
+- Unit and integration testing basics
+
+## 2. Beginner
+
+- EF Core fundamentals
+  - Object-relational mapping
+  - Entities and relational tables
+  - EF Core versus EF6
+  - EF Core versus ADO.NET or micro-ORMs
+  - Database providers
+- Current platform baseline
+  - EF Core 10 LTS with .NET 10
+  - Provider and runtime version compatibility
+- `DbContext`
+  - Session with the database
+  - Unit of Work behavior
+  - Configuration and lifetime
+  - `DbContextOptions`
+  - Context is not thread-safe
+- `DbSet<TEntity>`
+  - Querying entities
+  - Adding, updating, and removing entities
+  - Repository-like behavior
+- Entity model
+  - Entity types
+  - Properties
+  - Primary and alternate keys
+  - Required and optional properties
+  - Shadow properties
+- Model configuration
+  - Conventions
+  - Data annotations
+  - Fluent API
+  - Configuration precedence
+  - `OnModelCreating`
+- Relationships
+  - One-to-one
+  - One-to-many
+  - Many-to-many
+  - Foreign keys
+  - Reference and collection navigations
+  - Principal and dependent entities
+- Basic queries
+  - LINQ-to-Entities
+  - Filtering, ordering, and projection
+  - Deferred execution
+  - Async materialization
+  - `First`, `Single`, and `Find`
+- Basic change tracking
+  - Tracked entities
+  - Entity states
+  - Detecting property changes
+  - `SaveChanges` and `SaveChangesAsync`
+- Basic CRUD workflow
+  - Query
+  - Modify
+  - Save
+  - Delete
+- Dependency injection
+  - `AddDbContext`
+  - `AddDbContextFactory` for short-lived or concurrent contexts
+  - Scoped context lifetime
+  - Connection-string configuration
+- Migrations basics
+  - Creating a migration
+  - Reviewing generated operations
+  - Applying and reverting migrations
+  - Model snapshot
+- Logging basics
+  - Generated SQL
+  - Parameter logging considerations
+  - EF Core log categories
+
+## 3. Intermediate
+
+- Change tracker behavior
+  - `Added`, `Unchanged`, `Modified`, `Deleted`, and `Detached`
+  - Original and current values
+  - Identity resolution
+  - Snapshot change detection
+  - `Attach` versus `Update`
+  - Disconnected entity graphs
+  - Explicit property modification
+- Tracking choices
+  - Tracking queries
+  - `AsNoTracking`
+  - `AsNoTrackingWithIdentityResolution`
+  - Read-only query defaults
+  - Long-lived context risks
+- Query projection
+  - Selecting only required columns
+  - DTO projection
+  - Server-side calculation
+  - Avoiding full-entity loading for reads
+- Loading related data
+  - Eager loading with `Include` and `ThenInclude`
+  - Filtered Include
+  - Explicit loading
+  - Lazy loading and its trade-offs
+  - N+1 queries
+- Single and split queries
+  - Cartesian explosion
+  - Duplicate principal data
+  - Additional round trips
+  - Consistency considerations
+- Query translation
+  - LINQ expression translation to provider SQL
+  - Server versus client evaluation
+  - Unsupported expressions
+  - Inspecting SQL with `ToQueryString`
+  - Provider-specific behavior
+- Pagination
+  - Offset pagination
+  - Keyset pagination
+  - Deterministic ordering
+- Relationship behavior
+  - Required versus optional relationships
+  - Cascade delete
+  - Orphan removal
+  - Relationship fix-up
+  - Skip navigations for many-to-many
+- Value generation
+  - Identity and sequences
+  - Client- versus database-generated values
+  - Computed columns
+  - Default values
+- Mapping choices
+  - Backing fields and property access modes
+  - Value conversions
+  - Value comparers
+  - Owned entity types
+  - Complex types
+  - Table and column mapping
+  - Index and constraint configuration
+- Inheritance mapping
+  - Table-per-hierarchy
+  - Table-per-type
+  - Table-per-concrete-type
+  - Query and schema trade-offs
+- Transactions
+  - Implicit transaction per `SaveChanges`
+  - Explicit transactions
+  - Multiple `SaveChanges` calls
+  - Savepoints
+  - Sharing a transaction
+- Optimistic concurrency
+  - Concurrency tokens
+  - SQL Server `rowversion`
+  - `DbUpdateConcurrencyException`
+  - Client wins, store wins, and merge decisions
+- Raw SQL
+  - Parameterized `FromSql`
+  - `ExecuteSql`
+  - Raw SQL risks
+  - Composing LINQ over SQL queries
+- Migrations workflow
+  - Migration review
+  - Generated SQL scripts
+  - Idempotent scripts
+  - Migration bundles
+  - Separate application and deployment responsibilities
+- Testing
+  - Real-provider integration tests
+  - SQLite limitations
+  - EF Core InMemory provider limitations
+  - Testcontainers or isolated database instances
+  - Database cleanup and test isolation
+
+## 4. Advanced
+
+- Query pipeline internals
+  - Expression-tree processing
+  - Query compilation
+  - Provider translation
+  - Materialization
+  - Identity resolution and tracking
+  - Query-plan parameterization
+- Query performance
+  - Projection before materialization
+  - Index-aware predicates
+  - Sargability
+  - Query count and round trips
+  - Execution-plan inspection
+  - Query tags
+  - Compiled queries where justified
+  - Avoiding premature `ToList`
+- Bulk data modification
+  - `ExecuteUpdate` and `ExecuteDelete`
+  - Bypassing the change tracker
+  - Concurrency and stale tracked entities
+  - Batching ordinary `SaveChanges`
+  - Third-party bulk libraries versus built-in APIs
+- Context and connection pooling
+  - `AddDbContextPool`
+  - Context state reset
+  - Tenant-state leakage risks
+  - Database connection pooling
+  - Context pooling versus connection pooling
+- Advanced change tracking
+  - Auto-detect changes cost
+  - Graph traversal
+  - Custom value comparers
+  - Owned and complex value comparison
+  - Notification entities
+- Resilient transactions
+  - Execution strategies
+  - Transient-failure retries
+  - User-initiated transactions with execution strategies
+  - Commit-unknown outcomes
+  - Idempotent operations
+  - Retrying deadlocks
+- Distributed consistency
+  - Database transaction boundary
+  - Transactional Outbox
+  - Domain event dispatch timing
+  - Idempotent consumers
+  - Avoiding database transactions around remote calls
+- Advanced concurrency
+  - Aggregate-level versioning
+  - Conflict resolution
+  - Isolation level versus concurrency token
+  - Atomic conditional updates
+  - Preventing lost updates
+- Advanced mapping
+  - Complex types as value objects
+  - JSON columns
+  - Table splitting
+  - Entity splitting
+  - Temporal tables
+  - Global query filters
+  - Named query filters in EF Core 10
+- Current EF Core 10 query features
+  - `LeftJoin` and `RightJoin` translation
+  - Parameterized collection translation
+  - Complex types mapped to JSON
+  - Bulk updates of complex JSON properties
+  - Vector search on supported providers
+  - Named query-filter control
+- Interceptors and diagnostics
+  - Command interceptors
+  - SaveChanges interceptors
+  - Connection and transaction interceptors
+  - Diagnostic listeners
+  - OpenTelemetry integration
+  - Sensitive-data redaction
+- Security
+  - Parameterization and SQL injection prevention
+  - Safe use of raw SQL APIs
+  - Sensitive-data logging
+  - Least-privilege database credentials
+  - Tenant filters as defense in depth, not sole isolation
+  - Protecting connection strings
+- Production troubleshooting
+  - Slow translated queries
+  - N+1 queries
+  - Cartesian explosion
+  - Excessive tracking and memory growth
+  - Blocking and deadlocks
+  - Connection-pool exhaustion
+  - Migration failures
+  - Provider-version mismatches
+  - Unexpected client evaluation or translation failures
+
+## 5. Expert / Senior
+
+- Data-access architecture
+  - EF Core directly in application use cases
+  - Repository abstraction when it adds domain value
+  - Generic Repository limitations
+  - `DbContext` as Unit of Work
+  - Query objects and specifications
+  - EF Core versus Dapper or ADO.NET per workload
+- Domain-Driven Design integration
+  - Aggregate persistence
+  - Encapsulated collections and backing fields
+  - Value objects as complex types
+  - Persistence ignorance as a practical trade-off
+  - Domain events and persistence timing
+- Query architecture
+  - Command models versus read projections
+  - Read models for complex queries
+  - CQRS when separate models add value
+  - Avoiding aggregate repositories for reporting
+- Schema-evolution strategy
+  - Backward-compatible migrations
+  - Expand-and-contract changes
+  - Large-table backfills
+  - Online index operations
+  - Mixed application-version compatibility
+  - Zero-downtime deployment sequencing
+- Multi-tenancy
+  - Shared database and schema
+  - Schema per tenant
+  - Database per tenant
+  - Tenant-aware model and connection selection
+  - Query filters and database enforcement
+  - Context-pooling safety
+- Performance engineering
+  - Workload-level query analysis
+  - Baselines and regressions
+  - Query Store or provider-equivalent history
+  - Realistic data volume and distribution
+  - Compiled models and startup cost
+  - Load and soak testing
+- Reliability and operability
+  - Database timeout budgets
+  - Retry policy boundaries
+  - Metrics for query latency and pool usage
+  - Correlating SQL with application traces
+  - Production-safe diagnostics
+  - Runbooks for migration and concurrency failures
+- Provider and version strategy
+  - Provider capability differences
+  - EF Core and provider version alignment
+  - Major-version breaking changes
+  - Upgrade testing
+  - Latest patch adoption
+- Security and governance
+  - Raw SQL review
+  - Migration review
+  - Sensitive-data policy
+  - Database-permission boundaries
+  - Auditable data changes
+
+## 6. Senior / Architect
+
+- ORM suitability
+  - Domain and CRUD workloads
+  - High-throughput and specialized queries
+  - EF Core with targeted direct SQL
+  - Avoiding all-or-nothing ORM decisions
+- Application and data boundaries
+  - Bounded contexts
+  - Database ownership
+  - Transaction boundaries
+  - Avoiding cross-service `DbContext` models
+  - Shared schema trade-offs
+- Persistence architecture
+  - Relational database selection
+  - Read replicas
+  - Caching
+  - Read models
+  - Analytical and operational separation
+- Schema governance
+  - Migration ownership
+  - Compatibility policy
+  - Automated script validation
+  - Production approval and observability
+  - Rollback and roll-forward strategy
+- Consistency architecture
+  - Local ACID transactions
+  - Outbox and idempotency
+  - Eventual consistency
+  - Sagas and compensating actions
+  - Business-invariant placement
+- Multi-tenant architecture
+  - Isolation model
+  - Tenant routing
+  - Noisy-neighbor controls
+  - Backup and restore per tenant
+  - Data residency and deletion
+- Performance and scalability
+  - Query and connection budgets
+  - Read scaling
+  - Partitioning and sharding thresholds
+  - Data retention and archival
+  - Avoiding ORM-driven chatty architectures
+- Security architecture
+  - Workload identity
+  - Least-privilege access
+  - Encryption and key ownership
+  - Row-level security
+  - Auditing and privacy
+- Platform standards
+  - Context registration and lifetime
+  - Logging and tracing defaults
+  - Migration pipeline
+  - Resilience policy
+  - Testing strategy
+  - Provider and package lifecycle
+- Modernization
+  - EF6 to EF Core migration
+  - Stored-procedure-heavy systems
+  - Legacy schema mapping
+  - Incremental replacement
+  - Data validation and rollback
+
+## 7. Scenario-Based Interview Questions
+
+### Query and Performance Problems
+
+- An endpoint executes one query for orders and one additional query per order for lines. How would you confirm and remove the N+1 pattern?
+- A query with several collection Includes returns millions of duplicated rows. Would projection or split queries be a better fix?
+- A split query returns inconsistent related data during concurrent updates. How would you balance consistency and cartesian explosion?
+- An index exists, but the EF-generated query still scans the table. How would you inspect translation, data types, functions, and execution plans?
+- A read-only endpoint consumes excessive memory. How would tracking, projection, result size, and streaming affect the diagnosis?
+- A LINQ query works in memory but fails translation in production. How would you separate provider-translatable and client-side logic?
+- P99 latency increases after adding `Include`. How would you compare row counts, SQL shape, tracking, and network payload?
+- Offset pagination becomes slow on later pages and produces duplicates during inserts. How would you implement keyset pagination?
+- A parameterized `Contains` query is fast for five IDs but slow for thousands. How would cardinality and EF Core 10 translation choices affect tuning?
+- An `ExecuteUpdate` succeeds, but already tracked entities still show old values. How would you handle tracker consistency?
+
+### Change Tracking and Correctness
+
+- A no-tracking entity is modified, but `SaveChanges` writes nothing. How would you decide whether to attach it or use a targeted update?
+- Calling `Update` on a disconnected graph marks every property and child as modified. How would you prevent accidental overwrites?
+- A long-lived context returns stale data after another process updates the database. What lifetime and tracking assumptions are wrong?
+- Two users edit the same record and the last save silently wins. How would you add and handle optimistic concurrency?
+- A record with a mutable collection value object is not detected as changed. When is a `ValueComparer` required?
+- A pooled context leaks one tenant's query-filter state into another request. How would you redesign tenant state and context creation?
+- Lazy loading during JSON serialization triggers unexpected queries and reference loops. How would you change loading and API models?
+- A required relationship deletion unexpectedly removes dependent rows. How would you inspect cascade behavior and model configuration?
+- A `DbContext` is used concurrently by several tasks and throws “A second operation was started.” How should work and context ownership be structured?
+
+### Transactions and Production Failures
+
+- A transaction updates the database and then calls an external API while locks remain held. How would you redesign the workflow?
+- An execution strategy retries a payment-related transaction and duplicates a side effect. How should idempotency and retry boundaries change?
+- The connection drops during commit, leaving the application unsure whether the transaction succeeded. How would you make the operation recoverable?
+- Two transactions deadlock after a new workflow is deployed. How would you use SQL diagnostics and transaction scope to address it?
+- The order transaction commits, but its integration event is never published. How would you implement an Outbox with EF Core?
+- A migration succeeds on staging but locks a large production table for minutes. How would you redesign and validate the rollout?
+- Several application instances try to apply migrations during startup. What race and availability risks exist, and where should migrations run?
+- A transient database fault occurs inside an explicit transaction. How must the execution strategy wrap the operation?
+- Connection-pool exhaustion causes timeouts although individual queries are fast. Which context, transaction, and connection lifetimes would you inspect?
+
+### Modeling and Design Decisions
+
+- An address has no identity and belongs to a customer. Would you map it as an entity, owned entity, or EF Core 10 complex type?
+- Flexible attributes must be queried but change frequently. Would you use normalized tables, JSON complex types, or another store?
+- A domain aggregate hides child collections and setters. How would you map it without weakening encapsulation?
+- A hierarchy can use TPH, TPT, or TPC. Which query, schema, and maintenance trade-offs determine the choice?
+- A team adds a generic repository over every `DbSet`. What value must it provide beyond `DbContext` and `DbSet`?
+- A reporting endpoint requires complex joins and aggregates unrelated to aggregate persistence. Would you use EF projection, raw SQL, Dapper, or a read model?
+- A soft-delete and tenant filter both apply to an entity. How would named query filters help, and which operations may bypass them?
+- A high-volume update changes one column on millions of rows. Would you track entities, use `ExecuteUpdate`, raw SQL, or a bulk library?
+- A service needs provider-specific full-text or vector search. How would provider capabilities and portability affect the design?
+
+### Senior and Architect Decisions
+
+- A shared EF model and database couple several services. How would you separate ownership without a big-bang rewrite?
+- An application mixes EF Core, stored procedures, and Dapper. How would you define when each data-access path is appropriate?
+- A zero-downtime deployment changes a required column while old instances are running. How would you sequence the migration and backfill?
+- A SaaS platform has a few very large tenants and thousands of small tenants. Which database-isolation model would you choose?
+- A team wants all business rules enforced by EF interceptors and query filters. Which rules belong in domain, application, or database boundaries instead?
+- Database load grows faster than traffic. How would you identify ORM-generated chatty access, missing indexes, retention, and workload issues?
+- A critical system must upgrade from EF Core 8 to 10. How would you test provider compatibility, breaking changes, SQL differences, and migrations?
+- EF Core abstractions hide important database behavior from developers. Which reviews, diagnostics, and training would you standardize?
+
+## 8. Common Interview Questions
+
+### Fundamentals and Modeling
+
+- What is EF Core, and what problem does it solve?
+- How does EF Core differ from EF6?
+- How does EF Core differ from ADO.NET or Dapper?
+- What are `DbContext` and `DbSet<TEntity>`?
+- Is `DbContext` a Unit of Work?
+- Is `DbSet<TEntity>` a Repository?
+- Why is `DbContext` normally scoped in ASP.NET Core?
+- Is `DbContext` thread-safe?
+- When would you use `IDbContextFactory<TContext>`?
+- How do conventions, data annotations, and Fluent API differ?
+- What is configuration precedence?
+- How are one-to-one, one-to-many, and many-to-many relationships configured?
+- What are shadow properties?
+- What are owned entity types and complex types?
+- How do TPH, TPT, and TPC inheritance mapping differ?
+
+### Querying and Loading
+
+- How does EF Core translate LINQ into SQL?
+- What is deferred execution?
+- What causes client versus server evaluation?
+- How can you inspect generated SQL?
+- What is the N+1 query problem?
+- Compare eager, explicit, and lazy loading.
+- What do `Include` and `ThenInclude` do?
+- When should queries use projection instead of Include?
+- What is a filtered Include?
+- How do single and split queries differ?
+- What is cartesian explosion?
+- What is the difference between `Find`, `First`, and `Single`?
+- Why should read APIs avoid returning `IQueryable` across architectural boundaries?
+- How do offset and keyset pagination compare?
+
+### Tracking and Saving
+
+- What entity states does EF Core track?
+- How does change detection work?
+- What is identity resolution?
+- Compare tracking, `AsNoTracking`, and `AsNoTrackingWithIdentityResolution`.
+- What is the difference between `Add`, `Attach`, and `Update`?
+- How do disconnected entity graphs create update risks?
+- When would you mark one property as modified explicitly?
+- How does `SaveChanges` use transactions?
+- What are `ExecuteUpdate` and `ExecuteDelete`?
+- Why can bulk operations make tracked state stale?
+- When are value converters and value comparers required?
+
+### Transactions, Concurrency, and Migrations
+
+- When should you use an explicit transaction?
+- What are savepoints?
+- How does optimistic concurrency work?
+- What causes `DbUpdateConcurrencyException`?
+- How do a concurrency token and transaction isolation level differ?
+- What is an execution strategy?
+- How do retries interact with explicit transactions?
+- What is the commit-unknown problem?
+- What does the transactional Outbox solve?
+- How do EF Core migrations work?
+- What is the model snapshot?
+- What is the difference between `EnsureCreated` and migrations?
+- Why should generated migrations be reviewed?
+- Where should production migrations be applied?
+- How do migration scripts and bundles differ?
+
+### Performance, Security, and Testing
+
+- What are the most common EF Core performance problems?
+- When is `AsNoTracking` useful?
+- When are compiled queries useful?
+- What is `DbContext` pooling?
+- How does context pooling differ from connection pooling?
+- How do you diagnose a slow EF Core query?
+- Why do database indexes still matter when using an ORM?
+- How do you prevent SQL injection with EF Core?
+- How do `FromSql` and raw SQL APIs differ in safety?
+- Why is sensitive-data logging dangerous in production?
+- Why is the InMemory provider often unsuitable for relational tests?
+- What should be tested against the real database provider?
+- How do interceptors differ from application services or middleware?
+
+### Current EF Core and Senior-Level Questions
+
+- Which EF Core 10 features materially affect modeling and querying?
+- When should complex types be preferred over owned entities?
+- How do named query filters improve soft-delete and multitenancy models?
+- When should EF Core be used directly instead of behind a repository?
+- When should a query use Dapper or raw SQL instead of EF Core?
+- How do you persist DDD aggregates without exposing invalid mutation?
+- How do you design zero-downtime EF Core migrations?
+- How do you prevent tenant-data leakage?
+- How do you establish query and connection performance budgets?
+- How do you upgrade EF Core and its provider safely?
+- How do you balance persistence ignorance with practical EF Core constraints?
+- How do you determine whether EF Core remains the right tool for a workload?

@@ -1,0 +1,1057 @@
+# Kubernetes, Helm, Flux GitOps, and Terraform
+
+## 1. Prerequisites
+
+- Linux processes, files, permissions, and signals
+- Containers, images, registries, and Docker fundamentals
+- HTTP, DNS, TLS, ports, and load-balancing basics
+- YAML and JSON basics
+- Git commits, branches, merges, tags, and pull requests
+- Cloud networking and identity basics
+- CI/CD and immutable-artifact fundamentals
+- Stateless web and background-service design
+- Logging, metrics, tracing, and health-check basics
+
+## 2. Beginner
+
+- Combined delivery model
+  - Git as reviewed source of truth
+  - Terraform for cloud and cluster infrastructure
+  - Helm for Kubernetes application packaging
+  - Flux for continuous reconciliation from Git or OCI sources
+  - Kubernetes for workload orchestration
+  - Clear ownership between tools
+- Kubernetes purpose
+  - Declarative desired state
+  - Container scheduling
+  - Self-healing
+  - Service discovery
+  - Horizontal scaling
+  - Rolling deployment
+  - Portability and operational cost
+- Kubernetes architecture
+  - Cluster
+  - Control plane
+  - API server
+  - Scheduler
+  - Controller manager
+  - etcd
+  - Worker node
+  - kubelet
+  - Container runtime
+- Core Kubernetes objects
+  - Pod
+  - ReplicaSet
+  - Deployment
+  - Service
+  - ConfigMap
+  - Secret
+  - Namespace
+  - ServiceAccount
+  - Ingress
+  - Job
+  - CronJob
+- Object metadata and selection
+  - Names
+  - Namespaces
+  - Labels
+  - Selectors
+  - Annotations
+  - Owner references
+- Pods
+  - One or more tightly coupled containers
+  - Shared network namespace
+  - Ephemeral lifecycle
+  - Init containers
+  - Sidecars where justified
+  - Restart behavior
+- Deployments
+  - Desired replica count
+  - ReplicaSet ownership
+  - Rolling updates
+  - Rollout status
+  - Rollback
+  - Declarative image version
+- Services
+  - Stable virtual IP and DNS name
+  - Label-based endpoint selection
+  - ClusterIP
+  - NodePort
+  - LoadBalancer
+  - Headless Service
+- Configuration
+  - ConfigMaps for non-sensitive configuration
+  - Secrets for sensitive values
+  - Environment variables
+  - Mounted files
+  - Configuration reload behavior
+  - No secrets in Git as plaintext
+- Health probes
+  - Startup probe
+  - Readiness probe
+  - Liveness probe
+  - Probe purpose and independence
+  - Safe failure thresholds
+- Resource management
+  - CPU and memory requests
+  - CPU and memory limits
+  - Scheduling capacity
+  - Throttling
+  - Out-of-memory termination
+- Basic networking
+  - Pod IP
+  - Service DNS
+  - In-cluster communication
+  - Ingress to HTTP services
+  - Network Policy at a high level
+- Basic storage
+  - Ephemeral volumes
+  - PersistentVolume
+  - PersistentVolumeClaim
+  - StorageClass
+  - Managed databases versus in-cluster state
+- Git fundamentals for delivery
+  - Small commits
+  - Pull-request review
+  - Protected branches
+  - Tags and releases
+  - Revert as an auditable rollback
+  - No generated credentials or state files in Git
+- Helm fundamentals
+  - Chart
+  - Release
+  - Chart repository or OCI registry
+  - `Chart.yaml`
+  - `values.yaml`
+  - Templates
+  - Values overrides
+  - Install, upgrade, rollback, and uninstall
+- GitOps fundamentals
+  - Declarative configuration
+  - Versioned and immutable history
+  - Pull-based deployment
+  - Automated reconciliation
+  - Drift detection
+  - Auditability
+  - Desired state versus live state
+- Flux fundamentals
+  - Flux bootstrap
+  - Source controller
+  - Kustomize controller
+  - Helm controller
+  - Notification controller
+  - `GitRepository`
+  - `Kustomization`
+  - `HelmRelease`
+- Terraform fundamentals
+  - Declarative infrastructure
+  - HashiCorp Configuration Language
+  - Provider
+  - Resource
+  - Data source
+  - Variable
+  - Local value
+  - Output
+  - Plan
+  - Apply
+  - State
+- Terraform workflow
+  - Initialize
+  - Format and validate
+  - Plan
+  - Review
+  - Apply
+  - Remote state
+  - State locking
+  - Version control for configuration, not state
+- Common anti-patterns
+  - Mutable `latest` image tags
+  - Manual production changes
+  - Secrets committed to Git
+  - Missing resource requests
+  - Liveness probe used as readiness
+  - One giant Helm chart for unrelated systems
+  - Terraform and Flux managing the same resource
+  - Application deployments coupled to infrastructure applies
+
+## 3. Intermediate
+
+- Kubernetes reconciliation
+  - Spec versus status
+  - Controllers
+  - Eventual convergence
+  - Resource generation and observed generation
+  - Finalizers
+  - Declarative updates
+- Workload controllers
+  - Deployment for stateless replicas
+  - StatefulSet for stable identity and storage
+  - DaemonSet for node-level agents
+  - Job for finite work
+  - CronJob for scheduled work
+  - Choosing the correct controller
+- Pod lifecycle
+  - Pending
+  - Running
+  - Succeeded and Failed
+  - Container waiting, running, and terminated states
+  - Restart policy
+  - Graceful termination
+  - `preStop` hook
+  - Termination grace period
+- Scheduling
+  - Resource requests
+  - Node selectors
+  - Node affinity and anti-affinity
+  - Pod affinity and anti-affinity
+  - Taints and tolerations
+  - Topology spread constraints
+  - Priority classes
+- Availability controls
+  - Multiple replicas
+  - PodDisruptionBudget
+  - Anti-affinity across failure domains
+  - Readiness gates
+  - Rolling-update surge and unavailable settings
+  - Graceful connection draining
+- Autoscaling
+  - Horizontal Pod Autoscaler
+  - CPU, memory, and custom metrics
+  - Cluster autoscaling interaction
+  - Event-driven scaling with KEDA
+  - Scaling stabilization
+  - Downstream-capacity limits
+- Networking
+  - Container Network Interface
+  - kube-proxy or equivalent service routing
+  - CoreDNS
+  - EndpointSlice
+  - Ingress controller
+  - Gateway API at a high level
+  - Network Policy ingress and egress
+  - TLS termination
+- Storage
+  - Dynamic provisioning
+  - Access modes
+  - Reclaim policies
+  - Volume expansion
+  - StatefulSet volume claims
+  - Backup and restore responsibility
+- Configuration and secret delivery
+  - Environment-specific values
+  - Immutable configuration
+  - External secret stores
+  - Secret Store CSI Driver or secret synchronization
+  - Workload identity
+  - Triggering rollout on configuration change
+  - Secret rotation
+- Kubernetes security
+  - ServiceAccounts
+  - RBAC Roles and ClusterRoles
+  - RoleBindings and ClusterRoleBindings
+  - Security contexts
+  - Running as non-root
+  - Read-only root filesystem
+  - Linux capabilities
+  - Pod Security Standards
+  - Image pull secrets
+- Application debugging
+  - Workload status
+  - Events
+  - Container logs
+  - Previous-container logs
+  - Resource description
+  - Shell or debug container
+  - Port forwarding
+  - Service endpoints
+  - DNS and network checks
+- Common failure states
+  - `Pending`
+  - `CrashLoopBackOff`
+  - `ImagePullBackOff`
+  - `ErrImagePull`
+  - `OOMKilled`
+  - Failed readiness
+  - Eviction
+  - Unschedulable Pod
+- Helm chart authoring
+  - Template values
+  - Built-in objects
+  - Functions and pipelines
+  - Named templates and helpers
+  - Conditional resources
+  - Loops
+  - Whitespace and quoting
+  - Release namespace and name
+- Helm values design
+  - Clear public values contract
+  - Safe defaults
+  - Environment overrides
+  - Values schema
+  - Avoiding excessive templating
+  - Avoiding embedded secrets
+  - Backward-compatible value changes
+- Helm release lifecycle
+  - Upgrade strategy
+  - Atomic upgrade
+  - Wait and timeout
+  - Rollback limits
+  - Hooks
+  - Release history
+  - Custom Resource Definition handling
+- Helm testing and validation
+  - Linting
+  - Local template rendering
+  - Kubernetes schema validation
+  - Values-schema validation
+  - Chart unit tests where useful
+  - Ephemeral-cluster installation
+  - Upgrade-path testing
+- Git repository design
+  - Application source repository
+  - Infrastructure repository
+  - Environment configuration repository
+  - Monorepo versus multiple repositories
+  - Directory-based environments
+  - Pull-request ownership
+  - `CODEOWNERS`
+  - Signed commits or tags where required
+- Kustomize with Flux
+  - Base resources
+  - Overlays
+  - Strategic or JSON patches
+  - Image overrides
+  - Name and label transformations
+  - Avoiding duplicated environment manifests
+- Flux sources
+  - `GitRepository`
+  - `OCIRepository`
+  - `HelmRepository`
+  - Source intervals
+  - Authentication
+  - Artifact revisions
+  - Source readiness
+- Flux Kustomizations
+  - Path
+  - Pruning
+  - Health checks
+  - Dependencies
+  - Wait and timeout
+  - Variable substitution
+  - Suspend and resume
+  - Manual reconciliation
+- Flux Helm releases
+  - Chart source
+  - Values and values references
+  - Install and upgrade remediation
+  - Drift detection
+  - Release dependencies
+  - Test and rollback behavior
+  - Suspend and reconcile
+- GitOps promotion
+  - Pull request between environment configurations
+  - Image digest or immutable tag update
+  - Automated image policy where appropriate
+  - Staging verification
+  - Production approval
+  - Revert-based rollback
+- Terraform dependency graph
+  - References create dependencies
+  - Implicit versus explicit dependencies
+  - Parallel creation
+  - Unknown values at plan time
+  - Avoiding unnecessary `depends_on`
+- Terraform state
+  - Resource address
+  - Remote backend
+  - Locking
+  - Sensitive contents
+  - State backup and recovery
+  - Drift
+  - Importing existing resources
+  - Moving resource addresses
+- Terraform language and resources
+  - Expressions and collections
+  - `for_each` versus `count`
+  - Dynamic blocks
+  - Provider aliases
+  - Lifecycle settings
+  - Data sources
+  - Outputs between layers
+- Terraform modules
+  - Input and output contract
+  - Composition
+  - Versioning
+  - Reusable versus workload-specific modules
+  - Avoiding deeply nested modules
+  - Provider configuration ownership
+- Terraform delivery
+  - Format, validate, and lint
+  - Saved plan
+  - Pull-request plan review
+  - Separate plan and apply identities
+  - Protected apply environment
+  - Policy checks
+  - Drift detection
+  - No local production apply
+- Tool ownership boundary
+  - Terraform provisions cluster and cloud dependencies
+  - Flux bootstraps and reconciles Kubernetes applications
+  - Helm defines application package defaults
+  - Git records desired environment state
+  - One authoritative reconciler per resource
+- .NET application concerns
+  - ASP.NET Core health-check endpoints
+  - Kestrel graceful shutdown
+  - Configuration from environment and mounted files
+  - Secret-provider integration
+  - Data Protection key persistence across replicas
+  - `ILogger` output to standard streams
+  - OpenTelemetry export
+  - EF Core migration Job
+  - Background worker concurrency and idempotency
+
+## 4. Advanced
+
+- Kubernetes control-plane behavior
+  - API persistence in etcd
+  - Optimistic concurrency and resource versions
+  - Watch-based controllers
+  - Leader election
+  - Admission chain
+  - API discovery
+  - Custom Resource Definitions
+  - Operators
+- Resource and runtime behavior
+  - CPU throttling
+  - Memory working set and OOM selection
+  - Quality of Service classes
+  - Ephemeral-storage limits
+  - Node pressure and eviction
+  - Container runtime signals
+  - .NET runtime behavior under container limits
+- Advanced scheduling
+  - Topology-aware placement
+  - Hard versus preferred affinity
+  - Disruption and autoscaler interaction
+  - Dedicated node pools
+  - Spot or preemptible nodes
+  - GPU or specialized nodes where required
+  - Scheduler-extender and custom-scheduler trade-offs
+- Advanced autoscaling
+  - HPA metric lag
+  - Requests as utilization denominator
+  - Scale-up and scale-down behavior
+  - KEDA queue-based scaling
+  - Vertical Pod Autoscaler trade-offs
+  - Cluster autoscaler bin packing
+  - Cold-start and capacity-buffer strategy
+- Kubernetes networking depth
+  - Pod-to-Pod routing
+  - Service virtual IP implementation
+  - Source network address translation
+  - Ingress versus Gateway API
+  - East-west and north-south traffic
+  - Network Policy default deny
+  - DNS caching and failure
+  - Service mesh adoption criteria
+- Multi-tenancy and isolation
+  - Namespace boundaries
+  - RBAC boundaries
+  - Network Policy
+  - ResourceQuota
+  - LimitRange
+  - Pod Security admission
+  - Dedicated node or cluster boundaries
+  - Soft versus hard multitenancy
+- Kubernetes supply-chain security
+  - Minimal base images
+  - Non-root containers
+  - Image vulnerability scanning
+  - Image signing and verification
+  - Software Bill of Materials
+  - Registry trust
+  - Admission policies
+  - Build provenance
+- Policy as code
+  - Admission validation
+  - Built-in validating admission policies
+  - OPA Gatekeeper or Kyverno where justified
+  - Required labels and ownership
+  - Approved registries
+  - Resource and security requirements
+  - Audit versus enforce rollout
+- Advanced Helm design
+  - Library charts
+  - Chart dependencies
+  - Global values trade-offs
+  - Template namespace collisions
+  - Deterministic rendering
+  - CRD lifecycle limitations
+  - Hook ordering and cleanup
+  - Release ownership metadata
+- Helm upgrade safety
+  - Immutable-field changes
+  - Stateful workload upgrades
+  - Database migration ordering
+  - Pre- and post-upgrade hooks
+  - Atomic rollback limitations
+  - Value-contract compatibility
+  - Stored release-state recovery
+- Flux reconciliation internals
+  - Source artifact production
+  - Dependency ordering
+  - Server-side apply ownership
+  - Inventory and pruning
+  - Health assessment
+  - Backoff and retry
+  - Reconciliation intervals
+  - Manual changes and drift correction
+- Flux security and tenancy
+  - Controller service accounts
+  - Namespace-scoped reconciliation
+  - Source authentication
+  - Cross-namespace reference restrictions
+  - SOPS-encrypted secrets
+  - External secret management
+  - Repository and path ownership
+  - Tenant onboarding
+- Flux image automation
+  - Image repository scanning
+  - Image policy
+  - Update automation
+  - SemVer or digest policy
+  - Git commit ownership
+  - Promotion and approval boundaries
+  - Avoiding uncontrolled production updates
+- Progressive delivery with GitOps
+  - Declarative canary resources
+  - Metrics-based promotion
+  - Traffic shifting
+  - Automated rollback
+  - Feature flags
+  - Git state versus runtime rollout state
+  - Failure diagnostics
+- Terraform planning internals
+  - Refresh
+  - Desired configuration
+  - Prior state
+  - Provider reads and diffs
+  - Dependency graph
+  - Replacement versus in-place update
+  - Unknown and sensitive values
+  - Partial-apply implications
+- Advanced Terraform state operations
+  - Import blocks
+  - Moved blocks
+  - Removed blocks
+  - State recovery
+  - State locking failure
+  - Provider replacement
+  - Refactoring without resource recreation
+  - Avoiding routine manual state edits
+- Terraform lifecycle and safety
+  - `create_before_destroy`
+  - `prevent_destroy`
+  - `ignore_changes` risks
+  - Preconditions and postconditions
+  - Timeouts
+  - Provisioners as last resort
+  - Destructive-plan review
+  - Backup before state operations
+- Terraform module architecture
+  - Stable module contracts
+  - Composition over deep abstraction
+  - Environment configuration outside modules
+  - Version constraints
+  - Provider lock file
+  - Upgrade testing
+  - Module deprecation
+  - Avoiding universal modules
+- Terraform testing
+  - Static validation
+  - Plan assertions
+  - Native Terraform tests
+  - Policy tests
+  - Ephemeral integration tests
+  - Idempotency
+  - Upgrade tests
+  - Destruction and cleanup tests
+- Infrastructure secrets and identity
+  - Remote state encryption
+  - Backend access controls
+  - CI workload identity federation
+  - Short-lived cloud credentials
+  - Sensitive output limitations
+  - Secret references instead of secret values
+  - State-access auditing
+- Observability and SLOs
+  - Cluster and node metrics
+  - Workload metrics
+  - Kubernetes events
+  - Application logs and traces
+  - Deployment revision metadata
+  - Reconciliation metrics
+  - Terraform run audit
+  - User-journey service-level objectives
+- Performance and capacity
+  - Requests based on measured usage
+  - Limits and throttling impact
+  - Pod density
+  - Startup and image-pull time
+  - Ingress and service latency
+  - Autoscaling lag
+  - Load testing before policy tuning
+  - Capacity and quota planning
+- Disaster recovery
+  - Rebuilding cluster infrastructure from Terraform
+  - Restoring GitOps state from Git or OCI
+  - Persistent-data backup and restore
+  - Terraform state backup
+  - Registry availability
+  - Secret and key recovery
+  - Recovery-order testing
+  - Recovery Time and Recovery Point Objectives
+
+## 5. Expert / Senior
+
+- Platform suitability
+  - Kubernetes versus simpler managed hosting
+  - Team scale and operational maturity
+  - Workload diversity
+  - Portability requirements
+  - Reliability requirements
+  - Total cost of ownership
+  - Exit strategy
+- Workload architecture
+  - Stateless services
+  - Stateful-service placement
+  - Background and scheduled workloads
+  - Event-driven scaling
+  - Sidecar justification
+  - Service-mesh justification
+  - Managed cloud dependencies
+- Resource governance
+  - Request and limit standards
+  - Namespace quotas
+  - Priority and disruption policies
+  - Autoscaling guardrails
+  - Capacity buffers
+  - Cost attribution
+  - Noisy-neighbor controls
+- Deployment architecture
+  - Immutable images
+  - Versioned Helm charts
+  - Environment configuration
+  - GitOps reconciliation
+  - Progressive delivery
+  - Database migration ownership
+  - Rollback and roll-forward
+- GitOps operating model
+  - Repository and directory ownership
+  - Pull-request approval boundaries
+  - Promotion strategy
+  - Emergency change process
+  - Drift policy
+  - Controller ownership
+  - Audit and compliance evidence
+- Terraform operating model
+  - State and workspace boundaries
+  - Layered infrastructure
+  - Module ownership
+  - Plan and apply separation
+  - Identity and approval boundaries
+  - Upgrade cadence
+  - Break-glass state operations
+- Platform engineering
+  - Golden-path service template
+  - Standard Helm contract
+  - Namespace provisioning
+  - Workload identity
+  - Secret delivery
+  - Observability defaults
+  - Self-service environments
+  - Escape hatches with ownership
+- Reliability engineering
+  - Failure-mode analysis
+  - Zone and node disruption
+  - Cluster upgrade behavior
+  - Dependency degradation
+  - Registry and Git outage
+  - Reconciliation recovery
+  - Backup and restore exercises
+  - Game days
+- Security engineering
+  - Software supply-chain trust
+  - Workload identity
+  - Least-privilege RBAC
+  - Network segmentation
+  - Pod security
+  - Secret and key lifecycle
+  - Admission policy
+  - Runtime detection and incident response
+- Upgrade strategy
+  - Kubernetes version support
+  - Cluster add-on compatibility
+  - Custom Resource Definition compatibility
+  - Helm chart and application compatibility
+  - Flux controller upgrades
+  - Terraform and provider upgrades
+  - Staged non-production validation
+  - Rollback constraints
+- Platform metrics
+  - Deployment lead time
+  - Change failure rate
+  - Reconciliation success
+  - Workload availability
+  - Resource efficiency
+  - Platform adoption
+  - Developer wait time
+  - Operational burden
+
+## 6. Senior / Architect
+
+- Platform architecture
+  - Cloud account or subscription boundaries
+  - Network foundations
+  - Cluster provisioning with Terraform
+  - Flux bootstrap and tenancy
+  - Helm and Kustomize standards
+  - Identity, secrets, and policy services
+  - Central observability
+  - Developer self-service
+- Cluster strategy
+  - Shared versus dedicated clusters
+  - Environment separation
+  - Region and failure-domain placement
+  - Tenant isolation requirements
+  - Fleet size and operational overhead
+  - Cluster lifecycle
+  - Workload placement policy
+- Repository architecture
+  - Application source
+  - Helm charts
+  - Infrastructure modules
+  - Cluster configuration
+  - Environment desired state
+  - Promotion boundaries
+  - Ownership and access control
+- Control-plane ownership
+  - Terraform controls cloud infrastructure
+  - Flux controls declared cluster resources
+  - Kubernetes controllers control runtime state
+  - Helm defines release rendering
+  - CI builds and verifies artifacts
+  - Avoiding multiple writers for one resource
+- Multi-cluster GitOps
+  - Fleet inventory
+  - Cluster registration
+  - Shared baseline and cluster overlays
+  - Tenant configuration
+  - Staged promotion
+  - Regional variance
+  - Failure containment
+- Security architecture
+  - Federated human and workload identity
+  - Private cluster access
+  - Signed source and artifacts
+  - Admission and runtime controls
+  - Secret-store integration
+  - Network policy
+  - Central audit and detection
+  - Break-glass access
+- Reliability architecture
+  - Control-plane and worker failure
+  - Zone and region loss
+  - Git and registry availability
+  - Controller failure
+  - Data backup and restoration
+  - Cluster rebuild
+  - Failover and recovery exercises
+- Delivery governance
+  - Pull-request policy
+  - Separation of duties
+  - Automated conformance
+  - Progressive deployment
+  - Emergency patching
+  - Evidence and audit
+  - Exception ownership and expiry
+- Cost architecture
+  - Cluster and node-pool utilization
+  - Shared versus isolated capacity
+  - Requests and limits accuracy
+  - Autoscaling
+  - Spot capacity
+  - Network and observability cost
+  - Showback or chargeback
+- Migration architecture
+  - Container readiness
+  - Dependency externalization
+  - Initial platform capabilities
+  - Workload migration waves
+  - Coexistence and rollback
+  - Stateful workload strategy
+  - Decommissioning legacy delivery paths
+- Architecture outcomes
+  - Deployment autonomy
+  - Reproducibility
+  - Security
+  - Availability
+  - Recovery capability
+  - Developer experience
+  - Cost efficiency
+  - Operational complexity
+
+## 7. Scenario-Based Interview Questions
+
+### Kubernetes Workload Troubleshooting
+
+- A Pod is in `CrashLoopBackOff`. Which status, events, current logs, previous logs, command, and dependency evidence would you inspect?
+- A Pod remains `Pending` although cluster nodes appear healthy. How would requests, affinity, taints, volume binding, and quotas explain it?
+- A container is repeatedly `OOMKilled` while average memory looks normal. Which peak usage, limit, runtime, and workload behavior would you investigate?
+- A deployment is running, but its Service has no endpoints. Which labels, selectors, readiness, and namespace assumptions would you verify?
+- A Service resolves in one namespace but not another. How would Kubernetes DNS names and Network Policies affect the diagnosis?
+- An application works through port forwarding but returns `503` through Ingress. Which Service port, target port, readiness, route, and controller logs would you inspect?
+- A rollout stalls with old and new Pods both present. How would surge, unavailable capacity, readiness, quota, and scheduling constraints explain it?
+- A liveness probe restarts a slow-starting application continuously. How should startup, readiness, and liveness probes differ?
+- A configuration change is visible in a ConfigMap but not in the running process. Which mount, environment-variable, reload, and rollout behavior matters?
+- A Pod is healthy until its node is drained. Which disruption budget, replica placement, and termination behavior determine availability?
+
+### Performance and Scaling
+
+- CPU utilization is low, but requests queue and latency rises. Which custom metric or downstream bottleneck should drive scaling?
+- HPA does not scale because CPU requests are missing. Why are requests part of utilization calculation?
+- HPA creates more Pods, but a database connection limit causes a larger outage. How would downstream-aware capacity limits change the policy?
+- Pods are CPU-throttled despite unused node capacity. How would CPU limits and runtime behavior explain this?
+- Cluster autoscaling adds nodes too slowly for a traffic spike. Which minimum capacity, overprovisioning, and startup optimizations would you consider?
+- Event-driven workers scale from queue depth but process duplicate messages during scale-in. Which shutdown and idempotency controls are required?
+- An image takes several minutes to pull during rollout. How would image size, registry locality, and node caching affect recovery?
+- One tenant consumes most shared cluster capacity. Which quotas, priorities, node pools, or dedicated boundaries would you use?
+
+### Helm Failures and Design
+
+- A Helm upgrade renders valid YAML but fails because a Deployment field is immutable. How would you identify and safely migrate the resource?
+- A rollback restores Kubernetes manifests but cannot reverse a database migration. How should release and schema strategy change?
+- A value intended as a string is rendered as a boolean or number. How would schema validation and quoting prevent the failure?
+- Two charts create the same cluster-scoped resource and claim ownership. Where should that resource be managed?
+- A pre-upgrade hook Job fails and remains in the cluster. How should hook policy, diagnostics, and cleanup work?
+- Teams cannot understand a chart with deeply nested conditionals. When should templates be simplified or split?
+- A chart upgrade changes defaults and silently alters production. How should values contracts and versioning protect consumers?
+- A Custom Resource Definition upgrade is incompatible with existing custom resources. Which ordering and compatibility checks are needed?
+
+### Flux and GitOps Failures
+
+- An engineer fixes production with `kubectl`, but Flux immediately reverts the change. What is the correct emergency-change workflow?
+- A `GitRepository` is ready, but its `Kustomization` applies an old revision. Which artifact, path, interval, and dependency state would you inspect?
+- A Flux `Kustomization` prunes a production resource unexpectedly. How should ownership, path boundaries, and review prevent this?
+- A `HelmRelease` repeatedly fails and retries after a bad value change. How would remediation, suspend, rollback, and Git revert be used?
+- A lower-level platform `Kustomization` is unhealthy, but application reconciliation starts anyway. How should dependencies and health checks be modeled?
+- A Git deploy key expires and all reconciliation stops. Which alerts, credential rotation, and source redundancy should exist?
+- Image automation updates production faster than teams can verify staging. How should policy and promotion boundaries change?
+- An encrypted secret can be decrypted by more tenants than intended. Which repository, key, and controller-service-account boundaries are wrong?
+- Flux reports success, but users see a broken application. Which distinction between resource health and business health matters?
+
+### Terraform Failures and State
+
+- Terraform plans to recreate a production database after a resource rename. How would a moved block preserve identity?
+- Two pipelines attempt to apply the same state concurrently. How should remote locking and pipeline ownership prevent corruption?
+- A partial apply creates some resources and then fails. How would you inspect state, refresh reality, and produce the next safe plan?
+- A resource was changed manually and the next plan wants to revert it. How would you decide whether configuration or reality is authoritative?
+- A secret marked sensitive appears in the remote state. What does the `sensitive` flag protect, and what storage controls are still required?
+- Changing `count` order causes unrelated resources to be replaced. When would stable `for_each` keys be safer?
+- A provider upgrade changes defaults across many resources. How should lock files, constraints, plans, and staged upgrades work?
+- A state lock remains after a crashed process. What evidence is required before force-unlocking it?
+- Terraform and Flux both manage one Kubernetes namespace and continuously overwrite each other. How should ownership be separated?
+- An engineer deletes a cloud resource outside Terraform during an incident. How would refresh, import, replacement, and recovery decisions proceed?
+
+### Security and Production Operations
+
+- A Pod uses the default ServiceAccount and can read unrelated secrets. Which RBAC and service-account changes are required?
+- A compromised application reaches arbitrary external hosts and cloud metadata. Which network, workload-identity, and egress controls would contain it?
+- An image tag is mutated after approval, so production runs unreviewed code. How would digests, signing, and admission verification prevent this?
+- A container runs as root with a writable filesystem and broad capabilities. Which security-context controls would you introduce?
+- A secret is removed from Git history but remains in Flux artifacts and Terraform state. Which systems require rotation and cleanup?
+- An admission policy blocks an urgent deployment in production but not staging. How should policy versions and audit-to-enforce rollout work?
+- Cluster logs are available, but no deployment or image revision is attached. Which metadata is needed for incident correlation?
+- A Git or OCI registry outage occurs while the cluster is healthy. Which workloads continue, and which recovery operations are affected?
+
+### .NET Application Decisions
+
+- An ASP.NET Core Pod becomes ready before migrations or required dependencies are usable. What should readiness verify without creating cascading failure?
+- Data Protection keys are local to each replica, causing authentication-cookie failures. Where should key material be persisted and protected?
+- Kestrel drops requests when Pods terminate during rollout. How should readiness removal, grace period, and application shutdown coordinate?
+- An EF Core migration runs from every replica at startup and deadlocks deployment. Why is a controlled migration Job safer?
+- A `BackgroundService` receives `SIGTERM` while processing a message. How should cancellation, lock renewal, and idempotency interact?
+- .NET reports the wrong memory behavior after container limits change. Which runtime and Kubernetes memory metrics would you compare?
+- Health probes call a slow downstream service and make all replicas unready during its outage. How should liveness, readiness, and degradation be designed?
+- A secret mounted as a file rotates, but the .NET options object remains stale. How should configuration reload and connection renewal work?
+
+### Senior and Architect Decisions
+
+- A small team wants Kubernetes mainly for portability. Which operational capabilities and simpler alternatives should be evaluated first?
+- A platform uses one cluster for every environment and tenant. Which isolation, blast-radius, and cost factors determine whether to split it?
+- Application teams can edit Terraform, Helm, and production GitOps configuration without clear boundaries. How would ownership and approvals be redesigned?
+- A multi-cluster estate has copied configuration that drifts by region. How would bases, overlays, policy, and staged promotion work?
+- Terraform provisions infrastructure reliably, but application teams wait days for a central team to deploy. Which self-service platform capabilities are missing?
+- Flux makes every cluster consistent, but a faulty shared baseline breaks all of them. How would fleet rollout waves limit blast radius?
+- Stateful systems are being moved into Kubernetes by default. Which data, recovery, operator, and managed-service trade-offs would you challenge?
+- Leadership wants one universal Helm chart and Terraform module for all services. How would you balance standardization against unusable abstraction?
+
+## 8. Common Interview Questions
+
+### Kubernetes Fundamentals
+
+- What problem does Kubernetes solve?
+- What are the control-plane and worker-node components?
+- What does the API server do?
+- What are etcd, the scheduler, and controller manager responsible for?
+- What is Kubernetes reconciliation?
+- How do desired state and current state differ?
+- What is a Pod?
+- Why should Pods be treated as ephemeral?
+- How do Deployment, ReplicaSet, StatefulSet, DaemonSet, Job, and CronJob differ?
+- How do labels, selectors, and annotations differ?
+- What is a namespace?
+- What are finalizers and owner references?
+- What are Custom Resource Definitions and operators?
+
+### Networking, Configuration, and Storage
+
+- How do ClusterIP, NodePort, LoadBalancer, and headless Services differ?
+- How does Kubernetes service discovery work?
+- How do Ingress and Gateway API differ?
+- What does an Ingress controller do?
+- What is an EndpointSlice?
+- What does a Network Policy control?
+- How do ConfigMaps and Secrets differ?
+- Why is a Kubernetes Secret not encryption by itself?
+- How do environment variables and mounted configuration differ during updates?
+- How do PersistentVolumes, PersistentVolumeClaims, and StorageClasses relate?
+- When should state remain outside Kubernetes?
+
+### Health, Resources, and Scheduling
+
+- How do startup, readiness, and liveness probes differ?
+- What happens when a readiness probe fails?
+- What happens when a liveness probe fails?
+- How do CPU and memory requests differ from limits?
+- What causes `OOMKilled`?
+- What causes CPU throttling?
+- What are Kubernetes Quality of Service classes?
+- How do node selectors, affinity, taints, and tolerations differ?
+- What are topology spread constraints?
+- What is a PodDisruptionBudget?
+- How do HPA and cluster autoscaling interact?
+- Why can autoscaling overload a downstream dependency?
+
+### Deployment and Troubleshooting
+
+- How does a Deployment perform a rolling update?
+- How do maximum surge and maximum unavailable affect rollout?
+- How does graceful Pod termination work?
+- What causes `CrashLoopBackOff`?
+- What causes `ImagePullBackOff`?
+- Why might a Pod remain `Pending`?
+- How do you troubleshoot a Service with no endpoints?
+- Which information do Kubernetes events provide?
+- When are previous-container logs useful?
+- Why might an application work with port forwarding but fail through Ingress?
+- How do you safely roll back an application deployment?
+
+### Helm
+
+- What problem does Helm solve?
+- What are a chart and a release?
+- What are the main files in a Helm chart?
+- How are Helm values merged?
+- What are named templates and helper templates?
+- Why should a chart expose a small, stable values contract?
+- What does an atomic Helm upgrade do?
+- What are Helm hooks, and what risks do they introduce?
+- How does Helm rollback work?
+- Why can rollback fail to restore application state?
+- How should Helm charts handle Custom Resource Definitions?
+- How do library charts and chart dependencies differ?
+- How do you validate a Helm chart before deployment?
+
+### Git and GitOps
+
+- What is GitOps?
+- What are the core GitOps principles?
+- How does GitOps differ from a push-based deployment pipeline?
+- Why is Git considered desired state rather than only source history?
+- What happens to manual cluster changes under reconciliation?
+- How should an emergency production change work with GitOps?
+- How do monorepo and multi-repository GitOps layouts differ?
+- How should changes be promoted between environments?
+- Why are immutable image tags or digests important?
+- What belongs in application source, infrastructure, chart, and environment repositories?
+- How do protected branches, `CODEOWNERS`, and signed changes support delivery security?
+
+### Flux
+
+- What does Flux do?
+- What are the main Flux controllers?
+- What are `GitRepository`, `Kustomization`, and `HelmRelease` resources?
+- How does Flux reconcile a Git source?
+- How do Flux Kustomization dependencies and health checks work?
+- What does pruning do?
+- How does Flux detect and correct drift?
+- How does a Flux-managed Helm release differ from running Helm in CI?
+- How do install and upgrade remediation work?
+- How do suspend and manual reconciliation differ?
+- How can Flux manage encrypted or external secrets?
+- How does Flux image automation work?
+- How do you isolate tenants using Flux?
+- What should be monitored in Flux?
+
+### Terraform
+
+- What problem does Terraform solve?
+- What are providers, resources, data sources, variables, locals, and outputs?
+- What happens during init, plan, and apply?
+- Why does Terraform need state?
+- Why should production state use a remote backend and locking?
+- What sensitive data can appear in state?
+- How does Terraform build its dependency graph?
+- How do implicit and explicit dependencies differ?
+- How do `count` and `for_each` differ?
+- What are Terraform modules?
+- How should module interfaces be designed?
+- What are provider and module version constraints?
+- What does the provider lock file do?
+- How do import and moved blocks work?
+- What do lifecycle settings do?
+- Why are provisioners a last resort?
+- How do you detect and handle drift?
+- How do you test Terraform code?
+
+### Combined Architecture and .NET
+
+- Which resources should Terraform manage, and which should Flux manage?
+- Why should Terraform and Flux not own the same Kubernetes resource?
+- How do Helm and Kustomize complement each other?
+- What should CI do in a GitOps delivery model?
+- How do you bootstrap Flux into a Terraform-provisioned cluster?
+- How should infrastructure and application promotion be separated?
+- How should an ASP.NET Core application expose health checks for Kubernetes?
+- How does graceful shutdown work for ASP.NET Core in a Pod?
+- Where should ASP.NET Core Data Protection keys be stored across replicas?
+- How should EF Core migrations run during Kubernetes deployments?
+- How should .NET background workers respond to Pod termination?
+- How do .NET resource settings relate to Kubernetes requests and limits?
+
+### Senior-Level Questions
+
+- When is Kubernetes the wrong platform for a web or backend system?
+- How do you choose shared versus dedicated clusters?
+- How do you design namespace and tenant isolation?
+- How do you structure repositories for infrastructure and GitOps at scale?
+- How do you design reusable Helm charts and Terraform modules without over-abstracting?
+- How do you secure the path from source commit to running container?
+- How do you perform Kubernetes, Flux, chart, and provider upgrades safely?
+- How do you design disaster recovery for infrastructure, desired state, secrets, and persistent data?
+- How do you prevent GitOps automation from spreading a bad change across a fleet?
+- How do you provide developer self-service without granting broad cluster or cloud access?
+- Which metrics demonstrate that the platform improves delivery and reliability?
+- How do you control Kubernetes complexity and total cost of ownership?
