@@ -1,10 +1,8 @@
 # Angular (v22) — Interview Question Bank
 
-**Purpose:** A curated, interview-ready question bank covering Angular fundamentals, components, templates, reactivity, dependency injection, routing, forms, rendering, testing, and enterprise architecture for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+**Purpose:** A technically reviewed, interview-ready question bank covering Angular fundamentals, templates, signals, RxJS, dependency injection, routing, forms, rendering, testing, security, performance, and enterprise architecture. Questions progress from foundational knowledge to senior, lead, and architect-level judgment. The focus is Angular-specific; JavaScript/TypeScript, browser-platform, and ASP.NET Core fundamentals belong in their respective banks.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on Angular itself; JavaScript/TypeScript, general web platform, and .NET/ASP.NET Core topics have separate banks.
-
----
+**How to use:** Difficulty markers describe expected reasoning depth: [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Scenario questions assess diagnosis, trade-offs, and verification; code questions assess behavior and corrective reasoning. Treat Angular v22-specific behavior as versioned: verify the installed minor version and official documentation before relying on an API's stability or defaults.
 
 ## Table of Contents
 
@@ -44,1547 +42,1816 @@
 
 ## 1. Platform Fundamentals & Structure
 
-**Q1.1 [J]** What is Angular, and how does it differ from a UI library like React?
+### Q1.1 [J] — Angular's role
 
-**Q1.2 [J]** What is a component, a directive, a pipe, and a service?
+**How would you explain Angular's role in a web application, and how does its integrated framework approach differ from adopting a UI library such as React?**
 
-**Q1.3 [J]** What is TypeScript, and why does Angular use it?
+- Identify the capabilities Angular supplies directly, such as templates, dependency injection, routing integration, forms, and build tooling.
+- Distinguish framework conventions from ecosystem choices; avoid treating one approach as universally better.
 
-**Q1.4 [M]** What is RxJS, what is an Observable, and how does it differ from a Promise?
+### Q1.2 [J] — Core building blocks
 
-**Q1.5 [M]** What is the DOM, and how does Angular interact with it?
+**What roles do components, directives, pipes, and services play, and how do they work together in a typical feature?**
 
-**Q1.6 [M]** What is the same-origin policy, and what is CORS?
+- Explain the distinction between UI composition, DOM behavior, display transformation, and reusable non-UI logic.
 
-**Q1.7 [S] (Scenario)** You need to explain Angular's opinionated architecture to a developer coming from a different framework.
+### Q1.3 [J–M] — TypeScript and Angular
 
-- **Q1.7.1:** What trade-offs does the opinionated approach make?
-- **Q1.7.2:** Which opinions are most likely to feel foreign to them?
+**What does TypeScript provide to an Angular codebase, and what are its limits at runtime?**
 
-**Q1.8 [L] (Scenario)** You are choosing a framework for a new project.
+- Discuss static checking, template type checking, interfaces/types, and the fact that TypeScript types do not validate untrusted runtime data by themselves.
 
-- **Q1.8.1:** What factors matter beyond the framework itself?
-- **Q1.8.2:** When would Angular be the right choice versus another framework?
+### Q1.4 [M] — Observable and Promise
 
-**Q1.9 [J]** What is `bootstrapApplication`, and how does it differ from `platformBrowserDynamic`?
+**How do an RxJS Observable and a Promise differ, and what makes Observables useful for Angular event streams and HTTP workflows?**
 
-**Q1.10 [J]** What is an application configuration, and what does it provide?
+- Compare laziness, multiple emissions, cancellation through unsubscription, error/completion behavior, and operator composition.
+- Avoid claiming that every Observable is asynchronous or that unsubscribing always cancels the underlying operation.
 
-**Q1.11 [J]** What is the Angular CLI, and what commands would you use daily?
+### Q1.5 [M] — Angular and the DOM
 
-**Q1.12 [M]** What is a workspace, and what is a project?
+**How does Angular turn component and template declarations into an interactive DOM, and when should application code avoid direct DOM manipulation?**
 
-**Q1.13 [M]** What is a standalone component, and why is it the modern default?
+- Discuss template bindings, rendering, `ElementRef`/render APIs, third-party widgets, accessibility, and SSR/hydration constraints.
 
-**Q1.14 [M]** What is the difference between development and production builds, and what changes?
+### Q1.6 [M] — Same-origin policy and CORS
 
-**Q1.15 [S] (Scenario)** You are structuring a new Angular application.
+**How do the same-origin policy and CORS affect an Angular application calling an API on another origin?**
 
-- **Q1.15.1:** What folders would you create, and what boundaries would you establish?
-- **Q1.15.2:** What would you deliberately avoid creating up front?
+- Distinguish browser-enforced cross-origin access from server-side authentication/authorization.
+- Explain preflight requests, credentials, allowed origins, and why CORS is not an authorization mechanism.
 
-**Q1.16 [S]** What is `provideRouter`, and what is `provideHttpClient`?
+### Q1.7 [S] (Scenario) — Explaining Angular's conventions
 
-- **Q1.16.1:** How do functional providers differ from older module-based configuration?
+**Scenario:** A developer experienced with a less opinionated UI library questions Angular's conventions and built-in patterns.
 
-**Q1.17 [L] (Scenario)** You are organizing a large Angular application with multiple teams.
+**Question:** How would you explain the benefits and costs of Angular's integrated approach without assuming that more framework features automatically produce better architecture?
 
-- **Q1.17.1:** What boundaries would you define?
-- **Q1.17.2:** How would you enforce them?
+- Which conventions improve consistency, and which may constrain local choice?
+- How would you distinguish framework conventions from team-specific architecture rules?
 
-**Q1.18 [A] (Scenario)** You are designing a workspace for multiple teams.
+### Q1.8 [L] (Scenario) — Selecting a frontend framework
 
-- **Q1.18.1:** What governance would you apply?
-- **Q1.18.2:** How would you balance reuse against team autonomy?
+**Scenario:** A team is choosing a framework for a multi-year product with several teams, accessibility requirements, and a long maintenance horizon.
+
+**Question:** How would you evaluate Angular against credible alternatives and make a defensible recommendation?
+
+- Consider team skills, product complexity, ecosystem maturity, hiring, accessibility, testing, performance, integration, support horizon, and total cost of ownership.
+- Define the assumptions and evidence that would cause you to revisit the decision.
+
+### Q1.9 [J–M] — Bootstrap and application configuration
+
+**What do `bootstrapApplication`, application configuration, and providers do in a standalone Angular application, and how does this compare with NgModule-era bootstrapping?**
+
+- Explain the role of `ApplicationConfig`, `provideRouter`, `provideHttpClient`, and the platform/runtime setup.
+- Compare with `platformBrowserDynamic` without implying that NgModules have become unusable.
+
+### Q1.10 [J–M] — CLI and workspace
+
+**What are the Angular CLI, workspace, and project, and how do you use them to build, test, generate, and maintain applications or libraries?**
+
+- Discuss `angular.json`, project targets, configuration, schematics, and the difference between a workspace and a monorepo.
+
+### Q1.11 [M] — Build modes
+
+**What differs between development and production builds, and how would you verify what actually changes in a given Angular workspace?**
+
+- Consider optimization, minification, source maps, budgets, replacement configuration, diagnostics, and environment-specific settings.
+- Separate CLI defaults from assumptions that may be overridden in the workspace.
+
+### Q1.12 [S] (Scenario) — Structuring a new application
+
+**Scenario:** A new Angular application is expected to grow from a small team to several feature teams.
+
+**Question:** Propose a starting structure and dependency boundaries that are useful now but can evolve without premature abstraction.
+
+- Which features, domain logic, data-access concerns, and reusable UI capabilities deserve separate boundaries?
+- What would you defer until actual reuse or coordination pressure justifies it?
+
+### Q1.13 [L–A] (Scenario) — Multi-team workspace governance
+
+**Scenario:** Several teams share a workspace and are beginning to duplicate code, introduce circular dependencies, and break one another's builds.
+
+**Question:** How would you govern workspace structure, library ownership, dependency direction, and release practices while preserving team autonomy?
+
+- Consider lint rules, architecture tests, ownership, API visibility, CI affected-project checks, documentation, and exception processes.
+- How would you measure whether the boundaries reduce change friction rather than merely add process?
 
 ---
 
 ## 2. Standalone Components & Templates
 
-**Q2.1 [J]** What is a standalone component, and how does it differ from an NgModule-based component?
+### Q2.1 [J–M] — Standalone components and imports
 
-**Q2.2 [J]** What is the `imports` array, and what goes in it?
+**What makes a component standalone, what belongs in its `imports` metadata, and how does this differ from declaring components in an NgModule?**
 
-**Q2.3 [M]** What is a selector, and how does component composition work?
+- Explain that standalone components can import the standalone components, directives, pipes, or NgModules their templates depend on.
+- Discuss explicit dependencies and migration compatibility without portraying NgModules as inherently broken.
 
-**Q2.4 [M]** What are templates and styles, and how do they relate to a component?
+### Q2.2 [M] — Composition and selectors
 
-**Q2.5 [S] (Scenario)** You need to migrate an NgModule-based component to standalone.
+**How do component selectors and template composition define relationships between components?**
 
-- **Q2.5.1:** What steps are involved?
-- **Q2.5.2:** How would you verify behavior is preserved?
+- Explain parent-to-child binding, event outputs, projected content, and why components should expose a deliberate public API.
 
-**Q2.6 [S]** What are the benefits of standalone components, and what are the trade-offs?
+### Q2.3 [J] — Interpolation and bindings
 
-**Q2.7 [S]** How do standalone components use directives and pipes, and what must be imported?
+**Explain interpolation, property binding, event binding, and two-way binding, using a small example of each.**
 
-**Q2.8 [J]** What is interpolation? Give an example.
+- Distinguish a DOM property from an HTML attribute; include `[attr.aria-label]` as an example of attribute binding.
+- Explain that `[(ngModel)]` depends on the relevant forms directive being available and is not a universal two-way-binding primitive.
 
-**Q2.9 [J]** What is property binding, and how does it differ from attribute binding?
+### Q2.4 [M] — Classes, styles, and references
 
-**Q2.10 [J]** What is event binding, and how does it work?
+**How do class and style bindings work, and when are template reference variables useful?**
 
-**Q2.11 [J]** What is two-way binding, and how does `[(ngModel)]` work?
+- Discuss `[class.active]`, `[ngClass]`, `[style.width.px]`, local template references, and keeping business logic out of unnecessarily complex template expressions.
 
-**Q2.12 [M]** What is class binding, and what is style binding?
+### Q2.5 [M–S] — Template null handling
 
-**Q2.13 [M]** What is a template reference variable, and how would you use one?
+**How do optional chaining and null-safe template expressions behave, and what risks remain if a value is unexpectedly absent?**
 
-**Q2.14 [S]** What is safe navigation, and how does it handle null?
+- Discuss `user?.name`, fallback rendering, strict template checking, and the difference between avoiding an exception and handling a missing-data state correctly.
 
-**Q2.15 [S]** What is the difference between property and attribute binding, and when would you use each?
+### Q2.6 [S] (Scenario) — Migrating a component to standalone
 
-**Q2.16 [S]** How would you bind to a custom component property, and what must the component define?
+**Scenario:** A feature is moving from NgModule-based composition to standalone components, and its template uses several directives, pipes, and child components.
 
-**Q2.17 [L] (Scenario)** You are establishing template syntax standards for a team.
+**Question:** How would you migrate it incrementally and prove that behavior, provider scope, lazy loading, and tests remain correct?
 
-- **Q2.17.1:** What would you standardize?
-- **Q2.17.2:** What would you avoid?
+- Which imports, declarations, providers, and route configuration need review?
+- How would you detect missing template dependencies and accidental injector-scope changes?
 
-**Q2.18 [A] (Scenario)** You are migrating a large NgModule application to standalone incrementally.
+### Q2.7 [S] — Custom component inputs and outputs
 
-- **Q2.18.1:** How would you sequence the migration?
-- **Q2.18.2:** What safety checks would you require at each step?
+**How should a reusable component define typed inputs and outputs, including required inputs, input transforms, and the modern signal-based APIs?**
+
+- Compare `input()`/`input.required()`, `@Input`, `output()`/`@Output`, and `model()` for their respective purposes.
+- Explain that an output is an event channel, not itself a signal; `model()` supports a two-way component binding contract.
+
+### Q2.8 [L–A] (Scenario) — Template standards and legacy migration
+
+**Scenario:** A large codebase has inconsistent template conventions and a mix of standalone and NgModule-based features.
+
+**Question:** Which template and composition rules would you standardize, and how would you roll them out without creating a risky all-at-once migration?
+
+- Consider strict template checking, explicit imports, accessible bindings, control-flow syntax, component API conventions, linting, automated migrations, and staged enforcement.
+- Identify which rules should be mandatory and which are context-dependent.
 
 ---
 
 ## 3. Built-in Control Flow, Directives & Pipes
 
-**Q3.1 [J]** What is `@if`, and how does it differ from `*ngIf`?
+### Q3.1 [J] — Built-in control flow
 
-**Q3.2 [J]** What is `@for`, and what is `track`?
+**How do `@if`, `@for`, `@switch`, and `@let` work, and when would each make a template clearer?**
 
-**Q3.3 [M]** What is `@switch`, and when would you use it?
+- Explain branch selection, iteration, aliases/local variables, and `@empty` for empty collections.
+- Compare built-in control flow with legacy `*ngIf` and `*ngFor` without assuming identical syntax or identical migration implications.
 
-**Q3.4 [M]** What is `@let`, and how does it work?
+### Q3.2 [M–S] — Stable list identity
 
-**Q3.5 [S]** Why is a stable `track` expression important in `@for`, and what happens without it?
+**Why does `@for` require a `track` expression, and how would you choose a tracking key for mutable, immutable, reordered, or refreshed data?**
 
-**Q3.6 [S]** How does `@for` handle empty collections, and what is the `@empty` block?
+- Explain DOM/component-instance reuse and the risk of tracking by index when items can be inserted, removed, or reordered.
+- Explain when tracking object identity is reasonable and why a stable domain key is usually more robust across object replacement.
 
-**Q3.7 [S]** How does `@if` differ from `@switch`, and when would you use each?
+### Q3.3 [S] (Scenario) — Incorrect row state after sorting
 
-**Q3.8 [S] (Scenario)** A list displays the wrong row state after sorting or inserting items.
+**Scenario:** After sorting a table or inserting a row, focus, expanded state, or child-component state appears on the wrong row.
 
-- **Q3.8.1:** How would you evaluate the `@for track` expression and object identity?
-- **Q3.8.2:** What would you change?
+**Question:** How would you determine whether the `@for` tracking strategy is responsible and correct it safely?
 
-**Q3.9 [S]** How would you migrate from `*ngIf` and `*ngFor` to built-in control flow?
+- Reproduce with stable IDs, reordered items, and refreshed object instances.
+- Verify DOM reuse, component state, keyboard focus, and performance after changing the tracking strategy.
 
-**Q3.10 [J]** What is a directive, and how does it differ from a component?
+### Q3.4 [J–M] — Directives
 
-**Q3.11 [M]** What is an attribute directive, and what is a structural directive?
+**What distinguishes a component, an attribute directive, and a structural directive, and when should behavior be implemented as a directive rather than a component?**
 
-**Q3.12 [M]** What are built-in directives? Give examples.
+- Use representative built-in directives and explain how a custom directive attaches behavior to an existing host element.
 
-**Q3.13 [S]** How would you create a custom directive, and what would it do?
+### Q3.5 [S] — Directive composition and host interaction
 
-**Q3.14 [S]** What is the difference between a directive and a component, and when would you use each?
+**How do directive composition, host bindings, and host listeners help reuse behavior, and what design problems can they create?**
 
-**Q3.15 [S]** What is directive composition, and when would you use it?
+- Consider collisions, implicit behavior, accessibility, event cleanup, and whether composition is clearer than inheritance or a service.
 
-**Q3.16 [S]** What are host bindings and host listeners?
+### Q3.6 [J–M] — Pipes
 
-**Q3.17 [J]** What is a pipe? Give examples of built-in pipes.
+**What is a pipe, how do you create a custom pipe, and how do pure and impure pipes differ in execution behavior?**
 
-**Q3.18 [M]** What is a custom pipe, and how would you create one?
+- Explain common built-in pipes and how argument or reference changes affect a pure pipe.
+- Discuss why mutation of an existing object or array may not cause a pure pipe to recompute.
 
-**Q3.19 [M]** What is a pure pipe, and what is an impure pipe?
+### Q3.7 [S] — Template computation and pipe testing
 
-**Q3.20 [S]** Why are pure pipes preferred, and what performance implications exist?
+**How would you decide whether a display transformation belongs in a pipe, a computed signal, or component code, and how would you test it?**
 
-**Q3.21 [S]** When would you use an impure pipe, and what are the risks?
+- Consider determinism, reuse, expensive work, locale/configuration dependencies, side effects, and clear input/output contracts.
+- Explain the risk of impure pipes in frequently checked templates.
 
-**Q3.22 [S]** How would you test a pipe, and what would you verify?
+### Q3.8 [L–A] (Scenario) — Template conventions at scale
 
-**Q3.23 [L] (Scenario)** You are establishing standards for control flow, directives, and pipes.
+**Scenario:** A large application has expensive template expressions, inconsistent control flow, and custom directives and pipes with unclear ownership.
 
-- **Q3.23.1:** What would you standardize, and what would you avoid?
-- **Q3.23.2:** How would you enforce the standards?
+**Question:** How would you define and enforce standards that improve consistency and performance without banning useful local patterns?
 
-**Q3.24 [A] (Scenario)** You are governing template syntax across a large application.
-
-- **Q3.24.1:** What rules would you enforce?
-- **Q3.24.2:** How would you handle legacy templates that do not meet the standards?
+- Consider automated linting, review guidance, targeted profiling, migration tooling, and exceptions for justified cases.
 
 ---
 
 ## 4. Component Communication & Lifecycle
 
-**Q4.1 [M]** What is a signal input, and how does it differ from `@Input`?
+### Q4.1 [M] — Inputs, outputs, and models
 
-**Q4.2 [M]** What is a required input, and how would you declare one?
+**How do parent-to-child inputs, child-to-parent outputs, and model inputs differ, and how would you choose among them?**
 
-**Q4.3 [M]** What is an input transform, and when would you use it?
+- Compare `input()`/`@Input`, `output()`/`@Output`, and `model()`; discuss required inputs, transforms, immutable data flow, and two-way binding contracts.
+- Explain why outputs should represent meaningful events rather than expose a child's internal implementation.
 
-**Q4.4 [S]** What is an output, and how does it work with signals?
+### Q4.2 [S] — Choosing a communication boundary
 
-**Q4.5 [S]** What is a model input, and how does two-way component binding work?
+**When should related components communicate through inputs and outputs, a shared service, signals, RxJS, or a state store?**
 
-**Q4.6 [S]** What is parent-child communication, and what patterns exist?
+- Use ownership, lifetime, coupling, number of consumers, event semantics, testability, and replay/debugging needs as decision factors.
+- Avoid choosing a global store solely because multiple components share a value.
 
-**Q4.7 [S]** How would you communicate from child to parent, and what would you use?
+### Q4.3 [J–M] — Lifecycle hooks
 
-**Q4.8 [L] (Scenario)** You are designing component communication for a complex feature.
+**When do `ngOnInit`, `ngOnChanges`, and `ngOnDestroy` run, and what work belongs—or does not belong—in each?**
 
-- **Q4.8.1:** When would you use signals, outputs, services, or a store?
-- **Q4.8.2:** What would you standardize across the feature?
+- Explain initial input handling, input-change handling, initialization, and teardown.
+- Distinguish view lifecycle hooks from content lifecycle hooks and name the use case for `ngAfterViewInit` or `ngAfterContentInit`.
 
-**Q4.9 [A] (Scenario)** You are establishing component communication standards for a platform.
+### Q4.4 [S] — Lifecycle timing and modern alternatives
 
-- **Q4.9.1:** What patterns would you recommend and discourage?
-- **Q4.9.2:** How would you keep teams consistent over time?
+**How do signal inputs and reactive derivation change the need for `ngOnChanges`, and when are render callbacks more appropriate than lifecycle hooks?**
 
-**Q4.10 [J]** What is `ngOnInit`, and when does it run?
+- Discuss `computed`, effects, view queries, DOM measurement, and avoiding state mutation during an unstable render phase.
+- Do not treat effects as a default replacement for every lifecycle hook.
 
-**Q4.11 [J]** What is `ngOnDestroy`, and when does it run?
+### Q4.5 [S] (Scenario) — Inputs change but UI logic becomes stale
 
-**Q4.12 [M]** What is `ngOnChanges`, and when would you use it?
+**Scenario:** A component derives internal state from an input and becomes inconsistent when the parent changes that input more than once.
 
-**Q4.13 [M]** What is `ngAfterViewInit`, and what is `ngAfterContentInit`?
+**Question:** How would you identify the ownership problem and choose between a computed value, `linkedSignal`, an input-change handler, or explicit local state?
 
-**Q4.14 [S]** What is the difference between view and content lifecycle hooks, and when would you use each?
+- Explain when derived state should not be copied and how intentional user edits should survive or reset when the input changes.
 
-**Q4.15 [S]** When should logic run in a lifecycle hook, and what would you avoid?
+### Q4.6 [L–A] (Scenario) — Communication standards
 
-**Q4.16 [S]** How would you migrate from `ngOnChanges` to signal inputs, and what changes?
+**Scenario:** Teams use a mixture of event emitters, shared mutable services, signals, and stores, making data flow difficult to trace.
 
-**Q4.17 [L] (Scenario)** You are establishing lifecycle standards for a team.
+**Question:** Establish a practical communication model for the platform and define how teams can adopt it incrementally.
 
-- **Q4.17.1:** What would you standardize?
-- **Q4.17.2:** What patterns would you discourage?
+- Set defaults for component boundaries and state ownership, but allow justified exceptions.
+- Explain how code reviews, examples, architecture tests, and production defects would inform revisions.
 
 ---
 
 ## 5. Dependency Injection
 
-**Q5.1 [J]** What is dependency injection, and why does Angular use it?
+### Q5.1 [J–M] — DI fundamentals and `inject`
 
-**Q5.2 [J]** What is a service, and how is it provided?
+**What problem does dependency injection solve in Angular, and how do constructor injection and `inject()` obtain dependencies?**
 
-**Q5.3 [M]** What is constructor injection, and what is `inject`?
+- Explain providers, tokens, test substitution, and injection-context constraints for `inject()`.
 
-**Q5.4 [M]** What is a provider, and what are the different types?
+### Q5.2 [M] — Providers and lifetimes
 
-**Q5.5 [M]** What is `providedIn: 'root'`, and what does it mean?
+**How do `providedIn: 'root'`, component-level providers, environment providers, and element providers differ in resolution scope and instance lifetime?**
 
-**Q5.6 [S]** What is the difference between environment and element injectors, and how do they work?
+- Explain that singleton behavior depends on where and how a provider is registered; it is not an unconditional property of every service class.
 
-**Q5.7 [S]** What is an injection token, and when would you use one?
+### Q5.3 [S] — Provider recipes and injection tokens
 
-**Q5.8 [S]** What is a factory provider, a value provider, and an existing provider?
+**When would you use class, value, factory, existing, multi, or `InjectionToken` providers?**
 
-**Q5.9 [S]** What is a multi-provider, and when would you use one?
+- Discuss interfaces/configuration values, provider composition, typed tokens, and test overrides.
+- Explain how environment and element injector hierarchies affect resolution.
 
-**Q5.10 [S]** What is provider scope, and how does it affect service lifetime?
+### Q5.4 [S] (Scenario) — `NullInjectorError`
 
-**Q5.11 [S] (Scenario)** Production reports `NullInjectorError`, but local development works.
+**Scenario:** A service resolves in one route or test but produces `NullInjectorError` in another environment.
 
-- **Q5.11.1:** How would you trace the injector hierarchy and provider configuration?
-- **Q5.11.2:** What would you change to prevent this class of error?
+**Question:** How would you trace the missing provider, injector hierarchy, lazy-loaded boundary, and configuration differences?
 
-**Q5.12 [S] (Scenario)** Two services depend on each other, and Angular reports a circular dependency.
+- Inspect the exact token, provider registration, component/environment scope, and test setup rather than adding providers indiscriminately.
+- Explain how targeted tests and provider conventions could prevent recurrence.
 
-- **Q5.12.1:** How would you redesign their responsibilities?
-- **Q5.12.2:** What would you do if the cycle is legitimate?
+### Q5.5 [S] (Scenario) — Circular dependency
 
-**Q5.13 [L] (Scenario)** You are designing a DI architecture for a large application.
+**Scenario:** `ServiceA` depends on `ServiceB`, which depends on `ServiceA`; Angular fails while resolving the graph.
 
-- **Q5.13.1:** What conventions would you standardize?
-- **Q5.13.2:** How would you prevent provider sprawl?
+**Question:** How would you determine whether the cycle reflects a responsibility problem, and how would you refactor it?
 
-**Q5.14 [A] (Scenario)** You are governing provider configuration across a platform.
+- Consider extracting a shared abstraction, moving orchestration to a higher-level service, event-based collaboration, and why delayed resolution is not automatically a sound design fix.
 
-- **Q5.14.1:** What would you enforce, and what would you leave local?
-- **Q5.14.2:** How would you handle teams that need unusual provider setups?
+### Q5.6 [L–A] (Scenario) — DI governance
+
+**Scenario:** Multiple teams register global providers, feature overrides, and configuration tokens inconsistently.
+
+**Question:** Which provider conventions should be platform-wide, which should remain feature-local, and how would you keep injector behavior understandable?
+
+- Consider ownership, provider scope, documented tokens, startup configuration, architecture tests, and migration support for exceptions.
 
 ---
 
 ## 6. Signals
 
-**Q6.1 [J]** What is a signal, and how does it work?
+### Q6.1 [J–M] — Signal fundamentals
 
-**Q6.2 [J]** What is a computed signal, and how does it differ from a signal?
+**What is a signal, how do you read and update a writable signal, and how does a computed signal differ?**
 
-**Q6.3 [J]** What is an effect, and when would you use one?
+- Explain read tracking, `set`/`update`, read-only signal exposure, lazy computation, memoization, and dependency invalidation.
 
-**Q6.4 [M]** What is a writable signal, and what is a read-only signal?
+### Q6.2 [S] — Dynamic dependencies and equality
 
-**Q6.5 [M]** How do you read and update a signal?
+**How does Angular track signal dependencies, and what happens when a conditional computation reads different signals over time?**
 
-**Q6.6 [S]** What is signal dependency tracking, and how does it work?
+- Discuss dynamic dependency graphs, equality checks, mutation of objects held by a signal, and why mutating a nested object without notifying the signal is risky.
 
-**Q6.7 [S]** What is computed memoization, and how does invalidation work?
+### Q6.3 [S] — Effects and cleanup
 
-**Q6.8 [S]** What is effect scheduling, and what is effect cleanup?
+**When is an `effect()` appropriate, how is it scheduled, and how should it clean up work from a previous run?**
 
-**Q6.9 [S]** What is `untracked`, and when would you use it?
+- Prefer `computed()` for derived state and `linkedSignal()` where a value is derived but intentionally writable.
+- Discuss effects for synchronizing with imperative APIs, injection context, destruction, and cleanup of timers/listeners/requests.
 
-**Q6.10 [S]** What is `linkedSignal`, and when would you use it?
+### Q6.4 [S] — `untracked` and `linkedSignal`
 
-**Q6.11 [S] (Scenario)** A signal-based component repeatedly triggers an effect and eventually freezes the browser.
+**What problems do `untracked()` and `linkedSignal()` solve, and what risks arise if they are used to hide an unclear dependency model?**
 
-- **Q6.11.1:** What would you inspect first?
-- **Q6.11.2:** How would you fix it?
+- Distinguish reading a value without tracking it from modeling a value that should reset or re-derive when its source changes.
 
-**Q6.12 [S] (Scenario)** A computed signal performs expensive work after frequent state changes.
+### Q6.5 [S] (Scenario) — Effect loop or excessive recomputation
 
-- **Q6.12.1:** How would you inspect its dependencies?
-- **Q6.12.2:** How would you reduce recomputation without changing semantics?
+**Scenario:** A signal-based component repeatedly runs an effect or performs expensive calculations after ordinary state updates.
 
-**Q6.13 [S]** When is an effect the wrong choice, and what would you use instead?
+**Question:** How would you determine whether the issue is a feedback loop, an overly broad dependency, expensive derived state, or unnecessary effects?
 
-**Q6.14 [L] (Scenario)** You are designing a signal-based architecture for a complex feature.
+- Inspect each signal read/write, dependency changes, profiler evidence, and whether the operation should be a computed value.
+- Verify behavior under rapid updates and component destruction.
 
-- **Q6.14.1:** How would you organize signals, computed values, and effects?
-- **Q6.14.2:** What boundaries would you draw around component, feature, and app state?
+### Q6.6 [L–A] (Scenario) — Signal design at scale
 
-**Q6.15 [A] (Scenario)** You are establishing signal standards across a platform.
+**Scenario:** Teams are introducing signals for local state, feature state, and cross-feature workflows, but conventions differ.
 
-- **Q6.15.1:** What patterns would you standardize, and what would you discourage?
-- **Q6.15.2:** How would you handle consistency across teams?
+**Question:** Define signal ownership and effect rules across component, feature, and application boundaries.
+
+- Establish rules for writable-state exposure, derived state, imperative effects, naming, tests, and migration from RxJS.
+- Explain how to avoid building a bespoke global state system from ad hoc signal services.
 
 ---
 
 ## 7. Signals & RxJS Interoperability
 
-**Q7.1 [S]** What is `toSignal`, and how does it work?
+### Q7.1 [S] — `toSignal` and `toObservable`
 
-**Q7.2 [S]** What is `toObservable`, and when would you use it?
+**How do `toSignal()` and `toObservable()` bridge Observables and signals, and what lifecycle and timing details matter?**
 
-**Q7.3 [S]** When should you use signals for synchronous UI state?
+- Discuss initial values, `requireSync`, error/completion semantics, injector context, automatic cleanup, and the possibility that multiple synchronous signal writes are observed as a stabilized value rather than every intermediate write.
+- Avoid repeatedly converting the same source without a reason.
 
-**Q7.4 [S]** When should you use Observables for asynchronous event streams?
+### Q7.2 [S] — Picking the reactive abstraction
 
-**Q7.5 [S]** How would you bridge signals and RxJS, and what would you avoid?
+**Which kinds of state and work are better represented by signals, and which benefit from RxJS streams?**
 
-**Q7.6 [L] (Scenario)** You are deciding between signals and RxJS for a new feature.
+- Compare synchronous derived UI state with event streams, cancellation, temporal operators, concurrency control, and multi-emission sources.
+- Explain that these abstractions can coexist at deliberate boundaries; neither needs to replace the other everywhere.
 
-- **Q7.6.1:** What factors matter?
-- **Q7.6.2:** How would you document the decision for the team?
+### Q7.3 [L–A] (Scenario) — Standardizing reactivity
 
-**Q7.7 [A] (Scenario)** You are standardizing reactivity across a large application.
+**Scenario:** A large codebase has duplicate state representations in signals, `BehaviorSubject`s, and a global store, with conversions scattered through components.
 
-- **Q7.7.1:** Where would you use signals, and where would you use RxJS?
-- **Q7.7.2:** How would you migrate legacy reactivity incrementally?
+**Question:** How would you define conversion boundaries and migrate incrementally without introducing duplicated sources of truth?
+
+- Identify authoritative state owners, bridge APIs at boundaries, testable migration slices, and a way to measure complexity and defects.
 
 ---
 
 ## 8. RxJS in Angular
 
-**Q8.1 [M]** What do `map`, `filter`, and `tap` do?
+### Q8.1 [M] — Transformation and side-effect operators
 
-**Q8.2 [M]** What do `switchMap`, `mergeMap`, `concatMap`, and `exhaustMap` do?
+**How do `map`, `filter`, and `tap` differ, and what should be kept out of `tap()`?**
 
-**Q8.3 [S]** What is `combineLatest`, and what is `forkJoin`?
+- Discuss value transformation, filtering, diagnostics/imperative effects, and why hidden state changes inside a pipeline can make behavior harder to reason about.
 
-**Q8.4 [S]** What is `catchError`, what is `retry`, and what is `finalize`?
+### Q8.2 [M–S] — Flattening operators
 
-**Q8.5 [S]** What is a `Subject`, and what is a `BehaviorSubject`?
+**Compare `switchMap`, `mergeMap`, `concatMap`, and `exhaustMap`; how would you choose based on the semantics of the work?**
 
-**Q8.6 [S]** What is `shareReplay`, and what are its trade-offs?
+- Cover latest-wins search, concurrent independent tasks, ordered writes, and ignoring repeated triggers while a task is active.
+- Discuss cancellation and why client unsubscription does not guarantee a server-side operation has been undone.
 
-**Q8.7 [S]** Why are nested subscriptions usually a problem, and how would you avoid them?
+### Q8.3 [S] — Combining streams
 
-**Q8.8 [S] (Scenario)** Search results occasionally show data for an older query after a newer query completes.
+**How do `combineLatest`, `forkJoin`, and `withLatestFrom` differ, and what emission/completion behavior can surprise a developer?**
 
-- **Q8.8.1:** How would you prevent this race condition?
-- **Q8.8.2:** Which operator would you use, and why?
+- Consider sources that do not emit, sources that never complete, and whether the requirement is latest-state combination or completion aggregation.
 
-**Q8.9 [S] (Scenario)** An observable cache using `shareReplay` serves stale data and retains memory.
+### Q8.4 [S] — Errors, retry, and finalization
 
-- **Q8.9.1:** How would you redesign cache lifetime and invalidation?
-- **Q8.9.2:** What would you measure to confirm the fix?
+**How do `catchError`, `retry`, and `finalize` affect an Observable pipeline, and where should error handling live?**
 
-**Q8.10 [S]** What is a higher-order observable, and how would you choose the right flattening operator?
+- Distinguish recovering with a replacement stream from rethrowing, and explain where retries can duplicate non-idempotent operations.
+- Discuss cancellation, retry limits, backoff, and loading-state cleanup.
 
-**Q8.11 [S]** What is a hot observable, and what is a cold observable?
+### Q8.5 [S] — Subjects, sharing, and cache semantics
 
-**Q8.12 [S]** What is multicasting, and when would you use it?
+**When would you use `Subject` or `BehaviorSubject`, and what are the trade-offs of `shareReplay`?**
 
-**Q8.13 [L] (Scenario)** You are designing an RxJS architecture for a complex application.
+- Explain hot/cold source behavior, replay size, reference counting, reset/invalidation, completed HTTP observables, retained references, and stale data.
+- Do not assume `shareReplay(1)` is always a leak or always a correct cache; the source lifetime and ownership determine the risk.
 
-- **Q8.13.1:** What conventions would you standardize for streams and operators?
-- **Q8.13.2:** How would you keep streams understandable as the app grows?
+### Q8.6 [S] — Nested subscriptions and higher-order streams
 
-**Q8.14 [A] (Scenario)** You are governing RxJS usage across a platform.
+**Why do nested subscriptions often create race conditions or unmanaged lifetimes, and how would you flatten dependent work?**
 
-- **Q8.14.1:** What patterns would you require, recommend, and prohibit?
-- **Q8.14.2:** How would you measure adherence?
+- Discuss `switchMap` for latest-wins dependencies and alternatives when writes must complete or run concurrently.
+
+### Q8.7 [S] (Scenario) — Stale search results
+
+**Scenario:** A user types quickly; an older request completes after a newer search and overwrites the current results.
+
+**Question:** Redesign the query pipeline to prevent stale responses and handle cancellation, errors, loading state, and empty input.
+
+- Explain why `switchMap` is often appropriate for latest-query semantics, and identify cases where another operator would be correct.
+- Test delayed and out-of-order responses.
+
+### Q8.8 [S] (Scenario) — Stale Observable cache
+
+**Scenario:** A shared HTTP stream returns stale data after updates and seems to retain objects longer than expected.
+
+**Question:** Trace the actual source/subscriber lifetime and design an explicit cache invalidation and refresh strategy.
+
+- Distinguish subscription sharing from a full cache policy.
+- Measure retained memory, request counts, and correctness after invalidation.
+
+### Q8.9 [L–A] (Scenario) — RxJS conventions at scale
+
+**Scenario:** Stream pipelines have become difficult to trace and use inconsistent operator patterns across teams.
+
+**Question:** What conventions would you establish for stream ownership, naming, flattening, error recovery, sharing, and testing?
+
+- Define principled guardrails and exceptions rather than banning operators without regard to semantics.
 
 ---
 
 ## 9. Subscription Lifecycle
 
-**Q9.1 [S]** What is `AsyncPipe`, and how does it handle unsubscription?
+### Q9.1 [S] — Subscription ownership
 
-**Q9.2 [S]** What is `takeUntilDestroyed`, and how does it work?
+**How do `AsyncPipe`, `takeUntilDestroyed()`, and `DestroyRef` help manage observable and callback lifetimes?**
 
-**Q9.3 [S]** What is `DestroyRef`, and when would you use it?
+- Explain when a template-owned subscription is preferable to a manual subscription and when imperative code genuinely needs one.
+- Note that `takeUntilDestroyed()` must be used with a valid injection context or an explicitly supplied `DestroyRef` where required.
 
-**Q9.4 [S]** How would you avoid memory leaks from subscriptions, and what patterns would you use?
+### Q9.2 [S] — Preventing leaks
 
-**Q9.5 [S] (Scenario)** An Angular application becomes slower after navigating between the same routes repeatedly.
+**Which recurring Angular patterns retain subscriptions, timers, listeners, effects, or component instances, and how do you choose the correct cleanup mechanism?**
 
-- **Q9.5.1:** How would you investigate subscriptions, event listeners, and retained component instances?
-- **Q9.5.2:** What would you change?
+- Distinguish finite HTTP streams from long-lived event streams; not every subscription requires the same cleanup strategy.
 
-**Q9.6 [L] (Scenario)** You are standardizing subscription management across a codebase.
+### Q9.3 [S] (Scenario) — Performance degrades after navigation
 
-- **Q9.6.1:** What patterns would you require and what would you discourage?
-- **Q9.6.2:** How would you enforce the standard?
+**Scenario:** An SPA becomes slower after repeatedly navigating to and from the same route.
 
-**Q9.7 [A] (Scenario)** You need to audit an application for subscription leaks.
+**Question:** How would you isolate retained components, subscriptions, event listeners, timers, caches, and detached DOM nodes?
 
-- **Q9.7.1:** What tools and techniques would you use?
-- **Q9.7.2:** How would you prioritize remediation?
+- Use heap snapshots, allocation timelines, Angular DevTools, and repeatable navigation scripts.
+- Confirm that retained objects are unintended and verify that cleanup reduces memory growth without breaking behavior.
+
+### Q9.4 [L–A] (Scenario) — Leak audit
+
+**Scenario:** A large application has no consistent subscription-lifetime policy.
+
+**Question:** How would you audit risk and introduce safer defaults without blindly rewriting every subscription?
+
+- Prioritize long-lived streams and high-frequency routes; use static checks and tests where practical.
+- Track confirmed leaks and regressions rather than treating lint compliance as proof of leak-free behavior.
 
 ---
 
 ## 10. Forms
 
-**Q10.1 [M]** What is a template-driven form, and how does it work?
+### Q10.1 [M] — Choosing a form model
 
-**Q10.2 [M]** What is a reactive form, and how does it differ?
+**Compare template-driven forms, typed Reactive Forms, and Signal Forms in Angular v22. How would you choose for a new feature or an existing enterprise form?**
 
-**Q10.3 [S]** What is a strictly typed reactive form, and why is it important?
+- Discuss source of truth, validation model, type safety, dynamic controls, interoperability, migration cost, team familiarity, and current API stability.
+- Treat Signal Forms as stable in v22, but still evaluate ecosystem compatibility and requirements rather than assuming every existing form should migrate.
 
-**Q10.4 [S]** What is Signal Forms in Angular 22, and how does it differ from reactive forms?
+### Q10.2 [S] — Validation design
 
-**Q10.5 [S]** What is synchronous validation, and what is asynchronous validation?
+**How would you implement synchronous, asynchronous, and cross-field validation while keeping validation rules separate from presentation concerns?**
 
-**Q10.6 [S]** What is cross-field validation, and how would you implement it?
+- Discuss pending states, server-side validation, debounce/cancellation where applicable, accessible error messages, and avoiding duplicate rules that can drift.
 
-**Q10.7 [S]** What is a dynamic form, and what is a form array?
+### Q10.3 [S] — Dynamic forms and reusable controls
 
-**Q10.8 [S]** What is a `ControlValueAccessor`, and when would you implement one?
+**How would you model dynamic sections and repeated controls, and when is `ControlValueAccessor` the right abstraction?**
 
-**Q10.9 [S] (Scenario)** A form has dynamic sections, cross-field validation, and server validation.
+- Compare `FormGroup`, `FormArray`, reusable control components, custom validators, and the control contract.
+- For Signal Forms, distinguish its preferred signal-form control contracts from CVA compatibility use cases.
 
-- **Q10.9.1:** Would you choose Reactive Forms or Signal Forms, and why?
-- **Q10.9.2:** How would you structure the validation and error display?
+### Q10.4 [S] (Scenario) — Complex form with server validation
 
-**Q10.10 [S]** How would you handle server-side validation errors, and what would you display?
+**Scenario:** A form has conditional sections, cross-field rules, asynchronous server checks, and a server response containing field-level validation errors.
 
-**Q10.11 [L] (Scenario)** You are designing a form architecture for a complex application.
+**Question:** Choose a form approach and outline a maintainable validation, submission, error-display, and retry design.
 
-- **Q10.11.1:** How would you structure form state and validation?
-- **Q10.11.2:** How would you keep forms testable and maintainable?
+- Explain how the UI represents invalid, pending, touched, disabled, and submission states.
+- Keep server validation authoritative; client validation improves feedback but is not a security boundary.
 
-**Q10.12 [A] (Scenario)** You are standardizing forms across a platform.
+### Q10.5 [L–A] (Scenario) — Form standards
 
-- **Q10.12.1:** What would you standardize, and what would you leave local?
-- **Q10.12.2:** How would you support teams with unusual form requirements?
+**Scenario:** Several products need consistent field behavior, accessibility, validation messages, and submission handling, but their form complexity varies.
+
+**Question:** What would you standardize in shared form infrastructure, and what would remain feature-specific?
+
+- Include reusable controls, error semantics, design-system integration, test helpers, and an evidence-based adoption plan.
 
 ---
 
 ## 11. Router
 
-**Q11.1 [J]** What is the Angular Router, and how does it work?
+### Q11.1 [J–M] — Router fundamentals
 
-**Q11.2 [J]** What is a router outlet, and what is a router link?
+**How do routes, `RouterOutlet`, `RouterLink`, route parameters, query parameters, redirects, and wildcard routes work together?**
 
-**Q11.3 [M]** What is a route parameter, and what is a query parameter?
+- Explain path matching order, nested routes, and when state belongs in the URL for bookmarking, sharing, refresh, or browser history.
 
-**Q11.4 [M]** What is a wildcard route, and what is a redirect route?
+### Q11.2 [S] — Lazy loading and preloading
 
-**Q11.5 [S]** What is a nested route, and what is a child route?
+**How would you choose route-level lazy-loading and preloading boundaries, and how would you measure whether they improve user experience?**
 
-**Q11.6 [S]** What is lazy loading, and how does it work?
+- Discuss initial bundle cost, likely navigation paths, network conditions, and preloading's effect on bandwidth and memory.
 
-**Q11.7 [S]** What is a functional guard, and what is a resolver?
+### Q11.3 [S] — Guards, resolvers, and route data
 
-**Q11.8 [S]** What is route data, and what is parameter inheritance?
+**What are functional guards, resolvers, route data, and parameter inheritance, and how do they affect navigation behavior?**
 
-**Q11.9 [S]** What is a preloading strategy, and when would you use one?
+- Explain return types and redirect behavior, error handling, loading experience, and the cost of blocking navigation on data.
 
-**Q11.10 [S] (Scenario)** A route guard hides unauthorized routes, but the API accepts unauthorized requests.
+### Q11.4 [S] (Scenario) — Guard versus authorization
 
-- **Q11.10.1:** What must change?
-- **Q11.10.2:** How would you explain the difference between guards and authorization boundaries to the team?
+**Scenario:** A route guard hides a protected page, but a caller can still invoke the corresponding API directly.
 
-**Q11.11 [S]** Why is a route guard not an authorization boundary, and where should authorization be enforced?
+**Question:** Explain the security boundary and describe how client navigation and server authorization should cooperate.
 
-**Q11.12 [S]** How would you handle route-level code splitting, and what would you measure?
+- Consider token/session validation, server-side policy enforcement, and user experience for expired or insufficiently privileged sessions.
 
-**Q11.13 [L] (Scenario)** You are designing a routing architecture for a large application.
+### Q11.5 [S] — Route-level code and data strategy
 
-- **Q11.13.1:** How would you organize routes and lazy-loading boundaries?
-- **Q11.13.2:** How would you handle cross-cutting concerns like auth and data loading?
+**How would you coordinate lazy routes, resolvers, component loading states, and cancellation for navigation that changes rapidly?**
 
-**Q11.14 [A] (Scenario)** You are governing route configuration across teams.
+- Discuss stale data, route reuse, error routes, and when a resolver is preferable to component-owned fetching.
 
-- **Q11.14.1:** What standards would you enforce?
-- **Q11.14.2:** How would you detect drift?
+### Q11.6 [L–A] (Scenario) — Route governance
+
+**Scenario:** Route definitions across teams duplicate auth checks, resolvers, metadata, and loading behavior.
+
+**Question:** Define a route architecture that enables lazy loading and cross-cutting behavior without creating a central routing bottleneck.
+
+- Explain ownership, conventions, policy enforcement, and how to detect architecture drift.
 
 ---
 
 ## 12. HTTP & Data Access
 
-**Q12.1 [J]** How do you make an HTTP request in Angular, and what is `HttpClient`?
+### Q12.1 [J–M] — HttpClient and typing
 
-**Q12.2 [M]** How do you type a request and a response?
+**How do you issue typed HTTP requests with `HttpClient`, supply headers and query parameters, and represent API errors?**
 
-**Q12.3 [M]** How do you pass query parameters and headers?
+- Explain that the generic response type is a compile-time assertion, not runtime validation of arbitrary server JSON.
+- Discuss DTO mapping, `HttpParams`, immutable request objects, and contract validation where risk warrants it.
 
-**Q12.4 [M]** How do you handle errors, and what would you do?
+### Q12.2 [S] — Interceptors and authentication
 
-**Q12.5 [S]** What is a functional interceptor, and how does it work?
+**How do functional interceptors work, and which concerns belong in an interceptor rather than a feature data service or component?**
 
-**Q12.6 [S]** How would you add authentication headers, and where would you do it?
+- Consider authentication headers, correlation IDs, consistent telemetry, and safe error normalization.
+- Avoid indiscriminately retrying writes or handling every domain-specific error globally.
 
-**Q12.7 [S]** How would you centralize error handling, and what would you avoid?
+### Q12.3 [S] — Cancellation and async resource APIs
 
-**Q12.8 [S]** How do you cancel stale HTTP requests, and what would you use?
+**How would you cancel obsolete reads, and when would you choose RxJS pipelines, `resource`, or `httpResource`?**
 
-**Q12.9 [S]** What is `resource`, and what is `httpResource`?
+- Compare request cancellation semantics, reactive parameter changes, loading/error/value state, SSR considerations, and the current stability/support status of each API.
+- Consider whether the task is a one-off mutation or a reactive read resource.
 
-**Q12.10 [S]** How would you handle loading, error, and empty states, and what patterns would you use?
+### Q12.4 [S] — Loading, empty, and error states
 
-**Q12.11 [S] (Scenario)** Multiple components duplicate retry, loading, and error logic for HTTP requests.
+**How would you design loading, success, empty, partial, retryable-error, and terminal-error states for a data-driven feature?**
 
-- **Q12.11.1:** Which concerns belong in interceptors, data services, or components?
-- **Q12.11.2:** What would you change first?
+- Explain the user-visible contract, cancellation, retry limits, stale-data behavior, and how errors are logged without exposing sensitive details.
 
-**Q12.12 [L] (Scenario)** You are designing a data-access architecture for an Angular application.
+### Q12.5 [S] (Scenario) — Duplicated HTTP behavior
 
-- **Q12.12.1:** How would you separate transport, mapping, caching, and UI state?
-- **Q12.12.2:** How would you keep the design consistent across features?
+**Scenario:** Multiple components duplicate request loading, retry, mapping, and error logic.
 
-**Q12.13 [A] (Scenario)** You are integrating Angular with an ASP.NET Core backend securely.
+**Question:** Separate transport-wide concerns from domain data access and presentation state, and identify the first refactoring slice you would deliver.
 
-- **Q12.13.1:** How would you handle authentication, contract generation, and error semantics?
-- **Q12.13.2:** What standards would you set across teams?
+- Discuss API services, interceptors, resource abstractions, cache ownership, and what should remain local to a feature.
+
+### Q12.6 [L–A] (Scenario) — Data-access architecture
+
+**Scenario:** Multiple product teams consume APIs with different caching needs and error conventions.
+
+**Question:** Design a data-access architecture that separates transport, runtime validation/mapping, caching, and UI state without hiding important HTTP semantics.
+
+- Address shared conventions, generated contracts, invalidation, observability, and how teams can extend the architecture safely.
 
 ---
 
 ## 13. Change Detection
 
-**Q13.1 [M]** How does change detection work, and what triggers it?
+### Q13.1 [M–S] — Change detection model
 
-**Q13.2 [M]** What is OnPush, and how does it work?
+**How does Angular determine when to check a component and update its rendered view, and what role do inputs, events, signals, and explicit marking play?**
 
-**Q13.3 [S]** What is the Angular 22 default for OnPush, and what changed?
+- Distinguish the framework's scheduling/notification mechanisms from the work performed during a check.
+- Explain how `OnPush` affects checking and how observable template bindings can mark views for checking.
 
-**Q13.4 [S]** What is signal-driven updates, and how do they work?
+### Q13.2 [S] — Angular v22 defaults
 
-**Q13.5 [S]** What is zoneless change detection, and how does it differ from Zone.js?
+**What is the default component change-detection strategy in Angular v22, and what assumptions in older applications may need review?**
 
-**Q13.6 [S]** What is legacy Zone.js behavior, and what problems does it solve?
+- Discuss `OnPush` as the v22 default, explicit legacy/eager behavior where relevant, immutable input updates, signal notifications, and tests that relied on broad change detection.
 
-**Q13.7 [S]** What is signal dependency tracking, and how does it affect rendering?
+### Q13.3 [S] — Zoneless versus Zone.js
 
-**Q13.8 [S]** What is effect scheduling, and how does it affect rendering?
+**What does zoneless change detection change, what did Zone.js previously provide, and which application notifications become important in zoneless applications?**
 
-**Q13.9 [S] (Scenario)** An OnPush component receives an object input whose property is mutated, but the view does not update.
+- Discuss signals, template/host listeners, `AsyncPipe`, `markForCheck`, interoperability with libraries, and migration tests.
+- Avoid treating Zone.js removal as a guarantee that every application becomes faster; measure the real impact.
 
-- **Q13.9.1:** How would you diagnose and fix it?
-- **Q13.9.2:** What would you do to prevent the pattern recurring?
+### Q13.4 [S] (Scenario) — Mutated input under OnPush
 
-**Q13.10 [S] (Scenario)** A dashboard with hundreds of widgets has slow interactions.
+**Scenario:** An `OnPush` child receives an object input, and the parent mutates a property without replacing the object. The view appears stale.
 
-- **Q13.10.1:** How would you identify whether change detection, rendering, JavaScript, or network work is responsible?
-- **Q13.10.2:** What would you change?
+**Question:** Explain the identity/notification issue, propose the least misleading correction, and describe the tests that would catch regression.
 
-**Q13.11 [S]** How would you diagnose stale or excessive rendering, and what tools would you use?
+- Distinguish immutable replacement, signal-held mutable values, explicit marking, and cases where the view was not scheduled for another check.
 
-**Q13.12 [L] (Scenario)** You are migrating a Zone.js application to zoneless.
+### Q13.5 [S] (Scenario) — Slow dashboard
 
-- **Q13.12.1:** How would you find dependencies on implicit change detection?
-- **Q13.12.2:** How would you roll out the migration safely?
+**Scenario:** A dashboard with hundreds of widgets has slow interactions, but the cause is unknown.
 
-**Q13.13 [A] (Scenario)** You are designing a change-detection strategy for a large application.
+**Question:** Design an evidence-driven investigation that separates change-detection cost from rendering, JavaScript computation, network latency, and layout work.
 
-- **Q13.13.1:** What conventions would you standardize?
-- **Q13.13.2:** How would you detect and prevent regressions?
+- Use Angular DevTools and browser Performance/Memory panels; profile a representative interaction before changing architecture.
+- Rank fixes by measured impact and verify behavior after each change.
+
+### Q13.6 [L–A] (Scenario) — Zoneless rollout and regression prevention
+
+**Scenario:** A legacy application needs to align with Angular's zoneless default and v22 change-detection behavior.
+
+**Question:** How would you identify hidden assumptions, roll out the change safely, and detect stale-rendering or test-only regressions?
+
+- Include third-party library compatibility, async callbacks, integration tests, staged deployment, and measurable rollback criteria.
 
 ---
 
 ## 14. Styling & UI Composition
 
-**Q14.1 [M]** What is view encapsulation, and how does it work?
+### Q14.1 [M] — View encapsulation
 
-**Q14.2 [M]** What is a global style, and what is a component style?
+**What are Angular's view-encapsulation modes, how do component styles differ from global styles, and when might a mode change be justified?**
 
-**Q14.3 [S]** What is a CSS custom property, and how would you use it for theming?
+- Discuss style boundaries and leakage, global resets, shadow DOM trade-offs, and why `::ng-deep`-style workarounds should not become the default composition strategy.
 
-**Q14.4 [S]** How would you organize styles in a large application, and what would you avoid?
+### Q14.2 [S] — Design tokens and theming
 
-**Q14.5 [S]** What is a design system, and how would you integrate one with Angular?
+**How would you design themeable components using CSS custom properties, design tokens, and component-level styles?**
 
-**Q14.6 [L] (Scenario)** You are governing styling across teams.
+- Consider light/dark mode, multiple brands, contrast, runtime switching, and avoiding duplicated hard-coded values.
 
-- **Q14.6.1:** What standards would you enforce, and what would you leave local?
-- **Q14.6.2:** How would you keep theming consistent across applications?
+### Q14.3 [S] — UI composition at scale
 
-**Q14.7 [A] (Scenario)** You are designing a theming architecture for a multi-product platform.
+**How do you distinguish a reusable UI primitive, a domain-specific component, and a product-level page component?**
 
-- **Q14.7.1:** How would you handle theming, dark mode, and brand variation?
-- **Q14.7.2:** How would you scale the architecture across teams?
+- Discuss stable public APIs, accessibility, styling boundaries, and when reuse creates more complexity than it removes.
+
+### Q14.4 [L–A] (Scenario) — Multi-product design system
+
+**Scenario:** Multiple applications must share accessible components while retaining controlled brand and layout variation.
+
+**Question:** Design the styling and composition strategy, including tokens, customization limits, accessibility validation, and upgrade governance.
+
+- Explain which variations should be configuration or tokens and which justify separate components.
 
 ---
 
 ## 15. Testing
 
-**Q15.1 [M]** What is `TestBed`, and how does it work?
+### Q15.1 [M] — TestBed and component fixtures
 
-**Q15.2 [M]** What is a component fixture, and how would you use it?
+**What do `TestBed` and `ComponentFixture` provide, and how would you test a component through its public inputs, outputs, and rendered behavior?**
 
-**Q15.3 [S]** How would you test inputs, outputs, and signals?
+- Explain provider setup, fixture creation, change-detection synchronization, and why production-like scheduling behavior matters.
 
-**Q15.4 [S]** How would you test a service, and what would you mock?
+### Q15.2 [S] — Testing services and HTTP
 
-**Q15.5 [S]** What is `HttpClientTestingModule`, and how would you use it?
+**How would you unit-test a service that depends on `HttpClient`, and what is the modern setup for asserting requests and supplying mock responses?**
 
-**Q15.6 [S]** How would you test the router, and what would you verify?
+- Discuss `provideHttpClient()` and `provideHttpClientTesting()` for modern setups, `HttpTestingController`, error/empty responses, and verification of outstanding requests.
+- Know the legacy `HttpClientTestingModule` pattern, but avoid making it the only expected answer for a current Angular bank.
 
-**Q15.7 [S]** What is Vitest, and why is it the default runner for new Angular CLI projects?
+### Q15.3 [S] — Routing and reactive code
 
-**Q15.8 [S]** How would you test behavior rather than implementation details?
+**How would you test router navigation, guards/resolvers, signals, RxJS cancellation, and asynchronous UI states without over-mocking Angular itself?**
 
-**Q15.9 [S]** What is a component harness, and when would you use one?
+- Test externally observable behavior, navigation outcomes, timing/race cases, and relevant failure paths.
 
-**Q15.10 [S]** How would you use fake timers, and why would you use them?
+### Q15.4 [S] — Test runner and determinism
 
-**Q15.11 [S]** How would you write deterministic async tests?
+**What is the default test setup for a new Angular CLI project in v22, and how do you write deterministic asynchronous tests with it?**
 
-**Q15.12 [S]** How would you test SSR and hydration-critical paths?
+- Discuss Vitest, DOM emulation, fake timers, stable async synchronization, and constraints when tests depend on real browser behavior.
+- Do not assume all existing workspaces have migrated from Karma/Jasmine or that browser-level testing is replaced by unit tests.
 
-**Q15.13 [L] (Scenario)** You are designing a testing strategy for an Angular application.
+### Q15.5 [S] — Behavior versus implementation
 
-- **Q15.13.1:** What would you test at each level, and what would you leave to end-to-end tests?
-- **Q15.13.2:** How would you keep the suite fast and stable?
+**How do you test behavior rather than private implementation details, and when do component harnesses provide value?**
 
-**Q15.14 [A] (Scenario)** You are governing testing across an Angular platform.
+- Discuss semantic DOM queries, keyboard/accessibility behavior, contract-level tests, and harnesses for reusable complex controls.
 
-- **Q15.14.1:** What would you require, and what would you recommend?
-- **Q15.14.2:** How would you measure quality outcomes?
+### Q15.6 [S] — SSR and hydration tests
+
+**Which behaviors require SSR/hydration integration tests rather than ordinary component unit tests?**
+
+- Consider server-only failures, browser APIs, serialized state, event replay, output determinism, and duplicate network requests.
+
+### Q15.7 [L–A] (Scenario) — Test strategy for a platform
+
+**Scenario:** A large application has slow, flaky tests and still suffers production regressions.
+
+**Question:** Propose a layered test strategy and CI gates that improve risk coverage without requiring every behavior to be tested end-to-end.
+
+- Decide what belongs in unit, component/integration, contract, end-to-end, visual, accessibility, and performance tests.
+- Use escaped-defect trends, duration, flakiness, and coverage of critical journeys as outcome measures.
 
 ---
 
 ## 16. Application Organization & State
 
-**Q16.1 [S]** What is a feature-based structure, and why would you use it?
+### Q16.1 [S] — Feature and route boundaries
 
-**Q16.2 [S]** What is a route-level boundary, and how does it help?
+**How would you organize a medium-to-large Angular application around features, route boundaries, domain logic, shared UI, and data access?**
 
-**Q16.3 [S]** What is a shared UI component, and what is a domain-specific component?
+- Distinguish domain-specific components from genuinely reusable UI and keep imports flowing in a deliberate direction.
 
-**Q16.4 [S]** What is a smart component, and what is a presentational component?
+### Q16.2 [S] (Scenario) — Oversized component
 
-**Q16.5 [S] (Scenario)** A component has 2,000 lines and handles rendering, validation, API calls, state, and analytics.
+**Scenario:** A 2,000-line component handles rendering, validation, API access, state, and analytics.
 
-- **Q16.5.1:** How would you split it without creating unnecessary abstractions?
-- **Q16.5.2:** What would you change first?
+**Question:** How would you split responsibilities while avoiding abstractions that merely move complexity into more files?
 
-**Q16.6 [S] (Scenario)** Several unrelated components need the same state.
+- Identify cohesive units, observable behavior, ownership of state/effects, and a safe refactoring order.
 
-- **Q16.6.1:** When would you use a signal service, RxJS service, NgRx, or URL state?
-- **Q16.6.2:** How would you decide?
+### Q16.3 [S] — State categories and ownership
 
-**Q16.7 [S]** What is local component state, and when would you use signals?
+**How do local UI state, shared client state, URL state, form state, and server state differ, and where should each live?**
 
-**Q16.8 [S]** What is shared state in services, and how would you implement it?
+- Consider source of truth, lifetime, refresh/back-button behavior, cache invalidation, stale data, and whether state must be shareable or replayable.
 
-**Q16.9 [S]** What is RxJS-based state, and when would you use it?
+### Q16.4 [S] — Choosing a state approach
 
-**Q16.10 [S]** What is NgRx, and when would you use a store?
+**When would you choose component signals, a signal-based service, an RxJS service, NgRx, or URL state?**
 
-**Q16.11 [S]** What is server state, and what is client state?
+- Compare workflow complexity, cross-feature coordination, predictable actions/reducers, debugging, persistence, team familiarity, and maintenance cost.
+- Avoid treating NgRx as mandatory for every shared value or signals as a complete replacement for event-stream semantics.
 
-- **Q16.11.1:** How do they differ, and how does the difference drive design?
+### Q16.5 [S] — Immutable and derived state
 
-**Q16.12 [S]** What is immutable update, and what is derived state?
+**What is derived state, why is duplicating it risky, and what does an immutable update protect in signal- and OnPush-based code?**
 
-**Q16.13 [S] (Scenario)** A global store contains server responses, form state, modal state, and route state.
+- Discuss consistency, identity-based checks, memoization, and deliberate exceptions where a copied value represents an independent user-editable draft.
 
-- **Q16.13.1:** How would you redefine state ownership?
-- **Q16.13.2:** What would you change first?
+### Q16.6 [S] (Scenario) — State sprawl
 
-**Q16.14 [L] (Scenario)** You are organizing a large Angular application across many teams.
+**Scenario:** A global store contains server responses, form fields, modal state, and route filters; multiple services maintain overlapping copies.
 
-- **Q16.14.1:** What boundaries would you define?
-- **Q16.14.2:** How would you enforce them?
+**Question:** Re-establish state ownership and outline how you would migrate without breaking features.
 
-**Q16.15 [L] (Scenario)** You are designing a state-management architecture for a complex application.
+- Define which state belongs in the URL, form, component, feature service/store, or server cache.
+- Choose a first slice based on duplication, defect frequency, and user impact.
 
-- **Q16.15.1:** Where would you put local, shared, server, and URL state?
-- **Q16.15.2:** How would you keep the design understandable as the app grows?
+### Q16.7 [L–A] (Scenario) — Organization across teams
 
-**Q16.16 [A] (Scenario)** You are governing state management and application organization across a platform.
+**Scenario:** Many teams contribute to one frontend, and feature boundaries are often bypassed through shared services and imports.
 
-- **Q16.16.1:** What standards would you enforce?
-- **Q16.16.2:** How would you handle teams with different preferences?
+**Question:** Design enforceable feature/library boundaries and governance that support reuse without producing a monolithic shared layer.
+
+- Discuss dependency constraints, public entry points, code ownership, architecture tests, and how exceptions are reviewed.
 
 ---
 
 ## 17. Rendering & Compilation
 
-**Q17.1 [S]** What is AOT compilation, and why is it used in production?
+### Q17.1 [S] — AOT and template type checking
 
-**Q17.2 [S]** What is template type checking, and what does it catch?
+**What do ahead-of-time compilation and Angular template type checking accomplish, and which classes of errors can they detect before runtime?**
 
-**Q17.3 [S]** What are compiler-generated view instructions, and how do they work?
+- Explain compile-time template diagnostics, optimization opportunities, and the limits of static analysis for runtime data and behavior.
 
-**Q17.4 [S]** What is tree shaking, and what is dead-code elimination?
+### Q17.2 [S] — Generated rendering instructions
 
-**Q17.5 [S]** What is the difference between development and production runtime behavior, and what changes?
+**At a high level, how do Angular's compiler and runtime turn a template into rendering work, and which details are implementation-specific rather than public guarantees?**
 
-**Q17.6 [L] (Scenario)** You are diagnosing a compilation issue.
+- Explain why generated instruction details are useful for debugging but should not become application-level dependencies.
 
-- **Q17.6.1:** What tools would you use?
-- **Q17.6.2:** How would you separate configuration problems from code problems?
+### Q17.3 [S] — Tree shaking and production behavior
 
-**Q17.7 [A] (Scenario)** You are governing build configuration across a platform.
+**How do tree shaking, dead-code elimination, minification, and build optimization affect production output, and how would you verify that code is actually removed?**
 
-- **Q17.7.1:** What would you standardize?
-- **Q17.7.2:** How would you handle teams that need different build configurations?
+- Distinguish unused exports from code hidden behind dynamic imports and side-effectful package metadata.
+
+### Q17.4 [L–A] (Scenario) — Compilation failure
+
+**Scenario:** A compilation failure appears after a framework or TypeScript upgrade and occurs in CI but not on a developer machine.
+
+**Question:** How would you isolate source errors, template type errors, dependency incompatibility, configuration drift, and stale build artifacts?
+
+- Reproduce with locked dependencies and the same build target; avoid treating cache deletion as a root-cause fix.
 
 ---
 
 ## 18. Performance Optimization
 
-**Q18.1 [S]** What is Angular DevTools, and how would you use it?
+### Q18.1 [S] — Profiling with Angular DevTools
 
-**Q18.2 [S]** What is a stable identity with `@for track`, and why does it matter?
+**How would you use Angular DevTools and browser profiling tools to identify expensive change detection, component rendering, JavaScript, layout, or network work?**
 
-**Q18.3 [S]** What is lazy loading, and how does it improve performance?
+- Describe the user interaction, device/network conditions, baseline, bottleneck evidence, and repeatable measurement.
 
-**Q18.4 [S]** What is `@defer`, and what are loading triggers?
+### Q18.2 [S] — Lazy loading and `@defer`
 
-**Q18.5 [S]** What is a pure computation, and how would you optimize it?
+**How do lazy routes and `@defer` differ, and how would you decide where to apply each?**
 
-**Q18.6 [S]** What is bundle analysis, and what is a performance budget?
+- Consider code-splitting boundaries, defer triggers, placeholder layout, dependencies, SEO/rendering requirements, and whether content is actually unlikely to be needed immediately.
 
-**Q18.7 [S]** What is Core Web Vitals, and how would you optimize for them?
+### Q18.3 [S] — Computation and large lists
 
-**Q18.8 [S]** What is virtual scrolling, and when would you use it?
+**How would you reduce repeated computation and rendering cost for a large list or table?**
 
-**Q18.9 [S] (Scenario)** A table renders 50,000 rows and locks the browser.
+- Discuss stable tracking, virtualization, pagination/server-side filtering, pure derivation, memoization, incremental rendering, and accessibility.
 
-- **Q18.9.1:** Which rendering and data-loading changes would you consider?
-- **Q18.9.2:** How would you verify the improvement?
+### Q18.4 [S] — Bundles and budgets
 
-**Q18.10 [S] (Scenario)** The initial JavaScript bundle is too large.
+**How do you analyze initial and lazy-loaded bundles, set budgets, and prevent dependency or import patterns from regressing performance?**
 
-- **Q18.10.1:** How would you find and reduce the biggest contributors?
-- **Q18.10.2:** How would you prevent future regressions?
+- Evaluate dependency contribution, dynamic imports, unused exports, duplicate packages, and route-level loading.
 
-**Q18.11 [S] (Scenario)** A public page has poor LCP and must remain SEO-friendly.
+### Q18.5 [S] — Core Web Vitals
 
-- **Q18.11.1:** How would you choose among SSR, SSG, lazy loading, `@defer`, and image optimization?
-- **Q18.11.2:** What trade-offs would you explain to the team?
+**How would you diagnose and improve Core Web Vitals for an Angular application, and how would you separate lab measurements from real-user outcomes?**
 
-**Q18.12 [L] (Scenario)** You are leading a performance optimization effort.
+- Discuss LCP, INP, CLS, device/network diversity, real-user monitoring, and changes to assets, JavaScript, rendering, and layout.
 
-- **Q18.12.1:** How would you measure before and after?
-- **Q18.12.2:** How would you prioritize work?
+### Q18.6 [S] (Scenario) — Table with 50,000 rows
 
-**Q18.13 [A] (Scenario)** You are establishing performance budgets across a platform.
+**Scenario:** A table attempts to render 50,000 records and locks the browser.
 
-- **Q18.13.1:** What budgets would you set, and how would you enforce them?
-- **Q18.13.2:** How would you handle teams that consistently miss them?
+**Question:** Propose a data and rendering strategy that preserves usable sorting, filtering, keyboard access, and acceptable responsiveness.
+
+- Decide whether the right fix is pagination, server-side query support, virtualization, or a combination.
+- Define interaction-latency and memory measurements to validate the improvement.
+
+### Q18.7 [S] (Scenario) — Large initial bundle
+
+**Scenario:** The initial JavaScript payload grows substantially and first-load performance degrades.
+
+**Question:** Trace the largest contributors and prioritize changes based on measured user impact.
+
+- Include dependency analysis, eager imports, route splitting, `@defer`, font/image costs, and performance budgets.
+
+### Q18.8 [S] (Scenario) — SEO page with poor LCP
+
+**Scenario:** A public page must remain indexable but has poor Largest Contentful Paint.
+
+**Question:** How would you compare SSR, prerendering/SSG, lazy loading, `@defer`, and asset optimization for this route?
+
+- Account for cacheability, hydration cost, dynamic content, layout stability, personalization, hosting cost, and the actual LCP element.
+
+### Q18.9 [L–A] (Scenario) — Performance governance
+
+**Scenario:** A platform has repeated budget regressions and teams optimize different metrics inconsistently.
+
+**Question:** Establish a performance program with meaningful budgets, release gates, ownership, and exception handling.
+
+- Include real-user outcomes, representative test conditions, trend reporting, and a process for balancing performance with feature requirements.
 
 ---
 
 ## 19. Server & Hybrid Rendering
 
-**Q19.1 [S]** What is CSR, what is SSR, what is SSG, and what is hybrid rendering?
+### Q19.1 [S] — CSR, SSR, SSG, and hybrid rendering
 
-**Q19.2 [S]** What is a route-level render mode, and how would you configure one?
+**Compare client-side rendering, server-side rendering, prerendering/static generation, and route-level hybrid rendering. How do you choose based on route behavior and operational constraints?**
 
-**Q19.3 [S]** What is hydration, and how does it work?
+- Discuss initial HTML, indexing, personalization, caching, server cost, freshness, and client interaction requirements.
 
-**Q19.4 [S]** What is event replay, and why is it important?
+### Q19.2 [S] — Hydration and event replay
 
-**Q19.5 [S]** What is incremental hydration, and how does it work with `@defer`?
+**What does hydration do, how can server/client DOM differences break it, and what role can event replay and incremental hydration play?**
 
-**Q19.6 [S]** How would you handle browser-only APIs, and what would you check?
+- Explain deterministic rendering, valid HTML structure, browser-dependent values, and the cost/benefit of deferring interactivity.
+- Verify exact APIs and defaults against the target Angular minor version.
 
-**Q19.7 [S]** What is the transfer cache, and how does it prevent duplicate requests?
+### Q19.3 [S] — Browser-only APIs and transfer cache
 
-**Q19.8 [S] (Scenario)** An SSR page fails only when code accesses `window` or `localStorage`.
+**How should code that uses `window`, `document`, or `localStorage` be structured for SSR, and how does HTTP transfer caching affect duplicate requests?**
 
-- **Q19.8.1:** How would you make the code rendering-safe?
-- **Q19.8.2:** How would you test SSR paths?
+- Consider platform guards, injected abstractions, post-render work, state serialization, authentication, and avoiding leakage of user-specific data through shared caches.
 
-**Q19.9 [S] (Scenario)** Hydration fails because server and browser output differ.
+### Q19.4 [S] (Scenario) — SSR fails on browser API access
 
-- **Q19.9.1:** What sources of nondeterministic rendering would you investigate?
-- **Q19.9.2:** What would you change?
+**Scenario:** A route crashes during server rendering when a service reads `window` or `localStorage`.
 
-**Q19.10 [S] (Scenario)** SSR improves first render but doubles some API calls.
+**Question:** Refactor the dependency so server execution is safe and specify how you would exercise both server and browser paths in tests.
 
-- **Q19.10.1:** How would you diagnose and prevent duplicate fetching?
-- **Q19.10.2:** What would you change?
+### Q19.5 [S] (Scenario) — Hydration mismatch
 
-**Q19.11 [S] (Scenario)** Different routes need CSR, SSR, and prerendering.
+**Scenario:** Hydration fails intermittently because server and client produce different output.
 
-- **Q19.11.1:** How would you choose render modes and caching rules per route?
-- **Q19.11.2:** How would you keep the configuration understandable?
+**Question:** Investigate nondeterministic values, locale/time-zone differences, random IDs, browser-only conditions, invalid HTML, and request-specific data; then propose a deterministic design.
 
-**Q19.12 [L] (Scenario)** You are designing a rendering architecture for a public application.
+- Identify which values need to be serialized or consistently generated and where rendering should wait for client-only behavior.
 
-- **Q19.12.1:** How would you choose render modes per route?
-- **Q19.12.2:** How would you balance SEO, performance, cost, and complexity?
+### Q19.6 [S] (Scenario) — Duplicate API calls during SSR
 
-**Q19.13 [A] (Scenario)** You are governing rendering across a platform.
+**Scenario:** An SSR page makes an API call on the server and then repeats it in the browser.
 
-- **Q19.13.1:** What standards would you set?
-- **Q19.13.2:** How would you measure effectiveness?
+**Question:** Trace the request lifecycle and decide whether transfer cache, shared state, or a different data-loading boundary is appropriate.
+
+- Verify credentials, cache eligibility, user-specific responses, and actual request counts; do not assume all requests are safe to transfer or cache.
+
+### Q19.7 [S] (Scenario) — Mixed route render modes
+
+**Scenario:** A product has public marketing pages, authenticated dashboards, and frequently updated transactional pages.
+
+**Question:** Select render modes and caching rules per route, explain the trade-offs, and describe how the routing/rendering policy will stay maintainable.
+
+### Q19.8 [L–A] (Scenario) — Rendering architecture governance
+
+**Scenario:** Several applications require SEO, low latency, personalization, and controlled hosting cost, but teams use different rendering configurations.
+
+**Question:** Define shared rendering defaults and route-level exceptions, with measurable success criteria and security review for caches.
 
 ---
 
 ## 20. Security
 
-**Q20.1 [S]** What is Angular sanitization, and how does it work?
+### Q20.1 [S] — Sanitization and XSS
 
-**Q20.2 [S]** What are sanitization contexts? Give examples.
+**How does Angular mitigate XSS through template binding and context-aware sanitization, and what threats remain outside that protection?**
 
-**Q20.3 [S]** What is XSS, and how does Angular prevent it?
+- Explain HTML, URL, style, and resource URL contexts, safe template use, and why direct DOM APIs or third-party libraries can create separate risks.
 
-**Q20.4 [S]** What is `DomSanitizer`, and why are bypass methods dangerous?
+### Q20.2 [S] — `DomSanitizer`, Trusted Types, and CSP
 
-**Q20.5 [S]** What is Trusted Types, and how would you use it?
+**When might `DomSanitizer` be needed, why are bypass methods dangerous, and how do Trusted Types and Content Security Policy add defense in depth?**
 
-**Q20.6 [S]** What is Content Security Policy, and how would you deploy one?
+- Require a clear trust boundary, provenance review, and narrow allowlists; never equate a bypass wrapper with sanitization.
+- Explain staged CSP rollout, reporting, nonces/hashes where relevant, and compatibility testing.
 
-**Q20.7 [S]** What is XSRF protection, and how does Angular handle it?
+### Q20.3 [S] — XSRF and authentication storage
 
-**Q20.8 [S]** How would you handle authentication tokens safely, and what would you avoid?
+**How does Angular's built-in XSRF support work with cookies and headers, and what should guide token/session storage choices?**
 
-**Q20.9 [S]** What is the difference between route guards and server-side authorization, and where should authorization be enforced?
+- Discuss same-origin behavior, backend cookie/header configuration, cross-origin credentials, XSS exposure, CSRF defenses, and why there is no context-free “best storage” answer.
+- Distinguish authentication from authorization and browser safeguards from server enforcement.
 
-**Q20.10 [S]** How would you avoid sensitive data in client bundles and storage?
+### Q20.4 [S] — Sensitive data and authorization
 
-**Q20.11 [S] (Scenario)** Users remain on a protected screen after their server session expires.
+**Which secrets and sensitive values must never be shipped in a browser bundle, and how should client-side route guards relate to server-side authorization?**
 
-- **Q20.11.1:** What client and server behavior should handle this failure?
-- **Q20.11.2:** What would you change?
+- Explain that frontend code and browser storage are user-accessible; API authorization must be independently enforced by the server.
 
-**Q20.12 [S] (Scenario)** Security policy prohibits tokens in browser storage.
+### Q20.5 [S] (Scenario) — Session expires on a protected page
 
-- **Q20.12.1:** How would you design authentication using a BFF or secure cookies?
-- **Q20.12.2:** How would you migrate existing clients?
+**Scenario:** A user's session expires while a protected screen remains visible, and subsequent API calls fail.
 
-**Q20.13 [L] (Scenario)** You are designing a secure Angular application.
+**Question:** Design a consistent client/server response for session expiry, reauthentication, pending requests, unsaved work, and user messaging.
 
-- **Q20.13.1:** What controls would you require across templates, HTTP, and storage?
-- **Q20.13.2:** How would you verify the design?
+- Avoid infinite refresh/retry loops and ensure failures do not expose protected data or treat hidden UI as authorization.
 
-**Q20.14 [A] (Scenario)** You are governing security across an Angular platform.
+### Q20.6 [S] (Scenario) — Tokens prohibited in browser storage
 
-- **Q20.14.1:** What would you enforce, and what would you recommend?
-- **Q20.14.2:** How would you handle regulated applications?
+**Scenario:** Security policy prohibits long-lived access or refresh tokens in browser-accessible storage.
+
+**Question:** Compare a backend-for-frontend (BFF) with a direct SPA token flow, and design a migration that addresses cookie security and CSRF.
+
+- Discuss HttpOnly, Secure, SameSite, origin/deployment topology, CSRF defenses, XSS impact, session rotation, and operational complexity.
+
+### Q20.7 [L–A] (Scenario) — Security standards
+
+**Scenario:** A platform must support multiple teams and some regulated products.
+
+**Question:** Define security controls for templates, dependency management, authentication, authorization, HTTP, logging, and release verification.
+
+- Include threat modeling, automated scanning, security tests, exception ownership, privacy-safe telemetry, and evidence appropriate to the risk of each application.
 
 ---
 
 ## 21. Build & Configuration
 
-**Q21.1 [S]** What is esbuild, and how does it relate to Angular's build?
+### Q21.1 [S] — Build pipeline and dev server
 
-**Q21.2 [S]** What is Vite, and how does it relate to Angular's dev server?
+**How do Angular's application build system, esbuild, and Vite relate to production builds and the development server?**
 
-**Q21.3 [S]** What is environment-specific configuration, and how would you manage it?
+- Distinguish production bundling/build responsibilities from the dev server's request handling and hot-reload workflow; do not describe Vite as automatically being the production bundler for every Angular target.
 
-**Q21.4 [S]** What is a source map, and why is it important?
+### Q21.2 [S] — Environment and runtime configuration
 
-**Q21.5 [S]** What is a bundle budget, and how would you enforce it?
+**How would you manage environment-specific and runtime configuration without embedding secrets or forcing a rebuild for every deployment-specific value?**
 
-**Q21.6 [S]** What is browser compatibility, and how would you manage it?
+- Discuss configuration validation, immutable asset caching, deployment topology, public configuration exposure, and build/runtime trade-offs.
 
-**Q21.7 [S] (Scenario)** A production stack trace is minified and difficult to diagnose.
+### Q21.3 [S] — Source maps and compatibility
 
-- **Q21.7.1:** How would you configure source maps and error reporting securely?
-- **Q21.7.2:** What would you change in the build pipeline?
+**How do source maps support diagnostics, what security risks arise from publishing them, and how would you manage browser compatibility?**
 
-**Q21.8 [L] (Scenario)** You are optimizing a build that has grown slow and produced large bundles.
+- Discuss private symbol upload, access controls, retention, browser support policy, and polyfill/build decisions.
 
-- **Q21.8.1:** What would you measure?
-- **Q21.8.2:** What would you change first?
+### Q21.4 [S] (Scenario) — Minified production stack trace
 
-**Q21.9 [A] (Scenario)** You are governing build configuration across a platform.
+**Scenario:** Production errors produce minified stack traces, and source maps are unavailable or publicly exposed.
 
-- **Q21.9.1:** What would you standardize?
-- **Q21.9.2:** How would you handle teams that need different configurations?
+**Question:** Design a secure error-symbolication workflow and make it part of release validation.
+
+- Verify build IDs and release association, restrict map access, and test that an intentional production error can be traced without exposing maps publicly.
+
+### Q21.5 [L–A] (Scenario) — Slow builds and oversized bundles
+
+**Scenario:** A shared workspace builds slowly and several applications repeatedly exceed their budgets.
+
+**Question:** Separate build-time bottlenecks from runtime bundle problems and propose a measured optimization plan with enforceable shared defaults.
+
+- Consider cache behavior, dependency graph, affected-project builds, CI parallelism, package boundaries, build configuration, and outlier-specific needs.
 
 ---
 
 ## 22. Error Handling & Troubleshooting
 
-**Q22.1 [S]** What is a global `ErrorHandler`, and how would you implement one?
+### Q22.1 [S] — Global error handling
 
-**Q22.2 [S]** What is HTTP error normalization, and why is it important?
+**What should Angular's global `ErrorHandler` capture, and which errors still need local handling near the operation that can recover from them?**
 
-**Q22.3 [S]** What are Angular error codes, and what are extended diagnostics?
+- Distinguish unexpected programming/runtime errors from expected HTTP/domain failures and validation outcomes.
+- Explain how to prevent duplicate logging and avoid leaking sensitive values.
 
-**Q22.4 [S]** What is an injector failure, and what is a circular dependency failure?
+### Q22.2 [S] — HTTP error normalization
 
-**Q22.5 [S]** What is a change-detection timing error, and what is a lifecycle timing error?
+**How would you normalize API errors for consistent display and telemetry while retaining status codes and domain-specific meaning?**
 
-**Q22.6 [S] (Scenario)** You need to diagnose a memory leak in an Angular application.
+- Discuss Problem Details where available, correlation IDs, retryable versus non-retryable errors, and safe user-facing messages.
 
-- **Q22.6.1:** What tools would you use?
-- **Q22.6.2:** What common causes would you check?
+### Q22.3 [S] — Angular diagnostics
 
-**Q22.7 [S] (Scenario)** Production reports `NullInjectorError`, but local development works.
+**How would you use Angular error codes, extended diagnostics, compiler messages, and runtime tooling to diagnose failures efficiently?**
 
-- **Q22.7.1:** How would you trace the injector hierarchy and provider configuration?
-- **Q22.7.2:** How would you prevent recurrence?
+- Explain the value of a minimal reproduction and why the precise version, build target, and stack trace matter.
 
-**Q22.8 [L] (Scenario)** You are establishing error-handling standards for an Angular application.
+### Q22.4 [S] (Scenario) — Intermittent injector or lifecycle failure
 
-- **Q22.8.1:** What would you standardize?
-- **Q22.8.2:** How would you enforce them?
+**Scenario:** A failure occurs only in a specific route, test, or production build and resembles a provider or lifecycle-timing error.
 
-**Q22.9 [A] (Scenario)** You are building observability into an Angular application.
+**Question:** How would you isolate the triggering path, injector context, lifecycle phase, and environmental difference before applying a fix?
 
-- **Q22.9.1:** What would you capture client-side, and how would you correlate with backend traces?
-- **Q22.9.2:** How would you balance observability against privacy and cost?
+- Capture reproducible conditions and validate the root cause rather than adding generic providers or arbitrary timeouts.
+
+### Q22.5 [S] (Scenario) — Memory leak investigation
+
+**Scenario:** Heap usage grows after repeated navigation and eventually degrades the tab.
+
+**Question:** Establish a repeatable leak test, find retaining paths, and prioritize the fixes most likely to explain the observed growth.
+
+- Investigate subscriptions, listeners, timers, observers, caches, detached nodes, and component references.
+
+### Q22.6 [L–A] (Scenario) — Error handling and observability standards
+
+**Scenario:** Different features surface the same failure differently and send inconsistent telemetry.
+
+**Question:** Define a shared error contract and escalation policy that preserves local recovery while enabling cross-stack diagnosis.
+
+- Address correlation, privacy, deduplication, alert thresholds, team ownership, and how error-handling rules will be tested.
 
 ---
 
 ## 23. Library & Design System Development
 
-**Q23.1 [S]** What is a stable public API, and how would you design one for an Angular library?
+### Q23.1 [S] — Public API design
 
-**Q23.2 [S]** What is a standalone component library, and how would you package one?
+**How would you design a stable public API for an Angular library, including exports, entry points, dependency management, and deprecation policy?**
 
-**Q23.3 [S]** What is a secondary entry point, and why would you use one?
+- Consider public versus internal symbols, semver, peer dependencies, tree shaking, and preventing consumers from depending on implementation details.
 
-**Q23.4 [S]** What is a tree-shakable export, and how would you design one?
+### Q23.2 [S] — Packaging and secondary entry points
 
-**Q23.5 [S]** What is a component test harness, and how would you provide one?
+**How do standalone components, secondary entry points, and package exports affect library consumption and bundle size?**
 
-**Q23.6 [S]** What is version compatibility, and how would you manage it?
+- Explain discoverability, dependency boundaries, package format compatibility, and how a consumer build verifies tree shaking.
 
-**Q23.7 [L] (Scenario)** You are designing a design system for multiple applications.
+### Q23.3 [S] — Library test harnesses and compatibility
 
-- **Q23.7.1:** How would you balance flexibility against consistency?
-- **Q23.7.2:** How would you handle theming, accessibility, and versioning?
+**When should a component library provide test harnesses, and how would it manage compatibility across Angular versions and applications?**
 
-**Q23.8 [A] (Scenario)** You are governing a design system across teams.
+- Include behavior-focused test APIs, accessibility contracts, peer dependency ranges, deprecation windows, and upgrade tests.
 
-- **Q23.8.1:** What governance would you put around changes?
-- **Q23.8.2:** How would you handle teams that need to diverge?
+### Q23.4 [L–A] (Scenario) — Enterprise design system
+
+**Scenario:** Several products depend on a shared design system but require controlled variation in branding and some advanced components.
+
+**Question:** Design the extension, theming, accessibility, versioning, and contribution model so the system remains stable without blocking legitimate product needs.
+
+- Explain how you evaluate requests for variants versus one-off forks and measure adoption and upgrade friction.
 
 ---
 
 ## 24. Upgrade & Migration Strategy
 
-**Q24.1 [S]** What is `ng update`, and how does it work?
+### Q24.1 [S] — Angular upgrades and migrations
 
-**Q24.2 [S]** What is an automated migration, and when would you use one?
+**How do `ng update`, automated migrations, peer-dependency changes, and major-version upgrade guidance fit into a safe framework upgrade?**
 
-**Q24.3 [S]** What is major-version-by-major-version upgrade, and why is it recommended?
+- Review supported TypeScript, Node.js, and RxJS versions for the target Angular release and verify all third-party package compatibility.
+- Distinguish a schematic's successful completion from a behaviorally correct migration.
 
-**Q24.4 [S]** What is NgModule to standalone migration, and how would you sequence it?
+### Q24.2 [S] — Modernization choices
 
-**Q24.5 [S]** What is Zone.js to zoneless migration, and how would you sequence it?
+**How would you evaluate NgModule-to-standalone, legacy control-flow, Zone.js-to-zoneless, and Reactive Forms-to-Signal Forms migrations independently?**
 
-**Q24.6 [S]** What is legacy structural directive migration, and how would you sequence it?
+- Identify prerequisites, migration tooling, behavior differences, measurable benefits, and cases where leaving working code in place is rational.
+- Treat API maturity as version-specific and review the current compatibility of libraries and tests.
 
-**Q24.7 [S]** What is Reactive Forms to Signal Forms evaluation, and how would you decide?
+### Q24.3 [S] (Scenario) — Legacy application moves to v22
 
-**Q24.8 [S] (Scenario)** A large NgModule-based application must move to Angular 22 with minimal disruption.
+**Scenario:** A large NgModule-based application must upgrade to Angular v22 while feature delivery continues.
 
-- **Q24.8.1:** What migration sequence and safety checks would you choose?
-- **Q24.8.2:** How would you keep shipping features throughout?
+**Question:** Propose a staged upgrade and modernization sequence, with compatibility checks, risk controls, and criteria for stopping or reverting a phase.
 
-**Q24.9 [S] (Scenario)** A Zone.js application must become zoneless.
+- Separate framework/dependency upgrade from optional architectural migrations where that reduces diagnostic complexity.
+- Keep the application shippable through small pull requests, representative test coverage, and measured rollout.
 
-- **Q24.9.1:** How would you find dependencies on implicit change detection?
-- **Q24.9.2:** How would you roll out the migration?
+### Q24.4 [S] (Scenario) — Zoneless migration
 
-**Q24.10 [L] (Scenario)** You are planning an Angular upgrade for a large application.
+**Scenario:** A legacy app has implicit scheduling assumptions and third-party libraries that may depend on Zone.js.
 
-- **Q24.10.1:** How would you sequence the phases?
-- **Q24.10.2:** How would you measure progress and risk?
+**Question:** How would you inventory dependencies, test notifications, and roll out zoneless behavior without masking stale-view defects with manual change detection everywhere?
 
-**Q24.11 [A] (Scenario)** You are governing framework upgrades across a platform.
+### Q24.5 [L–A] (Scenario) — Upgrade governance
 
-- **Q24.11.1:** What would you standardize, and what would you leave to teams?
-- **Q24.11.2:** How would you handle long-lived legacy applications?
+**Scenario:** A platform has many applications with different release cadences and a few long-lived legacy products.
+
+**Question:** Establish an upgrade policy that balances security/support deadlines, shared compatibility, application risk, and delivery capacity.
+
+- Define supported-version windows, ownership, exception expiry, upgrade readiness metrics, and how long-term legacy risk is made visible.
 
 ---
 
 ## 25. Production Reliability & Observability
 
-**Q25.1 [S]** What is centralized observability, and how would you implement it?
+### Q25.1 [S] — Client-side telemetry
 
-**Q25.2 [S]** What is error reporting, and what would you capture?
+**What should client-side error reporting capture, and how would you correlate a browser failure with backend traces without collecting unnecessary personal data?**
 
-**Q25.3 [S]** What is a client correlation ID, and how does it integrate with backend traces?
+- Consider route/release version, sanitized context, request/correlation identifiers, user-consent/privacy constraints, sampling, and retention.
 
-**Q25.4 [S]** What is resilient network behavior, and how would you implement it?
+### Q25.2 [S] — Resilient network behavior
 
-**Q25.5 [S]** What is a rollback strategy, and what is a feature-flag strategy?
+**How would you design retries, timeouts, cancellation, offline behavior, and user feedback for unreliable network conditions?**
 
-**Q25.6 [S] (Scenario)** A production stack trace is minified and difficult to diagnose.
+- Explain retry budgets, exponential backoff/jitter where appropriate, idempotency, duplicate submission risk, stale data, and the difference between client cancellation and server rollback.
 
-- **Q25.6.1:** How would you configure source maps and error reporting securely?
-- **Q25.6.2:** How would you verify the setup works before an incident?
+### Q25.3 [S] — Release health and rollback
 
-**Q25.7 [L] (Scenario)** You are designing for production reliability of an Angular application.
+**How do feature flags, canary releases, rollback plans, and release-health monitoring work together for an Angular application?**
 
-- **Q25.7.1:** What patterns would you standardize?
-- **Q25.7.2:** How would you test the design?
+- Discuss server/client compatibility, cached assets, flag targeting, kill switches, and why reverting static assets may not revert backend data changes.
 
-**Q25.8 [A] (Scenario)** You are building observability into an Angular platform.
+### Q25.4 [S] (Scenario) — Production diagnosis workflow
 
-- **Q25.8.1:** What would you capture, and how would you correlate across the stack?
-- **Q25.8.2:** How would you balance observability against user privacy?
+**Scenario:** A minified client error spikes after a release, but server error rates appear normal.
+
+**Question:** How would you correlate the spike with the release, assess impact, decide whether to roll back, and preserve evidence for root-cause analysis?
+
+- Include release markers, source-map symbolication, user-impact measures, privacy, and verification after mitigation.
+
+### Q25.5 [L–A] (Scenario) — Observability strategy
+
+**Scenario:** Several Angular applications have inconsistent telemetry, poor correlation with backend traces, and unclear alert ownership.
+
+**Question:** Design a shared observability standard with privacy controls, actionable alerts, and measurable production outcomes.
+
+- Define common metadata and error taxonomy while allowing domain-specific events where justified.
 
 ---
 
 ## 26. Reactive & Frontend Architecture
 
-**Q26.1 [S]** What is clear ownership of state, and why does it matter?
+### Q26.1 [S] — State ownership and derivation
 
-**Q26.2 [S]** What is derived state, and why avoid duplicated state?
+**How do explicit state ownership, derived state, and single sources of truth reduce inconsistent UI behavior?**
 
-**Q26.3 [S]** What is cancellation, and how would you handle it?
+- Discuss intentionally independent drafts versus duplicated derived values, update ownership, and state lifetime.
 
-**Q26.4 [S]** What is retry, and how would you implement it?
+### Q26.2 [S] — Cancellation, retries, and stale responses
 
-**Q26.5 [S]** What is stale-response prevention, and how would you implement it?
+**How should a frontend design distinguish cancellation, retry, timeout, deduplication, and stale-response prevention?**
 
-**Q26.6 [S]** What are signal, RxJS, and store boundaries, and how would you define them?
+- Choose approaches based on semantics: latest-wins reads, ordered writes, idempotent operations, and operations that must complete even after the initiating view disappears.
 
-**Q26.7 [S] (Scenario)** A reactive feature mixes signals, RxJS, and a store inconsistently.
+### Q26.3 [S] — Reactive boundaries
 
-- **Q26.7.1:** How would you define boundaries between them?
-- **Q26.7.2:** What would you change first?
+**How would you define responsibilities among signals, RxJS streams, and a state store in a feature?**
 
-**Q26.8 [L] (Scenario)** You are designing a reactive architecture for a complex feature.
+- Explain state versus events, synchronous derived values versus temporal workflows, persistence/debugging requirements, and the cost of conversions.
 
-- **Q26.8.1:** How would you decide what goes in signals versus streams?
-- **Q26.8.2:** How would you keep the design consistent?
+### Q26.4 [S] (Scenario) — Inconsistent reactive feature
 
-**Q26.9 [A] (Scenario)** You are governing reactivity across an Angular platform.
+**Scenario:** A feature duplicates values across signals, RxJS subjects, and store selectors; updates arrive out of order and loading state is unreliable.
 
-- **Q26.9.1:** What would you standardize?
-- **Q26.9.2:** How would you measure adoption and quality?
+**Question:** Identify the authoritative state, select the proper reactive abstraction for each responsibility, and plan a testable refactor.
+
+### Q26.5 [L–A] (Scenario) — Reactive architecture governance
+
+**Scenario:** Teams need a consistent reactive model but have varied feature complexity and legacy constraints.
+
+**Question:** Define platform conventions for state ownership, streams, effects, cancellation, retries, and testing while permitting justified deviations.
+
+- Measure reduced duplication and defects, not merely the number of files converted to signals or stores.
 
 ---
 
 ## 27. Enterprise Angular Architecture
 
-**Q27.1 [S]** What is a workspace, and what is a monorepo?
+### Q27.1 [S] — Workspace, monorepo, and libraries
 
-**Q27.2 [S]** What is an internal library, and what is a design system?
+**What problems do Angular workspaces, monorepos, and internal libraries solve, and what new coordination costs do they introduce?**
 
-**Q27.3 [S]** What is a dependency constraint, and what is an architecture test?
+- Distinguish a single workspace from a monorepo strategy and discuss builds, ownership, package boundaries, and release cadence.
 
-**Q27.4 [S]** What is a shared platform capability, and how would you avoid global coupling?
+### Q27.2 [S] — Frontend domain boundaries
 
-**Q27.5 [S]** What is a feature boundary, and what is a bounded context in the frontend?
+**How would you identify a feature boundary or frontend bounded context, and what should cross that boundary through a public API?**
 
-**Q27.6 [S]** What is route-level composition, and how does it work?
+- Discuss domain language, dependency direction, independent change, and avoiding a shared library that imports feature internals.
 
-**Q27.7 [S]** What is dependency direction, and how would you enforce it?
+### Q27.3 [S] — Dependency constraints and architecture tests
 
-**Q27.8 [S]** What is a modular monolith, and what is a micro-frontend?
+**How can dependency rules, lint constraints, project tags, and architecture tests enforce dependency direction? What cannot be reliably enforced by tooling alone?**
 
-- **Q27.8.1:** What are the trade-offs of each?
+- Explain review ownership, conceptual boundaries, exceptions, and periodic architecture fitness checks.
 
-**Q27.9 [S] (Scenario)** A proposed micro-frontend architecture would let teams deploy independently but duplicates Angular and design-system code.
+### Q27.4 [S] — Modular monolith versus micro-frontends
 
-- **Q27.9.1:** How would you evaluate the trade-off?
-- **Q27.9.2:** What would you recommend?
+**Compare a modular Angular application with micro-frontends, focusing on independent deployment, runtime composition, versioning, shared dependencies, performance, and operational complexity.**
 
-**Q27.10 [S] (Scenario)** Several teams share one Angular workspace and frequently break each other.
+- Discuss when team topology and deployment independence justify the added runtime and governance cost.
 
-- **Q27.10.1:** How would you define feature, library, and dependency boundaries?
-- **Q27.10.2:** What would you change?
+### Q27.5 [S] (Scenario) — Micro-frontend proposal
 
-**Q27.11 [L] (Scenario)** You are designing a frontend architecture across multiple products.
+**Scenario:** A micro-frontend proposal promises independent deployment but duplicates Angular/runtime or design-system code and increases initial payload.
 
-- **Q27.11.1:** How would you structure workspaces, libraries, and shared code?
-- **Q27.11.2:** How would you balance reuse against team autonomy?
+**Question:** Evaluate the proposal against a modular monolith and other options; state the conditions that would change your recommendation.
 
-**Q27.12 [L] (Scenario)** You are designing an enterprise Angular architecture.
+- Consider deployment autonomy, failure isolation, shared authentication, cross-app navigation, dependency compatibility, and observability.
 
-- **Q27.12.1:** What boundaries, libraries, and capabilities would you standardize?
-- **Q27.12.2:** How would you sequence adoption?
+### Q27.6 [S] (Scenario) — Teams breaking one workspace
 
-**Q27.13 [A] (Scenario)** You are governing enterprise Angular architecture.
+**Scenario:** Several teams share one workspace and frequently break each other's builds or bypass internal APIs.
 
-- **Q27.13.1:** What governance would you put in place?
-- **Q27.13.2:** How would you measure whether the architecture is succeeding?
+**Question:** Define library boundaries, ownership, dependency constraints, and CI checks that address root causes without making every shared change require a central approval.
+
+### Q27.7 [L–A] (Scenario) — Enterprise architecture
+
+**Scenario:** Multiple products share a platform but differ in domain models, delivery cadence, regulation, and team maturity.
+
+**Question:** Propose the architecture and governance model, including shared capabilities, product autonomy, exception handling, and ways to measure whether the architecture is enabling delivery.
 
 ---
 
 ## 28. ASP.NET Core Integration
 
-**Q28.1 [S]** What is an OpenAPI-generated TypeScript client, and how would you generate one?
+### Q28.1 [S] — OpenAPI-generated clients
 
-**Q28.2 [S]** What is contract versioning, and what is compatibility?
+**What are the benefits and limitations of generating TypeScript clients from an ASP.NET Core OpenAPI contract?**
 
-**Q28.3 [S]** What is Problem Details, and how would you handle it in Angular?
+- Discuss schema completeness, serializer behavior, nullable/optional fields, custom formats, client-generation reproducibility, and generated-code ownership.
 
-**Q28.4 [S]** What are OIDC, BFF, cookie authentication, and token authentication in this context?
+### Q28.2 [S] — Contract evolution
 
-**Q28.5 [S]** What are CORS, XSRF, and deployment topology in full-stack integration?
+**How would you version and evolve an API contract when frontend and backend deployments do not occur together?**
 
-**Q28.6 [S] (Scenario)** An Angular frontend and ASP.NET Core API evolve at different speeds.
+- Consider additive versus breaking changes, tolerant readers, contract tests, deprecation windows, and how to detect generated-client drift.
 
-- **Q28.6.1:** How would you manage generated clients, contract compatibility, and deployments?
-- **Q28.6.2:** How would you detect drift early?
+### Q28.3 [S] — Problem Details and error semantics
 
-**Q28.7 [L] (Scenario)** You are integrating Angular with an ASP.NET Core backend.
+**How should Angular interpret ASP.NET Core Problem Details responses while preserving validation errors, authorization failures, correlation identifiers, and retryability?**
 
-- **Q28.7.1:** How would you handle authentication, contracts, and deployment topology?
-- **Q28.7.2:** What would you standardize across teams?
+- Separate the user-facing message from diagnostics and avoid embedding unstable server text directly into the UI.
 
-**Q28.8 [A] (Scenario)** You are governing full-stack integration across many teams.
+### Q28.4 [S] — OIDC, BFF, cookies, and tokens
 
-- **Q28.8.1:** What contracts, tooling, and processes would you standardize?
-- **Q28.8.2:** How would you handle teams with different stacks?
+**How do OIDC, a backend-for-frontend, cookie authentication, and direct bearer-token authentication differ in an Angular/ASP.NET Core deployment?**
+
+- Discuss trust boundaries, redirects, token exposure, CSRF, XSS, CORS, deployment topology, and refresh/session lifecycle.
+
+### Q28.5 [S] — CORS and XSRF across origins
+
+**How do origin boundaries, credentialed requests, cookie policy, CORS, and XSRF protection interact in a deployed Angular and ASP.NET Core system?**
+
+- Explain that CORS configuration does not authorize a user and that cookie-based authentication requires appropriate CSRF defenses.
+
+### Q28.6 [S] (Scenario) — Frontend/backend release drift
+
+**Scenario:** The backend changes response fields while deployed Angular clients may remain cached in browsers or on CDNs.
+
+**Question:** Design a compatibility and rollout strategy for API contracts, generated clients, asset caching, and deployment sequencing.
+
+- Include contract checks in CI, telemetry for client versions, backward-compatible rollout, and a deprecation process.
+
+### Q28.7 [L–A] (Scenario) — Full-stack integration standards
+
+**Scenario:** Many teams build Angular frontends for ASP.NET Core APIs using inconsistent authentication, error handling, and contract-generation processes.
+
+**Question:** Define reusable standards while preserving flexibility for applications with different hosting or security requirements.
 
 ---
 
 ## 29. Deployment, Governance & Feature Evaluation
 
-**Q29.1 [S]** What is a CDN, and what is a cache-control strategy?
+### Q29.1 [S] — CDN and caching
 
-**Q29.2 [S]** What is runtime configuration, and what is build-time configuration?
+**How should an Angular application's HTML, hashed static assets, runtime configuration, and API responses be cached differently?**
 
-**Q29.3 [S]** What is source-map security, and how would you handle production debugging?
+- Discuss cache-control directives, immutable asset names, stale deployment assets, user-specific data, and cache invalidation.
 
-**Q29.4 [S]** What is observability, release health, and performance monitoring?
+### Q29.2 [S] — Runtime config and source maps
 
-**Q29.5 [S]** What is a performance budget, and what is a bundle budget?
+**What belongs in public runtime configuration versus build-time configuration, and how can production diagnostics be enabled without exposing source maps or secrets?**
 
-**Q29.6 [S]** What is a security standard, and what is an accessibility standard?
+- Explain that anything shipped to the browser is observable by the user and is not a secret.
 
-**Q29.7 [S]** What is a testing pyramid, and what is a CI quality gate?
+### Q29.3 [S] — Quality gates and standards
 
-**Q29.8 [S]** What is an architecture decision record, and what is a documented trade-off?
+**How would you combine tests, accessibility checks, security scans, dependency review, performance budgets, and architecture decisions into a practical CI quality gate?**
 
-**Q29.9 [S]** What is an incremental upgrade, and how would you plan one?
+- Explain how gates differ by risk and what happens when an urgent exception is approved.
 
-**Q29.10 [S]** What is a strangler migration, and when would you use it?
+### Q29.4 [S] — Adoption risk and API maturity
 
-**Q29.11 [S]** What is standalone migration, signals migration, zoneless migration, and modern build migration?
+**How would you evaluate adopting a new Angular API whose stability, ecosystem support, or migration cost may be uncertain?**
 
-**Q29.12 [S]** What is risk-based adoption, and how would you evaluate risk?
+- Verify release status in official documentation, run a representative proof of concept, assess rollback/migration paths, and compare measured benefit with operational risk.
 
-**Q29.13 [S]** What is a stable API, a developer-preview API, and an experimental API?
+### Q29.5 [S] — Abstractions versus browser-native APIs
 
-**Q29.14 [S]** What is adoption risk, and what is migration cost?
+**When is an Angular abstraction valuable, and when is a browser-native API simpler or more appropriate?**
 
-**Q29.15 [S]** What is framework abstraction, and what are browser-native APIs?
+- Consider SSR, testing, portability, framework lifecycle, accessibility, bundle cost, and whether the abstraction genuinely simplifies application code.
 
-**Q29.16 [S] (Scenario)** A team wants to adopt a developer-preview Angular API in a critical application.
+### Q29.6 [S] (Scenario) — Developer-preview API in a critical product
 
-- **Q29.16.1:** How would you evaluate the decision?
-- **Q29.16.2:** What would you recommend?
+**Scenario:** A team wants to adopt a preview-status API in a critical production feature because it substantially reduces code complexity.
 
-**Q29.17 [S] (Scenario)** A new Angular feature could simplify the codebase but requires changing a stable production architecture.
+**Question:** Decide whether to adopt, defer, or isolate the API, and specify the evidence, safeguards, and exit strategy required.
 
-- **Q29.17.1:** What evidence would justify adoption?
-- **Q29.17.2:** How would you sequence the adoption?
+### Q29.7 [S] (Scenario) — Stable architecture versus new feature
 
-**Q29.18 [L] (Scenario)** You are planning a modernization strategy for a large Angular application.
+**Scenario:** A new Angular capability could simplify a stable production architecture but requires migration work and introduces compatibility questions.
 
-- **Q29.18.1:** How would you sequence the phases?
-- **Q29.18.2:** How would you measure progress and risk?
+**Question:** What measured benefit would justify the change, and how would you stage the rollout to keep the existing product supportable?
 
-**Q29.19 [L] (Scenario)** Different teams make inconsistent architecture decisions.
+### Q29.8 [L–A] (Scenario) — Modernization and governance
 
-- **Q29.19.1:** How would you establish governance without blocking delivery?
-- **Q29.19.2:** What would you standardize, and what would you leave local?
+**Scenario:** Teams make inconsistent architecture decisions, upgrades are irregular, and feature adoption is driven by individual preference.
 
-**Q29.20 [A] (Scenario)** You are governing architecture across an enterprise Angular platform.
+**Question:** Establish decision records, supported defaults, exception handling, upgrade planning, and outcome measures without turning governance into a delivery bottleneck.
 
-- **Q29.20.1:** What governance would you put in place?
-- **Q29.20.2:** How would you measure its effectiveness?
+- Separate standards that protect security/compatibility from recommendations that depend on context.
+- Measure release reliability, upgrade lead time, performance, defect rates, and developer friction.
 
 ---
 
 ## 30. Code Reading & Debugging
 
-For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+For each snippet, state its behavior, identify the actual defect or risk (if any), propose a fix, and explain the test that would prevent recurrence. Avoid assuming that every snippet is always wrong: discuss the conditions under which a pattern is acceptable.
 
-**Q30.1 [S] (Code)** What is wrong with this component?
+### Q30.1 [S] (Code) — Mutating an input with OnPush
 
 ```typescript
 @Component({ changeDetection: ChangeDetectionStrategy.OnPush })
 export class UserComponent {
-    @Input() user!: User;
-    updateName() {
-        this.user.name = "New";
-    }
+  @Input() user!: User;
+
+  updateName() {
+    this.user.name = 'New';
+  }
 }
 ```
 
-- **Q30.1.1:** Why does the view not update?
+**Question:** What assumptions does this mutation make about ownership and change notification, and how would you update the user safely?
 
-**Q30.2 [S] (Code)** What is wrong with this effect?
+- Discuss immutable replacement, parent ownership, signal-backed state, and the fact that the exact visible symptom depends on whether another event or notification causes the view to be checked.
+
+### Q30.2 [S] (Code) — Effect feedback loop
 
 ```typescript
+count = signal(0);
+
 effect(() => {
-    this.count.set(this.count() + 1);
+  this.count.set(this.count() + 1);
 });
 ```
 
-- **Q30.2.1:** What pattern should replace it?
+**Question:** Explain the feedback loop and identify the correct modeling approach for the intended behavior.
 
-**Q30.3 [S] (Code)** What race condition does this code allow?
+- Use a computed signal for derived state; use an explicit event/update function if the intent is to increment in response to an action.
+
+### Q30.3 [S] (Code) — Stale search requests
 
 ```typescript
 search(query: string) {
-    this.http.get(`/api/search?q=${query}`).subscribe(results => {
-        this.results.set(results);
-    });
+  this.http.get<SearchResult[]>(`/api/search?q=${encodeURIComponent(query)}`)
+    .subscribe(results => this.results.set(results));
 }
 ```
 
-- **Q30.3.1:** Which operator would you use instead?
+**Question:** Under repeated calls, what race and lifetime problems can occur, and how would you model latest-query semantics with RxJS?
 
-**Q30.4 [S] (Code)** What is wrong with this subscription pattern?
+- Discuss `switchMap`, empty queries, error/loading state, cancellation, and why query parameters should be encoded or supplied through `HttpParams`.
+
+### Q30.4 [S] (Code) — Nested subscriptions
 
 ```typescript
 this.route.params.subscribe(params => {
-    this.http.get(`/api/users/${params.id}`).subscribe(user => {
-        this.user.set(user);
-    });
+  this.http.get<User>(`/api/users/${params['id']}`).subscribe(user => {
+    this.user.set(user);
+  });
 });
 ```
 
-- **Q30.4.1:** How would you flatten the streams?
+**Question:** Flatten the route-to-request dependency and explain how navigation cancellation and subscription lifetime should work.
 
-**Q30.5 [S] (Code)** What is wrong with this `@for` loop?
+- Consider `switchMap` and `takeUntilDestroyed()` or a template-owned stream, depending on the chosen design.
+
+### Q30.5 [S] (Code) — Tracking by index
 
 ```html
 @for (item of items; track $index) {
-    <app-item [item]="item" />
+  <app-item [item]="item" />
 }
 ```
 
-- **Q30.5.1:** What should the `track` expression be?
+**Question:** When is tracking by index safe, and how can it associate component/DOM state with the wrong item after insertions or reordering?
 
-**Q30.6 [S] (Code)** What is wrong with this `@for` loop?
+- Prefer a stable, unique item key when the collection can change identity or order.
+
+### Q30.6 [S] (Code) — Tracking by object identity
 
 ```html
 @for (item of items; track item) {
-    <app-item [item]="item" />
+  <app-item [item]="item" />
 }
 ```
 
-- **Q30.6.1:** When is this acceptable, and when is it not?
+**Question:** When is identity tracking acceptable, and what changes if the server refreshes the list with new object instances representing the same entities?
 
-**Q30.7 [S] (Code)** What is wrong with this subscription?
+- Compare identity with a stable domain key and discuss the cost of unnecessary DOM/component replacement.
+
+### Q30.7 [S] (Code) — Unmanaged subscription
 
 ```typescript
 ngOnInit() {
-    this.data$.subscribe(data => this.data = data);
+  this.data$.subscribe(data => this.data = data);
 }
 ```
 
-- **Q30.7.1:** What would you change?
+**Question:** What determines whether this subscription leaks, and what would you change if the stream is long-lived?
 
-**Q30.8 [S] (Code)** What is wrong with this cache?
+- Prefer `AsyncPipe` when suitable; otherwise consider `takeUntilDestroyed()`. Do not assume every Observable is infinite or that manual subscription is inherently wrong.
+
+### Q30.8 [S] (Code) — Shared HTTP replay
 
 ```typescript
-this.users$ = this.http.get<User[]>("/api/users").pipe(
-    shareReplay(1)
+this.users$ = this.http.get<User[]>('/api/users').pipe(
+  shareReplay(1)
 );
 ```
 
-- **Q30.8.1:** What are the memory and staleness implications?
+**Question:** What does this share/replay, and what cache behavior is still unspecified?
 
-**Q30.9 [S] (Code)** What is wrong with this lifecycle code?
+- Discuss reference lifetime, refresh/invalidation, errors, ref-count behavior for the installed RxJS version, and the fact that a completed one-shot HTTP response is not the same as an ever-growing live stream.
+
+### Q30.9 [S] (Code) — Subscription in a constructor
 
 ```typescript
 constructor() {
-    this.route.params.subscribe(params => {
-        this.load(params.id);
-    });
+  this.route.params.subscribe(params => {
+    this.load(params['id']);
+  });
 }
 ```
 
-- **Q30.9.1:** How would you fix the subscription lifetime?
+**Question:** Is subscribing in a constructor automatically wrong? Explain the actual lifecycle risks and show a design that makes ownership and teardown explicit.
 
-**Q30.10 [S] (Code)** What is wrong with this effect?
+### Q30.10 [S] (Code) — Event-listener cleanup in an effect
 
 ```typescript
 effect(() => {
-    const handler = () => console.log(this.data());
-    window.addEventListener("resize", handler);
+  const handler = () => console.log(this.data());
+  window.addEventListener('resize', handler);
 });
 ```
 
-- **Q30.10.1:** How would you add cleanup?
+**Question:** What happens when the effect reruns or its owner is destroyed, and how would you add cleanup?
 
-**Q30.11 [S] (Code)** What is wrong with this HTML bypass?
+- Consider registering the listener once where appropriate, using the effect cleanup callback, and keeping browser-only APIs out of server execution.
+
+- Consider whether an effect is necessary at all, whether the listener is registered repeatedly, and whether browser-only work needs a platform-safe boundary.
+
+### Q30.11 [S] (Code) — Trust bypass
 
 ```typescript
 this.sanitizer.bypassSecurityTrustHtml(userContent);
 ```
 
-- **Q30.11.1:** What risk does this introduce?
+**Question:** Why is the trust bypass not a sanitizer, and what should happen before any bypass is considered?
 
-**Q30.12 [S] (Code)** What is wrong with this token storage?
+- Establish data provenance, use safe template binding and appropriate sanitization, and narrowly review any unavoidable trusted HTML requirement.
+
+### Q30.12 [S] (Code) — Token in local storage
 
 ```typescript
-localStorage.setItem("token", accessToken);
+localStorage.setItem('token', accessToken);
 ```
 
-- **Q30.12.1:** What alternatives would you consider?
+**Question:** What threat model does this choice create, and which alternatives fit different SPA/BFF architectures?
 
-**Q30.13 [S] (Code)** What is wrong with this SSR code?
+- Consider XSS, token lifetime/scope, HttpOnly cookies, CSRF, refresh handling, and operational constraints; avoid asserting a universal storage answer.
+
+### Q30.13 [S] (Code) — Browser API during SSR
 
 ```typescript
 ngOnInit() {
-    const theme = localStorage.getItem("theme");
+  const theme = localStorage.getItem('theme');
 }
 ```
 
-- **Q30.13.1:** How would you make it rendering-safe?
+**Question:** Why can this fail on the server, and how would you move browser-specific behavior behind an appropriate boundary?
 
-**Q30.14 [S] (Code)** Why does this cause a hydration mismatch?
+### Q30.14 [S] (Code) — Nondeterministic hydration output
 
 ```html
 <div>{{ new Date().toISOString() }}</div>
 ```
 
-- **Q30.14.1:** How would you make it deterministic?
+**Question:** Why can server and client render different text, and how would you ensure deterministic initial output?
 
-**Q30.15 [S] (Code)** What is wrong with this signal mutation?
+- Consider serialization, a consistent fixed value, locale/time-zone differences, and deferring client-only updates until after hydration where appropriate.
+
+### Q30.15 [S] (Code) — Mutating an array held by a signal
 
 ```typescript
 users = signal<User[]>([]);
+
 addUser(user: User) {
-    this.users().push(user);
+  this.users().push(user);
 }
 ```
 
-- **Q30.15.1:** How would you update the signal correctly?
+**Question:** Why does this mutation fail to notify signal consumers, and how would you update the array while preserving the intended state semantics?
 
-**Q30.16 [S] (Code)** What is wrong with this computed?
+```typescript
+addUser(user: User) {
+  this.users.update(users => [...users, user]);
+}
+```
+
+### Q30.16 [S] (Code) — Side effect in computed
 
 ```typescript
 total = computed(() => {
-    this.logger.log("calculating");
-    return this.items().reduce((a, b) => a + b.price, 0);
+  this.logger.log('calculating');
+  return this.items().reduce((sum, item) => sum + item.price, 0);
 });
 ```
 
-- **Q30.16.1:** Why is side-effecting a computed problematic?
+**Question:** What makes logging inside a computed potentially misleading, and how would you observe recalculation without relying on side effects in derived state?
 
-**Q30.17 [S] (Code)** What is wrong with this effect?
+- Discuss laziness, memoization, repeated reads, and keeping computed derivations pure.
+
+### Q30.17 [S] (Code) — Duplicated derived state
 
 ```typescript
 count = signal(0);
 double = signal(0);
+
 effect(() => {
-    this.double.set(this.count() * 2);
+  this.double.set(this.count() * 2);
 });
 ```
 
-- **Q30.17.1:** What should replace the effect?
+**Question:** Why is this derived value better represented as a computed signal, and what would justify maintaining an independent writable value instead?
 
-**Q30.18 [S] (Code)** What is wrong with this input?
+### Q30.18 [S] (Code) — Missing required input
 
 ```typescript
-@Input() user!: User;
+@Component({
+  selector: 'app-user',
+  template: `{{ user().name }}`
+})
+export class UserComponent {
+  user = input<User>();
+}
 ```
 
-- **Q30.18.1:** What would you change to catch missing inputs at compile time?
+**Question:** If the component cannot work without a user, how would you express that contract so Angular can check template usage at build time?
 
-**Q30.19 [S] (Code)** What is wrong with this DI setup?
+- Consider `input.required<User>()` and distinguish required input checking from runtime validation of the object.
+
+### Q30.19 [S] (Code) — Circular DI
 
 ```typescript
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ServiceA {
-    constructor(private b: ServiceB) {}
+  constructor(private b: ServiceB) {}
 }
-@Injectable()
+
+@Injectable({ providedIn: 'root' })
 export class ServiceB {
-    constructor(private a: ServiceA) {}
+  constructor(private a: ServiceA) {}
 }
 ```
 
-- **Q30.19.1:** How would you break the cycle?
+**Question:** Explain why resolving this dependency graph can fail and propose a responsibility-level refactor.
 
-**Q30.20 [S] (Code)** What is wrong with this component?
+### Q30.20 [S] (Code) — Missing provider
 
 ```typescript
 @Component({ /* ... */ })
 export class MyComponent {
-    constructor(private service: MyService) {}
+  constructor(private service: MyService) {}
 }
-// MyService not provided anywhere
+// MyService has no provider in the applicable injector hierarchy.
 ```
 
-- **Q30.20.1:** What error would occur at runtime?
+**Question:** What failure would you expect, how would you prove which provider scope is missing, and what determines whether the service belongs at root, environment, or component scope?
 
-**Q30.21 [S] (Code)** What is wrong with this guard usage?
+### Q30.21 [S] (Code) — Guard without server enforcement
 
 ```typescript
 canActivate(): boolean {
-    return this.auth.isLoggedIn();
+  return this.auth.isLoggedIn();
 }
-// API does not check authorization
+// The API does not independently check authorization.
 ```
 
-- **Q30.21.1:** What security assumption is wrong?
+**Question:** What does this guard establish, what does it not establish, and where must permission checks be enforced?
+
+- Discuss client navigation/UX versus server authorization on every protected operation.
 
 ---
 
 ## 31. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+These scenarios are intended for 20–40 minute discussions. Ask candidates to clarify assumptions, establish a baseline, explain their diagnosis, compare alternatives, and define verification and rollback criteria. Avoid repeating every topic-level scenario here; these are broader synthesis exercises.
 
-**Q31.1 [S] (Scenario)** An Angular application becomes progressively slower as the user navigates and interacts.
+### Q31.1 [S] (Scenario) — Progressive slowdown and memory growth
 
-*Short alternative (optional):* "Tell me how you've chased down a slow Angular application."
+**Scenario:** A single-page application becomes slower after repeated navigation, and heap usage rises until the tab becomes unstable.
 
-- **Q31.1.1:** How would you diagnose?
-- **Q31.1.2:** What would you measure?
-- **Q31.1.3:** What would you fix first?
+**Question:** Lead an evidence-driven investigation from reproduction through root-cause isolation, mitigation, and regression prevention.
 
-**Q31.2 [S] (Scenario)** Memory grows steadily in an Angular SPA until the tab crashes.
+- How would you separate CPU-bound rendering from retained memory, network activity, and layout work?
+- Which heap/CPU profiles and navigation scripts would you use, and what evidence confirms a leak rather than normal cache growth?
+- How would you verify that the fix improves both responsiveness and memory behavior?
 
-- **Q31.2.1:** How would you diagnose?
-- **Q31.2.2:** What tools would you use?
-- **Q31.2.3:** What would you fix, and how would you prevent recurrence?
+### Q31.2 [S] (Scenario) — Bundle size and first-load performance
 
-**Q31.3 [S] (Scenario)** The production bundle grows to several megabytes, and first-load performance degrades.
+**Scenario:** The initial JavaScript bundle grows to several megabytes and public-page performance degrades.
 
-- **Q31.3.1:** How would you analyze the bundle?
-- **Q31.3.2:** What would you change?
-- **Q31.3.3:** How would you prevent regression?
+**Question:** Identify the important contributors, prioritize optimizations against real user impact, and propose durable regression controls.
 
-**Q31.4 [S] (Scenario)** A search feature occasionally shows results from outdated requests.
+- How would you combine bundle analysis, Core Web Vitals, real-user metrics, route splitting, and dependency review?
+- How would you choose the budget and make exceptions auditable?
 
-- **Q31.4.1:** How would you investigate?
-- **Q31.4.2:** What would you fix?
-- **Q31.4.3:** How would you test the fix?
+### Q31.3 [S] (Scenario) — Stale asynchronous results
 
-**Q31.5 [S] (Scenario)** A legacy Angular application must upgrade to v22 while features continue shipping.
+**Scenario:** A search or filter view sometimes displays stale data after rapid user input and route changes.
 
-- **Q31.5.1:** How would you plan the upgrade?
-- **Q31.5.2:** What would you migrate first?
-- **Q31.5.3:** How would you measure progress?
+**Question:** Trace how requests are triggered, canceled, completed, and committed to state; propose a stream/state model that reflects the intended concurrency semantics.
 
-**Q31.6 [S] (Scenario)** A security audit finds issues in an Angular application.
+- How would you test out-of-order responses, cancellation, errors, empty input, and navigation away from the view?
+- When would latest-wins be wrong, such as for writes that must complete?
 
-- **Q31.6.1:** How would you prioritize?
-- **Q31.6.2:** What would you fix first?
-- **Q31.6.3:** How would you verify the fixes?
+### Q31.4 [S] (Scenario) — Upgrade to Angular v22 during active delivery
 
-**Q31.7 [S] (Scenario)** SSR hydration fails intermittently in production.
+**Scenario:** A legacy application must reach Angular v22 while feature work continues and several third-party dependencies are uncertain.
 
-- **Q31.7.1:** How would you diagnose?
-- **Q31.7.2:** What would you change?
-- **Q31.7.3:** How would you test?
+**Question:** Plan a sequence that separates compatibility work from optional modernization, maintains a releasable product, and controls migration risk.
 
-**Q31.8 [S] (Scenario)** State is scattered across services, components, and a global store, and behavior is unpredictable.
+- How would you manage dependency compatibility, automated migrations, tests, and staged rollout?
+- Which decisions would be delayed until after the version upgrade is stable?
 
-- **Q31.8.1:** How would you reorganize?
-- **Q31.8.2:** What would you change?
-- **Q31.8.3:** How would you prevent recurrence?
+### Q31.5 [S] (Scenario) — Security audit findings
 
-**Q31.9 [S] (Scenario)** Multiple teams duplicate UI components instead of sharing a design system.
+**Scenario:** A security review finds unsafe HTML trust bypasses, overly exposed tokens, inconsistent authorization assumptions, and missing production telemetry controls.
 
-- **Q31.9.1:** How would you consolidate?
-- **Q31.9.2:** What would you provide?
-- **Q31.9.3:** How would you govern the design system?
+**Question:** Prioritize findings by exploitability and impact, propose mitigations, and define how the remediations will be verified.
 
-**Q31.10 [S] (Scenario)** A performance budget is exceeded, and the team is unsure where to start.
+- Separate immediate containment from architectural remediation.
+- Explain how you would validate fixes without logging secrets or sensitive user data.
 
-- **Q31.10.1:** How would you identify the cause?
-- **Q31.10.2:** What would you optimize?
-- **Q31.10.3:** How would you prevent regression?
+### Q31.6 [S] (Scenario) — Intermittent SSR hydration failure
 
-**Q31.11 [S] (Scenario)** A dependency blocks an Angular upgrade.
+**Scenario:** Only some production users experience hydration warnings or lost early interactions on SSR-rendered routes.
 
-- **Q31.11.1:** How would you assess?
-- **Q31.11.2:** What alternatives would you evaluate?
-- **Q31.11.3:** How would you plan the upgrade?
+**Question:** Build a diagnosis strategy that accounts for nondeterministic output, caching, browser differences, incremental hydration boundaries, and deployment version skew.
 
-**Q31.12 [S] (Scenario)** A Zone.js application must become zoneless.
+- Identify the data needed to reproduce safely and the tests required before rollout.
 
-- **Q31.12.1:** How would you find dependencies on implicit change detection?
-- **Q31.12.2:** What would you change?
-- **Q31.12.3:** How would you test the migration?
+### Q31.7 [S] (Scenario) — State and reactive complexity
 
-**Q31.13 [S] (Scenario)** Frontend and backend types drift out of sync.
+**Scenario:** State is duplicated across components, services, RxJS subjects, and a global store; fixes to one view cause regressions elsewhere.
 
-- **Q31.13.1:** How would you detect the drift?
-- **Q31.13.2:** What would you change?
-- **Q31.13.3:** How would you prevent recurrence?
+**Question:** Re-establish source-of-truth ownership, choose appropriate reactive abstractions, and migrate the feature in testable slices.
 
-**Q31.14 [S] (Scenario)** Tokens are stored insecurely in the browser.
+- Which state belongs in the URL, form, local component, feature layer, shared store, or server cache?
+- How would you prove that duplication and coupling have decreased?
 
-- **Q31.14.1:** How would you migrate?
-- **Q31.14.2:** What would you change?
-- **Q31.14.3:** How would you verify the improvement?
+### Q31.8 [S–L] (Scenario) — Design-system adoption
 
-**Q31.15 [S] (Scenario)** Tests pass, but production defects escape.
+**Scenario:** Multiple teams duplicate UI components, while an existing shared design system is considered too rigid.
 
-- **Q31.15.1:** How would you investigate?
-- **Q31.15.2:** What would you change?
-- **Q31.15.3:** How would you measure improvement?
+**Question:** Determine whether the problem is missing capabilities, poor discoverability, contribution friction, or inappropriate governance, and propose a sustainable adoption plan.
 
-**Q31.16 [L] (Scenario)** A large NgModule-based application must move to Angular 22 with minimal disruption.
+- Define accessibility, theming, versioning, documentation, and contribution expectations.
+- Explain when divergence is warranted and when a shared abstraction should not be created.
 
-- **Q31.16.1:** What migration sequence and safety checks would you choose?
-- **Q31.16.2:** How would you sequence delivery of features and migrations?
-- **Q31.16.3:** How would you handle setbacks?
+### Q31.9 [S–L] (Scenario) — Escaped production defects
 
-**Q31.17 [L] (Scenario)** Several teams share one Angular workspace and frequently break each other.
+**Scenario:** The test suite passes, but production defects continue to escape and the team responds by adding more unit tests indiscriminately.
 
-- **Q31.17.1:** How would you define feature, library, and dependency boundaries?
-- **Q31.17.2:** What would you change?
-- **Q31.17.3:** How would you measure whether the boundaries are working?
+**Question:** Diagnose gaps in test fidelity, contracts, observability, release strategy, and risk coverage, then propose targeted changes.
 
-**Q31.18 [L] (Scenario)** A proposed micro-frontend architecture would let teams deploy independently but duplicates Angular and design-system code.
+- Which critical journeys deserve integration or end-to-end coverage?
+- How would you track escape rate, time to detect, test flakiness, release health, and remediation effectiveness?
 
-- **Q31.18.1:** How would you evaluate the trade-off?
-- **Q31.18.2:** What would you recommend?
-- **Q31.18.3:** How would you sequence the change if the recommendation differs from the proposal?
+### Q31.10 [L] (Scenario) — Multi-team workspace boundaries
 
-**Q31.19 [L] (Scenario)** An Angular frontend and ASP.NET Core API evolve at different speeds.
+**Scenario:** Teams share one workspace, changes have unpredictable blast radius, and shared libraries depend on feature internals.
 
-- **Q31.19.1:** How would you manage generated clients, contract compatibility, and deployments?
-- **Q31.19.2:** What would you change?
-- **Q31.19.3:** How would you prevent coupling between the two release cycles?
+**Question:** Design boundaries, ownership, compatibility rules, CI enforcement, and a migration path that improves independence without creating a central approval bottleneck.
 
-**Q31.20 [L] (Scenario)** Security policy prohibits tokens in browser storage.
+- Compare modular monolith, internal libraries, and micro-frontends against the actual deployment and team constraints.
+- Define indicators that demonstrate reduced coupling and faster safe change.
 
-- **Q31.20.1:** How would you design authentication using a BFF or secure cookies?
-- **Q31.20.2:** What would you change?
-- **Q31.20.3:** How would you migrate clients without disrupting users?
+### Q31.11 [L] (Scenario) — Full-stack contract evolution
 
-**Q31.21 [L] (Scenario)** A global store contains server responses, form state, modal state, and route state.
+**Scenario:** An Angular frontend and ASP.NET Core API release independently; cached clients occasionally break after backend changes.
 
-- **Q31.21.1:** How would you redefine state ownership?
-- **Q31.21.2:** What would you change?
-- **Q31.21.3:** How would you prevent future state sprawl?
+**Question:** Design contract generation, compatibility tests, API evolution, asset caching, deployment sequencing, and deprecation strategy.
 
-**Q31.22 [L] (Scenario)** Different routes need CSR, SSR, and prerendering.
+- Explain how you will detect drift before production and identify clients still using deprecated contracts.
 
-- **Q31.22.1:** How would you choose render modes and caching rules per route?
-- **Q31.22.2:** What would you change?
-- **Q31.22.3:** How would you measure the impact?
+### Q31.12 [L] (Scenario) — Authentication redesign
 
-**Q31.23 [L] (Scenario)** A new Angular feature could simplify the codebase but requires changing a stable production architecture.
+**Scenario:** A security policy rules out storing long-lived tokens in browser-accessible storage, but an existing SPA uses a direct token flow.
 
-- **Q31.23.1:** What evidence would justify adoption?
-- **Q31.23.2:** What would you recommend?
-- **Q31.23.3:** How would you sequence adoption if approved?
+**Question:** Compare a BFF/cookie architecture with feasible alternatives and plan a migration that preserves security, usability, and service availability.
 
-**Q31.24 [A] (Scenario)** You are designing an enterprise Angular architecture across multiple teams, products, and regulatory requirements.
+- Address CSRF and XSS, cookie settings, session rotation, CORS/topology, logout, and observability.
 
-- **Q31.24.1:** What would you standardize, and what would you leave to teams?
-- **Q31.24.2:** How would you handle regulated applications?
-- **Q31.24.3:** How would you measure whether the architecture is succeeding?
-- **Q31.24.4:** How would you evolve the architecture over time without breaking teams?
+### Q31.13 [L] (Scenario) — Mixed SSR, prerendering, and CSR
 
----
+**Scenario:** A product contains public content, personalized dashboards, and frequently changing transactional pages.
 
-*End of question bank.*
+**Question:** Choose render and cache policies by route and describe how you will validate SEO, privacy, consistency, latency, and hosting cost.
+
+- Explain which responses may be cached publicly and which must remain user-specific.
+
+### Q31.14 [L] (Scenario) — Modernization decision under uncertainty
+
+**Scenario:** A newly stable or preview Angular API promises less code but requires a broad migration in a stable application.
+
+**Question:** Build a decision record that compares measured benefit, API maturity, ecosystem compatibility, migration risk, rollback options, and opportunity cost.
+
+- Define the pilot, success criteria, exit criteria, and evidence required before platform-wide adoption.
+
+### Q31.15 [A] (Scenario) — Enterprise Angular platform
+
+**Scenario:** Multiple products and teams share frontend capabilities but have different compliance obligations, delivery cadences, traffic profiles, and legacy constraints.
+
+**Question:** Design an enterprise Angular architecture and governance model that balances standardization with autonomy, and explain how you would evolve it over several years.
+
+- What should be standardized for security, compatibility, telemetry, accessibility, dependency direction, and upgrade policy?
+- What decisions should remain with product teams, and how should exceptions be reviewed and expire?
+- How would you measure architecture outcomes through delivery lead time, defect rates, release reliability, performance, upgrade health, and developer friction?

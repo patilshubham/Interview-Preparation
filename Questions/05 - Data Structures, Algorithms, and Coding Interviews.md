@@ -1,1097 +1,2249 @@
-# Data Structures, Algorithms & Coding — Interview Question Bank
+# Data Structures, Algorithms & Coding — Interview Preparation Guide
 
-**Purpose:** A curated, interview-ready question bank covering data structures, algorithms, complexity reasoning, and coding problems for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, edge cases, and production implications.
+**Purpose.** A practical interview-preparation reference for learning core data structures, recognizing algorithmic patterns, solving canonical coding problems, and reasoning about correctness, complexity, runtime behavior, and production constraints. It is designed for junior through senior engineers, technical leads, and architects who may need to demonstrate both hands-on coding ability and engineering judgment.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic.
+**How this guide is organized.** The book progresses from foundations to data structures, algorithmic techniques, optimization, scale, and applied interview practice. Within a chapter, questions are grouped by the skill they assess rather than by a rigid template. Related ideas are combined only when they share one problem contract; independent tasks are separated so a candidate is never asked to solve several unrelated problems under one heading. Difficulty markers indicate expected depth, not a fixed years-of-experience threshold: [J] Junior · [M] Mid-level · [S] Senior · [L] Lead · [A] Architect.
 
----
+**How to practice.** For a coding prompt, restate the input/output contract, ask only the clarifying questions that can change the solution, work a small example, describe a correct baseline, improve it when the constraints justify doing so, state the key invariant, analyze time and auxiliary space, implement, and test boundary cases. For an applied scenario, separate observed facts from assumptions, identify the binding constraint, compare credible options, and define how you would verify the result. Do not memorize a named technique without understanding its preconditions.
 
-## Table of Contents
+**Mock-interview mode.** Hide the question title and difficulty label when practicing cold. Ask a partner to read only the problem statement or scenario. Do not request hints immediately; first explain your assumptions, attempt a solution, and use follow-ups only after you have committed to an approach. In self-study mode, use the topic labels as a navigation aid.
+
+**Question formats.** Conceptual prompts test explanation and trade-off reasoning. Coding prompts state a concrete task and expected result. Code-review exercises ask you to inspect behavior rather than guess what the author intended. Scenarios describe an observable symptom or meaningful constraint, then ask one direct question. No separate `Question:` label is used because it adds no information. A scenario label appears only when context materially helps assess judgment; straightforward coding problems are not dressed up as stories.
+
+**Difficulty and follow-ups.** A [J] question should be answerable with core concepts. [M] adds implementation and common edge cases. [S] expects invariants, trade-offs, debugging, or non-trivial constraints. [L] emphasizes workload, operational impact, and design choices. [A] emphasizes system-wide constraints, measurable outcomes, and when to change the computational model. Follow-up bullets are optional interviewer probes, not mandatory sub-questions. A topic may have several coding problems or scenarios when they test distinct skills; the guide does not impose one scenario per chapter.
+
+**Scope note.** The coding exercises include concise restatements of widely used public interview-preparation problems. They are representative practice prompts, not claims that a particular company used the exact wording in a private interview. See the reference collections in the appendix for further practice.
+
+## Contents
+
+**Part I — Foundations & Core Data Structures**
 
 1. [Complexity & Problem-Solving Workflow](#1-complexity--problem-solving-workflow)
 2. [Arrays, Strings & Unicode](#2-arrays-strings--unicode)
 3. [Hash-Based Collections](#3-hash-based-collections)
 4. [Linked Lists](#4-linked-lists)
 5. [Stacks & Queues](#5-stacks--queues)
+
+**Part II — Core Algorithmic Techniques**
+
 6. [Searching](#6-searching)
 7. [Sorting](#7-sorting)
 8. [Recursion & Backtracking](#8-recursion--backtracking)
 9. [Math & Numerical Reasoning](#9-math--numerical-reasoning)
 10. [Two Pointers, Sliding Window & Prefix Techniques](#10-two-pointers-sliding-window--prefix-techniques)
 11. [Intervals](#11-intervals)
+
+**Part III — Nonlinear Structures & Optimization**
+
 12. [Trees](#12-trees)
 13. [Heaps & Priority Queues](#13-heaps--priority-queues)
 14. [Graphs & Topological Ordering](#14-graphs--topological-ordering)
 15. [Greedy & Dynamic Programming](#15-greedy--dynamic-programming)
 16. [Union-Find, Tries & Monotonic Structures](#16-union-find-tries--monotonic-structures)
+
+**Part IV — Scale, Concurrency & C# Runtime**
+
 17. [Streaming, External Data & Large-Scale Processing](#17-streaming-external-data--large-scale-processing)
 18. [Concurrency-Aware Structures](#18-concurrency-aware-structures)
 19. [Performance-Aware C# & Boundary Safety](#19-performance-aware-c--boundary-safety)
-20. [Code Reading & Debugging](#20-code-reading--debugging)
-21. [Scenario-Based Interviews](#21-scenario-based-interviews)
+
+**Part V — Canonical Coding Practice**
+
+20. [Arrays, Hashing & Prefix Techniques — Coding Drills](#20-arrays-hashing--prefix-techniques--coding-drills)
+21. [Strings, Two Pointers & Sliding Windows — Coding Drills](#21-strings-two-pointers--sliding-windows--coding-drills)
+22. [Linked Lists, Stacks & Queues — Coding Drills](#22-linked-lists-stacks--queues--coding-drills)
+23. [Searching, Sorting & Intervals — Coding Drills](#23-searching-sorting--intervals--coding-drills)
+24. [Trees, Heaps, Graphs & Prefix Structures — Coding Drills](#24-trees-heaps-graphs--prefix-structures--coding-drills)
+25. [Backtracking, Greedy & Dynamic Programming — Coding Drills](#25-backtracking-greedy--dynamic-programming--coding-drills)
+26. [Streaming & Stateful Data Structures — Coding Drills](#26-streaming--stateful-data-structures--coding-drills)
+
+**Part VI — Applied Interview Practice**
+
+27. [Code Reading & Debugging](#27-code-reading--debugging)
+28. [Scenario-Based Interviews](#28-scenario-based-interviews)
+
+**Appendix**
+
+- [Sources and Further Practice](#appendix-a--sources-and-further-practice)
+
+**Quick navigation by technique**
+
+- **Complexity, invariants and correctness:** Chapter 1
+- **Arrays, strings, hashing and Unicode:** Chapters 2–3; coding drills in Chapters 20–21
+- **Linked lists, stacks, queues and cache structures:** Chapters 4–5 and 22
+- **Binary search, sorting, two pointers and intervals:** Chapters 6–7 and 10–11; coding drills in Chapter 23
+- **Trees, heaps, graphs, tries and connectivity:** Chapters 12–14 and 16; coding drills in Chapter 24
+- **Backtracking, greedy methods and dynamic programming:** Chapters 8 and 15; coding drills in Chapter 25
+- **Streaming, stateful structures and concurrency:** Chapters 17–18 and 26
+- **C# runtime, memory and boundary safety:** Chapter 19
+- **Inspecting flawed implementations and production trade-offs:** Chapters 27–28
 
 ---
 
-## 1. Complexity & Problem-Solving Workflow
+## Part I — Foundations & Core Data Structures
 
-**Q1.1 [J]** What does Big O represent, and why do we usually focus on the worst case?
+### 1. Complexity & Problem-Solving Workflow
 
-- **Q1.1.1:** What do Omega and Theta represent, and how do they differ from Big O?
+#### Complexity Fundamentals
 
-**Q1.2 [J]** What is the difference between time complexity and space complexity?
+**Q1.1 [J] — Big O and Asymptotic Bounds**
 
-- **Q1.2.1:** Give an example where trading one for the other is worth it.
+**What does Big O describe, and how do upper, lower, and tight asymptotic bounds differ?**
+- Why is Big O often used to discuss an algorithm's worst-case growth, even though Big O itself is an upper-bound notation?
+- Give examples of constant, logarithmic, linear, linearithmic, quadratic, and exponential growth.
 
-**Q1.3 [J–M]** What is amortized complexity, and how does it differ from average complexity?
+**Q1.2 [J] — Time vs. Space Complexity**
 
-- **Q1.3.1:** Give a real example of an amortized bound, such as dynamic array growth.
+**How do you analyze an algorithm's time and space complexity?**
+- Distinguish auxiliary space from the space occupied by the input and output.
+- Give an example where spending extra memory reduces execution time, and explain when the trade-off is worthwhile.
 
-**Q1.4 [M]** How do you decide what `n` represents for a given problem?
+**Q1.3 [J–M] — Amortized vs. Average Complexity**
 
-- **Q1.4.1:** What do you do when a problem has two independent input sizes?
+**What is amortized complexity, and how does it differ from expected or average-case complexity?**
+- Explain dynamic-array growth as an example of an amortized bound.
+- What sequence of operations does an amortized guarantee cover?
 
-**Q1.5 [M]** What is a loop invariant, and how would you use one to argue that an algorithm is correct?
+**Q1.4 [M] — Defining Input Size**
 
-**Q1.6 [S]** How do you reason about the complexity of a recursive function?
+**How do you define `n` when analyzing a problem with multiple independent input dimensions?**
+- Express complexity in terms of separate sizes, such as `n` records and `m` queries.
+- How can hiding a second dimension make a complexity claim misleading?
 
-- **Q1.6.1:** What changes when the function is memoized?
-- **Q1.6.2:** What about a function that makes two recursive calls, such as naive Fibonacci?
+**Q1.5 [M] — Loop Invariants and Correctness**
 
-**Q1.7 [S]** What hidden costs does asymptotic complexity analysis miss in real hardware?
+**What is a loop invariant, and how do you use it to reason about an algorithm's correctness?**
+- Explain initialization, preservation, and termination.
+- Which invariant would you state for binary search or a two-pointer algorithm?
 
-- **Q1.7.1:** Consider allocation, cache misses, and branch prediction.
+#### Reasoning About Algorithms
 
-**Q1.8 [S]** How do you construct a counterexample to a proposed algorithm?
+**Q1.6 [S] — Recursive Complexity**
 
-- **Q1.8.1:** Which edge cases do you try first?
+**How do you derive time and space complexity for a recursive algorithm?**
+- Discuss recurrence relations, recursion depth, and work performed per call.
+- How do memoization and repeated overlapping subproblems change the analysis?
+- Use naive Fibonacci as a counterexample to assuming that a short recursive function is efficient.
 
-**Q1.9 [L]** How do you establish a complexity budget for a critical path in a real system?
+**Q1.7 [S] — Beyond Big O**
 
-- **Q1.9.1:** What evidence would you collect to show the budget is respected?
+**Which important runtime costs are not captured by asymptotic complexity alone?**
+- Consider allocation and garbage collection, cache locality, branch prediction, I/O, synchronization, and constant factors.
+- How would you use profiling and representative workloads to decide whether a theoretically better algorithm is actually faster?
 
----
+**Q1.8 [S] — Adversarial Cases and Counterexamples**
 
-## 2. Arrays, Strings & Unicode
+**How do you challenge an algorithm's correctness or complexity claim with a counterexample?**
+- Start with empty, singleton, duplicate-heavy, sorted, reverse-sorted, boundary, overflow, and worst-case-shaped inputs where relevant.
+- How do property-based testing and differential testing help?
 
-**Q2.1 [J]** What is the difference between an array, `List<T>`, and `LinkedList<T>` in C#?
+**Q1.9 [L] — Complexity Budgets in Production**
 
-- **Q2.1.1:** When would you pick each?
-
-**Q2.2 [J]** What is the cost of index access on an array?
-
-- **Q2.2.1:** What about insertion at the end versus in the middle?
-
-**Q2.3 [M]** How would you reverse an array in place?
-
-- **Q2.3.1:** How would you reverse a linked list instead?
-
-**Q2.4 [M]** How would you find the maximum subarray sum?
-
-- **Q2.4.1:** What is the brute-force complexity?
-- **Q2.4.2:** What is the optimal complexity, and what algorithm achieves it?
-
-**Q2.5 [M]** How would you rotate an array by `k` positions?
-
-- **Q2.5.1:** What is the space complexity of your approach?
-- **Q2.5.2:** How would you do it in O(1) extra space?
-
-**Q2.6 [S]** How would you find the first missing positive integer in an unsorted array in O(n) time and O(1) space?
-
-- **Q2.6.1:** What invariant does your algorithm maintain?
-- **Q2.6.2:** What changes if the array can contain negatives?
-
-**Q2.7 [S]** Given a string, how would you find the longest substring without repeating characters?
-
-- **Q2.7.1:** Which technique are you using?
-- **Q2.7.2:** How would you adapt the algorithm to handle Unicode correctly?
-
-**Q2.8 [S]** How would you check whether two strings are anagrams?
-
-- **Q2.8.1:** What are the time and space complexities of your approach?
-- **Q2.8.2:** What changes if the strings are too large to load into memory?
-- **Q2.8.3:** What if the character set is unknown or unbounded?
-
-**Q2.9 [S]** How would you implement `strstr` (substring search) efficiently?
-
-- **Q2.9.1:** What is the naive complexity?
-- **Q2.9.2:** When would KMP or Rabin-Karp be justified over the naive approach?
-
-**Q2.10 [S]** What is `Span<T>`, and when would it help in a string-heavy algorithm?
-
-- **Q2.10.1:** What constraints does using `Span<T>` impose on the algorithm?
-
-**Q2.11 [L] (Scenario)** You need to process a 100 GB file of newline-separated strings without loading it into memory. How would you design the processing pipeline?
-
-- **Q2.11.1:** What data structure would you use for deduplication or aggregation?
-- **Q2.11.2:** How would you parallelize the work without introducing correctness problems?
-
-**Q2.12 [S] (Scenario)** A string algorithm behaves incorrectly for emoji and combining characters. What assumption failed?
-
-- **Q2.12.1:** What is a Unicode code point, and how does it differ from a `char` in C#?
-- **Q2.12.2:** What is a grapheme cluster, and how would you fix the algorithm to handle it?
+**How would you define and enforce a complexity budget for a latency- or resource-critical path?**
+- Relate input limits to worst-case work, memory, concurrency, and service-level objectives.
+- What evidence would show the budget is respected in production and under hostile input?
 
 ---
 
-## 3. Hash-Based Collections
+### 2. Arrays, Strings & Unicode
 
-**Q3.1 [J]** What is a hash table, and what is its average-case lookup cost?
+#### Arrays and Array Algorithms
 
-- **Q3.1.1:** What is the worst-case cost, and what causes it?
+**Q2.1 [J] — Choosing a Collection**
 
-**Q3.2 [J]** What is the difference between `Dictionary<TKey,TValue>` and `HashSet<T>`?
+**How do arrays, `List<T>`, and `LinkedList<T>` differ in C#, and which workload characteristics would justify each choice?**
+- Compare index access, insertion/removal, contiguous storage, allocation, and cache locality.
+- Why is a linked list not automatically faster for frequent insertions if the node must first be found?
 
-**Q3.3 [M]** What properties must `Equals` and `GetHashCode` satisfy?
+**Q2.2 [J–M] — Array Operation Costs**
 
-- **Q3.3.1:** What happens if the contract is broken?
+**What are the costs of reading, updating, inserting, and removing elements in an array or dynamic array?**
+- Distinguish amortized append from insertion in the middle.
+- What happens when a dynamic array must grow its backing storage?
 
-**Q3.4 [M]** When can a hash table degrade from O(1) to O(n), and how would you detect it?
+**Q2.3 [M] — Reverse an Array In Place**
 
-- **Q3.4.1:** How would you prevent degradation?
+**Given an array, reverse its elements in place without allocating another array.**
+- State the invariant maintained by the two-pointer approach.
+- How would you test empty, singleton, odd-length, and even-length arrays?
 
-**Q3.5 [S] (Scenario)** A type used as a dictionary key has a mutable property included in `GetHashCode`. Lookups intermittently fail for keys that are present. What is happening, and how would you detect it in production?
+**Q2.4 [M] — Rotate an Array**
 
-- **Q3.5.1:** How would you prevent this class of bug structurally?
+**Given an array and an integer `k`, rotate the array by `k` positions according to a clearly stated direction.**
+- Compare a temporary-buffer approach with an in-place approach.
+- How should negative `k` and `k` larger than the array length be handled if the API permits them?
 
-**Q3.6 [S]** How does .NET randomize string hash codes, and what does that mean for hashes you intend to persist or share across processes?
+**Q2.5 [M] — Maximum Subarray Sum**
 
-**Q3.7 [S]** What is the difference between `ConcurrentDictionary<TKey,TValue>` and a `Dictionary<TKey,TValue>` protected by a lock?
+**How would you find the maximum-sum contiguous subarray?**
+- Compare brute force with Kadane's algorithm and state each complexity.
+- What must the implementation return when every value is negative?
+- If the subarray itself is required, how would you track its boundaries?
 
-- **Q3.7.1:** When would you prefer `ImmutableDictionary<TKey,TValue>`?
+**Q2.6 [S] — First Missing Positive**
 
-**Q3.8 [S]** How would you find the first non-repeating character in a string?
+**Given an unsorted integer array, how would you find the smallest missing positive integer in O(n) time and O(1) auxiliary space?**
+- State the placement or marking invariant used by the algorithm.
+- How do negatives, duplicates, values larger than the array length, and an empty input affect the implementation?
 
-- **Q3.8.1:** What changes if the string is a stream you can only read once?
-- **Q3.8.2:** What if the character set is unknown?
+#### String Algorithms
 
-**Q3.9 [S]** How would you find all pairs in an array that sum to a target?
+**Q2.7 [S] — Longest Substring Without Repetition**
 
-- **Q3.9.1:** What is the hash-based approach?
-- **Q3.9.2:** What is the two-pointer approach, and what precondition does it require?
-- **Q3.9.3:** When would you use each?
+**How would you find the longest substring containing no repeated text units?**
+- Explain the sliding-window invariant and the role of the last-seen index or frequency map.
+- Clarify whether “character” means UTF-16 code unit, Unicode scalar value, or grapheme cluster; how does that affect correctness and complexity?
 
-**Q3.10 [S]** How would you group items by a key while preserving insertion order?
+**Q2.8 [M–S] — Anagrams and Character Frequency**
 
-- **Q3.10.1:** What data structure would you use?
+**How would you determine whether two strings are anagrams under a defined text-comparison policy?**
+- Compare sorting with frequency counting.
+- Define case sensitivity, normalization, culture, and whether spaces or punctuation count.
+- How would the design change for a one-pass stream or a character domain too large for a fixed-size counter array?
 
----
+**Q2.9 [S] — Substring Search**
 
-## 4. Linked Lists
+**How would you implement substring search, and when would you choose a linear-time algorithm such as KMP or a hash-based approach over a straightforward scan?**
+- State the worst-case complexity and auxiliary-space cost of each candidate.
+- What must be considered about collisions and verification in Rabin–Karp?
 
-**Q4.1 [J]** What is the difference between a singly linked list and a doubly linked list?
+**Q2.10 [S] — `Span<T>` for Text Processing**
 
-- **Q4.1.1:** What operations does each support efficiently?
+**When can `Span<T>` or `ReadOnlySpan<T>` improve a string-heavy algorithm in C#?**
+- Discuss slicing without copying, lifetime and ref-struct restrictions, and APIs that accept spans.
+- When would clarity or the need to retain data make ordinary strings preferable?
 
-**Q4.2 [S]** When would you use a linked list over an array or `List<T>`?
+#### Unicode and Large Inputs
 
-- **Q4.2.1:** How does cache locality affect the choice?
-- **Q4.2.2:** What about sequential iteration?
+**Q2.11 [S] — Unicode Text Semantics**
 
-**Q4.3 [M]** How would you reverse a singly linked list?
+**Why can iterating a C# string one `char` at a time produce incorrect results for some user-visible text?**
+- Explain UTF-16 code units, surrogate pairs, Unicode scalar values, combining marks, and grapheme clusters.
+- Which Unicode normalization and comparison rules should be explicit in the requirement?
 
-- **Q4.3.1:** What is the iterative approach, and what is its space cost?
-- **Q4.3.2:** What is the recursive approach, and what is its space cost?
+**Q2.12 [L] (Scenario) — Processing a File Larger Than Memory**
 
-**Q4.4 [M]** How would you detect a cycle in a linked list?
+**Scenario:** A newline-delimited file is about 100 GB, and each record must be normalized and deduplicated without loading the full file into memory.
 
-- **Q4.4.1:** What are the time and space complexities of the Floyd's cycle detection approach?
-- **Q4.4.2:** What is the alternative using a `HashSet<T>`?
-
-**Q4.5 [S]** How would you find the middle of a linked list?
-
-- **Q4.5.1:** Which pattern are you using?
-- **Q4.5.2:** What edge cases would you handle for an empty list or a single-node list?
-
-**Q4.6 [S]** How would you find the starting node of a cycle in a linked list, and why does the algorithm work?
-
-**Q4.7 [S]** How would you merge two sorted linked lists?
-
-- **Q4.7.1:** How would you merge `k` sorted lists?
-
-**Q4.8 [S]** How would you remove the `n`th node from the end of a linked list in a single pass?
-
-**Q4.9 [S] (Scenario)** You need to implement an LRU cache with constant-time reads, writes, and eviction.
-
-- **Q4.9.1:** Which data structures would you combine, and why?
-- **Q4.9.2:** What is the complexity of each operation?
-- **Q4.9.3:** How would you make it thread-safe, and what changes if eviction policy must be configurable?
-
----
-
-## 5. Stacks & Queues
-
-**Q5.1 [J]** What is the difference between a stack and a queue?
-
-- **Q5.1.1:** What is the access order of each?
-
-**Q5.2 [M]** How would you implement a priority queue, and what is the cost of push and pop?
-
-- **Q5.2.1:** When would you use a heap versus a sorted collection?
-
-**Q5.3 [J]** How would you check whether parentheses in a string are balanced?
-
-- **Q5.3.1:** What changes if there are multiple bracket types?
-
-**Q5.4 [M]** How would you evaluate a postfix expression?
-
-- **Q5.4.1:** How would you evaluate an infix expression, and how does that differ?
-
-**Q5.5 [M]** How would you implement a queue using two stacks?
-
-- **Q5.5.1:** What is the amortized cost of each operation?
-
-**Q5.6 [M]** How would you implement a stack with a `Min()` operation in O(1) time?
-
-- **Q5.6.1:** What is the space cost of your approach?
-
-**Q5.7 [S]** How would you find the next greater element in an array?
-
-- **Q5.7.1:** What is the brute-force complexity?
-- **Q5.7.2:** What is the monotonic stack approach, and what is its complexity?
-
-**Q5.8 [S]** How would you find the largest rectangle in a histogram?
-
-- **Q5.8.1:** Which pattern are you using?
-- **Q5.8.2:** What are the time and space complexities?
-
-**Q5.9 [S] (Scenario)** A queue must remain bounded under producer overload, and you cannot allow unbounded memory growth.
-
-- **Q5.9.1:** What should happen when capacity is reached?
-- **Q5.9.2:** What are the trade-offs between dropping, blocking, and applying backpressure?
-- **Q5.9.3:** How would you surface the overload condition to callers or operators?
+**How would you design the processing pipeline under explicit memory, throughput, and correctness constraints?**
+- Would you use streaming, bounded batches, partitioning, external sorting, or an on-disk index?
+- How would you preserve order if required and parallelize safely?
+- What happens after malformed input, cancellation, or a partial failure?
 
 ---
 
-## 6. Searching
+### 3. Hash-Based Collections
 
-**Q6.1 [J]** What is linear search, and when would you use it over binary search?
+#### Hashing Contracts and Behavior
 
-**Q6.2 [J]** What is binary search, and what precondition does it require?
+**Q3.1 [J] — Hash Tables**
 
-**Q6.3 [M]** What is the invariant in binary search, and how do you know when to stop?
+**How does a hash table support lookup, and why is O(1) lookup an average-case rather than an unconditional guarantee?**
+- Explain hashing, buckets, collisions, and worst-case degradation.
 
-**Q6.4 [M]** How would you avoid integer overflow in the midpoint calculation, and why does `(low + high) / 2` overflow for large arrays?
+**Q3.2 [J] — Dictionary vs. HashSet**
 
-**Q6.5 [S]** How would you find the first occurrence of a value in a sorted array with duplicates?
+**When would you use `Dictionary<TKey,TValue>` versus `HashSet<T>`?**
+- Compare key-to-value lookup with membership and uniqueness checks.
+- What role do equality comparers play?
 
-- **Q6.5.1:** What about the last occurrence?
-- **Q6.5.2:** What if the value is not present?
+**Q3.3 [M] — Equality and Hash-Code Contracts**
 
-**Q6.6 [S]** How would you search in a rotated sorted array, and what invariant does the algorithm rely on?
+**What must a type's equality implementation and `GetHashCode()` satisfy when the type is used as a key?**
+- What relationship must hold between equality and hash codes, and are unequal values required to have different hash codes?
+- What can fail if equality or the hash code changes while a key is stored in a hash-based collection?
+- Why should custom types generally provide a comparer aligned with their equality semantics?
 
-**Q6.7 [S]** What is "binary search on the answer," and what makes a predicate monotonic enough for this technique?
+**Q3.4 [S] — Mutable Keys**
 
-- **Q6.7.1:** Give an example where it applies.
+**A dictionary contains a key, but lookup fails after one of its properties changes. What may have happened, and how would you prevent the defect?**
+- Explain how mutation of equality-relevant state can make an entry unreachable through normal lookup.
+- How would you confirm the cause from a minimal reproduction or production diagnostics?
+- Prefer immutable key types or stable key projections where possible.
 
-**Q6.8 [S]** How would you find the square root of a number without using the `sqrt` function?
+**Q3.5 [S] — Hash Randomization and Persistence**
 
-- **Q6.8.1:** What is the binary search approach?
-- **Q6.8.2:** What is Newton's method, and how does it compare?
+**Why must you not treat a runtime hash code as a durable identifier or serialized value?**
+- Distinguish a process/runtime hash from a stable application-defined digest.
+- How would you generate a stable identifier when data must be compared across processes or persisted?
 
-**Q6.9 [L]** When would you use interpolation search over binary search, and what assumptions does it require?
+#### Collection Selection and Algorithms
 
-**Q6.10 [S] (Scenario)** A binary search occasionally loops forever at adjacent boundaries.
+**Q3.6 [S] — First Non-Repeating Item**
 
-- **Q6.10.1:** Which invariant or midpoint update should you review?
-- **Q6.10.2:** How would you fix it?
-- **Q6.10.3:** What tests would catch this class of bug?
+**How would you find the first non-repeating character in a string?**
+- Compare a frequency pass followed by an order-preserving scan with an ordered one-pass streaming design.
+- What must change if the source can only be read once and memory is bounded?
 
----
+**Q3.7 [S] — Two Sum and Pair Search**
 
-## 7. Sorting
+**How would you find a pair whose values sum to a target?**
+- Compare a hash-based O(n)-expected-time approach with a two-pointer approach on sorted input.
+- Clarify whether the result needs values, indices, all pairs, or unique pairs.
+- Consider arithmetic overflow and duplicate values.
 
-**Q7.1 [J]** What is the difference between sorting and searching?
+**Q3.8 [S] — Preserving Insertion Order**
 
-**Q7.2 [J]** What is a stable sort, and why does stability matter?
-
-**Q7.3 [M]** What are the average and worst-case complexities of quicksort, merge sort, and heap sort?
-
-- **Q7.3.1:** When would you pick each?
-
-**Q7.4 [M]** What is the difference between an in-place and an out-of-place sort?
-
-- **Q7.4.1:** Give an example of each.
-
-**Q7.5 [S]** When does quicksort degrade to O(n²), and how would you prevent it?
-
-**Q7.6 [S]** How would you sort a nearly sorted array efficiently?
-
-- **Q7.6.1:** Why does insertion sort perform well here?
-
-**Q7.7 [S]** How would you sort a file larger than memory?
-
-- **Q7.7.1:** What is external sorting, and how does k-way merge fit in?
-
-**Q7.8 [S]** How would you sort an array of 0s, 1s, and 2s in one pass?
-
-- **Q7.8.1:** What is the name of the algorithm, and what invariant does it maintain?
-
-**Q7.9 [S]** What sorting does .NET provide by default, and which of its sorts are stable?
-
-- **Q7.9.1:** When would you implement a custom comparer?
-
-**Q7.10 [S]** How would you sort by multiple keys?
-
-- **Q7.10.1:** What is the cost of comparison-based sorting versus a counting-based approach?
-
-**Q7.11 [L] (Scenario)** You need to sort 10 billion records distributed across many machines. How would you approach it?
-
-- **Q7.11.1:** What partitioning strategy would you use?
-- **Q7.11.2:** What are the trade-offs compared to a centralized sort?
-
-**Q7.12 [S] (Scenario)** Report rows with equal sort keys appear in a different order after a code change, and users notice the change.
-
-- **Q7.12.1:** What changed?
-- **Q7.12.2:** How would a stable sort fix the issue, and what is the cost of stability?
+**How would you group or deduplicate items by key while preserving first-seen order?**
+- Explain why observable ordering should rely on a data structure or explicit sequence contract, not on undocumented implementation behavior.
+- What are the memory and lookup trade-offs?
 
 ---
 
-## 8. Recursion & Backtracking
+### 4. Linked Lists
 
-**Q8.1 [J]** What is recursion, and what is a base case?
+#### Core Operations
 
-- **Q8.1.1:** What happens if you forget the base case?
+**Q4.1 [J] — Singly vs. Doubly Linked Lists**
 
-**Q8.2 [M]** How would you compute the factorial of `n` recursively versus iteratively, and when would you prefer each?
+**How do singly and doubly linked lists differ, and which operations can each perform efficiently?**
+- Include the requirement to already have a node reference for constant-time insertion or removal.
+- Discuss per-node memory and locality costs compared with arrays.
 
-**Q8.3 [M]** What is the cost of recursion?
+**Q4.2 [M] — Reversing a Linked List**
 
-- **Q8.3.1:** What is on the stack at each call?
-- **Q8.3.2:** Does C# support tail-call optimization, and what does that mean for deep recursion?
+**How would you reverse a singly linked list iteratively and recursively?**
+- State time and auxiliary-space complexity, including recursive call-stack space.
+- What null and one-node cases must be handled?
 
-**Q8.4 [S]** What is backtracking, and when would you use it?
+**Q4.3 [M] — Cycle Detection**
 
-- **Q8.4.1:** How do you prune a backtracking search?
+**How would you detect a linked-list cycle, and how do Floyd's algorithm and a `HashSet<Node>` approach compare?**
+- Explain time and space costs.
+- What assumptions about node identity/equality does the set-based approach require?
 
-**Q8.5 [L]** How do you reason about the space complexity of a recursive function?
+**Q4.4 [S] — Find the Entry Point of a Cycle**
 
-- **Q8.5.1:** What changes with mutual recursion?
+**Given the head of a singly linked list, return the node where a cycle begins, or report that no cycle exists.**
+- Explain why the two-pointer method can locate the entry after detecting a collision.
+- What should the API return for an empty list or an acyclic list?
 
-**Q8.6 [S] (Scenario)** A recursive tree traversal over user-controlled data causes a stack overflow in production.
+**Q4.5 [S] — Find the Middle Node**
 
-- **Q8.6.1:** How would you redesign it?
-- **Q8.6.2:** What is the iterative approach?
-- **Q8.6.3:** What are the trade-offs of the redesign?
+**Given the head of a singly linked list, return its middle node using one traversal and O(1) auxiliary space.**
+- Define which middle node should be returned when the list has an even number of nodes.
+- How do the fast and slow pointers advance to meet that contract?
 
-**Q8.7 [S]** How would you generate all permutations of a string?
+**Q4.6 [S] — Merging Sorted Lists**
 
-- **Q8.7.1:** What is the time complexity?
-- **Q8.7.2:** How would you avoid duplicate permutations when the string contains repeated characters?
+**How would you merge two sorted linked lists, and how would the strategy scale to `k` sorted lists?**
+- Compare pairwise merging with a min-heap approach.
+- State complexity in terms of the total number of nodes and `k`.
 
-**Q8.8 [S]** How would you generate all subsets of a set?
+**Q4.7 [S] — Removing the Nth Node from the End**
 
-- **Q8.8.1:** What is the time complexity?
-- **Q8.8.2:** What about memory?
+**How would you remove the nth node from the end in one traversal?**
+- Explain the lead/lag pointer gap and use of a sentinel node.
+- Define behavior when `n` is invalid or exceeds the list length.
 
-**Q8.9 [S]** How would you solve N-Queens?
+#### Composite Data Structures
 
-- **Q8.9.1:** What is the state?
-- **Q8.9.2:** How do you prune?
+**Q4.8 [S] (Scenario) — LRU Cache**
 
-**Q8.10 [S]** How would you solve Sudoku?
+**Scenario:** A cache must provide O(1)-expected lookup and update, while evicting the least recently used item at capacity.
 
-- **Q8.10.1:** What is the backtracking structure, and how would you optimize it?
-
-**Q8.11 [S]** How would you generate all valid parentheses of `n` pairs?
-
-- **Q8.11.1:** What is the recursion, and what is the pruning condition?
-
-**Q8.12 [S]** How would you find all combinations that sum to a target?
-
-- **Q8.12.1:** How would you avoid duplicate combinations?
-- **Q8.12.2:** How would you handle negative numbers?
-
-**Q8.13 [S]** How would you search for a word in a 2D board?
-
-- **Q8.13.1:** What is the backtracking structure?
-- **Q8.13.2:** How would you handle visited cells?
+**Which structures would you combine, and what invariants must they maintain?**
+- Explain the dictionary-plus-doubly-linked-list design and the cost of `Get`, `Put`, and eviction.
+- What behavior is required for zero capacity, updating an existing key, and a miss?
+- How would thread safety, expiration, and a configurable eviction policy change the design?
 
 ---
 
-## 9. Math & Numerical Reasoning
+### 5. Stacks & Queues
 
-**Q9.1 [J]** What is integer overflow, and when does it happen?
+#### Stack and Queue Fundamentals
 
-- **Q9.1.1:** How would you prevent it?
+**Q5.1 [J] — Stack vs. Queue**
 
-**Q9.2 [M]** How would you compute the GCD of two numbers, and what is the complexity of the Euclidean algorithm?
+**How do a stack and a queue differ, and which problems naturally fit each access order?**
+- Give examples involving parsing, traversal, buffering, and scheduling.
 
-**Q9.3 [M]** What is modular arithmetic, and what are the common pitfalls when using it?
+**Q5.2 [J–M] — Balanced Brackets**
 
-**Q9.4 [M]** What is the safe way to compare two doubles?
+**Given a string containing bracket characters, determine whether every opening bracket is correctly closed in the correct order.**
+- How does the solution change when there are several bracket types or non-bracket characters?
+- What should happen when a closing bracket appears before any opening bracket?
 
-- **Q9.4.1:** Why is `==` dangerous for floating-point values?
+**Q5.3 [M] — Evaluate a Postfix Expression**
 
-**Q9.5 [S]** How would you compute `a^b` efficiently?
+**Given a postfix arithmetic expression, compute its result using a stack. State whether valid input is guaranteed.**
+- How should operand order be handled for subtraction and division?
+- How would you handle malformed input, division by zero, and numeric overflow?
 
-- **Q9.5.1:** What is the complexity of the approach?
-- **Q9.5.2:** What changes when you need modular exponentiation?
+**Q5.4 [S] — Evaluate an Infix Expression**
 
-**Q9.6 [S]** How would you check whether a number is a power of two?
+**Given an arithmetic expression containing parentheses and supported operators, evaluate it according to a stated precedence and associativity table.**
+- Would you use operator and operand stacks, convert to postfix first, or use a parser?
+- How should unary operators, whitespace, malformed expressions, and division by zero be handled?
 
-- **Q9.6.1:** What about a power of three?
+**Q5.5 [M] — Queue Using Two Stacks**
 
-**Q9.7 [S]** How would you count the number of set bits in an integer?
+**How can two stacks implement a FIFO queue, and what is the amortized cost of each operation?**
+- What transfer rule prevents repeated movement of the same element, and what amortized cost follows from that rule?
 
-- **Q9.7.1:** What is the naive approach?
-- **Q9.7.2:** What is Brian Kernighan's algorithm, and how does it improve on the naive approach?
+**Q5.6 [M] — Stack with Constant-Time Minimum**
 
-**Q9.8 [S]** How would you determine whether a number is a palindrome without converting it to a string?
+**How would you design a stack that returns its minimum in O(1) time?**
+- Compare an auxiliary minimum stack with storing additional state per entry.
+- What happens when duplicate minimum values are pushed and popped?
 
-- **Q9.8.1:** How would you handle negative numbers?
+#### Queue Capacity and Overload
 
-**Q9.9 [S]** What are the pitfalls of floating-point comparison, and how would you compare two floats safely?
+**Q5.7 [S] (Scenario) — Bounded Producer–Consumer Queue**
 
-**Q9.10 [S]** How would you detect a near-overflow before it happens?
+**Scenario:** Producers can outpace consumers during spikes, and the queue must not grow without bound.
 
-- **Q9.10.1:** What is the `checked` arithmetic approach, and when would you use it?
-
-**Q9.11 [S]** How would you handle floating-point precision in a financial calculation?
-
-- **Q9.11.1:** When would `decimal` be the right type?
-
-**Q9.12 [S]** What is a sentinel value, and when is it dangerous?
-
-**Q9.13 [S]** What is the maximum safe size for a buffer allocated per request?
-
-- **Q9.13.1:** What would you do when input exceeds that size?
-
-**Q9.14 [L] (Scenario)** You must design an algorithm that is safe for arbitrary untrusted input, including hostile input intended to cause denial of service.
-
-- **Q9.14.1:** What bounds would you set on time, memory, and recursion depth?
-- **Q9.14.2:** How would you enforce them?
-
-**Q9.15 [S] (Scenario)** A calculation over large identifiers occasionally becomes negative in production.
-
-- **Q9.15.1:** What happened?
-- **Q9.15.2:** How would you detect and fix it?
-- **Q9.15.3:** How would you design the algorithm so it cannot overflow for any 64-bit input?
+**How would you choose behavior when capacity is reached?**
+- Compare waiting/backpressure, rejecting new work, dropping or coalescing work, and durable buffering.
+- How would cancellation, fairness, overload metrics, and recovery be handled?
 
 ---
 
-## 10. Two Pointers, Sliding Window & Prefix Techniques
+## Part II — Core Algorithmic Techniques
 
-**Q10.1 [M]** What is the two-pointer technique, and what preconditions does it require?
+### 6. Searching
 
-**Q10.2 [M]** What is the sliding window technique, and how does it differ from two pointers?
+#### Binary Search and Variants
 
-**Q10.3 [M]** What is a prefix sum, and when would you use one?
+**Q6.1 [J] — Linear vs. Binary Search**
 
-**Q10.4 [S]** What is a difference array, and when would you use one?
+**How do linear and binary search differ, and what preconditions does binary search require?**
+- Consider input size, sortedness, random access, and whether sorting cost is amortized over many searches.
 
-**Q10.5 [S]** What is a cumulative-count map, and when would you use one? Give an example.
+**Q6.2 [M] — Binary Search Invariants**
 
-**Q10.6 [S]** How would you find a pair in a sorted array that sums to a target?
+**How do you state the invariant for binary search and select correct boundary updates?**
+- Compare closed and half-open intervals.
+- How do you guarantee progress and prevent an infinite loop at adjacent bounds?
+- How do you calculate the midpoint without overflowing an integer addition?
 
-- **Q10.6.1:** What is the two-pointer approach?
-- **Q10.6.2:** What about an unsorted array?
+**Q6.3 [S] — First and Last Occurrence**
 
-**Q10.7 [S]** How would you remove duplicates from a sorted array in place?
+**How would you find the first and last occurrence of a value in a sorted array containing duplicates?**
+- How should the result represent “not found”?
+- What boundary and duplicate-heavy tests would you write?
 
-- **Q10.7.1:** What invariant does the algorithm maintain?
+**Q6.4 [S] — Rotated Sorted Array**
 
-**Q10.8 [S]** How would you find the longest substring with at most `k` distinct characters?
+**How would you search a rotated sorted array, with and without duplicates?**
+- Which half can be proven sorted at each step?
+- Why can duplicates degrade the worst-case complexity?
 
-- **Q10.8.1:** Which technique are you using?
-- **Q10.8.2:** How do you handle the window shrinking correctly?
+**Q6.5 [S] — Binary Search on the Answer**
 
-**Q10.9 [S]** How would you find the minimum window substring containing all characters of a target string?
+**What does “binary search on the answer” mean, and when is it valid?**
+- Define the monotonic feasibility predicate and explain how it is proven.
+- Give a scheduling, allocation, or capacity example.
 
-- **Q10.9.1:** What is the complexity of the approach?
-- **Q10.9.2:** What edge cases would you test?
+**Q6.6 [S] — Numerical Search**
 
-**Q10.10 [S]** How would you partition an array around a pivot?
+**How would you compute a square root without calling a library square-root function?**
+- Compare binary search with Newton's method.
+- Define termination tolerance, behavior for negative inputs, and overflow-safe comparisons.
 
-- **Q10.10.1:** What is the Dutch national flag problem, and how does it relate?
+**Q6.7 [L] — Interpolation Search**
 
-**Q10.11 [M]** How would you answer multiple range-sum queries on a static array?
+**Under what data-distribution assumptions can interpolation search outperform binary search, and what are its risks?**
+- Discuss expected and worst-case complexity and whether the distribution assumption is supported by evidence.
 
-- **Q10.11.1:** What is the preprocessing cost, and what is the per-query cost?
+**Q6.8 [S] (Scenario) — Non-Terminating Binary Search**
 
-**Q10.12 [S]** How would you compute the product of all elements except self, without using division?
+**Scenario:** A binary search sometimes loops indefinitely when the remaining interval contains only adjacent candidates.
 
-- **Q10.12.1:** What is the prefix-and-suffix approach?
-- **Q10.12.2:** What is the space complexity, and how would you reduce it?
-
-**Q10.13 [S]** How would you count subarrays with a given sum?
-
-- **Q10.13.1:** What is the prefix-sum-with-hashmap approach?
-- **Q10.13.2:** What changes if the array can contain negative numbers?
-
-**Q10.14 [L]** How would you answer range queries with updates on a large array?
-
-- **Q10.14.1:** What data structure would you use, and what is the complexity trade-off?
-
-**Q10.15 [S] (Scenario)** A sliding-window algorithm gives incorrect results when the input contains negative values.
-
-- **Q10.15.1:** Why do negative values invalidate the sliding window technique?
-- **Q10.15.2:** What would you use instead?
-
-**Q10.16 [L] (Scenario)** You must design an algorithm that works on a stream where you cannot see the whole data at once.
-
-- **Q10.16.1:** What changes about the algorithmic approach?
-- **Q10.16.2:** What guarantees can and cannot be provided?
+**How would you identify the broken invariant and correct the update rules?**
+- Trace a minimal failing input by hand.
+- Add tests for empty arrays, a singleton, absent targets, duplicates, and both endpoints.
 
 ---
 
-## 11. Intervals
+### 7. Sorting
 
-**Q11.1 [M]** How would you detect whether two intervals overlap?
+#### Sorting Fundamentals and Algorithms
 
-- **Q11.1.1:** What changes if the intervals are closed versus open?
+**Q7.1 [J] — Stable Sorting**
 
-**Q11.2 [M]** How would you merge overlapping intervals?
+**What does sort stability guarantee, and when does it matter to callers?**
+- Distinguish stability from deterministic ordering; equal keys need a tie-breaker if a repeatable total order is required.
 
-- **Q11.2.1:** What is the time complexity, and what precondition do you need?
+**Q7.2 [M] — Sorting Algorithm Trade-Offs**
 
-**Q11.3 [S]** How would you find the maximum number of overlapping intervals at any point in time?
+**Compare quicksort, merge sort, and heapsort in time complexity, auxiliary space, stability, and typical use cases.**
+- Explain how a quicksort-family implementation can guard against its quadratic worst case.
+- Which properties matter when sorting large objects or expensive-to-compare keys?
 
-- **Q11.3.1:** What is the sweep-line approach?
+**Q7.3 [M] — In-Place vs. Out-of-Place Sorting**
 
-**Q11.4 [S]** How would you schedule the maximum number of non-overlapping intervals?
+**What does it mean for a sort to be in-place, and what does that say—and not say—about its total memory use?**
+- Give examples and discuss recursion stack, temporary buffers, and mutation of caller-owned data.
 
-- **Q11.4.1:** What is the greedy choice, and why does it work?
+**Q7.4 [S] — Nearly Sorted Input**
 
-**Q11.5 [S]** How would you insert an interval into a sorted list of non-overlapping intervals?
+**Which algorithms are effective for nearly sorted data, and why can insertion sort be competitive?**
+- How could you use a heap if each element is at most `k` positions from its final location?
 
-- **Q11.5.1:** What is the complexity?
-- **Q11.5.2:** What edge cases would you handle?
+**Q7.5 [S] — External Sorting**
 
-**Q11.6 [S]** How would you find the minimum number of meeting rooms needed?
+**How would you sort a dataset larger than available memory?**
+- Explain sorted runs, bounded-memory chunking, and k-way merge.
+- How do disk I/O, fan-in, temporary storage, and failure recovery influence the design?
 
-- **Q11.6.1:** What is the heap-based approach?
-- **Q11.6.2:** What is the sweep-line approach, and how do they compare?
+**Q7.6 [S] — Linear-Time Partitioning**
 
-**Q11.7 [S]** How would you find the free time between calendar events across multiple calendars?
+**How would you sort an array containing only 0s, 1s, and 2s in one pass?**
+- Explain the Dutch National Flag invariant and boundary handling.
 
-- **Q11.7.1:** What data structure would you use?
-- **Q11.7.2:** What changes when events are in different time zones?
+**Q7.7 [S] — .NET Sorting APIs**
+
+**How do the stability guarantees of common .NET sorting APIs affect implementation choices?**
+- Compare `Array.Sort`/`List<T>.Sort` with LINQ `OrderBy` when stability matters.
+- When should a custom `IComparer<T>` or explicit secondary key be used?
+
+**Q7.8 [S] — Multi-Key Sorting**
+
+**How would you sort by multiple keys, and when might counting or radix-style sorting be preferable to comparison sorting?**
+- State the assumptions about key ranges and types required by non-comparison sorts.
+
+**Q7.9 [L] (Scenario) — Distributed Sort**
+
+**Scenario:** Ten billion records must be sorted across a cluster while meeting a defined completion time and output-order requirement.
+
+**How would you partition, sort locally, and merge or range-partition the output?**
+- How would you detect and mitigate skew, and keep partition boundaries correct?
+- Compare network shuffle cost, centralized sorting, and parallelism overhead.
+
+**Q7.10 [S] (Scenario) — Equal-Key Order Changes**
+
+**Scenario:** Report rows with equal sort keys appear in a different order after an implementation change.
+
+**How would you determine whether stability was assumed and choose a reliable ordering contract?**
+- Would a stable sort alone be sufficient, or is an explicit tie-breaker required?
+- What regression test would capture the intended behavior?
+
+---
+### 8. Recursion & Backtracking
+
+#### Recursion Fundamentals
+
+**Q8.1 [J] — Base Cases and Progress**
+
+**What makes a recursive function terminate, and what can happen when its base case or progress condition is wrong?**
+- Explain how each recursive call moves toward a base case.
+- Which smallest inputs would you trace by hand?
+
+**Q8.2 [M] — Recursive vs. Iterative Algorithms**
+
+**How would you compute a factorial recursively and iteratively, and how would you choose between the two implementations?**
+- Compare time, auxiliary space, readability, overflow behavior, and maximum safe input.
+
+**Q8.3 [M–S] — Call-Stack Cost and Tail Calls**
+
+**What is stored during a recursive call, and how does call depth affect space use and reliability?**
+- Distinguish recursion depth from total number of calls.
+- C# does not guarantee that tail-recursive code will be optimized into a loop; how should that affect deep-recursion decisions?
+
+**Q8.4 [S] — Backtracking and Pruning**
+
+**How does backtracking explore a search space, and how can pruning reduce work without eliminating valid solutions?**
+- Identify the decision state, available choices, constraints, and undo step.
+- How does pruning differ from memoization?
+
+**Q8.5 [L] — Recursive Space Analysis**
+
+**How do you analyze stack and heap space for recursive or mutually recursive algorithms?**
+- Include maximum call depth, state retained per frame, intermediate allocations, and memoization tables.
+- When is an explicit stack or queue preferable?
+
+#### Canonical Backtracking Problems
+
+**Q8.6 [S] — Generate All Permutations**
+
+Given `n` distinct values, return every possible ordering. The output must contain all permutations exactly once.
+- Compare in-place swapping with a used-index array.
+- What are the output-sensitive time and space costs, and what changes when input values are repeated?
+
+**Q8.7 [S] — Generate All Subsets**
+
+Given a set of `n` distinct values, return every subset, including the empty subset and the full set. For empty input, return a collection containing the empty subset.
+- Compare include/exclude recursion with iterative bitmask enumeration.
+- Why must the output size be included in the complexity analysis?
+
+**Q8.8 [S] — N-Queens**
+
+Place `n` queens on an `n × n` chessboard so that no two attack each other. Return one solution, all solutions, or a defined no-solution result according to the contract.
+- What state supports fast column and diagonal checks?
+- Which pruning and variable-ordering choices reduce search?
+
+**Q8.9 [S] — Sudoku Solver**
+
+Given a partially filled Sudoku board, fill the empty cells so every row, column, and required subgrid satisfies the rules, or report that no solution exists.
+- How would you validate the initial board before searching?
+- How can candidate sets or bit masks reduce repeated constraint checks?
+- What changes if the task is to determine uniqueness or enumerate all solutions?
+
+**Q8.10 [S] — Generate Valid Parentheses**
+
+Given `n` pairs of parentheses, generate every well-formed sequence.
+- Under what conditions may an opening or closing parenthesis be added?
+- What is the output size, and why can it dominate total runtime?
+
+**Q8.11 [S] — Combinations Summing to a Target**
+
+Enumerate unique combinations whose values sum to a target. State whether each candidate may be reused, whether order matters, and whether negative or zero values are allowed.
+- How can the recursion avoid generating the same combination in a different order?
+- Which common pruning rules stop being valid when negative values are permitted?
+
+**Q8.12 [S] — Word Search on a Grid**
+
+Given a character board and a word, determine whether the word can be formed by moving horizontally or vertically to adjacent cells without reusing a cell in the same path.
+- How will visited state be marked and restored when a branch fails?
+- Which safe pruning checks can reduce search work?
+
+#### Robust Traversal
+
+**Q8.13 [S] (Scenario) — Deep User-Controlled Tree**
+
+**Scenario:** A recursive traversal of externally supplied tree-shaped data causes stack overflow in production. Some valid inputs are deeply nested, and the service must continue processing other requests.
+
+**How would you redesign traversal and bound resource use without rejecting ordinary valid inputs unnecessarily?**
+- Describe an iterative traversal and the memory it still requires.
+- Which depth, node-count, cancellation, and time limits are appropriate?
+- How would you test deeply nested, malformed, and oversized input?
+
+### 9. Math & Numerical Reasoning
+
+#### Integer and Numeric Safety
+
+**Q9.1 [J–M] — Integer Overflow**
+
+**What is integer overflow, under what C# arithmetic contexts can it occur, and how can it invalidate an otherwise correct algorithm?**
+- Explain checked versus unchecked arithmetic and when explicit `checked` operations are appropriate.
+- How would you guard an addition or multiplication before performing it?
+
+**Q9.2 [M] — Greatest Common Divisor**
+
+**How would you compute the greatest common divisor using the Euclidean algorithm?**
+- State the complexity and handle zero and negative inputs according to an explicit contract.
+
+**Q9.3 [M] — Modular Arithmetic**
+
+**What is modular arithmetic, and which implementation details commonly cause bugs?**
+- Consider negative remainders, multiplication overflow, exponentiation, and normalization of results.
+
+**Q9.4 [S] — Fast Exponentiation**
+
+**How would you compute `a^b` efficiently, and how does modular exponentiation change the implementation?**
+- Explain exponentiation by squaring and its O(log b) multiplication count for non-negative `b`.
+- Define behavior for negative exponents, zero, overflow, and large integer domains.
+
+**Q9.5 [M–S] — Power of Two**
+
+**How would you determine whether an integer is a power of two using bitwise operations?**
+- Why must zero and negative values be handled explicitly?
+- What representation assumptions are you making about the integer type?
+
+**Q9.6 [S] — Counting Set Bits**
+
+**How would you count the set bits in an integer, and when would each approach be useful?**
+- Compare a bit-by-bit scan, Brian Kernighan's algorithm, and available runtime intrinsics.
+- How do signed values and fixed-width representations affect the contract?
+
+**Q9.7 [S] — Integer Palindrome Without String Conversion**
+
+**Determine whether an integer reads the same forward and backward without converting it to a string.**
+- How do you handle negative values and avoid overflow while reversing digits?
+- Can the algorithm reverse only part of the number, and what invariant justifies that?
+
+**Q9.8 [S] — Sentinel Values in Numeric Algorithms**
+
+**When are sentinel values useful, and when can they make an algorithm incorrect or unsafe?**
+- Consider legitimate inputs colliding with a sentinel and overflow when a sentinel represents infinity.
+- When would an explicit result type or validity flag be clearer?
+
+#### Floating Point and Financial Calculations
+
+**Q9.9 [M–S] — Floating-Point Equality**
+
+**Why can exact equality be unsuitable for computed floating-point values, and how should the comparison rule be selected?**
+- Discuss absolute and relative tolerances and why one universal epsilon is usually wrong.
+- Account for `NaN`, infinities, numeric scale, and domain-specific tolerance.
+
+**Q9.10 [S] — Financial Precision**
+
+**How would you represent and calculate financial values without unacceptable rounding errors?**
+- When is `decimal` appropriate, and what does it not solve automatically?
+- Where should scale, rounding mode, and the point at which rounding occurs be specified?
+
+**Q9.11 [S] (Scenario) — Negative Identifier Arithmetic**
+
+**Scenario:** A calculation over large identifiers occasionally produces a negative result, although the inputs are non-negative.
+
+**How would you determine whether overflow, an invalid conversion, or an incorrect intermediate type caused the result, then prevent recurrence?**
+- Reproduce with boundary values and inspect every intermediate operation.
+- Which wider or checked representation matches the domain, and what if the exact result cannot fit in the selected type?
+
+### 10. Two Pointers, Sliding Window & Prefix Techniques
+
+#### Core Patterns
+
+**Q10.1 [M] — Two Pointers vs. Sliding Window**
+
+**How do two-pointer algorithms and sliding-window algorithms differ, and what properties make them valid?**
+- Explain how sorted order, monotonicity, and the problem's constraint determine whether a pointer can move without revisiting previous choices.
+
+**Q10.2 [M] — Prefix Sums and Range Queries**
+
+**How do prefix sums support multiple range-sum queries over a static array?**
+- State preprocessing and per-query costs.
+- What changes when prefix sums can overflow or array values are updated?
+
+**Q10.3 [S] — Difference Arrays**
+
+**Given a set of range updates to an array, how can a difference array reduce the cost of applying the updates before reconstructing the final values?**
+- What are the preprocessing, update, and reconstruction costs?
+- What changes when updates arrive online and results must be queried between updates?
+
+**Q10.4 [S] — Prefix-Sum Frequency Maps**
+
+**How can a map of cumulative-sum frequencies count the number of contiguous subarrays whose sum equals a target?**
+- Why must the initial zero-prefix be represented?
+- Why does this method still work when array values can be negative, while many ordinary sliding-window rules do not?
+
+#### Common Problems
+
+**Q10.5 [S] — Pair Sum in Sorted and Unsorted Input**
+
+**How would you find a pair that sums to a target in sorted input and in unsorted input?**
+- Compare two pointers with a hash-based approach.
+- Clarify whether indices, all pairs, and distinct values are required; consider overflow in the sum.
+
+**Q10.6 [S] — In-Place Deduplication**
+
+**How would you remove duplicates from a sorted array in place?**
+- State the write-pointer invariant and what the returned length means.
+
+**Q10.7 [S] — Longest Substring with at Most K Distinct Values**
+
+**How would you find the longest substring containing at most `k` distinct characters or text units?**
+- State what the frequency map represents and when the left boundary must advance.
+- Define Unicode semantics and behavior for `k <= 0`.
+
+**Q10.8 [S] — Minimum Window Substring**
+
+**How would you find the smallest window containing all required characters from a target string, including required multiplicities?**
+- What does it mean for the window to be valid, and when can it be shrunk?
+- How would you test empty targets, repeated characters, and no-solution inputs?
+
+**Q10.9 [S] — Product Except Self**
+
+**How would you compute the product of all array elements except the current one without using division?**
+- Explain prefix and suffix products and the zero-value cases.
+- What can overflow, and how could you reduce auxiliary space?
+
+**Q10.10 [S] — Counting Subarrays with a Target Sum**
+
+**How would you count contiguous subarrays whose sum equals a target?**
+- Explain the prefix-sum frequency-map technique.
+- Why does the usual sliding-window solution fail when negative values are allowed?
+- Consider overflow and the initial count for a zero-length prefix.
+
+**Q10.11 [L] — Range Queries with Updates**
+
+**Which structures support range queries when array values also change?**
+- Compare a Fenwick tree, segment tree, difference array, and periodic rebuilding by query/update frequency and supported operations.
+
+**Q10.12 [L] (Scenario) — Processing an Unbounded Stream**
+
+**Scenario:** Events arrive continuously, and the full input cannot be stored or revisited.
+
+**How would you adapt the algorithm to bounded memory and streaming constraints?**
+- Which outputs can be computed exactly with fixed memory, and which need retained state or approximation?
+- How do event order, late arrivals, duplicates, and checkpointing affect correctness?
 
 ---
 
-## 12. Trees
+### 11. Intervals
 
-**Q12.1 [J]** What is a binary tree, and how does it differ from a binary search tree?
+#### Interval Semantics and Algorithms
 
-**Q12.2 [J]** What is the height of a tree, and how does it differ from the depth of a node?
+**Q11.1 [M] — Overlap Rules**
 
-**Q12.3 [M]** How would you traverse a tree in-order, pre-order, post-order, and level-order?
+**How do you determine whether two intervals overlap?**
+- Define whether intervals are closed, open, or half-open; endpoint equality can change the result.
+- How should invalid or zero-length intervals be treated?
 
-**Q12.4 [M]** What is the complexity of a BST search, including the worst case?
+**Q11.2 [M] — Merge Intervals**
 
-**Q12.5 [S]** How would you check whether a binary tree is balanced?
+**How would you merge overlapping intervals, and what is the complexity?**
+- Explain sorting by start point and the invariant for the end of the current merged interval.
+- State whether touching endpoints count as overlapping.
 
-- **Q12.5.1:** What is the complexity of the naive approach?
-- **Q12.5.2:** What is the bottom-up approach, and how does it improve the complexity?
+**Q11.3 [S] — Maximum Concurrent Intervals**
 
-**Q12.6 [S]** How would you find the lowest common ancestor of two nodes?
+**How would you find the maximum number of intervals active at the same time?**
+- Compare a sweep-line event list with a min-heap.
+- How should simultaneous start and end events be ordered for the selected interval convention?
 
-- **Q12.6.1:** What changes if the tree is a BST?
-- **Q12.6.2:** What changes if the tree is a general tree?
+**Q11.4 [S] — Maximum Non-Overlapping Set**
 
-**Q12.7 [S]** How would you validate a binary search tree?
+**How would you select the largest number of mutually non-overlapping intervals?**
+- Explain the earliest-finish-time greedy strategy and the condition under which it is valid.
+- Distinguish maximizing the number selected from maximizing total weight or value.
 
-- **Q12.7.1:** What is the pitfall with a naive check that only compares each node to its immediate children?
-- **Q12.7.2:** What approach would you use instead?
+**Q11.5 [S] — Insert an Interval**
 
-**Q12.8 [S]** How would you serialize and deserialize a binary tree?
+**How would you insert one interval into an already sorted list of non-overlapping intervals?**
+- Aim for linear time if the existing list is sorted and non-overlapping.
+- What edge cases arise at the beginning, end, and exact boundaries?
 
-- **Q12.8.1:** What format would you use, and how would you represent null children?
+**Q11.6 [S] — Minimum Meeting Rooms**
 
-**Q12.9 [S]** How would you find the diameter of a binary tree?
+**Given meeting intervals, return the minimum number of rooms needed so that no overlapping meetings share a room.**
+- Compare a min-heap of end times with a sweep-line algorithm.
+- State whether an interval ending at time `t` releases a room for a meeting starting at `t`.
 
-- **Q12.9.1:** How does the diameter differ from the height?
+**Q11.7 [S] — Common Free Time Across Calendars**
 
-**Q12.10 [S]** How would you convert a sorted array to a balanced BST?
-
-- **Q12.10.1:** What is the recursion structure?
-
-**Q12.11 [S]** How would you find the kth smallest element in a BST?
-
-- **Q12.11.1:** What if you cannot modify the tree?
-- **Q12.11.2:** What about a heap-based approach?
-
-**Q12.12 [S]** How would you invert a binary tree iteratively and recursively?
-
-**Q12.13 [S]** How would you compare two binary trees for structural and value equality?
-
-**Q12.14 [L]** How would you store a tree in a database for efficient querying?
-
-- **Q12.14.1:** What are the trade-offs of the approaches you would consider?
+**Given multiple employees' sorted, non-overlapping schedules, find the finite intervals during a defined workday when everyone is free.**
+- How would you merge the schedules without flattening every event unnecessarily?
+- What additional semantics are required for time zones, daylight-saving changes, and open-ended events?
 
 ---
 
-## 13. Heaps & Priority Queues
+## Part III — Nonlinear Structures & Optimization
 
-**Q13.1 [J]** What is a heap, and how does it differ from a binary search tree?
+### 12. Trees
 
-**Q13.2 [M]** What are the costs of push, pop, and peek on a heap?
+#### Tree Properties and Traversal
 
-**Q13.3 [S]** When would you use a heap over a sorted collection?
+**Q12.1 [J] — Binary Tree vs. BST**
 
-- **Q13.3.1:** What are the trade-offs between the two?
+**What is a binary tree, and what additional ordering invariant defines a binary search tree?**
+- Define height and node depth and state the convention for an empty tree.
 
-**Q13.4 [M]** How would you find the `k` largest elements in an array?
+**Q12.2 [M] — Tree Traversals**
 
-- **Q13.4.1:** What is the heap-based approach, and what is its complexity?
+**How do in-order, pre-order, post-order, and level-order traversals differ, and when is each useful?**
+- Compare recursive traversal with an explicit stack or queue.
+- What changes for a highly skewed tree?
 
-**Q13.5 [S]** How would you find the median of a stream of numbers?
+**Q12.3 [M–S] — BST Search Complexity**
 
-- **Q13.5.1:** What data structures would you combine?
-- **Q13.5.2:** What is the complexity of each operation?
+**What is the complexity of searching a BST, and why can it degrade to O(n)?**
+- Explain how balancing changes worst-case height.
+- When is a sorted array or a balanced library collection a better fit?
 
-**Q13.6 [S]** How would you merge `k` sorted lists?
+#### Tree Algorithms
 
-- **Q13.6.1:** What is the heap-based approach, and what is its complexity?
+**Q12.4 [S] — Balanced Tree Check**
 
-**Q13.7 [S]** How would you find the top `k` frequent elements in an array?
+**How would you check whether a binary tree is height-balanced?**
+- Compare a repeated-height approach with a bottom-up approach that returns height or a failure sentinel.
+- State time and space complexity for balanced and skewed trees.
 
-- **Q13.7.1:** What is the heap-based approach?
-- **Q13.7.2:** What about a bucket-sort approach?
+**Q12.5 [S] — Lowest Common Ancestor**
 
-**Q13.8 [S]** How would you implement a max-heap using `PriorityQueue<TElement, TPriority>` in .NET?
+**How would you find the lowest common ancestor of two nodes?**
+- Compare BST-specific ordering with a general binary-tree traversal.
+- Clarify whether both target nodes are guaranteed to exist and whether parent pointers are available.
 
-- **Q13.8.1:** What is the default behavior, and how would you invert it?
+**Q12.6 [S] — Validate a BST**
 
-**Q13.9 [S] (Scenario)** A scheduler needs to return all jobs due before a given timestamp.
+**How would you validate that a binary tree obeys BST ordering throughout the entire tree?**
+- Why is comparing a node only with its immediate children insufficient?
+- Use lower/upper bounds or in-order ordering, and define duplicate-key policy without overflowing boundary arithmetic.
 
-- **Q13.9.1:** Would a heap, a sorted collection, or a database index fit best?
-- **Q13.9.2:** What is the per-operation cost of each?
-- **Q13.9.3:** What changes if the schedule must survive a process restart?
+**Q12.7 [S] — Serialize and Deserialize a Tree**
 
----
+**How would you serialize a binary tree so that it can be reconstructed unambiguously?**
+- Compare preorder with null markers, level-order, and compact domain-specific representations.
+- How would the format be versioned and protected against malformed or oversized input?
 
-## 14. Graphs & Topological Ordering
+**Q12.8 [S] — Binary Tree Diameter**
 
-**Q14.1 [J]** What is a graph, and how does it differ from a tree?
+**Given a binary tree, compute the number of edges (or, if specified, nodes) on its longest path between any two nodes.**
+- How can one traversal compute subtree heights while updating the best diameter?
+- Clarify the return value for an empty tree and the units used for the diameter.
 
-**Q14.2 [J]** What is the difference between a directed and undirected graph?
+**Q12.9 [M] — Invert a Binary Tree**
 
-- **Q14.2.1:** What about weighted versus unweighted graphs?
+**Given a binary tree, swap the left and right subtrees at every node.**
+- Implement an iterative or recursive traversal.
+- What happens to complexity and stack usage on a highly skewed tree?
 
-**Q14.3 [M]** How would you represent a graph, and when would you choose an adjacency list versus a matrix?
+**Q12.10 [S] — Kth Smallest in a BST**
 
-**Q14.4 [M]** What is BFS, and when would you use it over DFS?
+**How would you find the kth smallest element in a BST?**
+- Explain iterative in-order traversal and its auxiliary space.
+- How could subtree-size metadata support repeated order-statistic queries, and what update cost would that introduce?
 
-**Q14.5 [M]** What is DFS, and what are its common applications?
+**Q12.11 [S] — Compare Two Trees**
 
-**Q14.6 [M]** What is a topological sort, and when is it applicable?
+**Determine whether two binary trees have the same structure and equal corresponding node values.**
+- How should null children be treated?
+- What changes if values require a custom equality comparer?
 
-**Q14.7 [S]** How would you find the shortest path in an unweighted graph?
+**Q12.12 [S] — Build a Balanced BST from a Sorted Array**
 
-- **Q14.7.1:** What changes for a weighted graph?
+**Given a sorted array of distinct values, build a height-balanced binary search tree.**
+- Which element should be selected at each recursive step, and what is the time complexity?
+- How would duplicate values change the tree's ordering policy?
 
-**Q14.8 [S]** How would you detect a cycle in a directed graph?
+**Q12.13 [L] — Tree Storage in a Database**
 
-- **Q14.8.1:** What about an undirected graph, and how does the approach differ?
-
-**Q14.9 [S]** How would you find all connected components in a graph, and what is the complexity?
-
-**Q14.10 [S]** How would you clone a graph, and how would you handle cycles?
-
-**Q14.11 [S]** How would you determine whether a graph is bipartite?
-
-- **Q14.11.1:** What is the coloring approach?
-
-**Q14.12 [S]** How would you find the shortest path in a grid with obstacles?
-
-- **Q14.12.1:** What is the BFS approach, and what about multi-source BFS?
-
-**Q14.13 [S]** How would you count the number of islands in a grid?
-
-- **Q14.13.1:** What is the DFS approach?
-- **Q14.13.2:** What about Union-Find?
-
-**Q14.14 [S]** How would you find the shortest path with weights in a large graph?
-
-- **Q14.14.1:** What is Dijkstra's algorithm, and what is its complexity?
-
-**Q14.15 [S]** How would you find the minimum spanning tree?
-
-- **Q14.15.1:** What is the difference between Kruskal and Prim, and when would you use each?
-
-**Q14.16 [S]** How would you find strongly connected components in a directed graph?
-
-- **Q14.16.1:** What is Tarjan's algorithm, and how does it work?
-
-**Q14.17 [M]** How would you detect a cycle in a DAG?
-
-- **Q14.17.1:** What is the in-degree approach?
-- **Q14.17.2:** What about DFS with state tracking?
-
-**Q14.18 [S]** How would you schedule tasks with dependencies?
-
-- **Q14.18.1:** What is the topological order approach?
-- **Q14.18.2:** What changes if dependencies are added or removed dynamically?
-
-**Q14.19 [S]** How would you find all valid course orderings given a set of prerequisites?
-
-- **Q14.19.1:** What is the complexity of the approach, and what happens as the number of orderings grows?
-
-**Q14.20 [S]** How would you determine whether a schedule is impossible given a set of dependencies?
-
-**Q14.21 [S]** How would you find the longest path in a DAG?
-
-- **Q14.21.1:** What is the topological-sort-plus-DP approach?
-
-**Q14.22 [S] (Scenario)** A shortest-path implementation returns incorrect results on graphs that include negative edges.
-
-- **Q14.22.1:** What assumption was violated?
-- **Q14.22.2:** What algorithm would you use instead?
-- **Q14.22.3:** What is the complexity trade-off?
-
-**Q14.23 [L] (Scenario)** You need to detect deployment cycles in a service dependency graph that spans dozens of services.
-
-- **Q14.23.1:** What traversal and state representation would you use?
-- **Q14.23.2:** How would you visualize the graph so operators can act on it?
+**How would you model hierarchical data in a relational database for the expected read and update patterns?**
+- Compare adjacency lists, closure tables, materialized paths, and nested-set approaches.
+- Which approach fits frequent subtree queries, frequent moves, or very deep hierarchies?
 
 ---
 
-## 15. Greedy & Dynamic Programming
+### 13. Heaps & Priority Queues
 
-**Q15.1 [M]** What is a greedy algorithm, and when does it work?
+#### Heap Fundamentals
 
-- **Q15.1.1:** When does it fail?
+**Q13.1 [J] — Heap vs. BST**
 
-**Q15.2 [M]** What is the difference between greedy and dynamic programming, and how do you tell them apart for a new problem?
+**What invariant does a binary heap maintain, and how does it differ from a binary search tree?**
+- Explain why a heap supports efficient access to its root but not general ordered lookup.
 
-**Q15.3 [M]** What is dynamic programming, and what two properties must a problem have for it to apply?
+**Q13.2 [M] — Heap Operation Costs**
 
-**Q15.4 [M]** What is the difference between memoization and tabulation, and when would you use each?
+**What are the typical costs of heap insertion, peek, removal of the root, and building a heap from an array?**
+- Distinguish O(n) heap construction from inserting all `n` items one at a time.
 
-**Q15.5 [S]** What is interval DP, and when would you use it?
+**Q13.3 [S] — Heap vs. Sorted Collection**
 
-**Q15.6 [S]** What is state-machine DP, and when would you use it?
+**When is a heap better than a fully sorted collection?**
+- Compare priority access, ordered iteration, deleting arbitrary elements, and range queries.
 
-**Q15.7 [S]** How would you schedule the maximum number of non-overlapping intervals?
+#### Top-K and Streaming Problems
 
-- **Q15.7.1:** What is the greedy choice, and why does sorting by end time work?
+**Q13.4 [M–S] — K Largest Elements**
 
-**Q15.8 [S]** How would you make change with the fewest coins?
+**How would you find the `k` largest elements in an array?**
+- Compare sorting, a size-`k` min-heap, and selection/quickselect where order requirements differ.
+- State complexity in terms of both `n` and `k`.
 
-- **Q15.8.1:** When does greedy fail, and what is the DP approach?
+**Q13.5 [S] — Running Median**
 
-**Q15.9 [S]** How would you find the minimum number of platforms needed at a train station given arrival and departure times?
+**How would you maintain the median as numbers arrive one at a time?**
+- Explain the two-heap invariant and the costs of insertion and querying the median.
+- How do duplicates, even counts, and numeric overflow affect the result calculation?
 
-- **Q15.9.1:** What is the greedy choice, and what is its complexity?
+**Q13.6 [S] — Merge K Sorted Streams**
 
-**Q15.10 [S]** How would you find the minimum number of jumps to reach the end of an array?
+**How would you merge `k` sorted lists or streams without materializing every input?**
+- If a min-heap tracks the current head of each source, what are the time and frontier-space costs in terms of total item count `N` and source count `k`?
+- What happens if one source is slow or can fail?
 
-- **Q15.10.1:** What is the greedy approach?
-- **Q15.10.2:** What is the DP approach?
+**Q13.7 [S] — Top-K Frequent Items**
 
-**Q15.11 [S]** How would you prove a greedy algorithm is correct?
+**How would you find the `k` most frequent elements?**
+- Compare full sorting, a bounded heap, and bucket-based grouping.
+- How do ties, deterministic results, and frequency-count memory affect the choice?
 
-- **Q15.11.1:** What is an exchange argument?
+**Q13.8 [S] — .NET `PriorityQueue<TElement,TPriority>`**
 
-**Q15.12 [L]** When would you prefer a greedy solution over DP, even when both are correct?
+**How would you use .NET's `PriorityQueue<TElement,TPriority>` for a max-priority workload?**
+- Explain that the standard queue removes the element with the lowest priority according to its comparer; how can priority ordering be inverted safely?
+- Do not assume equal-priority entries are stable: how could you add an explicit sequence number as a tie-breaker?
 
-**Q15.13 [S]** How would you find the nth Fibonacci number efficiently?
+**Q13.9 [S] (Scenario) — Persistent Job Scheduler**
 
-- **Q15.13.1:** What is the space-optimized DP?
-- **Q15.13.2:** What is the matrix-exponentiation approach?
+**Scenario:** A scheduler must fetch all jobs due before a timestamp, preserve priority within due jobs, and recover after a process restart.
 
-**Q15.14 [S]** How would you find the length of the longest increasing subsequence?
-
-- **Q15.14.1:** What is the O(n²) DP?
-- **Q15.14.2:** What is the O(n log n) approach?
-
-**Q15.15 [S]** How would you solve the 0/1 knapsack problem?
-
-- **Q15.15.1:** What is the state, what is the transition, and what is the complexity?
-
-**Q15.16 [S]** How would you find the longest common subsequence of two strings?
-
-- **Q15.16.1:** What is the DP table, and how would you optimize its space?
-
-**Q15.17 [S]** How would you count the number of ways to climb stairs?
-
-- **Q15.17.1:** What is the DP formulation?
-- **Q15.17.2:** What is the space-optimized version?
-
-**Q15.18 [S]** How would you find the minimum edit distance between two strings?
-
-- **Q15.18.1:** What is the state, the transition, and the complexity?
-
-**Q15.19 [S]** How would you find the maximum sum subarray?
-
-- **Q15.19.1:** What is Kadane's algorithm, and how does it relate to the DP formulation?
-
-**Q15.20 [S]** How would you partition a string so that every part is a palindrome, minimizing the number of cuts?
-
-- **Q15.20.1:** What is the DP state, and what preprocessing helps?
-
-**Q15.21 [S]** How would you solve the coin-change problem with minimum coins?
-
-- **Q15.21.1:** What is the state, and what is the transition?
-
-**Q15.22 [S]** How would you solve the word-break problem?
-
-- **Q15.22.1:** What is the DP formulation, and what is the complexity?
-
-**Q15.23 [S]** How would you reconstruct the actual solution from a DP table?
-
-- **Q15.23.1:** What is the backtracking approach?
-
-**Q15.24 [L]** How would you determine whether a new problem is DP or greedy?
-
-- **Q15.24.1:** What signals tell you?
-
-**Q15.25 [A] (Scenario)** A DP state space grows large enough that the algorithm no longer meets its time or memory budget. What alternatives would you consider?
-
-- **Q15.25.1:** How would you decide between approximation, a different formulation, or a change in requirements?
+**Would a heap, sorted collection, or database index be the best primary structure?**
+- Compare in-memory operation costs, range retrieval, update/cancellation needs, durability, and multi-instance coordination.
+- How would you prevent two workers from claiming the same job?
 
 ---
 
-## 16. Union-Find, Tries & Monotonic Structures
+### 14. Graphs & Topological Ordering
 
-### Union-Find
+#### Graph Representation and Traversal
 
-**Q16.1 [M]** What is Union-Find, and what operations does it support?
+**Q14.1 [J] — Graph Fundamentals**
 
-**Q16.2 [M]** What is path compression, and what effect does it have on complexity?
+**How does a graph differ from a tree, and how do directed, undirected, weighted, and unweighted graphs differ?**
+- What data structure would represent a sparse graph versus a dense graph?
 
-**Q16.3 [S]** What is the complexity of Union-Find with path compression and union by rank?
+**Q14.2 [M] — BFS vs. DFS**
 
-- **Q16.3.1:** What about without either optimization?
+**How do breadth-first search and depth-first search differ, and what problems fit each?**
+- Compare shortest paths in unweighted graphs, reachability, components, cycle detection, and traversal memory.
+- When is iterative traversal safer than recursion?
 
-**Q16.4 [S]** How would you detect a cycle in an undirected graph using Union-Find?
+**Q14.3 [M] — Topological Ordering**
 
-- **Q16.4.1:** What is the complexity, and what is the alternative approach?
+**What is a topological ordering, and for which graphs does it exist?**
+- Explain Kahn's in-degree algorithm and DFS finishing order.
+- How does the algorithm reveal a cycle when not all vertices can be ordered?
 
-**Q16.5 [S]** How would you find the number of connected components in a graph?
+#### Core Graph Problems
 
-- **Q16.5.1:** How do Union-Find and BFS compare for this task?
+**Q14.4 [S] — Shortest Paths**
 
-**Q16.6 [S]** How would you find the redundant edge in a graph that should be a tree but has one extra edge?
+**Which shortest-path algorithm would you choose for an unweighted graph, non-negative weighted graph, or graph that may contain negative edges?**
+- Compare BFS, Dijkstra, and Bellman–Ford by preconditions and complexity.
+- How should a reachable negative cycle affect the result?
 
-**Q16.7 [S]** How would you implement Union-Find in C#?
+**Q14.5 [S] — Cycle Detection**
 
-- **Q16.7.1:** What is the interface, and how would you handle equality of elements?
+**How would you detect cycles in directed and undirected graphs?**
+- Explain DFS color/state tracking for directed graphs and parent tracking or Union-Find for undirected graphs.
+- What assumptions about parallel edges and self-loops matter?
 
-**Q16.8 [S]** When would you use Union-Find over BFS or DFS?
+**Q14.6 [S] — Connected Components**
 
-- **Q16.8.1:** What are the trade-offs?
+**Given an undirected graph, return its connected components, including isolated vertices.**
+- Compare BFS/DFS with Union-Find when edges arrive incrementally.
+- State the complexity in terms of vertices and edges.
 
-### Tries & Prefix Structures
+**Q14.7 [S] — Clone a Graph**
 
-**Q16.9 [M]** What is a trie, and when would you use one?
+**Given a node in a graph that may contain cycles, create an independent copy of every node reachable from that node and preserve every edge.**
+- Why must the original-to-copy map be populated before recursively or iteratively exploring neighbors?
+- How do self-loops and duplicate edges affect the implementation?
 
-**Q16.10 [S]** How would you implement autocomplete?
+**Q14.8 [S] — Test Whether a Graph Is Bipartite**
 
-- **Q16.10.1:** What is the trie structure, and how would you rank results?
+**Determine whether an undirected graph's vertices can be colored with two colors so every edge connects different colors.**
+- How would BFS/DFS coloring detect a conflict?
+- What should happen for disconnected graphs, self-loops, and an empty graph?
 
-**Q16.11 [S]** How would you find all words with a given prefix?
+**Q14.9 [S] — Shortest Path Through a Grid**
 
-- **Q16.11.1:** What is the traversal, and what is the complexity?
+**Given a grid with blocked and traversable cells, find the minimum number of moves from a specified start to a destination, or report that no path exists.**
+- What movement rules and path-length convention must the contract define?
+- Why is BFS appropriate for equal-cost moves, and what changes when moves have different costs?
+- How does multi-source BFS solve distance-to-nearest-source variants?
 
-**Q16.12 [S]** How would you implement a word dictionary with wildcard search, including `.` matching any character?
+**Q14.10 [S] — Number of Islands**
 
-**Q16.13 [S]** What is the space cost of a trie, and how would you reduce it?
+**Given a grid of land and water, count connected land components using horizontal and vertical adjacency.**
+- Compare DFS, BFS, and Union-Find.
+- Can the input be mutated to mark visited cells, or must it remain unchanged?
 
-**Q16.14 [S] (Scenario)** A prefix-search feature must support millions of terms with low latency.
+**Q14.11 [S] — Minimum Spanning Tree**
 
-- **Q16.14.1:** When would a trie be the right choice, and when would a search engine be more appropriate?
-- **Q16.14.2:** What is the trade-off between the two?
+**How do Kruskal's and Prim's algorithms find a minimum spanning tree, and when would you choose each?**
+- Explain the role of Union-Find in Kruskal's algorithm.
+- Clarify behavior for disconnected graphs and equal-weight edges.
 
-**Q16.15 [S]** How would you find the longest common prefix of a set of strings?
+**Q14.12 [S] — Strongly Connected Components**
 
-- **Q16.15.1:** What is the trie approach?
-- **Q16.15.2:** What is a simpler approach, and when is it preferable?
+**How would you find strongly connected components in a directed graph?**
+- Compare Tarjan's and Kosaraju's algorithms at a high level.
+- What does the condensed component graph tell you?
 
-### Monotonic Structures
+**Q14.13 [S] — Dependencies and All Valid Orders**
 
-**Q16.16 [S]** What is a monotonic stack, and when would you use one?
+**How would you schedule tasks with prerequisites and determine whether the schedule is impossible?**
+- Which graph algorithm can determine whether a valid order exists?
+- Why can enumerating all valid orders become factorial or exponential in the number of tasks?
+- What changes if dependencies are added or removed dynamically?
 
-**Q16.17 [S]** How would you find the next greater element using a monotonic stack, and what is the complexity?
+**Q14.14 [S] — Longest Path in a DAG**
 
-**Q16.18 [S]** How would you find the largest rectangle in a histogram using a monotonic stack?
+**How would you find a longest path in a directed acyclic graph?**
+- Explain topological order plus dynamic programming and how to reconstruct the path.
+- Why is the general longest simple path problem not solved by the same polynomial-time technique for arbitrary graphs?
 
-**Q16.19 [S]** What is a monotonic queue, and when would you use one?
+**Q14.15 [L] (Scenario) — Deployment Dependency Cycles**
 
-**Q16.20 [S]** How would you find the maximum in every sliding window of an array?
+**Scenario:** A deployment system needs to identify cycles across dozens of interdependent services and explain them to operators.
 
-- **Q16.20.1:** What is the deque-based approach, and what is its complexity?
-
-**Q16.21 [S]** How would you find the sum of subarray minimums efficiently?
-
-- **Q16.21.1:** What is the monotonic stack approach?
+**How would you detect cycles and present actionable diagnostics?**
+- What graph model and traversal state would you use?
+- How would you return a concrete cycle rather than only “cycle exists”?
+- How would you handle optional dependencies and dynamic changes?
 
 ---
 
-## 17. Streaming, External Data & Large-Scale Processing
+### 15. Greedy & Dynamic Programming
 
-### Streaming Algorithms
+#### Greedy Reasoning
 
-**Q17.1 [S]** What is a streaming algorithm, and what constraints does it operate under?
+**Q15.1 [M] — When Greedy Works**
 
-**Q17.2 [S] (Scenario)** A stream of integers is too large to retain in memory, and you must continuously report the top 100 values.
+**What makes a greedy algorithm correct, and how can you recognize when a locally optimal choice may fail?**
+- Discuss the greedy-choice property and optimal substructure.
+- Use a counterexample to demonstrate a plausible but incorrect greedy rule.
 
-- **Q17.2.1:** What is the heap approach, and what is the cost per element?
-- **Q17.2.2:** What about an approximate algorithm, and when would that be acceptable?
+**Q15.2 [M] — Greedy vs. Dynamic Programming**
 
-**Q17.3 [S]** How would you estimate the number of distinct elements in a stream?
+**How do you decide whether a problem calls for a greedy algorithm, dynamic programming, or another technique?**
+- Compare the information each decision needs from the remaining problem.
+- Explain how you would test a greedy conjecture before attempting a proof.
 
-- **Q17.3.1:** What is HyperLogLog, and what is the trade-off?
+**Q15.3 [M] — Dynamic Programming Prerequisites**
 
-**Q17.4 [S]** What is reservoir sampling, and when would you use it?
+**What problem properties make dynamic programming useful?**
+- Explain overlapping subproblems and optimal substructure.
+- Why are those properties useful clues, but not by themselves a complete design for a DP solution?
 
-**Q17.5 [S]** How would you compute a running median over a stream?
+**Q15.4 [M] — Memoization vs. Tabulation**
 
-- **Q17.5.1:** What data structures would you use?
+**How do top-down memoization and bottom-up tabulation differ, and how do you choose between them?**
+- Compare reachable-state work, call-stack usage, memory layout, and implementation clarity.
 
-**Q17.6 [S]** How would you count the frequency of elements in a stream with bounded memory?
+**Q15.5 [S] — Interval DP**
 
-- **Q17.6.1:** What is the trade-off between exact and approximate counting?
+**What is interval dynamic programming, and what kinds of problems naturally fit it?**
+- Explain how smaller intervals combine to solve larger intervals.
+- What determines the iteration order and state complexity?
 
-**Q17.7 [S]** How would you detect heavy hitters in a stream?
+**Q15.6 [S] — State-Machine DP**
 
-- **Q17.7.1:** What is the Misra-Gries algorithm?
+**How can DP model a problem whose legal decisions depend on a mode or state, such as holding versus not holding a stock?**
+- Define the state, transitions, and base cases before optimizing memory.
 
-**Q17.8 [L]** What is the difference between exact and approximate streaming algorithms, and when would you use each?
+**Q15.7 [S] — Interval Scheduling: Greedy vs. Weighted DP**
 
-### External Data & Large-Scale Processing
+**Why does selecting the next interval with the earliest finish time maximize the number of non-overlapping intervals, and what changes when each interval has a value?**
+- Explain the greedy proof idea for unweighted scheduling.
+- Contrast it with weighted interval scheduling, which needs a predecessor relation and DP.
 
-**Q17.9 [S]** How would you sort a file larger than available memory?
+**Q15.8 [S] — Minimum-Coin Change**
 
-- **Q17.9.1:** What is external sorting, and how would you merge the sorted chunks?
+**How would you find the fewest coins needed to make a target amount, and why can the greedy strategy fail?**
+- State the DP formulation and its time and space costs.
+- What assumptions about denominations and target size affect feasibility?
 
-**Q17.10 [S]** How would you find duplicates in a 1 TB dataset?
+**Q15.9 [S] — Minimum Platforms / Concurrent Resources**
 
-- **Q17.10.1:** What is the hash-based approach?
-- **Q17.10.2:** When would multiple passes be required?
+**Given arrival and departure times, how would you find the minimum number of platforms or resources required to handle all intervals?**
+- Compare sorted event arrays, a sweep line, and a min-heap.
+- State explicitly how equal arrival/departure times are treated.
 
-**Q17.11 [S]** How would you join two large tables without loading both into memory?
+**Q15.10 [S] — Minimum Jumps**
 
-- **Q17.11.1:** What is the sort-merge join, and what is the hash join?
+**How would you find the minimum number of jumps to reach the end of an array when each value bounds the next jump length?**
+- Explain the linear-time greedy frontier approach when jumps are always non-negative reach limits.
+- When would a DP formulation be easier to generalize?
 
-**Q17.12 [S]** How would you find the most frequent element in a huge dataset?
+**Q15.11 [S] — Proving Greedy Correctness**
 
-- **Q17.12.1:** What is the streaming approach, and what about MapReduce?
+**How would you prove a greedy algorithm correct rather than relying on examples?**
+- Explain an exchange argument and how to identify the decision to exchange.
+- What other proof strategies can apply?
 
-**Q17.13 [S]** How would you deduplicate a stream of events when you cannot store all identifiers?
+**Q15.12 [L] — Choosing Greedy for Engineering Reasons**
 
-- **Q17.13.1:** What is a Bloom filter, and what is the trade-off?
+**When would you choose a greedy solution over a correct DP solution?**
+- Consider asymptotic cost, proof confidence, operational constraints, and whether approximation is acceptable.
 
-**Q17.14 [L]** When would you delegate computation to a database or search engine instead of implementing it yourself?
+#### Canonical Dynamic-Programming Problems
 
-- **Q17.14.1:** What are the trade-offs of doing so?
+**Q15.13 [S] — Fibonacci and State Compression**
+
+**How would you compute the nth Fibonacci number without exponential recursion?**
+- Compare iterative state compression with matrix exponentiation.
+- What numeric overflow constraints must the implementation handle?
+
+**Q15.14 [S] — Longest Increasing Subsequence**
+
+**How would you find the length of the longest increasing subsequence?**
+- Compare the O(n²) DP with the O(n log n) tails-based method.
+- Why does the tails array not necessarily represent the final subsequence itself?
+
+**Q15.15 [S] — 0/1 Knapsack**
+
+**How would you formulate and solve the 0/1 knapsack problem?**
+- Define the state and transition, and state time/space complexity.
+- Why must a one-dimensional capacity array be traversed in descending order for 0/1 choices?
+
+**Q15.16 [S] — Longest Common Subsequence**
+
+**How would you find the longest common subsequence of two strings?**
+- Explain the DP recurrence, reconstruction, and possible space optimization.
+
+**Q15.17 [S] — Counting Ways to Climb Stairs**
+
+**How would you count the ways to reach step `n` when each move may advance one or two steps?**
+- State the base cases and recurrence.
+- How does the formulation change when allowed step sizes or obstacles vary?
+
+**Q15.18 [S] — Edit Distance**
+
+**How would you compute the minimum edit distance between two strings?**
+- Define the operations allowed and the corresponding transitions.
+- What optimizations are possible when only the distance, not the edit script, is required?
+
+**Q15.19 [S] — Maximum Subarray as DP**
+
+**How can Kadane’s algorithm be derived as a dynamic-programming recurrence?**
+- Explain why the best subarray ending at the current index depends on the previous ending state.
+- Handle all-negative input and optional boundary reconstruction.
+
+**Q15.20 [S] — Palindrome Partitioning**
+
+**How would you partition a string into palindromic substrings while minimizing the number of cuts?**
+- Define the DP state and transition.
+- How can palindrome preprocessing reduce repeated work, and what is its space cost?
+
+**Q15.21 [S] — Counting Change vs. Minimizing Coins**
+
+**How does a DP formulation change when the task is to count combinations that make an amount rather than minimize the number of coins?**
+- Explain why loop order can change whether permutations or combinations are counted.
+- How do you represent unreachable states and avoid integer overflow in counts?
+
+**Q15.22 [S] — Word Break**
+
+**How would you determine whether a string can be segmented into dictionary words?**
+- Compare prefix DP with trie-assisted transitions for a large dictionary.
+- What affects the actual complexity beyond the number of characters?
+
+**Q15.23 [S] — Reconstructing a DP Solution**
+
+**How would you reconstruct an actual choice sequence, not just the optimal value, from a DP computation?**
+- Compare storing predecessor decisions with recomputing choices during traceback.
+- What additional memory or tie-breaking rules may be required?
+
+**Q15.24 [L] — Diagnosing Greedy vs. DP**
+
+**What evidence would you gather to determine whether a new optimization problem admits a greedy solution or requires DP?**
+- Explore exchange arguments, counterexamples, state design, and small exhaustive comparisons.
+
+**Q15.25 [A] (Scenario) — DP Exceeds Its Resource Budget**
+
+**Scenario:** A dynamic-programming solution is correct, but its state space has grown beyond the available memory and latency budget.
+
+**How would you decide whether to reformulate the state, exploit sparsity, use approximation, partition the problem, or revisit the business requirement?**
+- What accuracy or completeness guarantees are mandatory?
+- Which workload measurements would inform the decision?
 
 ---
 
-## 18. Concurrency-Aware Structures
+### 16. Union-Find, Tries & Monotonic Structures
 
-**Q18.1 [S]** What is a thread-safe collection, and what guarantees does it provide?
+#### Disjoint Sets and Connectivity
 
-**Q18.2 [S]** What is the difference between `ConcurrentDictionary<TKey,TValue>` and a locked `Dictionary<TKey,TValue>`?
+**Q16.1 [M] — Union-Find Operations**
 
-- **Q18.2.1:** When would you use each?
+**What problem does Union-Find solve, and what are the roles of `Find` and `Union`?**
 
-**Q18.3 [S]** How would you implement a producer-consumer queue?
+**Q16.2 [M] — Path Compression and Union by Rank**
 
-- **Q18.3.1:** What is a bounded channel, and what happens when the queue is full?
+**How do path compression and union by rank or size improve Union-Find?**
+- Explain why the amortized bound is near-constant, commonly expressed with the inverse Ackermann function.
 
-**Q18.4 [S] (Scenario)** Two threads use a `ConcurrentDictionary<TKey,TValue>` but still create the same expensive value twice under load.
+**Q16.3 [S] — Union-Find Complexity**
 
-- **Q18.4.1:** Which compound operation needs stronger semantics?
-- **Q18.4.2:** How would you fix it, and what is the cost of the fix?
+**What are the time costs of Union-Find with both optimizations, and how does it behave without them?**
+- Distinguish an amortized sequence bound from a strict per-operation worst-case claim.
 
-**Q18.5 [S]** How would you implement a rate limiter?
+**Q16.4 [S] — Cycle Detection in an Undirected Graph**
 
-- **Q18.5.1:** What is the token-bucket approach?
-- **Q18.5.2:** What is the sliding-window approach?
+**How can Union-Find detect whether adding an edge creates a cycle in an undirected graph?**
+- Compare with DFS/BFS and clarify assumptions about graph initialization.
 
-**Q18.6 [S] (Scenario)** A rate limiter enforces limits correctly on one instance, but the fleet as a whole exceeds the intended global limit.
+**Q16.5 [S] — Connected Components**
 
-- **Q18.6.1:** What state and consistency trade-offs arise?
-- **Q18.6.2:** How would you coordinate limits across replicas?
+**How would you count connected components using Union-Find, and when would traversal be simpler?**
+- Compare the costs for a static graph and for a sequence of edge additions.
 
-**Q18.7 [S] (Scenario)** A parallel graph traversal misses nodes or processes some nodes repeatedly.
+**Q16.6 [S] — Redundant Edge**
 
-- **Q18.7.1:** How should visited-state updates be synchronized?
-- **Q18.7.2:** What are the trade-offs of the synchronization approach?
+**Given a graph that was a tree before one edge was added, how would you identify the redundant edge?**
 
-**Q18.8 [S]** How would you parallelize merge sort?
+**Q16.7 [S] — Implementing Union-Find in C#**
 
-- **Q18.8.1:** What is the partition strategy?
-- **Q18.8.2:** When does adding parallelism stop helping?
+**How would you implement Union-Find for integer IDs and, separately, for arbitrary objects?**
+- Discuss dense integer indexing, equality comparers, parent-array representation, and invalid IDs.
 
-**Q18.9 [L]** When would you use a lock-free structure over a locked one?
+**Q16.8 [S] — Union-Find vs. Traversal**
 
-- **Q18.9.1:** What is the complexity cost of the choice?
+**When is Union-Find a better fit than BFS or DFS, and when is it the wrong tool?**
+- Consider dynamic connectivity, need for actual paths, deletions, and directed graphs.
+
+#### Prefix Search and Tries
+
+**Q16.9 [M] — Trie Fundamentals**
+
+**How does a trie represent prefixes, and which workloads benefit from it?**
+- Compare lookup cost by key length with memory overhead and alphabet representation.
+
+**Q16.10 [S] — Autocomplete**
+
+**How would you design an autocomplete feature using a trie or another prefix index?**
+- How would you rank results and update popular terms without traversing every descendant on each request?
+
+**Q16.11 [S] — Prefix Enumeration**
+
+**How would you return all terms beginning with a given prefix?**
+- State complexity in terms of prefix length and number/length of returned terms.
+
+**Q16.12 [S] — Wildcard Dictionary Search**
+
+**How would you support dictionary queries where `.` matches any one character?**
+- What is the worst-case branching behavior, and how would you limit pathological searches?
+
+**Q16.13 [S] — Trie Memory Optimization**
+
+**How would you reduce the memory cost of a trie storing millions of terms?**
+- Consider sparse child maps, compact arrays, radix/compressed tries, and static search indexes.
+
+**Q16.14 [S] (Scenario) — Prefix Search at Scale**
+
+**Scenario:** A prefix-search feature must support millions of terms with predictable low latency.
+
+**When would you use a trie, a radix tree, a database index, or a search engine?**
+- How do update frequency, ranking, fuzzy matching, memory limits, and operational ownership affect the choice?
+
+**Q16.15 [S] — Longest Common Prefix**
+
+**How would you find the longest common prefix of a set of strings?**
+- Compare a trie with sorting or a character-by-character scan, and explain when the simplest method wins.
+
+#### Monotonic Stacks and Queues
+
+**Q16.16 [S] — Monotonic Stack Invariant**
+
+**What does it mean for a stack to be monotonic, and how does that invariant reduce repeated comparisons?**
+- Explain the choice between strictly increasing/decreasing and non-strict variants when duplicate values occur.
+
+**Q16.17 [S] — Next Greater Element**
+
+**How would you use a monotonic stack to find the next greater element for every position in an array?**
+- Explain when each index is pushed and popped and why each is processed O(1) times amortized.
+
+**Q16.18 [S] — Histogram Rectangle**
+
+**How would you derive the largest-rectangle-in-a-histogram algorithm from nearest-smaller boundaries?**
+- How do sentinel processing and equal-height handling affect correctness?
+
+**Q16.19 [S] — Monotonic Queue**
+
+**How does a monotonic deque support queries such as a sliding-window maximum?**
+- Why are elements removed from the front and back, and what guarantees O(n) total work?
+
+**Q16.20 [S] — Sliding-Window Maximum**
+
+**How would you find the maximum in every window of width `k`?**
+- State the deque invariant, output timing, and behavior for invalid values of `k`.
+
+**Q16.21 [S] — Sum of Subarray Minimums**
+
+**How can a monotonic stack count the contribution of each element to the sum of all subarray minimums?**
+- How should duplicate values be assigned consistently to avoid double-counting?
+- What numeric type or modular arithmetic may be required for large inputs?
 
 ---
 
-## 19. Performance-Aware C# & Boundary Safety
+## Part IV — Scale, Concurrency & C# Runtime
 
-### Performance-Aware C#
+### 17. Streaming, External Data & Large-Scale Processing
 
-**Q19.1 [S]** How does boxing affect a data-structure-heavy algorithm, and how would you avoid it?
+#### Streaming Algorithms
 
-**Q19.2 [S]** When does LINQ introduce allocation in a hot loop, and how would you rewrite it?
+**Q17.1 [S] — Streaming Constraints**
 
-**Q19.3 [S]** When would you use `Span<T>` in an algorithm, and what constraints does it impose?
+**What makes an algorithm a streaming algorithm, and which constraints does it need to satisfy?**
+- Distinguish one-pass input, bounded memory, latency, update rate, and whether the answer must be exact.
 
-**Q19.4 [S]** When would you use `ArrayPool<T>`, and what is the reset requirement?
+**Q17.2 [S] (Scenario) — Top 100 in a Stream**
 
-**Q19.5 [S]** How does recursion depth affect stack usage, and when would you convert to iteration?
+**Scenario:** A stream contains far more integers than can be retained in memory, but the system must continuously report the 100 largest values.
 
-**Q19.6 [S]** What is the cost of a hash collision on a `Dictionary<TKey,TValue>`, and how would you reduce it?
+**How would you maintain the result with bounded memory?**
+- Explain the size-100 min-heap, complexity per input item, duplicate semantics, and how the result is emitted.
+- When would an approximate answer be acceptable?
 
-**Q19.7 [S]** How would you choose a hash function, and what properties should it have?
+**Q17.3 [S] — Estimating Distinct Values**
 
-**Q19.8 [S]** What is the cost of a comparison-based sort versus a counting sort, and when would you use each?
+**How would you estimate the number of distinct elements in a large stream without storing each element?**
+- Explain HyperLogLog at a high level, error bounds, and mergeability.
 
-**Q19.9 [S] (Scenario)** A microbenchmark shows a speedup after an optimization, but end-to-end latency is unchanged.
+**Q17.4 [S] — Reservoir Sampling**
 
-- **Q19.9.1:** Which bottleneck assumption was wrong?
-- **Q19.9.2:** How would you find the real bottleneck?
+**How can reservoir sampling maintain a uniform random sample of fixed size from a stream of unknown length?**
+- What assumptions about randomness and stream access are required?
 
-**Q19.10 [L]** How would you decide between optimizing an algorithm and changing the data structure?
+**Q17.5 [S] — Frequency Estimation with Bounded Memory**
 
-- **Q19.10.1:** What evidence would you collect to justify the choice?
+**How would you estimate item frequencies when exact counters for every distinct value do not fit in memory?**
+- Compare exact partition-and-aggregate approaches with approximate sketches.
 
-### Boundary Safety
+**Q17.6 [S] — Heavy Hitters**
 
-**Q19.11 [M]** What is the safe way to compare two doubles?
+**How would you identify items that account for a significant fraction of a stream?**
+- Explain the Misra–Gries algorithm and what it guarantees versus what it only estimates.
 
-- **Q19.11.1:** Why is `==` dangerous for floating-point values?
+**Q17.7 [L] — Exact vs. Approximate Streaming**
 
-**Q19.12 [S]** How would you detect a near-overflow before it happens?
+**How would you decide whether an exact result or an approximation is acceptable for a streaming workload?**
+- Define the error metric, confidence, impact of false positives/negatives, and verification approach.
 
-- **Q19.12.1:** What is the checked-arithmetic approach?
+#### Data Beyond Memory
 
-**Q19.13 [S]** How would you handle floating-point precision in a financial calculation?
+**Q17.8 [S] — External Merge Sort**
 
-- **Q19.13.1:** When would `decimal` be the right type?
+**How would you sort a file larger than available memory?**
+- Explain sorted runs, disk I/O, multiway merge, buffer sizing, and the impact of temporary storage.
 
-**Q19.14 [S]** What is a sentinel value, and when is it dangerous?
+**Q17.9 [S] — Deduplicating a Terabyte Dataset**
 
-**Q19.15 [S]** How would you handle Unicode text correctly?
+**How would you find exact duplicates in a dataset too large for memory?**
+- Compare hash partitioning, external sorting, multi-pass processing, and the risk of skewed partitions.
+- If approximate filtering is used, how would you ensure it cannot silently remove a unique record?
 
-- **Q19.15.1:** What is the difference between `char` values and code points?
-- **Q19.15.2:** What is a grapheme cluster, and why does it matter?
+**Q17.10 [S] — Joining Large Datasets**
 
-**Q19.16 [S]** What is the maximum safe size for a buffer allocated per request?
+**How would you join two large datasets without loading both into memory?**
+- Compare hash join and sort-merge join, accounting for memory budget, sorted inputs, skew, and disk I/O.
 
-- **Q19.16.1:** What would you do if input is larger?
+**Q17.11 [S] — Most Frequent Item at Scale**
 
-**Q19.17 [L] (Scenario)** You must design an algorithm that is safe for arbitrary untrusted input, including hostile input intended to cause denial of service.
+**How would you find the most frequent element in a huge dataset?**
+- Compare external aggregation, streaming summaries, and distributed map/reduce aggregation.
+- How do you merge partial counts correctly?
 
-- **Q19.17.1:** What bounds would you set on time, memory, and recursion depth?
-- **Q19.17.2:** How would you enforce them?
+**Q17.12 [S] — Approximate Membership for Event Deduplication**
+
+**How can a Bloom filter help identify possible duplicate events, and why is it not a complete deduplication store?**
+- Which kinds of membership errors can occur, and how do capacity, insertion, and deletion requirements affect the design?
+- What correctness risk arises if a possible match causes the system to discard an event without an authoritative check?
+
+**Q17.13 [L] — Use a Database or Search Engine?**
+
+**When should computation be delegated to a database, search engine, or distributed processing platform instead of being implemented in application code?**
+- Compare data locality, indexing, operational complexity, consistency, cost, and the limits of the chosen engine.
 
 ---
 
-## 20. Code Reading & Debugging
+### 18. Concurrency-Aware Structures
 
-For each snippet: state what it does, identify what is wrong or risky, and propose the fix.
+#### Concurrent Access and Coordination
 
-**Q20.1 [S] (Code)** What is wrong with this binary search, how would you fix it, and what tests would catch the bug?
+**Q18.1 [S] — Thread-Safe Collection Contracts**
+
+**What does thread safety guarantee for a collection, and which guarantees must still be established by the caller?**
+- Distinguish thread-safe individual operations from atomic multi-step workflows and snapshots.
+
+**Q18.2 [S] — ConcurrentDictionary vs. Locking**
+
+**When would you choose `ConcurrentDictionary<TKey,TValue>` rather than a dictionary protected by a lock?**
+- Compare operation patterns, contention, compound invariants, iteration needs, and implementation simplicity.
+
+**Q18.3 [S] — Producer–Consumer Queue**
+
+**How would you implement a producer–consumer pipeline with bounded memory and orderly shutdown?**
+- Consider `Channel<T>`, bounded capacity, full-queue behavior, cancellation, and completion.
+
+**Q18.4 [S] (Scenario) — Duplicate Value Construction**
+
+**Scenario:** Two threads call `GetOrAdd` for the same key, and both execute an expensive value factory even though only one value is stored.
+
+**How would you avoid redundant construction if it is materially expensive?**
+- Explain the delegate invocation semantics, `Lazy<T>` composition or keyed single-flight coordination, exception caching, and cleanup.
+- Why must the value factory avoid irreversible side effects unless they are independently coordinated?
+
+**Q18.5 [S] — Rate-Limiting Data Structures**
+
+**Which state and data structures would you need for a token-bucket or sliding-window rate limiter?**
+- Compare burst handling, clock use, memory cost, and approximate versus exact accounting.
+
+**Q18.6 [S] (Scenario) — Global Limit Across Replicas**
+
+**Scenario:** A rate limiter respects its limit on each application instance, but the fleet exceeds the intended global allowance.
+
+**How would you enforce a fleet-wide limit, and what consistency/cost trade-offs would you accept?**
+- Compare centralized coordination, partitioned quotas, leases, and eventual accounting.
+- What happens when the coordination service is unavailable?
+
+**Q18.7 [S] (Scenario) — Parallel Graph Traversal**
+
+**Scenario:** A parallel graph traversal sometimes misses nodes and sometimes processes the same node multiple times.
+
+**How would you make claiming a node atomic while preserving useful parallelism?**
+- Compare a concurrent visited set, atomic state transition, partition ownership, and synchronization contention.
+
+**Q18.8 [S] — Parallel Merge Sort**
+
+**How would you parallelize merge sort, and when might the parallel version be slower?**
+- Consider granularity, merge bottlenecks, task scheduling, allocation, and available CPU cores.
+
+**Q18.9 [L] — Lock-Free vs. Lock-Based Structures**
+
+**When is a lock-free structure worth the complexity over a lock-based structure?**
+- Discuss contention profiles, progress guarantees, memory reclamation, ABA hazards, and the need for measurements and specialized expertise.
+
+---
+
+### 19. Performance-Aware C# & Boundary Safety
+
+#### Runtime Costs and Memory Use
+
+**Q19.1 [S] — Boxing in Algorithms**
+
+**How can boxing introduce allocation or dispatch overhead in a data-structure-heavy C# algorithm?**
+- Look at non-generic APIs, value types used through `object` or interfaces, and generic alternatives.
+- How would you verify that boxing is a real bottleneck?
+
+**Q19.2 [S] — LINQ in Hot Paths**
+
+**When can a LINQ pipeline add allocations, delegates, iterator layers, or repeated enumeration to a hot loop?**
+- Explain when a simple loop improves control or efficiency and when changing readable LINQ is unjustified.
+
+**Q19.3 [S] — Span-Based Processing**
+
+**When would `Span<T>` or `ReadOnlySpan<T>` improve an algorithm, and what lifetime constraints do they impose?**
+- Consider slicing without copying, stack-only usage restrictions, and APIs that retain data asynchronously.
+
+**Q19.4 [S] — ArrayPool<T> Ownership**
+
+**When should an algorithm rent buffers from `ArrayPool<T>`, and what correctness and security rules apply when returning them?**
+- Explain ownership, valid length versus array capacity, exception-safe return, and clearing sensitive data when appropriate.
+
+**Q19.5 [S] — Recursion and Stack Usage**
+
+**How would you decide when to replace recursion with iteration in C#?**
+- Account for worst-case depth, explicit-stack memory, clarity, and the fact that tail-call optimization is not guaranteed by the C# language.
+
+**Q19.6 [S] — Hash-Collision Costs**
+
+**How do collisions affect hash-based collection performance, and which parts of the issue can application code control?**
+- Consider key distribution, equality-comparer cost, adversarial inputs, and library/runtime defenses.
+
+**Q19.7 [S] — Choosing a Hash Function**
+
+**What properties should a hash function have for a particular use case?**
+- Distinguish an in-memory hash code from a cryptographic hash or stable identifier.
+- When are collision resistance and keyed hashing security requirements rather than performance concerns?
+
+**Q19.8 [S] — Comparison Sort vs. Counting Sort**
+
+**When is counting sort preferable to comparison-based sorting, and what constraints does it impose?**
+- Consider key-range size, memory consumption, stability needs, and whether keys are integral or can be mapped to a small domain.
+
+**Q19.9 [S] (Scenario) — Microbenchmark Gains, No User Impact**
+
+**Scenario:** A microbenchmark shows a meaningful speedup after an optimization, but end-to-end latency and throughput remain unchanged.
+
+**How would you locate the actual bottleneck and decide whether to keep the optimization?**
+- Compare profiling results, request-level traces, CPU time, allocation, I/O waits, contention, and production-like workload shapes.
+
+**Q19.10 [L] — Algorithm vs. Data-Structure Optimization**
+
+**How do you decide whether a performance problem needs a better algorithm, a different data structure, or a broader system change?**
+- Require evidence that identifies the dominant cost, and state how the change will be validated and monitored.
+
+#### Numeric, Text, and Resource Boundaries
+
+**Q19.11 [S] — Overflow-Safe Arithmetic**
+
+**How would you detect or prevent integer overflow in an algorithm?**
+- Discuss checked arithmetic, wider intermediates, precondition checks, and safe rearrangement of expressions.
+- What differs between signed and unsigned arithmetic and between checked and unchecked contexts in C#?
+
+**Q19.12 [S] — Text Semantics in Lookup Keys**
+
+**A deduplication or lookup feature treats two visually identical strings as different keys. What should you clarify before changing its equality comparer?**
+- How do Unicode normalization, case folding, culture-sensitive comparison, and ordinal comparison differ for this use case?
+- If keys are persisted or exchanged between services, where must canonicalization occur, and how would you test compatibility with existing data?
+
+**Q19.13 [S] — Per-Request Buffer Limits**
+
+**How would you establish a safe maximum buffer size per request?**
+- Consider worst-case concurrency, LOH and GC pressure, pooled-buffer ownership, input limits, and incremental processing.
+- What should happen when input exceeds the limit?
+
+**Q19.14 [L] (Scenario) — Hostile Input and Resource Exhaustion**
+
+**Scenario:** An algorithm processes untrusted user input, and an attacker may choose inputs intended to maximize CPU time, memory, recursion depth, or allocation.
+
+**How would you establish and enforce resource bounds?**
+- Identify worst-case algorithmic behavior, input-size caps, deadlines, cancellation points, and admission control.
+- What telemetry and adversarial tests would demonstrate that the bounds hold?
+
+---
+
+## Part V — Canonical Coding Practice
+
+These seven chapters contain implementation drills grouped by problem family. They revisit ideas from Parts I–IV on purpose: explaining an algorithm and producing a correct implementation under interview constraints test different skills. Each prompt states the core contract; clarify only assumptions that are genuinely unspecified, then work a small example before coding.
+
+For each exercise, aim to present a correct baseline, justify any improvement, state the invariant, analyze time and auxiliary space, implement readable code, and test edge cases. Follow-ups may change a constraint; treat that as a new contract and explain which parts of the design must change. The tasks are original concise restatements of widely used public practice problems, not claims of verbatim private questions from specific employers.
+
+### 20. Arrays, Hashing & Prefix Techniques — Coding Drills
+
+**Q20.1 [J] — Two Sum**
+
+Given an integer array `nums` and an integer `target`, return the indices of two distinct elements whose values sum to `target`. For the baseline, assume exactly one valid pair exists and each index may be used at most once.
+- How would the return contract change if no solution or several valid pairs were possible?
+- How do duplicates, input order, and integer overflow affect the implementation?
+
+**Q20.2 [J] — Contains Duplicate**
+
+Given an integer array, determine whether any value occurs at least twice.
+- Compare sorting with a hash set in time, extra space, and mutation of the input.
+
+**Q20.3 [M] — Group Anagrams**
+
+Given a list of strings made from lowercase English letters, group strings that are anagrams of one another. The order of groups and members within each group may be arbitrary.
+- Compare sorted-string keys with character-count signatures.
+- How would the key design change for general Unicode text with an explicit normalization and case-comparison policy?
+
+**Q20.4 [M] — Best Time to Buy and Sell Stock**
+
+Given an array of non-negative daily prices, choose one day to buy and a later day to sell to maximize profit. Return zero if no positive profit is possible.
+- How can one pass track the best answer?
+- What changes if multiple transactions or a transaction fee are allowed?
+
+**Q20.5 [M] — Product of Array Except Self**
+
+Given an integer array, return an output array where each position contains the product of all other elements, without using division.
+- How do zeros and multiple zeros affect the result?
+- Can you use O(1) auxiliary space apart from the returned output?
+
+**Q20.6 [S] — Three Sum**
+
+Given an integer array, return every distinct triplet of values whose sum is zero. A triplet is unique by its values, so permutations and duplicate index combinations must not produce duplicate output triplets.
+- How would sorting and two pointers reduce the search cost?
+- What duplicate-skipping rule is required at each pointer?
+
+**Q20.7 [S] — Longest Consecutive Sequence**
+
+Given an unsorted integer array, return the length of its longest run of consecutive values. Aim for expected O(n) time.
+- How can you avoid extending the same run from every element?
+- How should integer-boundary values be handled when checking adjacent values?
+
+**Q20.8 [S] — Subarray Sum Equals K**
+
+Given an integer array and target `k`, return the number of contiguous, non-empty subarrays whose sum is exactly `k`.
+- Why is a prefix-sum frequency map useful?
+- What breaks in a sliding-window solution when negative values are allowed?
+
+**Q20.9 [S] — Maximum Product Subarray**
+
+Given an integer array, return the maximum product of any non-empty contiguous subarray.
+- Why can the minimum product ending at an index matter as much as the maximum?
+- How do zeros and overflow affect the contract?
+
+**Q20.10 [S] — Trapping Rain Water**
+
+Given non-negative bar heights representing an elevation map, calculate how much water can be trapped after rainfall.
+- Compare prefix/suffix maxima, two pointers, and a monotonic stack.
+- What invariant justifies advancing one pointer in the two-pointer approach?
+
+**Q20.11 [M] — Move Zeroes**
+
+Move every zero in an array to the end while preserving the relative order of non-zero elements. Perform the transformation in place.
+- What is the simplest linear-time approach?
+- How would you verify stability of the non-zero elements?
+
+**Q20.12 [S] — Set Matrix Zeroes**
+
+Given an `m × n` matrix, if any cell is zero, set its entire row and column to zero. Apply the updates in place.
+- Why can updating cells immediately corrupt the information needed for later decisions?
+- Can the extra space be reduced to O(1)?
+
+**Q20.13 [S] — Rotate Image**
+
+Given an `n × n` matrix, rotate it 90 degrees clockwise in place.
+- How does the solution differ if the matrix is not square or a new matrix is permitted?
+- Which transformations preserve the required mapping of coordinates?
+
+**Q20.14 [M–S] — Majority Element**
+
+Given a non-empty integer array, return the value that occurs more than `n / 2` times; assume such a value is guaranteed to exist.
+- Compare frequency counting with the constant-space candidate-cancellation approach.
+- If the guarantee is removed, what verification pass is required?
+
+**Q20.15 [M] — Missing Number**
+
+Given `n` distinct values drawn from the range `[0, n]`, return the one missing value.
+- Compare a sum-based solution, XOR, and a set-based solution.
+- How do integer overflow and the input constraints affect the choice?
+
+**Q20.16 [M] — Merge Sorted Array In Place**
+
+Given two sorted arrays `nums1` and `nums2`, with valid element counts `m` and `n`, where `nums1` has length `m + n` and its final `n` slots are unused, merge the first `m` values of `nums1` and all `n` values of `nums2` in place into `nums1`.
+- Why is merging from the end useful when the first array stores the output?
+- How do you handle empty inputs and equal values?
+
+**Q20.17 [M] — Maximum Subarray**
+
+Given an integer array, return the largest sum of any non-empty contiguous subarray.
+- How does Kadane's algorithm decide whether to extend the current subarray or start a new one?
+- How do all-negative input, overflow, and returning the actual subarray change the implementation?
+
+**Q20.18 [M] — Rotate Array In Place**
+
+Given an integer array and a non-negative step count `k`, rotate the array to the right by `k` positions in place. An empty array remains empty.
+- Compare a temporary buffer with a sequence of reversals.
+- Why should `k` be normalized by the array length, and what happens when `k` is larger than the length?
+
+**Q20.19 [M–S] — Valid Sudoku Board**
+
+Given a partially completed 9 × 9 Sudoku board containing digits `1`–`9` and `.` for empty cells, determine whether the filled cells violate any row, column, or 3 × 3 subgrid rule. Empty cells do not count as duplicates.
+- How can sets or bit masks track the three constraints efficiently?
+- How would you distinguish a valid partial board from a board that is guaranteed to have a solution?
+
+**Q20.20 [M] — Single Number**
+
+Given a non-empty integer array in which every value occurs exactly twice except one value that occurs once, return the value that occurs once.
+- How does XOR exploit the cancellation properties of duplicate values?
+- What are the time and auxiliary-space costs, and which assumptions make the technique valid?
+- How would the problem change if every other value occurred three times?
+
+### 21. Strings, Two Pointers & Sliding Windows — Coding Drills
+
+**Q21.1 [J–M] — Valid Anagram**
+
+Given two strings containing lowercase English letters, determine whether they are anagrams.
+- Compare sorting and frequency counting.
+- How would the contract and implementation change for case-insensitive or general Unicode text?
+
+**Q21.2 [M] — Longest Substring Without Repeating Characters**
+
+Given a C# string, return the length in UTF-16 code units of its longest contiguous substring with no repeated code unit.
+- How do the last-seen index and sliding-window invariants differ from a frequency-count solution?
+- If the requirement is based on Unicode scalar values or grapheme clusters rather than UTF-16 code units, what must change?
+
+**Q21.3 [S] — Longest Repeating Character Replacement**
+
+Given a string containing uppercase English letters and a non-negative integer `k`, find the length of the longest substring that can be made of one repeated letter by replacing at most `k` characters.
+- State the validity condition for the current window.
+- Which optimization allows the highest-frequency count to be retained without recomputing the maximum at each step, and what reasoning is needed to justify it?
+
+**Q21.4 [S] — Minimum Window Substring**
+
+Given strings `s` and `t`, return the shortest substring of `s` containing every UTF-16 code unit required by `t`, including repeated occurrences. Return an empty string when no such window exists.
+- How should the algorithm track required versus current frequencies?
+- What should happen when `t` is empty, `s` is empty, or no valid window exists?
+- What would change if matching were defined in terms of Unicode scalar values or grapheme clusters?
+
+**Q21.5 [M] — Valid Palindrome**
+
+Determine whether a string is a palindrome after ignoring ASCII non-alphanumeric characters and comparing letters without case sensitivity.
+- Can two pointers solve the problem without allocating a normalized copy?
+- What changes if the required definition uses Unicode letters, normalization, or culture-specific case handling?
+
+**Q21.6 [S] — Longest Palindromic Substring**
+
+Given a string, return any one longest contiguous substring that is a palindrome; return an empty string for empty input.
+- Compare expanding around centers with a dynamic-programming solution.
+- What is the time/space trade-off, and how do you handle ties?
+
+**Q21.7 [M–S] — Container With Most Water**
+
+Given an array of non-negative heights, choose two distinct indices that maximize the area formed by the two heights and the distance between them. Return the maximum area.
+- Why can the shorter boundary be moved without discarding a potentially better answer?
+- How would you guard the area calculation against integer overflow, and what is the brute-force baseline?
+
+**Q21.8 [M] — Reverse Words in a String**
+
+Given a string containing words separated by ASCII spaces, return the words in reverse order, separated by one space. Ignore leading, trailing, and repeated spaces in the output.
+- Can you solve it without using a stack of all words?
+- Compare splitting and rebuilding with an in-place approach over a mutable character buffer.
+- What would change if whitespace included tabs or all Unicode whitespace characters?
+
+**Q21.9 [S] — Encode and Decode a List of Strings**
+
+Design `Encode(IReadOnlyList<string>)` and `Decode(string)` so that decoding an encoded list reproduces every original string, including empty strings and strings containing any delimiter characters.
+- Why is joining values with a separator insufficient without escaping or framing?
+- Compare length-prefix encoding with delimiter escaping. What makes the format unambiguous?
+- How would you validate malformed or truncated encoded input?
+
+**Q21.10 [M] — Longest Common Prefix**
+
+Given a list of strings, return their longest common prefix, or an empty string if no non-empty prefix is shared. An empty list also returns an empty string.
+- Compare vertical scanning, sorting the strings, and a trie.
+- What are the time and auxiliary-space costs, and how do empty strings affect the result?
+
+### 22. Linked Lists, Stacks & Queues — Coding Drills
+
+**Q22.1 [J–M] — Merge Two Sorted Lists**
+
+Given the heads of two sorted singly linked lists, merge them into one sorted list by relinking the existing nodes; do not allocate a replacement node for each value.
+- How would you avoid allocating a replacement node for every element?
+- What tests cover empty input and equal values?
+
+**Q22.2 [M] — Remove Nth Node from the End**
+
+Given the head of a singly linked list and `n` with `1 <= n <=` the list length, remove the nth node from the end and return the possibly changed head.
+- Can the list be processed in one pass?
+- Define behavior when `n` exceeds the list length and when the head is removed.
+
+**Q22.3 [S] — Reorder List**
+
+Given `L0 → L1 → … → Ln`, rearrange the same nodes into `L0 → Ln → L1 → Ln−1 → …` without changing node values.
+- Which list operations can be combined to do this in O(n) time and O(1) auxiliary space?
+- How do you prevent accidentally leaving a cycle at the split point?
+
+**Q22.4 [S] — Add Two Numbers as Linked Lists**
+
+Two non-empty singly linked lists store non-negative integers in reverse digit order, one decimal digit (`0`–`9`) per node. Return a linked list representing their sum in the same format; the output may contain one zero node.
+- How do carry propagation and unequal list lengths work?
+- How would the representation change if digits were stored most-significant-first?
+
+**Q22.5 [J–M] — Valid Parentheses**
+
+Given a string containing only the bracket characters `()[]{}`, determine whether it is valid: each opening bracket must close with the correct type and in the correct order. The empty string is valid.
+- What is the time and auxiliary-space complexity?
+- How would you adapt the contract if non-bracket characters were allowed?
+
+**Q22.6 [M] — Min Stack**
+
+Design a stack supporting `Push`, `Pop`, `Top`, and `GetMin`, each in O(1) time. Assume `Pop`, `Top`, and `GetMin` are called only when the stack is non-empty.
+- What additional state is required?
+- Compare storing a minimum per entry with storing only changes to the minimum.
+
+**Q22.7 [S] — Daily Temperatures**
+
+Given daily temperatures, return for each day how many days must pass until a warmer temperature; return zero when none exists.
+- Why is a monotonic stack appropriate?
+- State precisely what an index remaining on the stack represents.
+
+**Q22.8 [S] — Largest Rectangle in a Histogram**
+
+Given non-negative bar heights, return the area of the largest rectangle contained in the histogram.
+- Explain how each bar's maximal width is determined.
+- How do equal heights and end-of-array processing affect correctness?
+
+**Q22.9 [S] — Implement an LRU Cache**
+
+Design a cache with a fixed positive capacity and `TryGet(key, out value)`/`Put(key, value)` operations. Both operations should have O(1)-expected time complexity. A successful read updates recency, and a missing key must be distinguishable from any valid stored value. When full, the cache evicts the least recently used entry.
+- Which data structures make lookup, recency updates, insertion, and eviction O(1)-expected?
+- What changes are required for thread safety, expiration, or weighted capacity?
+
+**Q22.10 [M] — Implement a Queue Using Two Stacks**
+
+Implement `Enqueue`, `Dequeue`, `Peek`, and `Empty` using only stack operations. The queue must preserve FIFO behavior.
+- When should elements transfer between the input and output stacks?
+- What is the amortized cost per operation, and how can an incorrect implementation accidentally transfer elements too often?
+
+**Q22.11 [M] — Implement a Stack Using Queues**
+
+Implement `Push`, `Pop`, `Top`, and `Empty` using one or more queues while preserving LIFO behavior.
+- Which queue operations must be used, and where is the cost paid: on push or on pop?
+- Compare the one-queue and two-queue approaches and state their operation costs.
+
+**Q22.12 [M] — Reverse a Linked List**
+
+Given the head of a singly linked list, reverse the node links in place and return the new head.
+- Walk through the iterative pointer invariant and explain why no nodes are lost.
+- What is the auxiliary-space cost of the recursive version, and when is iteration safer?
+- How would you test empty, single-node, and multi-node lists?
+
+**Q22.13 [M–S] — Detect a Linked-List Cycle**
+
+Determine whether a singly linked list contains a cycle, using O(1) auxiliary space.
+- Explain why slow and fast pointers meet if a cycle exists.
+- How would you find the cycle's entry node as a separate operation?
+- What changes if node equality is value-based rather than reference-based?
+
+**Q22.14 [S] — Palindrome Linked List**
+
+Determine whether a singly linked list reads the same forward and backward. Aim for O(n) time and O(1) auxiliary space.
+- How can fast/slow pointers locate the midpoint and the second half be reversed temporarily?
+- Must the original list be restored before returning? State how that affects the implementation contract.
+
+### 23. Searching, Sorting & Intervals — Coding Drills
+
+#### Binary Search and Selection
+
+**Q23.1 [J] — Binary Search**
+
+Given an ascending sorted array and a target, return any index containing the target, or `-1` if it is absent. The solution should run in O(log n) time.
+- State the interval convention and invariant before writing the loop.
+- What tests cover empty input, duplicates, a missing target, and both boundaries?
+
+**Q23.2 [M–S] — First and Last Position**
+
+Given an ascending sorted array that may contain duplicates, return the first and last index of a target. Return `[-1, -1]` when it is absent, and run in O(log n) time.
+- How do lower-bound and upper-bound searches differ?
+- What happens when the target is absent or occurs at either endpoint?
+
+**Q23.3 [S] — Search in a Rotated Sorted Array**
+
+A strictly increasing array has been rotated at an unknown pivot. Given a target, return its index or a not-found result in O(log n) time.
+- What changes if duplicates are permitted?
+- Which ambiguity can force worst-case linear behavior?
+
+**Q23.4 [S] — Find the Minimum in a Rotated Array**
+
+A non-empty, strictly increasing array has been rotated an unknown number of positions. Return its minimum value in O(log n) time.
+- How does the pivot invariant guide the search?
+- What changes if duplicate values are allowed, and when can worst-case time degrade to O(n)?
+
+**Q23.5 [S] — Search a Sorted Matrix**
+
+Given a matrix and a target, determine whether the target is present. Compare two distinct contracts: (1) rows are individually sorted and each row starts after the previous row ends; (2) every row and every column is sorted, but row ranges may overlap.
+- How does each ordering guarantee change the search algorithm and complexity?
+- How would you handle empty rows, empty matrices, and safe index conversion?
+
+**Q23.6 [S] — Median of Two Sorted Arrays**
+
+Given two sorted arrays, at least one of which is non-empty, return the median of their combined multiset as a `double` without fully merging them. Target O(log(min(m, n) + 1)) time, treating the shorter array as the partition search space.
+- What partition invariant makes the result correct?
+- How do empty inputs, duplicates, unequal lengths, and overflow in the median calculation affect the implementation?
+
+**Q23.7 [S] — Kth Largest Element**
+
+Given an unsorted array and valid `k`, return the kth largest value, counting duplicates by position.
+- Compare full sorting, a size-`k` heap, and Quickselect.
+- What are their expected and worst-case costs, and how can input shape influence the choice?
+
+**Q23.8 [S] — Find a Peak Element**
+
+Given a non-empty array whose adjacent elements are unequal, return an index whose value is strictly greater than its existing neighbors. Target O(log n) time.
+- Why does a directional argument permit binary-search-style narrowing without global sortedness?
+- What should happen for a singleton array and a peak at either boundary?
+
+#### Sorting and Interval Problems
+
+**Q23.9 [M–S] — Merge Intervals**
+
+Given valid closed intervals `[start, end]`, return a collection with every overlapping or touching interval merged.
+- What ordering is required before the merge pass, and what comparison follows from the closed-interval contract?
+- How should empty input, nested intervals, and identical intervals be handled?
+- If the API instead uses half-open intervals, what changes about whether `[a, b)` and `[b, c)` overlap?
+
+**Q23.10 [S] — Insert Interval**
+
+Given a sorted list of non-overlapping closed intervals and one valid new interval, insert it and merge intervals that overlap or touch it, preserving order.
+- Can this be done in one pass without sorting the existing list again?
+- Which correctness guarantees follow from the preconditions?
+
+**Q23.11 [S] — Meeting Rooms II**
+
+Given valid non-empty half-open meeting intervals `[start, end)` with `start < end`, return the minimum number of rooms required to host every meeting. A meeting ending at time `t` does not overlap one starting at time `t`.
+- Compare a min-heap of end times with a sweep-line count.
+- How would the room count change if the business instead treated both endpoints as occupied?
+
+**Q23.12 [S] — Sort Colors / Three-Way Partition**
+
+Given an array containing only `0`, `1`, and `2`, reorder it in place so the values are grouped in ascending order, using one pass and O(1) auxiliary space.
+- State the regions represented by the low, current, and high pointers.
+- Why must the current index not advance after swapping an unclassified value from the high end?
+
+### 24. Trees, Heaps, Graphs & Prefix Structures — Coding Drills
+
+#### Trees
+
+**Q24.1 [J–M] — Maximum Depth of a Binary Tree**
+
+Given the root of a binary tree, return its maximum depth measured in nodes from root to leaf.
+- Compare DFS and BFS implementations.
+- How does a highly skewed tree affect recursive stack use?
+
+**Q24.2 [M] — Binary Tree Level-Order Traversal**
+
+Return the values of a binary tree grouped by depth from left to right. Return an empty list for an empty tree.
+- What queue invariant separates one level from the next?
+- How would you adapt the output for zigzag order?
+
+**Q24.3 [S] — Validate a Binary Search Tree**
+
+Determine whether every node in a binary tree satisfies strict BST ordering; duplicate values are not allowed.
+- Why is comparing each node only with its immediate children insufficient?
+- How can lower and upper bounds be represented without a sentinel that can collide with a valid integer value? What if the domain permits duplicates on one specified side?
+
+**Q24.4 [S] — Lowest Common Ancestor**
+
+Given two node references that are guaranteed to exist in a binary tree, find their lowest common ancestor.
+- How does the solution differ for a BST and a general binary tree?
+- What additional validation would be needed if either target might be absent?
+
+**Q24.5 [S] — Serialize and Deserialize a Binary Tree**
+
+Design an encoding that converts a binary tree into a string or byte sequence and reconstructs the same structure and values.
+- How will null children and delimiters be represented unambiguously?
+- What validation and resource limits are needed for untrusted serialized input?
+
+**Q24.6 [S] — Kth Smallest Element in a BST**
+
+Given a strict binary search tree with unique values and `1 <= k <=` the number of nodes, return the kth smallest value.
+- How can in-order traversal solve the problem without sorting all values?
+- What changes if the tree is augmented with subtree sizes or if repeated queries must be fast?
+
+**Q24.7 [S] — Construct a Tree from Traversals**
+
+Given preorder and inorder traversals of a binary tree with unique values, reconstruct the tree.
+- How do you identify the root and split the left and right subproblems?
+- Why should a value-to-index map be used, and what changes if values are not unique?
+
+**Q24.8 [S] — Maximum Path Sum in a Binary Tree**
+
+Given a non-empty binary tree with possibly negative node values, return the maximum sum along any non-empty path whose edges connect parent and child nodes. The path need not pass through the root.
+- What value should recursion return to its parent, and what value should be tracked globally?
+- How do negative values and empty input affect the contract?
+
+#### Heaps and Ordered Selection
+
+**Q24.9 [M–S] — Top K Frequent Elements**
+
+Given an integer array and `k` where `0 <= k <=` the number of distinct values, return the `k` most frequent values. The order may be arbitrary when frequencies tie.
+- Compare full sorting, a size-`k` heap, and bucket grouping.
+- What are the costs in terms of input length `n` and distinct-value count `u`?
+
+**Q24.10 [S] — Find Median from a Data Stream**
+
+Design a structure with `AddNum(x)` and `FindMedian()` for a stream of integers. Assume `FindMedian()` is called only after at least one value has been added. Return the median as a `double`, so an even-sized input may produce a half-integer.
+- What balancing invariant keeps the two partitions valid?
+- How should the median be computed for an even number of values without integer overflow?
+
+**Q24.11 [S] — Merge K Sorted Lists**
+
+Given `k` sorted linked lists, merge them into one sorted list by reusing the original nodes; empty input lists are allowed.
+- Compare pairwise divide-and-conquer merging with a heap-based merge.
+- Express complexity in terms of total node count `N` and number of lists `k`.
+
+#### Graphs
+
+**Q24.12 [S] — Number of Islands**
+
+Given an `m × n` grid where `1` represents land and `0` represents water, count connected islands using horizontal and vertical adjacency only.
+- Compare DFS, BFS, and Union-Find.
+- Can the input grid be modified to mark visited cells, or must it remain unchanged?
+
+**Q24.13 [S] — Clone Graph**
+
+Given a node in a graph that may contain cycles, create an independent copy of every reachable node and edge.
+- How do you prevent infinite recursion and preserve cross-edges?
+- Which equality semantics should the node map use?
+
+**Q24.14 [S] — Course Schedule**
+
+Given `numCourses` and prerequisite pairs `(course, prerequisite)`, return `true` if every course can be completed and `false` if the dependencies contain a cycle. Course IDs are in `[0, numCourses)` and each pair means the prerequisite must be completed first.
+- Model the directed graph and explain how cycle detection applies.
+- How can the same analysis return one valid course order when possible?
+
+**Q24.15 [S] — Rotting Oranges / Multi-Source BFS**
+
+A grid contains fresh, rotten, and empty cells. At each minute, all cells that were already rotten at the start of that minute affect adjacent fresh cells simultaneously. Return the minimum minutes until no fresh cells remain, or `-1` if any fresh cell can never rot.
+- Why does the initial queue contain every rotten cell?
+- How do you detect fresh cells that cannot be reached?
+
+**Q24.16 [S] — Network Delay Time**
+
+Given a directed weighted graph with non-negative edge weights, a source, and a node count, compute the time required for the signal to reach every node, or report that some nodes are unreachable.
+- Which shortest-path algorithm fits the contract, and what is its complexity with the chosen priority queue?
+- How do you distinguish the farthest reachable distance from an unreachable node?
+
+**Q24.17 [S] — Word Ladder**
+
+Given `beginWord`, `endWord`, and a dictionary of same-length words, return the number of words in the shortest transformation sequence, including both endpoints. Each step changes exactly one character, and every word after the start must be in the dictionary; return `0` if no sequence exists.
+- How could you generate neighbors without comparing every pair of words?
+- When is bidirectional BFS worthwhile, and how would you ensure the stopping condition is correct?
+
+#### Prefix Trees
+
+**Q24.18 [M–S] — Implement a Trie**
+
+Design a trie with `Insert(word)`, `Search(word)`, and `StartsWith(prefix)` operations. State the alphabet and case/normalization policy.
+- How does a fixed child array compare with a dictionary of children in memory use and lookup cost?
+- How would deletion, prefix enumeration, and wildcard search change the design?
+
+**Q24.19 [S] — Number of Connected Components**
+
+Given `n` vertices labeled `0` through `n - 1` and an undirected edge list, return the number of connected components. Isolated vertices count as components.
+- Compare DFS/BFS with Union-Find in implementation, complexity, and usefulness when edges arrive incrementally.
+- How would you handle duplicate edges and self-loops?
+
+**Q24.20 [S] — Redundant Connection**
+
+An undirected graph starts as a tree, then one additional edge is added. Return the edge whose addition first creates a cycle according to the input-order contract.
+- How would Union-Find detect that the two endpoints are already connected?
+- What changes if the input may contain more than one cycle-producing edge or is not guaranteed to start from a tree?
+
+**Q24.21 [M–S] — Binary Tree Right Side View**
+
+Given the root of a binary tree, return the value visible at each depth when looking at the tree from the right side, ordered from the root level downward.
+- Compare level-order traversal with depth-first traversal that visits the right child first.
+- What changes for an empty tree or a tree whose rightmost node at one level is in the left subtree?
+
+**Q24.22 [M–S] — Root-to-Leaf Path Sum**
+
+Given a binary tree and a target sum, determine whether any root-to-leaf path has values that add to the target. A leaf has no children.
+- Why is reaching an internal node with the target remainder insufficient?
+- Compare depth-first recursion with an explicit stack, including overflow and deep-tree considerations.
+
+**Q24.23 [S] — Alien Dictionary**
+
+A list of words is sorted according to an unknown alphabet. Infer any valid ordering of all distinct characters present in the words, or report that the input is inconsistent. If several orderings are valid, return any one of them.
+- How do the first differing characters between adjacent words create directed edges?
+- Why is a longer word appearing before its own prefix a contradiction?
+- How would topological sorting detect a cycle, and how would you represent multiple valid orders?
+
+**Q24.24 [M] — Invert a Binary Tree**
+
+Given the root of a binary tree, swap the left and right child of every node and return the root. Modify the existing tree in place.
+- Compare recursive DFS, iterative DFS, and level-order traversal.
+- What are the time, auxiliary-space, and call-stack costs for a skewed tree?
+
+### 25. Backtracking, Greedy & Dynamic Programming — Coding Drills
+
+**Q25.1 [M] — Generate All Subsets**
+
+Given a set of distinct integers, return every subset, including the empty subset and the full set.
+- Compare include/exclude recursion with iterative bitmask enumeration.
+- What lower bound does the output size impose?
+
+**Q25.2 [M] — Generate All Permutations**
+
+Given a sequence of distinct values, return all possible orderings.
+- How do in-place swapping and a used-index array compare?
+- How would duplicate input values change the problem contract?
+
+**Q25.3 [S] — Combination Sum**
+
+Given distinct positive integer candidate values and a non-negative target, return all unique combinations whose values sum to the target; each candidate may be reused any number of times.
+- How does the recursion avoid generating the same combination in a different order?
+- What changes if candidates may be negative or zero?
+
+**Q25.4 [S] — Word Search**
+
+Given a character grid and a word, determine whether the word can be formed by moving horizontally or vertically to adjacent cells without reusing a cell within the same path.
+- What state must be restored after exploring a branch?
+- How can search ordering or frequency checks prune work safely?
+
+**Q25.5 [S] — Generate Parentheses**
+
+Given `n` pairs of parentheses, generate every well-formed sequence.
+- State the prefix-validity conditions that allow a branch to continue.
+- How does the output size affect the achievable total time complexity?
+
+**Q25.6 [M] — House Robber**
+
+Given non-negative values arranged in a row, select a subset with maximum total value such that no two selected positions are adjacent.
+- Define the DP state and recurrence.
+- How can the solution reduce auxiliary space to O(1)?
+
+**Q25.7 [S] — Coin Change: Minimum Number of Coins**
+
+Given positive coin denominations and a non-negative amount, return the minimum number of coins required to form that amount, or `-1` if the amount cannot be formed.
+- Why can a greedy strategy fail for arbitrary denominations?
+- How should impossible states and overflow be represented?
+
+**Q25.8 [S] — Word Break**
+
+Given a string and a dictionary of words, determine whether the string can be segmented into a sequence of dictionary entries.
+- Formulate a DP state over string prefixes.
+- How do dictionary lookup cost, maximum word length and a trie affect performance?
+
+**Q25.9 [S] — Longest Increasing Subsequence**
+
+Given an integer array, return the length of its longest strictly increasing subsequence; the selected elements need not be contiguous.
+- Compare the O(n²) DP and the O(n log n) method.
+- If the actual subsequence is required, what extra information is needed?
+
+**Q25.10 [S] — Edit Distance**
+
+Given two strings, compute the minimum number of insertions, deletions and substitutions needed to transform one into the other.
+- State the DP recurrence and base cases.
+- What memory reduction is possible if only the numeric distance is needed?
+
+**Q25.11 [S] — Partition Equal Subset Sum**
+
+Given positive integers, determine whether they can be split into two subsets with equal total sum.
+- How does the target-sum transformation work?
+- Why must a one-dimensional 0/1 DP update direction prevent reusing the same item in the same iteration?
+
+**Q25.12 [S] — Weighted Interval Scheduling**
+
+Given jobs with start times, end times and values, select a maximum-value subset of mutually compatible jobs. For this exercise, a job ending at time `t` is compatible with another job starting at time `t`.
+- Why is the earliest-finish greedy rule no longer sufficient in general?
+- How do sorting, predecessor search and DP combine, and what is the complexity?
+
+**Q25.13 [M–S] — Unique Paths in a Grid**
+
+A robot starts in the top-left cell of an `m × n` grid and may move only right or down. Return the number of distinct paths to the bottom-right cell.
+- Define the DP state and base cases, including a one-row or one-column grid.
+- How can auxiliary space be reduced, and when can the path count overflow the selected numeric type?
+
+**Q25.14 [S] — Decode Ways**
+
+Given a string containing only digits, count its valid decodings using values `1` through `26`. A decoding cannot start with `0`, and `0` is valid only as part of `10` or `20`; return zero if no valid decoding exists.
+- How do one-digit and two-digit transitions contribute to the state?
+- Why do zeros require explicit handling, and how would you prevent counting invalid pairs?
+
+**Q25.15 [S] — Combination Sum II**
+
+Given a multiset of positive candidate integers and a target, return every distinct combination that sums to the target. Each input element may be used at most once, and duplicate value-combinations must appear only once.
+- How do sorting, skipping equal candidates at the same recursion depth, and backtracking work together?
+- Why is skipping duplicates at every depth incorrect for some valid combinations?
+
+**Q25.16 [S] — Palindrome Partitioning**
+
+Given a string, return every partition in which each substring is a palindrome.
+- How would backtracking enumerate partitions without missing or duplicating a cut sequence?
+- When is preprocessing palindrome validity useful, and how does the output size affect the complexity?
+
+**Q25.17 [M–S] — Jump Game**
+
+Given an array of non-negative integers where each value is the maximum jump length from that index, determine whether the last index is reachable from the first index.
+- What greedy invariant tracks the farthest reachable position?
+- How does this differ from finding the minimum number of jumps, and when would DP be useful instead?
+
+### 26. Streaming & Stateful Data Structures — Coding Drills
+
+**Q26.1 [S] — Moving Average from a Data Stream**
+
+Design a structure that accepts a sequence of numbers and returns the average of the most recent `w` values after each insertion. Before `w` values have arrived, average all values received so far.
+- How can the window sum be updated without rescanning the window?
+- What should happen before `w` values have arrived, and how would you manage floating-point drift in a long-running stream?
+
+**Q26.2 [S] — Time-Based Key-Value Store**
+
+Design `Set(key, value, timestamp)` and `Get(key, timestamp)` so a lookup returns the value associated with the greatest stored timestamp not exceeding the requested timestamp, or a defined missing result. Assume writes for each key arrive in non-decreasing timestamp order for the baseline.
+- What ordering invariant must hold within each key's history for binary search to work?
+- How would out-of-order writes change the storage and insertion costs?
+
+**Q26.3 [S] — Top K Values from a Stream**
+
+Maintain the `k` largest values seen so far without retaining every input item, counting repeated values as separate occurrences. If fewer than `k` values have arrived, return all values seen so far.
+- How much memory is needed as a function of `k`, and what is the update cost?
+- What changes if `k` changes at runtime or previously observed values can be retracted?
+
+**Q26.4 [S] — Sliding-Window Rate Counter**
+
+Design a counter that reports the number of events in the trailing window `(now - T, now]`; an event exactly at `now - T` is expired. Use event timestamps as the source of time and state whether arrivals must be time-ordered.
+- Compare an exact timestamp queue with bucketed or ring-buffer counters in precision, memory, and update cost.
+- How should the contract handle out-of-order event timestamps and wall-clock adjustments?
+
+**Q26.5 [L] — Exact Deduplication with a Retention Window**
+
+Design a deduplication component that rejects repeated event IDs for a configurable retention period while bounding memory usage. An ID is considered seen for the interval `[firstAcceptedAt, firstAcceptedAt + retention)`; after its expiry it may be accepted again.
+- How will membership and expiration be represented, and what happens when an ID expires while processing is in flight?
+- What persistence and consistency guarantees are required across restarts or replicas?
+- Where, if anywhere, could a Bloom filter reduce work without becoming the authority that drops valid events?
+
+**Q26.6 [S] — Snapshot Array**
+
+Design a versioned array whose indexes initially contain zero. Support `Set(index, value)`, `Snap()` to create a snapshot ID, and `Get(index, snapshotId)` to retrieve the value at that index when the snapshot was taken.
+- How can the implementation store only changes rather than copy the entire array at every snapshot?
+- What ordering property enables binary search within an index's history, and how should reads before the first write behave?
+
+**Q26.7 [M–S] — Logger Rate Limiter**
+
+Implement `ShouldPrintMessage(timestamp, message)`, which returns whether a message may be printed. A message may be accepted when it has never been printed or at least `interval` time units have elapsed since its last accepted occurrence.
+- What state must be stored per message, and how can expired entries be removed without scanning the entire map on every request?
+- What changes when timestamps arrive out of order or the process restarts?
+
+**Q26.8 [S] — Insert, Delete and Get Random in Expected O(1)**
+
+Design a set with `Insert(value)`, `Remove(value)`, and `GetRandom()` operations. `Insert` and `Remove` report whether the set changed; `GetRandom` returns one stored value with equal probability for each value. Each operation should have expected O(1) time, and duplicate values are not stored.
+- Which structures must stay synchronized to support both direct lookup and random selection?
+- How can deletion preserve the representation, and how would you test approximate uniformity statistically?
+
+## Part VI — Applied Interview Practice
+
+### 27. Code Reading & Debugging
+
+The snippets are independent exercises. Any referenced `Node` type has the members used in that snippet; list-node and tree-node types may differ between exercises. Ask the candidate to establish the input contract, reason about correctness, identify complexity and edge cases, and propose the smallest defensible fix. Do not assume that a snippet is incorrect simply because its implementation is unfamiliar.
+
+#### Search and Window Invariants
+
+**Q27.1 [S] (Code) — Binary Search with a Half-Open Range**
 
 ```csharp
-int BinarySearch(int[] arr, int target) {
+int BinarySearch(int[] arr, int target)
+{
     int lo = 0, hi = arr.Length;
-    while (lo < hi) {
+    while (lo < hi)
+    {
         int mid = (lo + hi) / 2;
         if (arr[mid] == target) return mid;
         if (arr[mid] < target) lo = mid + 1;
@@ -1101,36 +2253,50 @@ int BinarySearch(int[] arr, int target) {
 }
 ```
 
-- **Q20.1.1:** Which invariant is being violated, and how would you restate it correctly?
+**Is this implementation correct for a sorted array? State its interval invariant and identify any assumptions or robustness issues.**
+- Why is `[lo, hi)` a valid convention here?
+- What tests cover empty input, duplicates, a missing target, and extreme array bounds?
 
-**Q20.2 [S] (Code)** What assumption is missing from this sliding-window implementation, and how would you fix it?
+**Q27.2 [S] (Code) — Longest Substring with at Most K Distinct UTF-16 Code Units**
 
 ```csharp
-int LongestSubstring(string s, int k) {
+int LongestSubstringAtMostKDistinct(string s, int k)
+{
     var count = new Dictionary<char, int>();
-    int left = 0, max = 0;
-    for (int right = 0; right < s.Length; right++) {
-        count[s[right]] = count.GetValueOrDefault(s[right]) + 1;
-        while (count.Count > k) {
-            count[s[left]]--;
-            if (count[s[left]] == 0) count.Remove(s[left]);
-            left++;
+    int left = 0, best = 0;
+
+    for (int right = 0; right < s.Length; right++)
+    {
+        char c = s[right];
+        count[c] = count.GetValueOrDefault(c) + 1;
+
+        while (count.Count > k)
+        {
+            char first = s[left++];
+            if (--count[first] == 0) count.Remove(first);
         }
-        max = Math.Max(max, right - left + 1);
+
+        best = Math.Max(best, right - left + 1);
     }
-    return max;
+
+    return best;
 }
 ```
 
-- **Q20.2.1:** What edge cases would you test?
+**What is the algorithm's invariant, and what input semantics does it implement?**
+- What happens for negative `k`, `k == 0`, and empty input?
+- Why does `char` count UTF-16 code units rather than necessarily Unicode scalar values or grapheme clusters?
+- How would you change the representation if the product requirement is based on user-perceived characters?
 
-**Q20.3 [S] (Code)** What precondition does this two-pointer sum assume, and what happens if it is violated?
+**Q27.3 [S] (Code) — Two-Sum with Two Pointers**
 
 ```csharp
-bool HasPair(int[] arr, int target) {
+bool HasPair(int[] arr, int target)
+{
     int left = 0, right = arr.Length - 1;
-    while (left < right) {
-        int sum = arr[left] + arr[right];
+    while (left < right)
+    {
+        long sum = (long)arr[left] + arr[right];
         if (sum == target) return true;
         if (sum < target) left++;
         else right--;
@@ -1139,381 +2305,480 @@ bool HasPair(int[] arr, int target) {
 }
 ```
 
-- **Q20.3.1:** How would you fix it for an unsorted input?
+**What precondition makes the pointer movements valid, and what changes for an unsorted array?**
+- Could `arr[left] + arr[right]` overflow before the comparison? What numeric type should the implementation use, and why?
+- What changes if the caller needs indices or all distinct pairs?
 
-**Q20.4 [S] (Code)** Is this cycle-detection implementation correct, what is its space complexity, and how would you improve it?
+#### Data-Structure Correctness
+
+**Q27.4 [S] (Code) — Linked-List Cycle Detection**
 
 ```csharp
-bool HasCycle(Node head) {
+bool HasCycle(Node head)
+{
     var visited = new HashSet<Node>();
-    while (head != null) {
-        if (visited.Contains(head)) return true;
-        visited.Add(head);
+    while (head != null)
+    {
+        if (!visited.Add(head)) return true;
         head = head.Next;
     }
     return false;
 }
 ```
 
-- **Q20.4.1:** What is the Floyd's cycle-detection alternative, and when would it be preferable?
+**Is this implementation correct, and what are its time and space costs?**
+- What node equality semantics does `HashSet<Node>` use?
+- What alternative detects cycles without storing every visited node, and what are its space and correctness trade-offs?
 
-**Q20.5 [S] (Code)** What edge case does this interval-merge implementation mishandle, and how would you fix it?
+**Q27.5 [S] (Code) — Interval Merge Semantics**
 
 ```csharp
-int[][] Merge(int[][] intervals) {
+int[][] Merge(int[][] intervals)
+{
     Array.Sort(intervals, (a, b) => a[0].CompareTo(b[0]));
     var result = new List<int[]>();
-    foreach (var i in intervals) {
-        if (result.Count == 0 || result[^1][1] < i[0]) result.Add(i);
-        else result[^1][1] = Math.Max(result[^1][1], i[1]);
+
+    foreach (var current in intervals)
+    {
+        if (result.Count == 0 || result[^1][1] < current[0])
+            result.Add(current);
+        else
+            result[^1][1] = Math.Max(result[^1][1], current[1]);
     }
+
     return result.ToArray();
 }
 ```
 
-- **Q20.5.1:** What tests would catch the missing case?
+**Which interval-boundary convention does the merge condition implement, and what should be clarified before calling it correct?**
+- How do closed and half-open interval contracts change the comparison at a shared endpoint?
+- What tests should cover empty input, nested intervals, identical intervals, touching boundaries, and invalid intervals?
 
-**Q20.6 [S] (Code)** Is this top-k-frequent-elements implementation efficient enough, and how would you improve it?
+**Q27.6 [S] (Code) — Top-K Frequent Elements**
 
 ```csharp
-int[] TopK(int[] nums, int k) {
+int[] TopK(int[] nums, int k)
+{
     var freq = new Dictionary<int, int>();
-    foreach (var n in nums) freq[n] = freq.GetValueOrDefault(n) + 1;
-    return freq.OrderByDescending(p => p.Value).Take(k).Select(p => p.Key).ToArray();
+    foreach (int n in nums)
+        freq[n] = freq.GetValueOrDefault(n) + 1;
+
+    return freq.OrderByDescending(p => p.Value)
+               .Take(k)
+               .Select(p => p.Key)
+               .ToArray();
 }
 ```
 
-- **Q20.6.1:** What is the complexity, and what alternative would you use?
+**What is the complexity in terms of `n` input items and `u` distinct values, and when is a different selection strategy worthwhile?**
+- Compare full sorting, a size-`k` heap, and bucket-based grouping.
+- What tie-breaking contract, if any, does the caller require?
 
-**Q20.7 [S] (Code)** What is wrong with this LRU cache implementation, and what data structure is missing?
+**Q27.7 [S] (Code) — LRU Cache Missing Recency State**
 
 ```csharp
-class LRU {
-    private Dictionary<int, int> _map = new();
-    private int _cap;
-    public LRU(int cap) { _cap = cap; }
+class LruCache
+{
+    private readonly Dictionary<int, int> _map = new();
+    private readonly int _capacity;
+
+    public LruCache(int capacity) => _capacity = capacity;
     public int Get(int key) => _map.GetValueOrDefault(key, -1);
-    public void Put(int key, int value) {
-        if (_map.Count >= _cap && !_map.ContainsKey(key)) _map.Remove(_map.Keys.First());
+
+    public void Put(int key, int value)
+    {
+        if (_map.Count >= _capacity && !_map.ContainsKey(key))
+            _map.Remove(_map.Keys.First());
         _map[key] = value;
     }
 }
 ```
 
-- **Q20.7.1:** What operations must be constant-time for a correct LRU, and how would you achieve them?
+**Why is this not a correct LRU cache, and which state is missing?**
+- Why can dictionary enumeration not represent recency reliably?
+- What additional state would allow lookup and eviction to meet the required complexity?
+- What should happen when capacity is zero or negative, and what should `Get` return for a stored value equal to `-1`?
 
-**Q20.8 [S] (Code)** What is the complexity of this balance-check implementation, and how would you optimize it?
+**Q27.8 [S] (Code) — Repeated Height Computation**
 
 ```csharp
-bool IsBalanced(Node root) {
+bool IsBalanced(Node root)
+{
     if (root == null) return true;
-    int lh = Height(root.Left);
-    int rh = Height(root.Right);
-    return Math.Abs(lh - rh) <= 1 && IsBalanced(root.Left) && IsBalanced(root.Right);
+    int leftHeight = Height(root.Left);
+    int rightHeight = Height(root.Right);
+    return Math.Abs(leftHeight - rightHeight) <= 1
+        && IsBalanced(root.Left)
+        && IsBalanced(root.Right);
 }
-int Height(Node n) => n == null ? 0 : 1 + Math.Max(Height(n.Left), Height(n.Right));
+
+int Height(Node node) => node == null
+    ? 0
+    : 1 + Math.Max(Height(node.Left), Height(node.Right));
 ```
 
-- **Q20.8.1:** What is the bottom-up approach that reduces the complexity?
+**What is the worst-case complexity, and how can a bottom-up traversal reduce repeated work?**
+- How could a single post-order traversal communicate that a subtree is unbalanced without recomputing its height?
+- What are the stack-depth risks for a highly skewed tree?
 
-**Q20.9 [S] (Code)** What is missing from this BFS implementation, and how would you fix it?
+**Q27.9 [S] (Code) — BFS Without a Visited Set**
 
 ```csharp
-int ShortestPath(int[][] graph, int start, int end) {
+int ShortestPath(int[][] graph, int start, int end)
+{
     var queue = new Queue<int>();
     queue.Enqueue(start);
-    int dist = 0;
-    while (queue.Count > 0) {
+    int distance = 0;
+
+    while (queue.Count > 0)
+    {
         int size = queue.Count;
-        for (int i = 0; i < size; i++) {
+        for (int i = 0; i < size; i++)
+        {
             int node = queue.Dequeue();
-            if (node == end) return dist;
-            foreach (var n in graph[node]) queue.Enqueue(n);
+            if (node == end) return distance;
+            foreach (int next in graph[node]) queue.Enqueue(next);
         }
-        dist++;
+        distance++;
     }
     return -1;
 }
 ```
 
-- **Q20.9.1:** What happens with a graph that contains cycles?
+**What happens when the graph contains cycles or multiple paths to the same node, and how would you fix it?**
+- What state is needed to prevent repeated enqueues, and at what point in traversal should that state be updated?
+- What input validation is needed for vertex indexes, and what does the returned distance mean?
 
-**Q20.10 [S] (Code)** What is the complexity of this TwoSum implementation, and how would you optimize it?
+**Q27.10 [S] (Code) — Quadratic Two-Sum**
 
 ```csharp
-int[] TwoSum(int[] nums, int target) {
+int[] TwoSum(int[] nums, int target)
+{
     for (int i = 0; i < nums.Length; i++)
         for (int j = i + 1; j < nums.Length; j++)
-            if (nums[i] + nums[j] == target) return new[] { i, j };
-    return new int[0];
+            if ((long)nums[i] + nums[j] == target)
+                return new[] { i, j };
+
+    return Array.Empty<int>();
 }
 ```
 
-- **Q20.10.1:** What is the hash-based alternative, and what are the trade-offs?
+**What is the time complexity, and how would a hash-based solution improve expected performance?**
+- State the extra-space cost and how duplicates are handled.
+- Why is widening the sum important for integer inputs?
 
-**Q20.11 [S] (Code)** Is this recursive linked-list reversal correct, and what is its space complexity?
+**Q27.11 [S] (Code) — Recursive Linked-List Reversal**
 
 ```csharp
-Node Reverse(Node head) {
+Node Reverse(Node head)
+{
     if (head == null || head.Next == null) return head;
-    var newHead = Reverse(head.Next);
+    Node newHead = Reverse(head.Next);
     head.Next.Next = head;
     head.Next = null;
     return newHead;
 }
 ```
 
-- **Q20.11.1:** How would you do it iteratively, and when would the iterative approach be preferable?
+**Is this reversal correct, what is its auxiliary-space cost, and when would an iterative implementation be preferable?**
+- Trace the pointer changes for a three-node list.
+- What happens if the list is extremely long or malformed with a cycle?
+
+**Q27.12 [S] (Code) — 0/1 Knapsack Update Direction**
+
+```csharp
+int MaxValue(int[] weight, int[] value, int capacity)
+{
+    var dp = new int[capacity + 1];
+    for (int i = 0; i < weight.Length; i++)
+    {
+        for (int c = weight[i]; c <= capacity; c++)
+        {
+            dp[c] = Math.Max(dp[c], dp[c - weight[i]] + value[i]);
+        }
+    }
+    return dp[capacity];
+}
+```
+
+**For the 0/1 knapsack problem, what behavior does this loop order implement, and what must change to ensure each item is used at most once?**
+- What input assumptions are needed for `weight`, `value`, and `capacity`?
+- How would you construct a minimal test that distinguishes 0/1 knapsack from unbounded knapsack?
+
+**Q27.13 [S] (Code) — Local Checks Mistaken for a Global BST Invariant**
+
+```csharp
+bool IsBst(Node node)
+{
+    if (node == null) return true;
+
+    if (node.Left != null && node.Left.Value >= node.Value) return false;
+    if (node.Right != null && node.Right.Value <= node.Value) return false;
+
+    return IsBst(node.Left) && IsBst(node.Right);
+}
+```
+
+**Why can this function accept a tree that violates strict BST ordering, and how would you redesign the validation contract?**
+- Construct a counterexample where a descendant violates an ancestor's bound but satisfies its parent's local comparison.
+- How would the solution handle duplicate keys without overflowing numeric boundary sentinels?
 
 ---
 
-## 21. Scenario-Based Interviews
+### 28. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+Use these as extended interview exercises rather than as unrelated trivia questions. A scenario should provide an observable symptom or constraint and ask for a decision, diagnosis, or design. Start by clarifying what is known, let the candidate establish a baseline, and introduce one changed constraint at a time. Multiple scenarios belong in a topic when they test genuinely different failure modes; do not ask every follow-up mechanically or repeat the same problem with new wording.
 
-**Q21.1 [S] (Scenario)** A list may contain millions of duplicate identifiers, and you must return unique values while preserving the first occurrence of each.
+#### Data Handling and Search
 
-*Short alternative (optional):* "How would you deduplicate a large collection while preserving order?"
+**Q28.1 [S] — Deduplication While Preserving Order**
 
-- **Q21.1.1:** What data structure would you use, and what is the memory cost?
-- **Q21.1.2:** What changes if the list does not fit in memory?
+**Scenario:** A collection contains millions of repeated identifiers; output must preserve the first occurrence of each identifier.
 
-**Q21.2 [S] (Scenario)** A sorted array contains repeated timestamps, and you must find the first and last occurrence of a given timestamp in logarithmic time.
+**Which structure would you use, what is the memory cost, and how would the approach change if the data no longer fits in memory?**
 
-- **Q21.2.1:** What is the binary search variant?
-- **Q21.2.2:** What if the value is not present?
-- **Q21.2.3:** What boundary cases would you test?
+**Q28.2 [S] — Merging Sorted Streams**
 
-**Q21.3 [S] (Scenario)** A stream of integers is too large to retain, and you must continuously report the top 100 values.
+**Scenario:** Several sorted sources must be merged without materializing all input records.
 
-- **Q21.3.1:** What is the heap-based approach, and what is the complexity per element?
-- **Q21.3.2:** How would you handle duplicates?
+**How would you implement a streaming two-way merge and generalize it to `k` sources?**
+- Consider a min-heap, iterator advancement, source failures, and stable tie-breaking.
 
-**Q21.4 [S] (Scenario)** Two individually sorted result streams must be merged without materializing both.
+**Q28.3 [S] — A Deduplication Window with Expiration**
 
-- **Q21.4.1:** What data structure would you use?
-- **Q21.4.2:** What is the iteration model?
-- **Q21.4.3:** What changes with `k` streams?
+**Scenario:** A service must remember event identifiers for ten minutes, then safely forget them, while processing a high event rate.
 
-**Q21.5 [S] (Scenario)** A recursive tree traversal over user-controlled data causes stack overflow in production.
+**How would you model expiration and bound memory without allowing stale entries to grow indefinitely?**
+- Compare expiration queues/ring buffers, timing wheels, periodic cleanup, and time-partitioned keys.
+- How will out-of-order events and clock behavior affect correctness?
 
-- **Q21.5.1:** How would you redesign it?
-- **Q21.5.2:** What is the iterative approach?
-- **Q21.5.3:** What are the trade-offs of the redesign?
+**Q28.4 [S] — Prefix Search at Scale**
 
-**Q21.6 [S] (Scenario)** A string algorithm behaves incorrectly for emoji and combining characters.
+**Scenario:** A product search feature must support millions of terms with low latency, ranking, and frequent updates.
 
-- **Q21.6.1:** What assumption failed?
-- **Q21.6.2:** What is a code point, and what is a grapheme cluster?
-- **Q21.6.3:** How would you fix the algorithm?
+**Would you use a trie, radix tree, database index, or search engine, and what measurements would decide?**
 
-**Q21.7 [S] (Scenario)** A calculation over large identifiers occasionally becomes negative in production.
+#### Data Structures Under Load
 
-- **Q21.7.1:** What happened?
-- **Q21.7.2:** How would you detect it?
-- **Q21.7.3:** How would you prevent it?
+**Q28.5 [S] — LRU Cache Under Concurrency**
 
-**Q21.8 [S] (Scenario)** An algorithm is correct for ordinary input but becomes quadratic for already-sorted data.
+**Scenario:** A cache needs expected O(1) reads, writes, and least-recently-used eviction, while requests access it concurrently.
 
-- **Q21.8.1:** Where is the weak assumption?
-- **Q21.8.2:** How would you find and replace it?
-- **Q21.8.3:** What tests would catch this class of bug?
+**How would you combine the data structures, make their updates atomic, and verify that the lock or synchronization strategy is worth its cost?**
+- What changes if eviction policy becomes configurable or the cache is distributed?
 
-**Q21.9 [S] (Scenario)** A cache requires constant-time reads, writes, and least-recently-used eviction.
+**Q28.6 [S] — Stable Priority Scheduling**
 
-- **Q21.9.1:** Which structures would you combine?
-- **Q21.9.2:** What is the complexity of each operation?
-- **Q21.9.3:** How would you make it thread-safe?
-- **Q21.9.4:** What changes if the eviction policy becomes configurable?
+**Scenario:** A scheduler orders jobs by priority and then by arrival time for jobs with equal priority.
 
-**Q21.10 [S] (Scenario)** A service must process jobs ordered by priority, then by creation time within the same priority.
+**How would you preserve deterministic order when the priority-queue API does not promise FIFO behavior for equal priorities?**
+- Consider a monotonic sequence number in the priority key, overflow, cancellation, and restart behavior.
 
-- **Q21.10.1:** How would you model stable priority ordering?
-- **Q21.10.2:** What data structure would you use?
-- **Q21.10.3:** How does `PriorityQueue<TElement, TPriority>` in .NET affect the design?
+**Q28.7 [S] — Bounded Queue Under Overload**
 
-**Q21.11 [S] (Scenario)** A scheduler must return all jobs due before a given timestamp.
+**Scenario:** Producers can briefly outpace consumers, but unbounded buffering would exhaust memory.
 
-- **Q21.11.1:** Would a heap, a sorted collection, or a database index fit best?
-- **Q21.11.2:** What is the per-operation cost of each?
-- **Q21.11.3:** What changes if the schedule must survive a process restart?
+**What should happen at capacity, and how do dropping, blocking, backpressure, and rejection affect correctness and latency?**
+- How will overload be visible to callers and operators?
 
-**Q21.12 [S] (Scenario)** A high-read configuration snapshot changes rarely but is accessed concurrently by many threads.
+**Q28.8 [S] — Configuration Snapshot for Concurrent Readers**
 
-- **Q21.12.1:** Would immutability or locking be simpler?
-- **Q21.12.2:** What is the publication mechanism?
-- **Q21.12.3:** What about a versioned snapshot that readers can pin?
+**Scenario:** Configuration is read by many threads and changes infrequently; readers must see a coherent version.
 
-**Q21.13 [S] (Scenario)** A deduplication service must remember identifiers for only ten minutes, and the volume is high.
+**Would you use immutable snapshots, locking, or another publication mechanism?**
+- Explain atomic publication, version pinning, and how updates avoid exposing partially mutated state.
 
-- **Q21.13.1:** How would the time-window expiration shape the data structure?
-- **Q21.13.2:** What about a ring buffer?
-- **Q21.13.3:** What about a cleanup thread or timing wheel?
+**Q28.9 [S] — Shared Work and Caller Cancellation**
 
-**Q21.14 [S] (Scenario)** A prefix-search feature must support millions of terms with low latency.
+**Scenario:** Requests for the same key share one expensive asynchronous computation. One caller disconnects, and its cancellation token cancels the shared operation even though other callers are still waiting.
 
-- **Q21.14.1:** When would a trie help?
-- **Q21.14.2:** When would a search engine be more appropriate?
-- **Q21.14.3:** What is the trade-off?
+**How would you separate the lifetime of the shared computation from each caller's willingness to wait?**
+- How should the design behave when all callers cancel, the computation faults, or the key is evicted while work is running?
+- How would you prevent a new generation of work from racing with cleanup of the previous generation?
 
-**Q21.15 [S] (Scenario)** A graph of service dependencies must detect deployment cycles across dozens of services.
+#### Performance and Correctness Investigations
 
-- **Q21.15.1:** Which traversal and state representation would you use?
-- **Q21.15.2:** How would you detect a cycle during DFS?
-- **Q21.15.3:** What about a topological-sort approach?
+**Q28.10 [S] — Hidden Quadratic Work**
 
-**Q21.16 [S] (Scenario)** A queue must remain bounded under producer overload.
+**Scenario:** An endpoint that used to run in linear time slows sharply after a nested lookup is added.
 
-- **Q21.16.1:** What behavior should occur when capacity is reached?
-- **Q21.16.2:** What are the trade-offs between dropping, blocking, and applying backpressure?
-- **Q21.16.3:** How would you surface the overload condition to operators?
+**How would you locate the repeated work, establish the actual complexity, and choose between pre-indexing, sorting, hashing, or changing the algorithm?**
 
-**Q21.17 [S] (Scenario)** A previously linear endpoint becomes slow after a nested lookup is added.
+**Q28.11 [S] — Input-Dependent Worst-Case Behavior**
 
-- **Q21.17.1:** How would you expose the hidden quadratic work?
-- **Q21.17.2:** What would you profile?
-- **Q21.17.3:** How would you fix it?
+**Scenario:** An algorithm performs well on ordinary data but becomes quadratic on already-sorted or adversarial input.
 
-**Q21.18 [S] (Scenario)** A hash-based lookup degrades unexpectedly under load.
+**Which algorithmic assumption is failing, and how would you reproduce, bound, and fix the worst case?**
 
-- **Q21.18.1:** Which equality, hash-code, collision, and mutable-key issues would you inspect?
-- **Q21.18.2:** How would you test for the issue?
-- **Q21.18.3:** How would you fix it?
+**Q28.12 [S] — Hash Lookup Degrades in Production**
 
-**Q21.19 [S] (Scenario)** Memory grows in proportion to request count after adding deduplication to a service.
+**Scenario:** A hash-based lookup becomes unexpectedly slow as traffic rises.
 
-- **Q21.19.1:** Which eviction or retention rule is missing?
-- **Q21.19.2:** What is the fix, and what is the trade-off?
+**How would you distinguish collisions, expensive equality, mutable keys, hot-key contention, and an incorrect capacity assumption?**
+- What instrumentation or controlled tests would isolate the cause without exposing sensitive input data?
 
-**Q21.20 [S] (Scenario)** A parallel implementation is slower than the sequential one.
+**Q28.13 [S] — False Positives in Event Deduplication**
 
-- **Q21.20.1:** How would partition size, synchronization, allocation, and CPU limits explain it?
-- **Q21.20.2:** What would you measure?
-- **Q21.20.3:** How would you fix it?
+**Scenario:** A high-throughput event consumer uses a Bloom filter as the final authority for deduplication. Operators notice missing events, but duplicate processing has decreased.
 
-**Q21.21 [S] (Scenario)** A LINQ pipeline enumerates an expensive source several times.
+**How would you investigate whether approximate membership is discarding legitimate events, and what design would preserve correctness while controlling storage cost?**
+- Which events should be confirmed against an authoritative store, and what is the performance cost?
+- How do retention, filter saturation, partitioning, and rebuilding affect behavior over time?
 
-- **Q21.21.1:** How would you detect it?
-- **Q21.21.2:** How would you restructure it?
-- **Q21.21.3:** When is multiple enumeration actually acceptable?
+**Q28.14 [S] — Parallel Code Slower Than Sequential**
 
-**Q21.22 [S] (Scenario)** Report rows with equal sort keys appear in a different order after a code change, and users notice the change.
+**Scenario:** A parallel implementation benchmarks slower than the sequential version.
 
-- **Q21.22.1:** What changed?
-- **Q21.22.2:** How would a stable sort fix it?
-- **Q21.22.3:** What is the cost of stability?
+**How would you investigate partition size, task overhead, synchronization, allocation, memory bandwidth, and CPU limits before redesigning it?**
 
-**Q21.23 [S] (Scenario)** A microbenchmark shows a speedup, but end-to-end latency is unchanged.
+**Q28.15 [S] — Repeated Enumeration of an Expensive Source**
 
-- **Q21.23.1:** Which bottleneck assumption was wrong?
-- **Q21.23.2:** How would you find the real bottleneck?
-- **Q21.23.3:** What would you measure next?
+**Scenario:** A LINQ pipeline evaluates a database-backed or otherwise expensive enumerable several times during one request.
 
-**Q21.24 [S] (Scenario)** A binary search occasionally loops forever at adjacent boundaries.
+**How would you detect the repeated work and decide between materialization, a single-pass transformation, and retaining deferred execution?**
 
-- **Q21.24.1:** Which invariant or midpoint update should you review?
-- **Q21.24.2:** How would you fix it?
-- **Q21.24.3:** What tests would catch this class of bug?
+**Q28.16 [S] — Equal Sort Keys Change Visible Order**
 
-**Q21.25 [S] (Scenario)** A shortest-path implementation returns incorrect results on graphs with negative edges.
+**Scenario:** Report rows with identical sort keys appear in a different order after a refactor, affecting users or downstream comparisons.
 
-- **Q21.25.1:** Which assumption was violated?
-- **Q21.25.2:** What algorithm would you use instead?
-- **Q21.25.3:** What is the complexity trade-off?
+**Was stable sorting, a total ordering, or an explicit tie-breaker part of the required contract?**
+- Distinguish sort stability from deterministic ordering across independently generated datasets.
 
-**Q21.26 [S] (Scenario)** Two threads use a `ConcurrentDictionary<TKey,TValue>` but still create the same expensive value twice.
+**Q28.17 [S] — Shortest Path with Negative Edges**
 
-- **Q21.26.1:** What compound operation needs stronger semantics?
-- **Q21.26.2:** How would you fix it?
-- **Q21.26.3:** What is the cost of the fix?
+**Scenario:** A shortest-path implementation returns incorrect answers when some edges have negative weights.
 
-**Q21.27 [S] (Scenario)** A consumer crashes after producing a side effect but before acknowledging the work.
+**Which algorithm precondition has been violated, and how would you select between Bellman–Ford, DAG shortest paths, or another suitable method?**
+- How would negative cycles affect the meaning of the result?
 
-- **Q21.27.1:** How should idempotency affect the algorithm?
-- **Q21.27.2:** Where would you store the idempotency key?
-- **Q21.27.3:** What should the retry behavior be?
+**Q28.18 [S] — Cancellation During Long Computation**
 
-**Q21.28 [S] (Scenario)** A work queue grows without limit during a dependency outage.
+**Scenario:** A cancellation request arrives during a long-running algorithm that has already allocated buffers and produced partial results.
 
-- **Q21.28.1:** How would backpressure and admission control change the design?
-- **Q21.28.2:** What would you drop, and how would you decide?
-- **Q21.28.3:** How would you surface the problem to operators?
+**Where should cancellation be checked, what cleanup is required, and when should partial results be returned versus discarded?**
 
-**Q21.29 [S] (Scenario)** A rate limiter works on one instance but exceeds the global limit across replicas.
+#### Distributed and Large-Scale Decisions
 
-- **Q21.29.1:** What state and consistency trade-offs arise?
-- **Q21.29.2:** How would you coordinate?
-- **Q21.29.3:** What is the alternative if strict global limits are too costly?
+**Q28.19 [S] — Exactly-Once Expectations in a Data Pipeline**
 
-**Q21.30 [S] (Scenario)** A parallel graph traversal misses nodes or processes them repeatedly.
+**Scenario:** A consumer crashes after applying a side effect but before acknowledging the message, so the message is delivered again.
 
-- **Q21.30.1:** How should visited-state updates be synchronized?
-- **Q21.30.2:** What is the trade-off?
-- **Q21.30.3:** What about a lock-free approach?
+**How would you make the processing safely retryable using idempotency keys, durable state, transactions, or deduplication?**
+- Clarify which exactly-once guarantees are realistic across the relevant system boundaries.
 
-**Q21.31 [S] (Scenario)** A cancellation request arrives midway through a long computation.
+**Q28.20 [S] — Backlog and Retry Storm After an Outage**
 
-- **Q21.31.1:** Where should cancellation checks occur?
-- **Q21.31.2:** What cleanup is needed?
-- **Q21.31.3:** How would you handle partial results?
+**Scenario:** A downstream dependency becomes unavailable. Requests continue entering the system, queued work grows, and clients retry. When the dependency recovers, the accumulated retries overload it again.
 
-**Q21.32 [S] (Scenario)** An approximate result could meet the business need at a fraction of the cost of an exact one.
+**How would you redesign admission control, bounded buffering, retry behavior, and recovery so the service can fail safely and recover gradually?**
+- Which operations can be rejected, deferred, coalesced, or dead-lettered without violating business guarantees?
+- How would jitter, retry budgets, concurrency limits, and queue-age metrics affect recovery?
 
-- **Q21.32.1:** How would you establish an acceptable error bound?
-- **Q21.32.2:** What would you measure?
-- **Q21.32.3:** When would you still prefer an exact result?
+**Q28.21 [S] — Approximation with an Explicit Error Budget**
 
-**Q21.33 [L] (Scenario)** A team proposes implementing search ranking, caching, and scheduling from scratch rather than using proven systems.
+**Scenario:** An approximate aggregation could meet business needs at a fraction of the cost of an exact calculation.
 
-- **Q21.33.1:** Which capabilities should use proven systems instead?
-- **Q21.33.2:** What is the cost of building, and what is the cost of buying?
+**How would you define acceptable error, validate the estimator, and determine which decisions still require exact results?**
 
-**Q21.34 [L] (Scenario)** An exact aggregation cannot meet its latency target at current scale.
+**Q28.22 [L] — Global Top-K Across Regions**
 
-- **Q21.34.1:** Would precomputation, approximation, partitioning, or a changed requirement fit best?
-- **Q21.34.2:** What is the trade-off of each?
-- **Q21.34.3:** What would you measure to know the choice was right?
+**Scenario:** A global service needs low-latency top-`k` results from many regions with large local datasets.
 
-**Q21.35 [L] (Scenario)** A critical algorithm has excellent average behavior but unbounded worst-case cost on user input.
+**Where should local aggregation and final merging happen, and how do network cost, skew, freshness, and consistency influence the design?**
 
-- **Q21.35.1:** Which safeguards would you require?
-- **Q21.35.2:** What is the algorithmic denial-of-service risk?
-- **Q21.35.3:** How would you bound it?
+**Q28.23 [L] — Replayable Data-Processing Pipeline**
 
-**Q21.36 [L] (Scenario)** A shared library optimization saves CPU but makes the code substantially harder to maintain.
+**Scenario:** A multi-stage pipeline must recover after partial failure and replay work without duplicating effects.
 
-- **Q21.36.1:** What evidence would justify adoption?
-- **Q21.36.2:** What would you measure?
-- **Q21.36.3:** What is the readability cost, and how would you decide it is worth paying?
+**How would you define stage boundaries, checkpoints, idempotency, output commits, and recovery behavior?**
+- What can and cannot be promised about exactly-once processing?
 
-**Q21.37 [L] (Scenario)** A global service needs low-latency top-`k` results from many regions.
+**Q28.24 [L] — Build vs. Use a Proven Platform**
 
-- **Q21.37.1:** Where should local aggregation and final merging occur?
-- **Q21.37.2:** What is the network cost?
-- **Q21.37.3:** What consistency trade-offs arise?
+**Scenario:** A team proposes implementing search ranking, caching, and job scheduling from scratch rather than using proven systems or libraries.
 
-**Q21.38 [L] (Scenario)** A data-processing pipeline must be able to replay after partial failure.
+**How would you compare building with adopting existing technology?**
+- Consider scale, correctness, operability, security, maintenance burden, portability, and strategic differentiation.
 
-- **Q21.38.1:** How should stages, checkpoints, and idempotency be designed?
-- **Q21.38.2:** What is the recovery boundary?
-- **Q21.38.3:** What about exactly-once semantics?
+**Q28.25 [L] — Exact Aggregation Misses Its SLO**
 
-**Q21.39 [L] (Scenario)** Interview code is algorithmically optimal but difficult to verify and modify.
+**Scenario:** An exact aggregation no longer meets latency goals at the current data volume.
 
-- **Q21.39.1:** How would you assess it at a Senior level?
-- **Q21.39.2:** What would you ask the candidate to change?
-- **Q21.39.3:** What trade-offs would you expect them to articulate?
+**How would you evaluate precomputation, incremental maintenance, partitioning, approximation, or changing the requirement?**
+- What evidence and acceptance criteria would make the decision reversible and defensible?
 
-**Q21.40 [A] (Scenario)** You need to decide whether an algorithmic optimization is worth its operational and maintenance cost across multiple teams.
+**Q28.26 [L] — Pathological Search Input**
 
-- **Q21.40.1:** What evidence would you require?
-- **Q21.40.2:** How would you govern adoption without suppressing justified local choices?
+**Scenario:** A search endpoint accepts user-controlled patterns. Most requests complete quickly, but a small number of crafted inputs consume CPU for seconds and tie up request workers.
 
-**Q21.41 [A] (Scenario)** You suspect that a problem requires a different computational model rather than a better algorithm.
+**How would you establish whether input-dependent algorithmic behavior is the cause, contain the risk, and decide between limits, a different algorithm, and a changed feature contract?**
+- What bounded-execution, cancellation, input-size, and concurrency controls are appropriate?
+- How would you create adversarial regression tests and monitor the risk without logging sensitive user input?
 
-- **Q21.41.1:** What signals tell you?
-- **Q21.41.2:** What alternatives would you consider?
+**Q28.27 [L] — Optimization vs. Maintainability**
+
+**Scenario:** A shared-library optimization saves CPU but materially increases code complexity and makes future changes harder.
+
+**What repeatable evidence would justify keeping it, and how would you document and guard the trade-off?**
+
+**Q28.28 [L] — Architectural Change to the Computational Model**
+
+**Scenario:** Repeated local optimizations cannot meet the workload's latency, throughput, or memory targets.
+
+**What signals indicate that the system needs precomputation, incremental processing, partitioning, a specialized engine, or a changed contract rather than another algorithm tweak?**
+
+**Q28.29 [A] — Organization-Wide Optimization Standard**
+
+**Scenario:** An optimization or specialized data structure is proposed for adoption across several teams and services.
+
+**How would you evaluate benefits, operational risks, maintainability, portability, and local workload differences before standardizing it?**
+- What evidence would justify adoption, and what escape mechanism would allow justified exceptions?
+
+**Q28.30 [A] — Interview Code That Is Optimal but Opaque**
+
+**Scenario:** A candidate presents an asymptotically optimal implementation that is difficult to validate, explain, or maintain.
+
+**How would you assess its engineering quality at senior level, and what change would you ask the candidate to make to test clarity and judgment?**
+
+
+**Q28.31 [S] — Dependency Graph Changes During a Deployment**
+
+**Scenario:** A deployment planner has already calculated a valid order when a new service dependency is added. The new edge may create a cycle, and deployment must not begin with a stale ordering.
+
+**How would you validate the update and decide between recomputing the order and maintaining graph state incrementally?**
+- What information should the planner return when the update creates a cycle?
+- How would you make the result explainable to an operator and safe under concurrent updates?
+
+**Q28.32 [S] — Stable Pagination While Records Change**
+
+**Scenario:** An API sorts records by creation time and returns pages. As new records are inserted, clients see duplicates or skip records when moving between pages.
+
+**How would you define the ordering and pagination contract so that page traversal is predictable?**
+- Compare offset pagination with keyset/cursor pagination and a composite ordering key.
+- What consistency guarantee is possible while concurrent inserts and deletes continue?
+
+**Q28.33 [S] — Cache Expiration Spike**
+
+**Scenario:** Thousands of cache entries share similar expiration times. When they expire, cleanup work causes CPU spikes and a burst of requests recompute the same values.
+
+**How would you spread expiration work and prevent a cache-stampede effect without serving data beyond its allowed freshness?**
+- Compare lazy expiration, periodic sweep, expiration queues or timing wheels, jitter, and per-key single-flight work.
+- How would cancellation, failures, and stale-while-revalidate behavior change the contract?
+
+**Q28.34 [S] — Event-Time Aggregation with Late Arrivals**
+
+**Scenario:** A streaming aggregation reports counts per time window, but events can arrive several minutes late and may be replayed after a retry.
+
+**How would you define window membership and correct the aggregate without retaining the full event history?**
+- What role do event time, processing time, watermarks, deduplication, and allowed lateness play?
+- When would you emit provisional results, and how would downstream consumers learn that a result was corrected?
+
+**Q28.35 [S] — Booking Conflicts at Time Boundaries**
+
+**Scenario:** A booking service occasionally rejects two appointments that should fit back-to-back, while another code path allows overlapping appointments. Events are stored with local times from multiple time zones.
+
+**How would you define interval semantics consistently and validate them across API, storage, and conflict detection?**
+- How do closed versus half-open intervals affect a meeting ending exactly when another begins?
+- How should daylight-saving transitions and conversion to a canonical time representation be handled?
 
 ---
-
-*End of question bank.*

@@ -1,8 +1,8 @@
 # Staff Engineering & Technical Leadership — Interview Question Bank
 
-**Purpose:** A curated, interview-ready question bank covering Staff-level engineering scope, technical leadership without authority, decision making, communication, mentoring, cross-team initiative leadership, technical strategy, and organizational influence for senior engineers, Staff engineers, technical leads, and architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and organizational implications.
+**Purpose:** An interview-ready question bank covering Staff-level engineering scope, leadership without formal authority, problem framing, technical decision-making, stakeholder alignment, mentoring, cross-team execution, technical strategy, organizational leverage, and sustainable leadership. It is intended primarily for Senior, Staff, Lead, and Architect candidates, with a small number of foundational questions to establish shared vocabulary.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering or organizational situation. Questions marked **(Code)** include a snippet or artifact to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on Staff engineering and technical leadership as disciplines; system design, architecture patterns, and Agile/SDLC have separate banks, though cross-references are noted where useful.
+**How to use:** Difficulty indicates the expected depth of reasoning: [J] Junior/foundational · [M] Mid · [S] Senior/Staff · [L] Lead · [A] Architect/organization-wide. Treat the markers as guidance rather than a universal career ladder; Staff expectations differ by organization. Scenarios are discussion prompts, not puzzles with one correct answer. Look for evidence, trade-offs, clear ownership, measurable outcomes, and learning from experience. System design, architecture patterns, and Agile/SDLC are covered in separate banks and should be explored here only where they materially affect technical leadership.
 
 ---
 
@@ -21,1801 +21,1386 @@
 11. [Conflict Resolution & Influence Across Disagreement](#11-conflict-resolution--influence-across-disagreement)
 12. [Technical Strategy, Roadmaps & Vision](#12-technical-strategy-roadmaps--vision)
 13. [Technical Debt, Risk & Prioritization](#13-technical-debt-risk--prioritization)
-14. [Delegation & Decision Authority](#14-delegation--decision-authority)
+14. [Delegation, Decision Authority & Operating Cadence](#14-delegation-decision-authority--operating-cadence)
 15. [Incident Leadership & Project Recovery](#15-incident-leadership--project-recovery)
 16. [Platform, Standards & Build-Buy Decisions](#16-platform-standards--build-buy-decisions)
 17. [Organizational Design, Change & Leverage](#17-organizational-design-change--leverage)
 18. [Executive Partnership & Metrics](#18-executive-partnership--metrics)
-19. [Staff-Level Failure Modes & Archetypes](#19-staff-level-failure-modes--archetypes)
+19. [Staff-Level Failure Modes & Working Modes](#19-staff-level-failure-modes--working-modes)
 20. [Personal Operating System & Sustainable Leadership](#20-personal-operating-system--sustainable-leadership)
-21. [Code Reading & Situation Analysis](#21-code-reading--situation-analysis)
+21. [Artifact Reading & Situation Analysis](#21-artifact-reading--situation-analysis)
 22. [Scenario-Based Interviews](#22-scenario-based-interviews)
 
 ---
 
 ## 1. Staff-Level Scope & Career Expectations
 
-**Q1.1 [J]** What does it mean to operate at a Senior level in software engineering, and how does that differ from a mid-level engineer?
+### Q1.1 [M] — Senior, Staff, and Architect Scope
 
-**Q1.2 [J]** What is system design, and how does it differ from architecture?
+**How do the expected scope, leverage, and accountability of a Senior engineer differ from those of a Staff engineer, technical lead, and architect?**
 
-**Q1.3 [M]** What does production ownership mean, and what does an on-call rotation teach you?
+- How do expectations vary across organizations, product domains, and engineering ladders?
+- What observable behaviors and outcomes distinguish broader scope from simply doing more work or attending more meetings?
 
-**Q1.4 [M]** Why is incident response a leadership skill, and what does a blameless post-incident review reveal about a team?
+### Q1.2 [S] — Impact Beyond Direct Execution
 
-**Q1.5 [S]** What does clear technical communication look like, and why does it matter more at Staff level than at Senior level?
+**What does impact beyond one team's delivery look like, and how would you demonstrate that your work improved outcomes for teams that do not report to you?**
 
-**Q1.6 [S]** What is Agile product delivery, and how does technical leadership interact with it?
+- How would you distinguish activity (documents, meetings, code volume) from outcomes (reliability, delivery speed, reduced risk, adoption, or capability growth)?
+- How would you attribute impact when it is shared across many contributors?
 
-**Q1.7 [S]** What does it mean to lead a project within one team, and what changes when the scope spans multiple teams?
+### Q1.3 [S] — Ambiguous and Cross-Cutting Problems
 
-**Q1.8 [J]** What is impact beyond one team, and why is it the defining characteristic of Staff work?
+**How do you recognize a problem that warrants Staff-level attention rather than local team-level execution?**
 
-**Q1.9 [J]** What does technical leadership without people management look like, and how do you get things done when no one reports to you?
+- What signals suggest repeated organizational friction, unclear ownership, or a systemic technical constraint?
+- How would you avoid expanding a local problem into an unnecessarily broad initiative?
 
-**Q1.10 [M]** What makes a problem ambiguous, and what makes it cross-cutting?
+### Q1.4 [S] — Technical Depth and Production Ownership
 
-**Q1.11 [M]** What is long-term system health, and how would you measure it?
+**How do you balance broad technical influence with the ability to investigate a difficult implementation or production problem deeply?**
 
-**Q1.12 [S]** What is organizational leverage, and how would you create it?
+- How do you decide when to dive into code or diagnostics yourself versus enabling the team to investigate?
+- What evidence shows that you remain technically effective without becoming the default firefighter?
 
-**Q1.13 [S]** What does "outcomes over personal code volume" mean, and how would you know if a Staff engineer is following this principle?
+### Q1.5 [S] — Project Leadership Versus Cross-Team Leadership
 
-**Q1.14 [S] (Scenario)** A Staff engineer writes more code than anyone else on the team, but no one else is growing.
+**What changes when you lead a project within one team versus an initiative spanning teams with different priorities, managers, and delivery processes?**
 
-- **Q1.14.1:** What is wrong with this pattern?
-- **Q1.14.2:** How would you change it?
+- How do dependencies, decision rights, communication, and risk management change?
+- What should remain owned by the participating teams?
 
-**Q1.15 [S] (Scenario)** A Senior engineer is promoted to Staff but continues to only deliver assigned work.
+### Q1.6 [S] (Scenario) — High Output, Low Team Growth
 
-- **Q1.15.1:** What coaching is needed?
-- **Q1.15.2:** How would you measure progress?
+**Scenario:** A Staff engineer writes more code than anyone else, personally resolves difficult issues, and consistently delivers—but other engineers are not developing ownership or judgment.
 
-**Q1.16 [S] (Scenario)** A Staff engineer cannot go deep on critical technical problems when the team is stuck.
+**Question:** How would you determine whether this is a temporary delivery necessity or an unhealthy operating pattern, and what would you change?
 
-- **Q1.16.1:** What is the risk?
-- **Q1.16.2:** How would you address it?
+- Which responsibilities could be transferred safely, and what context or guardrails would be needed?
+- How would you measure both delivery outcomes and increased team capability?
 
-**Q1.17 [L] (Scenario)** You are defining Staff-level scope for a specific role.
+### Q1.7 [S] (Scenario) — Promotion Without a Change in Operating Mode
 
-- **Q1.17.1:** What would you explicitly exclude?
-- **Q1.17.2:** How would you communicate the scope to the organization?
+**Scenario:** A strong Senior engineer has been promoted to Staff but continues to focus almost entirely on assigned tasks and local implementation.
 
-**Q1.18 [L] (Scenario)** You are differentiating Senior and Staff expectations in a career framework.
+**Question:** How would you help them identify and take on broader problems without encouraging vague, unbounded work?
 
-- **Q1.18.1:** What behaviors would you document?
-- **Q1.18.2:** How would you prevent the framework from becoming a checklist?
+- What specific behaviors and outcomes would you expect over the next two quarters?
+- How would you distinguish a skills gap from a lack of organizational opportunity or unclear expectations?
 
-**Q1.19 [A] (Scenario)** You are governing Staff-level scope and career progression across an organization.
+### Q1.8 [L] (Scenario) — Defining a Career Framework
 
-- **Q1.19.1:** What guardrails would you put in place?
-- **Q1.19.2:** How would you prevent title inflation?
+**Scenario:** You are helping an organization clarify Senior, Staff, and Principal expectations across several engineering domains.
+
+**Question:** How would you create a useful framework that supports consistent assessment without turning promotion into a checklist or rewarding visibility over impact?
+
+- How would you account for different but equally valuable forms of Staff-level contribution?
+- What calibration, evidence, and review mechanisms would reduce title inflation and manager-specific interpretation?
 
 ---
 
 ## 2. Leadership Without Authority
 
-**Q2.1 [J]** What is credibility, and how do you build it when you have no formal authority?
+### Q2.1 [M] — Credibility and Follow-Through
 
-**Q2.2 [J]** What is follow-through, and why does it matter more than technical brilliance?
+**How do you build credibility when you have no formal authority, and what behaviors can quickly undermine it?**
 
-**Q2.3 [M]** What are stakeholder incentives, and how would you learn them without being intrusive?
+- How do technical judgment, reliability, transparency, and follow-through reinforce one another?
+- How do you recover credibility after a recommendation or commitment proves wrong?
 
-**Q2.4 [M]** What does "listening before proposing" mean, and why is it counterintuitive for engineers?
+### Q2.2 [S] — Listening Before Proposing
 
-**Q2.5 [S]** What is building alignment, and how would you do it across teams that report to different managers?
+**How do you understand the concerns, incentives, and constraints of people affected by a technical proposal before advocating for a solution?**
 
-**Q2.6 [S]** What does "making participation easy" mean, and how would you apply it to a cross-team initiative?
+- How do you discover unspoken constraints without treating stakeholder conversations as political maneuvering?
+- What would make you change your initial proposal?
 
-**Q2.7 [S]** What does "respecting decision ownership" mean, and what would you do if you disagreed with the decision owner?
+### Q2.3 [S] — Building Cross-Team Alignment
 
-**Q2.8 [S]** When should you escalate, and what should you bring to the escalation?
+**How would you build alignment across teams whose managers have different goals and whose roadmaps are already committed?**
 
-**Q2.9 [S] (Scenario)** Two teams disagree on an API contract and neither reports to you.
+- How would you make participation easy and limit the coordination burden?
+- What would you do when alignment is desirable but full consensus is unrealistic?
 
-- **Q2.9.1:** How would you move from positions to a decision?
-- **Q2.9.2:** What would you do if they still disagreed after your facilitation?
+### Q2.4 [S] — Respecting Decision Ownership
 
-**Q2.10 [S] (Scenario)** A respected principal engineer publicly opposes your proposal.
+**How do you challenge a decision owned by someone else while respecting their accountability and keeping risks visible?**
 
-- **Q2.10.1:** How would you test the disagreement without turning it into a contest?
-- **Q2.10.2:** What would you do if their concern turned out to be valid?
+- What evidence, alternatives, or escalation criteria would you bring?
+- What changes if the decision creates a material security, legal, safety, or reliability risk?
 
-**Q2.11 [L] (Scenario)** You are leading without authority across an organization.
+### Q2.5 [S] (Scenario) — API Contract Disagreement
 
-- **Q2.11.1:** What patterns would you teach others?
-- **Q2.11.2:** How would you scale your influence beyond personal relationships?
+**Scenario:** Two teams disagree on an API contract. Neither team reports to you, both have valid constraints, and delivery is blocked.
 
-**Q2.12 [A] (Scenario)** You are governing leadership without authority across an enterprise.
+**Question:** How would you move the discussion from competing preferred designs to a timely, defensible decision?
 
-- **Q2.12.1:** How would you ensure it scales beyond a few individuals?
-- **Q2.12.2:** How would you measure effectiveness?
+- How would you clarify consumers, compatibility requirements, operational ownership, and migration costs?
+- Who should decide if the teams remain divided, and how would you prevent the same interface dispute from recurring?
+
+### Q2.6 [S] (Scenario) — A Senior Engineer Challenges You Publicly
+
+**Scenario:** A respected Principal engineer publicly challenges your proposal and cites risks you had not considered.
+
+**Question:** How would you test the substance of the disagreement without turning it into a status contest?
+
+- How would you respond if their concern is valid or based on information unavailable to you?
+- How would you preserve trust while still documenting the decision and remaining risks?
+
+### Q2.7 [L] — Scaling Influence
+
+**How do you make influence repeatable so that progress does not depend on your personal relationships or constant involvement?**
+
+- Which mechanisms—shared principles, decision records, reusable tools, communities of practice, or delegated ownership—would you use, and when?
+- What evidence would show that others can lead similar work without you?
 
 ---
 
 ## 3. Problem Framing & Discovery
 
-**Q3.1 [J]** What is a user problem, and what is a business problem?
+### Q3.1 [M] — Problem, Outcome, and Constraints
 
-**Q3.2 [J]** What is current state, and what is desired outcome?
+**How do you turn a vague request into a problem statement that is specific enough to investigate but does not prematurely prescribe a solution?**
 
-**Q3.3 [M]** What are constraints, and how would you identify them?
+- How would you distinguish user pain, business outcome, technical symptoms, constraints, and assumptions?
+- Which non-goals or boundaries would you state explicitly?
 
-**Q3.4 [M]** What are stakeholders, and how would you map them?
+### Q3.2 [S] — Defining Success Before Work Starts
 
-**Q3.5 [S]** What are success measures, and how would you define them before starting?
+**How do you define success measures before a technical initiative begins when the benefits are partly qualitative or difficult to attribute?**
 
-**Q3.6 [S]** What are explicit non-goals, and why are they as important as goals?
+- How would you establish a baseline, leading indicators, lagging indicators, and guardrail metrics?
+- What would you do if a useful baseline is unavailable or measurement is expensive?
 
-**Q3.7 [S] (Scenario)** A team is asked to "improve performance" but no one has defined what that means.
+### Q3.3 [S] (Scenario) — “Improve Performance”
 
-- **Q3.7.1:** How would you frame the problem?
-- **Q3.7.2:** What questions would you ask first?
+**Scenario:** Leadership asks a team to “improve performance,” but no workload, user journey, service-level objective, or target has been defined.
 
-**Q3.8 [S] (Scenario)** A problem has many stakeholders with conflicting goals.
+**Question:** What would you investigate first, and how would you turn the request into an actionable and measurable problem?
 
-- **Q3.8.1:** How would you frame it so that progress is possible?
-- **Q3.8.2:** How would you handle a stakeholder who refuses to engage?
+- How would you identify the relevant bottleneck and establish a baseline?
+- How would you prevent premature investment in a tool or rewrite before evidence supports it?
 
-**Q3.9 [S] (Scenario)** Your organization asks you to improve developer productivity.
+### Q3.4 [S] — Symptoms Versus System Causes
 
-- **Q3.9.1:** How would you discover the highest-leverage constraint before choosing tools?
-- **Q3.9.2:** What would you do if the constraint was cultural rather than technical?
+**How do you distinguish an immediate symptom from a recurring technical or organizational cause?**
 
-**Q3.10 [S]** How do you identify recurring organizational pain, and what signals would you look for?
+- What evidence would help you test competing explanations?
+- How would you avoid treating correlation, anecdote, or the loudest complaint as proof of root cause?
 
-**Q3.11 [S]** How do you separate symptoms from system causes, and how would you avoid solving the wrong problem?
+### Q3.5 [S] — Discovering Organizational Constraints
 
-**Q3.12 [S]** How do you quantify impact when the impact is difficult to measure?
+**When asked to improve developer productivity, how would you find the highest-leverage constraint before selecting a technology or process change?**
 
-**Q3.13 [S]** How do you test whether a technical solution is needed, and what if the problem is organizational?
+- Which sources would you triangulate—developer interviews, workflow observation, delivery data, incident patterns, or waiting time?
+- How would you investigate cultural, incentive, or decision-making causes as well as technical ones?
 
-**Q3.14 [L] (Scenario)** You are framing an ambiguous problem at the organizational level.
+### Q3.6 [L] (Scenario) — Conflicting Stakeholder Goals
 
-- **Q3.14.1:** What would you do first?
-- **Q3.14.2:** How would you build a coalition?
+**Scenario:** Product wants faster feature delivery, security requires stricter controls, operations wants fewer changes, and teams disagree on what matters most.
 
-**Q3.15 [A] (Scenario)** You are governing problem framing across an enterprise.
+**Question:** How would you frame the decision so that trade-offs become explicit and useful progress is possible?
 
-- **Q3.15.1:** How would you prevent teams from solving the wrong problems?
-- **Q3.15.2:** How would you measure effectiveness?
+- How would you identify non-negotiable constraints, negotiable preferences, and the accountable decision owner?
+- What would you do if a critical stakeholder refused to engage?
+
+### Q3.7 [L] — Prioritizing Discovery
+
+**How do you decide how much discovery is sufficient before committing to a solution?**
+
+- How would reversibility, cost of delay, uncertainty, and impact affect the depth of investigation?
+- What evidence would cause you to stop discovery, run an experiment, or reject the initiative?
 
 ---
 
 ## 4. Technical Communication & Decision Making
 
-**Q4.1 [J]** What is audience-aware detail, and how would you adjust the same message for engineers, product managers, and executives?
+### Q4.1 [M] — Audience-Aware Communication
 
-**Q4.2 [J]** What is a clear recommendation, and how would you write one that is easy to act on?
+**How would you communicate the same technical risk to engineers, product managers, operations, and executives without changing the underlying facts?**
 
-**Q4.3 [J]** What is a reversible decision, and what is an irreversible decision?
+- What belongs in the headline, evidence, options, recommendation, and supporting detail?
+- How would you check understanding rather than simply assume the message was clear?
 
-**Q4.4 [M]** What are alternatives and trade-offs, and how would you present them without overwhelming the reader?
+### Q4.2 [M] — Recommendations, Evidence, and Uncertainty
 
-**Q4.5 [M]** What are assumptions and uncertainty, and how would you state them without undermining confidence?
+**How do you make a recommendation when the evidence is incomplete and several options remain defensible?**
 
-**Q4.6 [M]** What is evidence, and what is an experiment?
+- How would you separate facts, assumptions, values, and unknowns?
+- How would you communicate confidence without pretending certainty or undermining a reasoned recommendation?
 
-**Q4.7 [M]** What is time-boxing analysis, and why is it important when a decision is blocking progress?
+### Q4.3 [S] — Reversible and Hard-to-Reverse Decisions
 
-**Q4.8 [S]** What is a decision request, and how would you phrase one that makes it easy for a leader to say yes or no?
+**How does the reversibility of a decision affect the amount of analysis, consultation, and approval it deserves?**
 
-**Q4.9 [S]** What is a concise status update, and what would you include and exclude?
+- What makes a decision technically or organizationally expensive to reverse?
+- How would you structure a small experiment or staged commitment when uncertainty is high?
 
-**Q4.10 [S]** What is a written record, and why is it important for decisions that outlive the people who made them?
+### Q4.4 [S] — Decision Requests and Ownership
 
-**Q4.11 [S]** What is a decision owner, and why does it matter to name one explicitly?
+**What information should a decision request contain, and how do you establish who is accountable for making the decision?**
 
-**Q4.12 [S]** What does "disagree and commit" mean, and how would you practice it when you strongly disagree?
+- How would you present the decision needed, deadline, viable options, consequences, recommendation, and unresolved risks?
+- What would you do if everyone expects consensus and no one accepts decision ownership?
 
-**Q4.13 [S]** When would you revisit a decision, and how would you know that assumptions have changed?
+### Q4.5 [S] — Disagree and Commit
 
-**Q4.14 [S] (Scenario)** Leadership announces a technical direction before consulting affected teams.
+**What does “disagree and commit” require in practice, and where are its limits?**
 
-- **Q4.14.1:** How would you surface risks while preserving momentum?
-- **Q4.14.2:** What would you do if the direction was already public?
+- How do you preserve a substantive dissent or unresolved risk without repeatedly relitigating a settled decision?
+- What new evidence, changed assumptions, or safety concerns would justify reopening it?
 
-**Q4.15 [S] (Scenario)** You believe an executive's deadline creates substantial operational risk.
+### Q4.6 [S] (Scenario) — Deadline Versus Operational Risk
 
-- **Q4.15.1:** How would you communicate options and consequences?
-- **Q4.15.2:** What would you do if the executive disagreed?
+**Scenario:** An executive insists on a launch date that leaves little time for operational validation. The consequences of failure could be significant.
 
-**Q4.16 [S] (Scenario)** A decision is blocked because everyone expects consensus.
+**Question:** How would you present options and consequences, seek a defensible decision, and respond if the executive rejects your recommendation?
 
-- **Q4.16.1:** How would you identify the decision owner and close the debate?
-- **Q4.16.2:** What would you do if the team still resisted?
+- Which risks are acceptable trade-offs, and which require escalation or a launch block under policy or law?
+- What mitigations, rollout controls, monitoring, and rollback criteria would be required if launch proceeds?
 
-**Q4.17 [S] (Scenario)** A decision you opposed is made, and you must support it.
+### Q4.7 [S] — Decision Follow-Through
 
-- **Q4.17.1:** How would you disagree and commit without undermining the decision?
-- **Q4.17.2:** What would you do if you saw the decision failing?
+**How do you make sure a decision is understood, implemented consistently, and revisited when its assumptions change?**
 
-**Q4.18 [L] (Scenario)** You are leading decision making across multiple teams.
+- What is the lightest useful record and communication mechanism for the decision's scope and lifespan?
+- How would you distinguish failure to communicate from disagreement with the decision or a change in circumstances?
 
-- **Q4.18.1:** What decision-making patterns would you teach?
-- **Q4.18.2:** How would you prevent decision paralysis?
+### Q4.8 [L] — Decision Quality Across Teams
 
-**Q4.19 [A] (Scenario)** You are governing decisions across an enterprise.
+**How would you improve decision quality across an organization without creating an approval bureaucracy?**
 
-- **Q4.19.1:** What governance would you put in place?
-- **Q4.19.2:** How would you measure effectiveness?
+- Which decisions need broad consultation, specialist review, or explicit risk acceptance, and which should remain local?
+- How would you measure decision latency, reversals, avoidable rework, and the quality of outcomes together?
 
 ---
 
 ## 5. Technical Proposals & Architecture Decision Records
 
-**Q5.1 [J]** What is a problem statement, what are goals, and what are non-goals?
+### Q5.1 [M] — A Useful Technical Proposal
 
-**Q5.2 [J]** What is an Architecture Decision Record, and what problem does it solve?
+**What should a technical proposal include to help its intended audience make a decision?**
 
-**Q5.3 [J]** What is decision context, and why is it important?
+- How do you connect the problem, desired outcomes, non-goals, constraints, options, recommendation, risks, migration, and operational consequences?
+- How would you adapt the detail to the size and reversibility of the decision?
 
-**Q5.4 [M]** What are options considered, and how many options would you include?
+### Q5.2 [M] — Architecture Decision Records
 
-**Q5.5 [M]** What is a recommendation, and how would you justify it?
+**What problem does an Architecture Decision Record (ADR) solve, and what information should a useful ADR preserve?**
 
-**Q5.6 [M]** What is the chosen option, and what are consequences?
+- How do context, considered alternatives, decision rationale, consequences, status, and links to implementation fit together?
+- What should be documented elsewhere instead of duplicated in the ADR?
 
-**Q5.7 [M]** What is status in an ADR, and why does it matter for superseded decisions?
+### Q5.3 [S] — Comparing Options Fairly
 
-**Q5.8 [S]** What are risks and mitigations, and how would you present them?
+**How do you compare alternatives without creating a false sense of objectivity through a decision matrix or arbitrary scoring?**
 
-**Q5.9 [S]** What is rollout, and what is rollback?
+- How would you expose assumptions, weights, costs, uncertainty, and disqualifying constraints?
+- When is a qualitative comparison more honest than a numerical score?
 
-**Q5.10 [S]** What are open questions, and how would you document them?
+### Q5.4 [S] — Rollout, Rollback, and Migration
 
-**Q5.11 [S]** What does it mean to supersede an old decision, and how would you do it without losing history?
+**How do you design a rollout and recovery plan for a change whose effects may be difficult to reverse?**
 
-**Q5.12 [S] (Scenario)** A technical proposal has no non-goals, and scope expands endlessly.
+- How would you handle data migrations, compatibility across versions, partial adoption, and irreversible side effects?
+- When is rollback infeasible, making forward recovery or a compensating action necessary?
 
-- **Q5.12.1:** How would you fix it?
-- **Q5.12.2:** How would you prevent it from happening again?
+### Q5.5 [S] (Scenario) — Proposal With Expanding Scope
 
-**Q5.13 [S] (Scenario)** A proposal recommends a solution but does not explain alternatives.
+**Scenario:** A proposal states goals but has no non-goals. Review comments keep adding capabilities, and the initiative no longer has a clear finish line.
 
-- **Q5.13.1:** What is missing?
-- **Q5.13.2:** Why does this matter to decision makers?
+**Question:** How would you restore a bounded scope while preserving important requirements that were discovered later?
 
-**Q5.14 [S] (Scenario)** A cross-team meeting repeatedly revisits settled questions.
+- How would you separate the current decision from follow-on work and define acceptance or stop criteria?
+- How would you manage scope changes transparently rather than treating all new requests as unreasonable?
 
-- **Q5.14.1:** Which decision records and facilitation changes would you introduce?
-- **Q5.14.2:** How would you handle a team that refuses to follow the ADR process?
+### Q5.6 [S] (Scenario) — An Outdated ADR
 
-**Q5.15 [S] (Scenario)** An old ADR conflicts with current architecture.
+**Scenario:** An old ADR conflicts with current production architecture, and no one remembers why the original choice was made.
 
-- **Q5.15.1:** How would you handle it?
-- **Q5.15.2:** What would you do if no one remembers why the decision was made?
+**Question:** How would you determine whether the decision should be retained, amended, or superseded while preserving useful history?
 
-**Q5.16 [S]** What does lightweight ADR use look like, and how would you avoid making ADRs a bureaucratic burden?
+- How would you distinguish an undocumented intentional deviation from uncontrolled drift?
+- What lightweight process would keep future decisions discoverable without turning ADRs into mandatory paperwork for every change?
 
-**Q5.17 [L] (Scenario)** You are writing a technical proposal that needs approval from multiple stakeholders.
+### Q5.7 [L] — Decision Records at Organizational Scale
 
-- **Q5.17.1:** What would you include?
-- **Q5.17.2:** How would you handle a stakeholder who wants a different solution?
+**How would you standardize proposal and ADR practices across teams while allowing the process to fit different decision sizes and risk levels?**
 
-**Q5.18 [L] (Scenario)** You are using ADRs across an organization.
-
-- **Q5.18.1:** What would you standardize, and what would you leave to teams?
-- **Q5.18.2:** How would you measure their value?
-
-**Q5.19 [A] (Scenario)** You are governing technical proposals and ADRs across an enterprise.
-
-- **Q5.19.1:** How would you ensure quality without slowing teams down?
-- **Q5.19.2:** How would you handle teams that resist the process?
+- Which minimum fields or review expectations should be consistent, and where should teams have discretion?
+- How would you assess whether the practice reduces repeated debate and improves decisions rather than merely increasing document volume?
 
 ---
 
 ## 6. Stakeholder Collaboration & Alignment
 
-**Q6.1 [J]** Who is product, and who is engineering management?
+### Q6.1 [M] — Stakeholder and Decision Mapping
 
-**Q6.2 [J]** Who is security, and who is operations?
+**How do you identify the decision owner, contributors, reviewers, affected teams, operators, and executive sponsors for a cross-cutting initiative?**
 
-**Q6.3 [M]** Who are data and platform teams, and who are customer-facing teams?
+- How would you discover stakeholders whose impact is indirect or only appears during rollout and operations?
+- How would you resolve overlapping or unclear decision rights?
 
-**Q6.4 [S]** Who are executive sponsors, and how would you work with them?
+### Q6.2 [S] — Pre-Alignment and Written Consultation
 
-**Q6.5 [S]** What is one-on-one pre-alignment, and how would you do it without appearing manipulative?
+**When are one-on-one pre-alignment, a written request for comments, and a live working session each useful—and what are their risks?**
 
-**Q6.6 [S]** What is a working session, and how would you run one that produces a decision?
+- How would you make consultation transparent so that pre-alignment does not become a way to exclude dissenting views?
+- How would you set a response window and handle conflicting feedback?
 
-**Q6.7 [S]** What is a written request for comments, and how would you use it effectively?
+### Q6.3 [S] (Scenario) — Agreement Without Adoption
 
-**Q6.8 [S]** What is a decision matrix, and how would you use one without oversimplifying?
+**Scenario:** Teams agree with a shared platform in meetings but continue using local solutions.
 
-**Q6.9 [S]** What is time-boxed debate, and how would you facilitate it?
+**Question:** How would you distinguish a communication problem from poor product fit, migration cost, conflicting incentives, lack of trust, or a legitimate exception?
 
-**Q6.10 [S] (Scenario)** A stakeholder refuses to engage until a decision is made.
+- What evidence would you gather from actual workflows and users?
+- What would you change first, and how would you tell whether adoption reflects genuine value rather than compliance?
 
-- **Q6.10.1:** How would you bring them into the process?
-- **Q6.10.2:** What would you do if they continued to disengage?
+### Q6.4 [S] — Stakeholders Who Disengage
 
-**Q6.11 [S] (Scenario)** Two stakeholder groups have conflicting priorities.
+**How do you handle a stakeholder who refuses to engage until a decision has been made, then objects to the outcome?**
 
-- **Q6.11.1:** How would you align them?
-- **Q6.11.2:** What would you do if alignment was not possible?
+- How would you document consultation attempts, decision deadlines, and consequences of non-participation?
+- When is escalation appropriate, and how would you avoid using it to punish disagreement?
 
-**Q6.12 [S] (Scenario)** A team agrees in meetings but does not adopt the shared platform.
+### Q6.5 [L] — Alignment Across Business Units
 
-- **Q6.12.1:** How would you distinguish communication, product fit, incentives, and trust problems?
-- **Q6.12.2:** What would you do for each diagnosis?
+**How would you establish collaboration practices for initiatives spanning business units with different incentives, regulatory obligations, and operating models?**
 
-**Q6.13 [S]** Who is the decision maker, and how would you identify them when it is unclear?
-
-**Q6.14 [S]** Who are contributors, reviewers, affected teams, and operators?
-
-**Q6.15 [S] (Scenario)** A key stakeholder is not engaged and blocks progress later.
-
-- **Q6.15.1:** How would you map and engage them earlier?
-- **Q6.15.2:** What would you do if they refused to engage until it was too late?
-
-**Q6.16 [L] (Scenario)** You are collaborating with stakeholders across an organization.
-
-- **Q6.16.1:** What patterns would you establish?
-- **Q6.16.2:** How would you handle stakeholders who bypass the process?
-
-**Q6.17 [L] (Scenario)** You are driving alignment across an organization.
-
-- **Q6.17.1:** What techniques would you teach others?
-- **Q6.17.2:** How would you handle misalignment between business units?
-
-**Q6.18 [L] (Scenario)** You are mapping stakeholders for a complex initiative.
-
-- **Q6.18.1:** What would you do differently for an enterprise-wide change?
-- **Q6.18.2:** How would you ensure no critical stakeholder is missed?
-
-**Q6.19 [A] (Scenario)** You are governing stakeholder collaboration and alignment across an enterprise.
-
-- **Q6.19.1:** What governance would you put in place?
-- **Q6.19.2:** How would you measure effectiveness?
+- What should be standardized in the collaboration process, and what should remain local?
+- What signals would show that the process is improving alignment rather than adding ceremony?
 
 ---
 
 ## 7. Mentoring, Sponsorship & Growing Leaders
 
-**Q7.1 [J]** What is asking guiding questions, and why is it better than giving answers?
+### Q7.1 [M] — Coaching Versus Giving Answers
 
-**Q7.2 [J]** What is actionable feedback, and how would you give it without demotivating the person?
+**How do you decide when to teach directly, ask guiding questions, pair on a problem, or let an engineer work through uncertainty?**
 
-**Q7.3 [M]** What does it mean to adapt to the engineer's goals, and how would you do it when their goals differ from what the team needs?
+- How do urgency, risk, experience, and the learner's goals affect the approach?
+- How would you know whether your coaching is building independent judgment rather than dependence?
 
-**Q7.4 [M]** What is creating ownership opportunities, and how would you do it without setting someone up to fail?
+### Q7.2 [S] — Growth Opportunities With Guardrails
 
-**Q7.5 [S]** What does it mean to avoid creating dependency, and how would you know if you have failed?
+**How do you give someone meaningful ownership beyond their current comfort zone without setting them or the project up to fail?**
 
-**Q7.6 [S]** How would you recognize progress, and how would you do it authentically?
+- How would you define outcomes, decision boundaries, checkpoints, support, and escalation triggers?
+- How should the plan change when the work is business-critical or difficult to reverse?
 
-**Q7.7 [S] (Scenario)** A strong Senior engineer wants Staff scope but still solves every problem personally.
+### Q7.3 [S] (Scenario) — A Future Staff Engineer Solves Everything Personally
 
-- **Q7.7.1:** How would you coach the transition?
-- **Q7.7.2:** What would you do if they resisted the feedback?
-- **Q7.7.3:** How would you measure whether they are growing?
+**Scenario:** A strong Senior engineer wants Staff-level scope but repeatedly takes problems back from teammates and makes every critical decision themselves.
 
-**Q7.8 [S] (Scenario)** A new technical lead avoids decisions for fear of being wrong.
+**Question:** How would you coach them toward leverage through others while preserving their technical strengths?
 
-- **Q7.8.1:** How would you provide support without taking ownership back?
-- **Q7.8.2:** What would you do if the team started losing confidence in them?
-- **Q7.8.3:** How would you build their decision-making confidence?
+- What specific delegation and leadership behaviors would you ask them to practice?
+- How would you respond to defensiveness and evaluate progress over time?
 
-**Q7.9 [S]** What is advice, and what is skill development?
+### Q7.4 [S] — Feedback That Does Not Land
 
-**Q7.10 [S]** What is visibility, and what is opportunity?
+**How do you respond when an engineer repeatedly rejects specific feedback and the behavior continues to affect delivery or collaboration?**
 
-**Q7.11 [S]** What is advocacy in decision rooms, and how would you do it without appearing to play favorites?
+- How would you separate a disagreement about the feedback from a failure to meet clear expectations?
+- When should you involve the person's manager, and how would you keep the conversation fair and actionable?
 
-**Q7.12 [S]** What is credit and attribution, and why does it matter?
+### Q7.5 [S] — Mentoring, Sponsorship, and Attribution
 
-**Q7.13 [S] (Scenario)** High-visibility work repeatedly goes to the same people.
+**How do mentoring, sponsorship, visibility, and credit differ, and how should a Staff engineer use each responsibly?**
 
-- **Q7.13.1:** How would you broaden opportunity without risking delivery?
-- **Q7.13.2:** What would you do if the same people were also the most capable?
-- **Q7.13.3:** How would you measure whether opportunity is fairly distributed?
+- How do you create access to high-impact work without promising outcomes or appearing to play favorites?
+- How would you respond if someone repeatedly presented another engineer's work without attribution?
 
-**Q7.14 [S] (Scenario)** A mentee rejects repeated feedback, and impact is growing.
+### Q7.6 [S] (Scenario) — Uneven Access to High-Visibility Work
 
-- **Q7.14.1:** How would you make expectations and consequences clear?
-- **Q7.14.2:** What would you do if the behavior continued?
-- **Q7.14.3:** How would you balance being supportive with being honest?
+**Scenario:** The same engineers repeatedly receive high-visibility assignments because they are known quantities, while others have little chance to demonstrate readiness.
 
-**Q7.15 [S] (Scenario)** An engineer's proposal is weak, but owning the project would accelerate their growth.
+**Question:** How would you broaden opportunity while managing delivery risk and avoiding token assignments?
 
-- **Q7.15.1:** How would you balance coaching and risk?
-- **Q7.15.2:** What would you do if the project was critical to the business?
-- **Q7.15.3:** How would you structure the project so they can grow while managing risk?
+- How would you use bounded ownership, pairing, review support, or staged responsibility?
+- What evidence could reveal whether access to growth opportunities is becoming fairer?
 
-**Q7.16 [L] (Scenario)** You are mentoring engineers across an organization.
+### Q7.7 [L] — Growing a Leadership Bench
 
-- **Q7.16.1:** How would you scale your mentoring beyond a few individuals?
-- **Q7.16.2:** How would you build a pipeline of technical leaders?
+**How would you develop technical leaders across several teams without making yourself the mentor or decision point for everyone?**
 
-**Q7.17 [L] (Scenario)** You are growing technical leaders across an organization.
-
-- **Q7.17.1:** How would you delegate ambiguous scope and coach decision making?
-- **Q7.17.2:** How would you make yourself non-critical?
-
-**Q7.18 [A] (Scenario)** You are governing mentoring and leadership development across an enterprise.
-
-- **Q7.18.1:** How would you ensure fairness and opportunity for all?
-- **Q7.18.2:** How would you measure impact?
+- How would you delegate ambiguous work and create opportunities for others to lead?
+- How would you evaluate the health of the leadership pipeline without equating promotion count with success?
 
 ---
 
 ## 8. Code & Design Review Leadership
 
-**Q8.1 [J]** What is correctness, and what is risk in code review?
+### Q8.1 [M] — Review Requirements Versus Preferences
 
-**Q8.2 [J]** What does it mean to separate preference from requirement, and why is it important?
+**How do you distinguish correctness, security, maintainability, and operational requirements from personal style preferences in a review?**
 
-**Q8.3 [M]** What does it mean to explain reasoning, and how would you do it without writing a novel?
+- How would you explain the reasoning behind a blocking comment concisely?
+- When should a preference be handled through tooling or team conventions rather than case-by-case review comments?
 
-**Q8.4 [M]** What does it mean to invite alternatives, and why is it important?
+### Q8.2 [S] — Keeping Reviews Focused
 
-**Q8.5 [S]** What does it mean to avoid redesigning everything, and how would you focus review on what matters?
+**How do you keep a code or design review focused on the change's purpose while still addressing important architectural or long-term risks?**
 
-**Q8.6 [S]** What does it mean to resolve blocking disagreements promptly, and how would you do it without steamrolling the reviewer?
+- How do you distinguish a blocking defect from a worthwhile but separable refactor?
+- When should a review become a broader design discussion, and who should participate?
 
-**Q8.7 [S] (Scenario)** A design review becomes a redesign session that blocks progress.
+### Q8.3 [S] (Scenario) — Review Becomes a Redesign
 
-- **Q8.7.1:** How would you refocus it?
-- **Q8.7.2:** What would you do if the redesign concerns were legitimate?
+**Scenario:** A design review has become a debate about replacing the entire subsystem. The proposed change is small, the review is blocked, and some redesign concerns may be legitimate.
 
-**Q8.8 [S] (Scenario)** A reviewer blocks a change based on personal preference.
+**Question:** How would you separate issues that must be solved now from follow-up design work and decide whether the current change should proceed?
 
-- **Q8.8.1:** How would you resolve it?
-- **Q8.8.2:** How would you prevent it from happening again?
+- What evidence would make the broader concern release-blocking?
+- How would you capture follow-up ownership and avoid losing valid risks?
 
-**Q8.9 [L] (Scenario)** You are leading design reviews across an organization.
+### Q8.4 [S] (Scenario) — Preference-Based Blocking
 
-- **Q8.9.1:** What standards would you set?
-- **Q8.9.2:** How would you balance speed and quality?
+**Scenario:** A reviewer blocks a pull request because they dislike the chosen pattern, but the implementation meets agreed requirements and has no demonstrated material defect.
 
-**Q8.10 [A] (Scenario)** You are governing review practices across an enterprise.
+**Question:** How would you resolve the disagreement and improve the team's review norms?
 
-- **Q8.10.1:** What governance would you put in place?
-- **Q8.10.2:** How would you measure effectiveness?
+- When would you seek another reviewer or use an explicit decision owner?
+- How would you prevent team standards from becoming either arbitrary mandates or meaningless guidance?
+
+### Q8.5 [L] — Review Quality at Scale
+
+**How would you improve review consistency and speed across an organization without centralizing every technical decision?**
+
+- Which guardrails belong in automated checks, shared guidance, peer review, or specialist review?
+- How would you measure review latency, escaped defects, rework, and developer experience together?
 
 ---
 
 ## 9. Team Health & Inclusive Collaboration
 
-**Q9.1 [J]** What is psychological safety, and why does it matter for technical teams?
+### Q9.1 [M] — Psychological Safety and Accountability
 
-**Q9.2 [J]** What is clear ownership, and why is it important?
+**What does psychological safety mean in a technically rigorous team, and how can it coexist with clear standards and accountability?**
 
-**Q9.3 [M]** What is sustainable pace, and how would you maintain it during a crisis?
+- What leader behaviors make it easier or harder to raise mistakes, uncertainty, or dissent?
+- How would you distinguish a learning-oriented response from avoiding responsibility for preventable harm?
 
-**Q9.4 [M]** What is inclusive discussion, and how would you ensure quieter voices are heard?
+### Q9.2 [S] (Scenario) — Unequal Participation
 
-**Q9.5 [S]** What is credit sharing, and why is it important for Staff engineers?
+**Scenario:** One engineer dominates design discussions. Quieter specialists stop contributing, and the team risks missing important information.
 
-**Q9.6 [S]** What is blameless learning, and how does it work in practice?
+**Question:** How would you change the discussion structure so that relevant expertise is heard without treating all opinions as equally informed?
 
-**Q9.7 [S]** What does it mean to raise difficult issues respectfully, and how would you do it?
+- Which techniques—silent review, round-robin input, written proposals, or explicit turn-taking—fit the situation?
+- How would you challenge dominant behavior privately or publicly if needed?
 
-**Q9.8 [S] (Scenario)** One engineer dominates design discussions, and quieter experts stop contributing.
+### Q9.3 [S] — Sustainable Pace During Pressure
 
-- **Q9.8.1:** How would you change the interaction?
-- **Q9.8.2:** What would you do if the dominant engineer was also the most technically capable?
-- **Q9.8.3:** How would you ensure all voices are heard without silencing the strong ones?
+**How do you protect a team's sustainable pace during a serious incident or deadline without ignoring the urgency of customer impact?**
 
-**Q9.9 [S] (Scenario)** A team depends on you for every production incident.
+- What distinguishes a temporary emergency response from a recurring planning or staffing failure?
+- What recovery, follow-up, and leadership decisions should happen after the immediate pressure passes?
 
-- **Q9.9.1:** How would you distribute context and decision authority?
-- **Q9.9.2:** What would you do if the team was resistant to taking ownership?
-- **Q9.9.3:** How would you measure whether dependency decreased?
+### Q9.4 [S] — Blameless Learning and Accountability
 
-**Q9.10 [L] (Scenario)** You are contributing to team health across an organization.
+**How do you conduct a blameless review when a human action contributed to an incident, without implying that individual choices never matter?**
 
-- **Q9.10.1:** What patterns would you establish?
-- **Q9.10.2:** How would you measure team health without being intrusive?
+- How would you investigate system conditions, incentives, training, safeguards, and foreseeable consequences?
+- What responses are appropriate when there is evidence of deliberate or reckless misconduct, rather than an understandable error?
 
-**Q9.11 [A] (Scenario)** You are governing team health across an enterprise.
+### Q9.5 [S] — Reducing Dependence on One Expert
 
-- **Q9.11.1:** What governance would you put in place?
-- **Q9.11.2:** How would you handle teams that resist?
+**How would you reduce a team's dependence on a single expert for production incidents and critical decisions?**
+
+- How would you transfer context, practice decision-making, and build safe escalation paths?
+- Which signals would show improved resilience without using raw incident count as the sole measure?
 
 ---
 
 ## 10. Cross-Team Initiative Leadership
 
-**Q10.1 [M]** What is a shared outcome, and why is it important for cross-team work?
+### Q10.1 [M] — Shared Outcomes and Ownership
 
-**Q10.2 [M]** Who are named owners, and how would you define their responsibilities?
+**How do you establish a shared outcome, named owners, and clear responsibilities for an initiative that spans multiple teams?**
 
-**Q10.3 [S]** What are milestones and dependencies, and how would you track them without creating bureaucracy?
+- How would you separate accountability for the overall outcome from ownership of individual components?
+- What would you do if several executives sponsor the initiative but no one owns the end-to-end result?
 
-**Q10.4 [S]** What is a decision log, and how would you maintain it?
+### Q10.2 [S] — Dependencies and Integration Planning
 
-**Q10.5 [S]** What is a risk register, and how would you use it without it becoming a checkbox exercise?
+**How do you plan dependencies, integration milestones, and end-to-end validation without creating a reporting process that consumes the time needed to deliver?**
 
-**Q10.6 [S]** What is an integration plan, and how would you create one?
+- How would you make critical-path assumptions, external dependencies, and readiness criteria visible?
+- How early should integration testing and operational validation begin?
 
-**Q10.7 [S]** What is operational readiness, and how would you assess it before launch?
+### Q10.3 [S] — Risk Management That Changes Decisions
 
-**Q10.8 [S]** What are explicit completion criteria, and why are they important?
+**How do you keep a risk register useful rather than turning it into a compliance artifact?**
 
-**Q10.9 [S] (Scenario)** A critical cross-team program is six months late, and status reports remain green.
+- What makes a risk actionable—evidence, likelihood, impact, owner, mitigation, trigger, and decision date?
+- How would you escalate a risk when the owner cannot reduce it within the available scope or budget?
 
-- **Q10.9.1:** How would you establish reality and reset it?
-- **Q10.9.2:** What would you do if the program sponsor resisted your assessment?
+### Q10.4 [S] (Scenario) — Green Status, Failing Program
 
-**Q10.10 [S] (Scenario)** One dependency team cannot meet your timeline.
+**Scenario:** A critical cross-team program is six months late, but all status reports remain green. Each team reports its own tasks complete while integrated outcomes continue to slip.
 
-- **Q10.10.1:** Would you change scope, create a temporary adapter, add support, or escalate?
-- **Q10.10.2:** What would you do if none of those options worked?
+**Question:** How would you establish the actual status, explain the gap, and reset the plan credibly?
 
-**Q10.11 [S] (Scenario)** Teams deliver components on schedule, but the integrated system fails.
+- What evidence would you use beyond percentage-complete reports?
+- How would you handle sponsor resistance, renegotiate scope or dates, and make the revised forecast trustworthy?
 
-- **Q10.11.1:** Which milestones and testing model were missing?
-- **Q10.11.2:** What would you change about how the program was structured?
+### Q10.5 [S] (Scenario) — Dependency Team Cannot Deliver
 
-**Q10.12 [S] (Scenario)** A high-profile project lacks a clear owner because several directors sponsor it.
+**Scenario:** A dependency team cannot meet your timeline because its own commitments are higher priority.
 
-- **Q10.12.1:** How would you establish accountability?
-- **Q10.12.2:** What would you do if no one wanted to own it?
+**Question:** How would you evaluate changing scope, sequencing work, building a temporary adapter, providing support, or escalating—and choose among them?
 
-**Q10.13 [L] (Scenario)** You are leading a cross-team initiative.
+- How would you avoid creating hidden ownership or long-lived temporary infrastructure?
+- What would you do if no option preserved the original date and scope?
 
-- **Q10.13.1:** What would you do differently for a program that spans the organization?
-- **Q10.13.2:** How would you ensure it delivers outcomes?
+### Q10.6 [S] (Scenario) — Components Pass, System Fails
 
-**Q10.14 [A] (Scenario)** You are governing cross-team initiatives across an enterprise.
+**Scenario:** Each team delivers its component on schedule, but the integrated system fails in testing because of incompatible assumptions and operational gaps.
 
-- **Q10.14.1:** What governance would you put in place?
-- **Q10.14.2:** How would you prevent status blindness?
+**Question:** How would you diagnose the program-level failure and redesign the delivery approach?
+
+- Which contracts, integration tests, end-to-end milestones, and readiness checks were missing?
+- How would you make integration progress visible before the final release window?
+
+### Q10.7 [L] — Cross-Team Program Governance
+
+**How would you set governance for a large initiative so that risks and decisions are surfaced early without taking day-to-day ownership away from delivery teams?**
+
+- Which decisions belong at program level versus team level?
+- What signals would reveal status blindness, unowned dependencies, or process overhead?
 
 ---
 
 ## 11. Conflict Resolution & Influence Across Disagreement
 
-**Q11.1 [S]** How do you clarify the actual disagreement, and what questions would you ask?
+### Q11.1 [S] — Diagnosing the Actual Disagreement
 
-**Q11.2 [S]** How do you separate goals from proposed solutions, and why is this important?
+**How do you separate a disagreement about goals, facts, assumptions, values, constraints, and proposed solutions?**
 
-**Q11.3 [S]** How do you surface constraints and incentives without putting people on the defensive?
+- How would you restate the strongest version of each position before comparing options?
+- What evidence or experiment could resolve the disagreement, and what cannot be settled by technical evidence alone?
 
-**Q11.4 [S]** How do you test disputed assumptions, and how would you design a small experiment to resolve the disagreement?
+### Q11.2 [S] — Experiments and Reversible Choices
 
-**Q11.5 [S]** How do you find reversible experiments, and when would you use one?
+**When is a small experiment an effective way to resolve a technical disagreement, and when would experimentation be unsafe or misleading?**
 
-**Q11.6 [S]** How do you escalate with options, not complaints, and what would you bring to the escalation?
+- How would you define the hypothesis, success criteria, duration, blast radius, and decision that follows?
+- How would you prevent a temporary test from becoming an unreviewed permanent solution?
 
-**Q11.7 [S]** How do you preserve working relationships, and what would you do if the relationship was already damaged?
+### Q11.3 [S] (Scenario) — Contradictory Technical Direction
 
-**Q11.8 [S] (Scenario)** A respected principal engineer publicly opposes your proposal.
+**Scenario:** Two senior leaders give a team contradictory technical direction, and engineers are privately trying to satisfy both.
 
-- **Q11.8.1:** How would you test the disagreement without turning it into a contest?
-- **Q11.8.2:** What would you do if their opposition was based on information you did not have?
+**Question:** How would you expose and resolve the leadership conflict while protecting the team from conflicting commitments?
 
-**Q11.9 [S] (Scenario)** Two leaders give a team contradictory technical direction.
+- How would you clarify decision rights and document unresolved trade-offs?
+- What would you do if the leaders remained in disagreement or asked the team to proceed anyway?
 
-- **Q11.9.1:** How would you resolve the leadership interface?
-- **Q11.9.2:** What would you do if they continued to disagree?
-- **Q11.9.3:** How would you protect the team from being caught in the middle?
+### Q11.4 [S] — Escalation Without Blame
 
-**Q11.10 [S]** What is steelmanning alternatives, and how would you do it?
+**How do you escalate a disagreement in a way that helps a decision maker act rather than simply transferring the conflict upward?**
 
-**Q11.11 [S]** What does it mean to name shared goals, and why is it important?
+- What options, evidence, trade-offs, and consequences should accompany the escalation?
+- How would you preserve working relationships when one party feels overruled?
 
-**Q11.12 [S]** What does it mean to separate facts, assumptions, and values, and how would you do it?
+### Q11.5 [L] — Healthy Disagreement at Scale
 
-**Q11.13 [S]** What is documented dissent, and why is it important?
+**How would you create norms that encourage substantive disagreement while ensuring decisions are eventually made and implemented?**
 
-**Q11.14 [S]** What does it mean to commit after decision, and how would you do it?
-
-**Q11.15 [L] (Scenario)** You are resolving conflict across an organization.
-
-- **Q11.15.1:** What patterns would you establish?
-- **Q11.15.2:** How would you handle conflict between senior leaders?
-
-**Q11.16 [A] (Scenario)** You are governing conflict resolution across an enterprise.
-
-- **Q11.16.1:** What governance would you put in place?
-- **Q11.16.2:** How would you ensure disagreement leads to better decisions?
+- When should dissent be recorded, and how should a team revisit a decision after new evidence appears?
+- How would you distinguish productive debate from repeated obstruction or endless consensus-seeking?
 
 ---
 
 ## 12. Technical Strategy, Roadmaps & Vision
 
-**Q12.1 [S]** What is current-state diagnosis, and how would you perform it?
+### Q12.1 [S] — Diagnosing Current State
 
-**Q12.2 [S]** What are target capabilities, and how would you define them?
+**How do you assess a technology landscape before proposing a technical strategy?**
 
-**Q12.3 [S]** What are guiding principles, and how would you use them to make decisions?
+- How would you combine architecture and operational evidence with developer experience, business priorities, security needs, and organizational constraints?
+- How would you separate structural problems from isolated defects or temporary discomfort?
 
-**Q12.4 [S]** What are prioritized investments, and how would you prioritize them?
+### Q12.2 [S] — Strategy and Target Capabilities
 
-**Q12.5 [S]** What is a sequenced roadmap, and how would you create one?
+**How do you translate business outcomes into target technical capabilities and a small set of guiding principles?**
 
-**Q12.6 [S]** What is an adoption plan, and how would you create one?
+- How do principles help resolve future decisions, and how would you recognize principles that are too vague or contradictory?
+- How would you state what the strategy deliberately does not attempt to solve?
 
-**Q12.7 [S]** What are outcome metrics, and how would you measure them?
+### Q12.3 [S] — Prioritizing and Sequencing Investments
 
-**Q12.8 [S]** What is a review cadence, and how would you set one?
+**How do you prioritize technical investments when several are valuable but capacity is limited?**
 
-**Q12.9 [S] (Scenario)** Every team uses a different solution for authentication, telemetry, and deployment.
+- How would you account for cost of delay, risk reduction, dependencies, opportunity cost, and confidence in benefits?
+- How would you create early proof points and identify conditions under which an investment should stop?
 
-- **Q12.9.1:** Which capabilities should be standardized first?
-- **Q12.9.2:** How would you decide what not to standardize?
-- **Q12.9.3:** How would you drive adoption without mandates?
+### Q12.4 [S] (Scenario) — Standardization Across Teams
 
-**Q12.10 [S]** What is future capability, and how would you describe it?
+**Scenario:** Teams use different authentication, telemetry, and deployment approaches. Some differences create material risk; others reflect legitimate domain requirements.
 
-**Q12.11 [S]** What is architectural direction, and how would you set it?
+**Question:** How would you decide what to standardize first, what to leave flexible, and how to drive adoption?
 
-**Q12.12 [S]** What is a migration path, and how would you create one?
+- How would you compare risk reduction, developer friction, migration cost, and current adoption?
+- How would you distinguish a justified exception from avoidable fragmentation?
 
-**Q12.13 [S] (Scenario)** Leadership asks for a three-year technology roadmap in a rapidly changing market.
+### Q12.5 [S] (Scenario) — Three-Year Roadmap in a Changing Market
 
-- **Q12.13.1:** How would you express direction and uncertainty?
-- **Q12.13.2:** What would you do if leadership demanded false precision?
+**Scenario:** Leadership requests a detailed three-year technology roadmap while business priorities, vendor capabilities, and market conditions are changing rapidly.
 
-**Q12.14 [S] (Scenario)** A vendor product meets most requirements but creates significant lock-in.
+**Question:** How would you provide useful long-term direction without presenting uncertain predictions as commitments?
 
-- **Q12.14.1:** How would you lead the build-versus-buy decision?
-- **Q12.14.2:** What would you do if leadership preferred the vendor for non-technical reasons?
+- Which items would be firm commitments, near-term plans, options, or strategic hypotheses?
+- What evidence, triggers, and review cadence would cause the roadmap to change?
 
-**Q12.15 [S]** What does it mean to focus on outcomes rather than features, and why does it matter?
+### Q12.6 [S] — Migration as a Sequence of Capabilities
 
-**Q12.16 [S]** What is near-term detail, and what is long-term direction?
+**How do you turn a multi-year modernization into incremental changes that provide value before the entire target architecture is complete?**
 
-**Q12.17 [S]** What are stopping conditions, and how would you define them before starting?
+- How would you manage coexistence, compatibility, migration risk, and legacy retirement?
+- How would you prevent intermediate states from becoming permanent without a clear decision?
 
-**Q12.18 [L] (Scenario)** You are creating a technical strategy for an organization.
+### Q12.7 [L] — Strategy Governance
 
-- **Q12.18.1:** What would you do first?
-- **Q12.18.2:** How would you ensure it stays aligned with business goals?
+**How would you maintain a coherent technical strategy across business units without imposing uniform solutions where the context differs?**
 
-**Q12.19 [L] (Scenario)** You are creating a roadmap for an organization.
-
-- **Q12.19.1:** How would you handle conflicting priorities?
-- **Q12.19.2:** How would you ensure it stays connected to strategy?
-
-**Q12.20 [L] (Scenario)** You are creating a technical vision for an organization.
-
-- **Q12.20.1:** How would you get buy-in?
-- **Q12.20.2:** How would you ensure it stays relevant?
-
-**Q12.21 [A] (Scenario)** You are governing technical strategy across an enterprise.
-
-- **Q12.21.1:** What governance would you put in place?
-- **Q12.21.2:** How would you handle misalignment between business units?
-
-**Q12.22 [A] (Scenario)** You are governing roadmaps across an enterprise.
-
-- **Q12.22.1:** What standards would you set?
-- **Q12.22.2:** How would you handle teams that resist?
-
-**Q12.23 [A] (Scenario)** You are governing technical vision across an enterprise.
-
-- **Q12.23.1:** How would you measure success?
-- **Q12.23.2:** How would you evolve the vision over time?
+- How would you connect local roadmaps to shared objectives and expose cross-unit conflicts?
+- How would you evaluate strategic outcomes and decide when to retire or revise the strategy?
 
 ---
 
 ## 13. Technical Debt, Risk & Prioritization
 
-**Q13.1 [S]** What is business impact, and what is operational impact?
+### Q13.1 [S] — Making Technical Debt Decision-Relevant
 
-**Q13.2 [S]** What is debt principal, and what is recurring interest?
+**How do you explain technical debt in terms of recurring cost, delivery constraints, reliability, security, or business opportunity rather than as a generic cleanup request?**
 
-**Q13.3 [S]** What is risk evidence, and what is change-frequency evidence?
+- What evidence can reveal debt principal and recurring interest, such as change failures, lead time, rework, operational incidents, or expensive workarounds?
+- How would you avoid claiming a debt-removal benefit that has not been demonstrated?
 
-**Q13.4 [S]** What is incremental remediation, and how would you implement it?
+### Q13.2 [S] — Risk Categories and Evidence
 
-**Q13.5 [S]** What does it mean to modernize alongside delivery, and how would you do it?
+**How do you compare technical, delivery, operational, security, compliance, and organizational risks when they compete for limited capacity?**
 
-**Q13.6 [S]** What does it mean to avoid undifferentiated cleanup backlogs, and how would you prioritize?
+- How would you make probability, impact, exposure, uncertainty, and mitigations explicit?
+- Who should accept residual risk, and how should that acceptance be recorded and revisited?
 
-**Q13.7 [S]** What does it mean to measure improved outcomes, and how would you measure?
+### Q13.3 [S] — Incremental Modernization
 
-**Q13.8 [S] (Scenario)** A modernization proposal promises broad benefits but has no baseline metrics.
+**How would you modernize a legacy system alongside feature delivery without turning modernization into an unbounded parallel program?**
 
-- **Q13.8.1:** Which outcomes should be measured before investment?
-- **Q13.8.2:** What would you do if the sponsor wanted to skip measurement?
+- How would you choose seams for incremental change and demonstrate early proof points?
+- How would you prioritize work that reduces future change cost but produces little immediate user-visible functionality?
 
-**Q13.9 [S]** What is technical risk, what is delivery risk, and what is operational risk?
+### Q13.4 [S] (Scenario) — Reliability Work Keeps Losing Priority
 
-**Q13.10 [S]** What is security risk, what is compliance risk, and what is organizational risk?
+**Scenario:** Repeated incidents show reliability weaknesses, but urgent executive requests continually displace remediation work.
 
-**Q13.11 [S]** What are early proof points, and how would you create them?
+**Question:** How would you make the cost of continued risk visible and propose a realistic capacity or sequencing decision?
 
-**Q13.12 [S]** What is contingency, and what is rollback?
+- How would you connect incidents, service objectives, customer impact, and remediation options?
+- What would you do if leadership knowingly accepted the risk, and how would you avoid presenting risk acceptance as engineering approval?
 
-**Q13.13 [S]** What is an accepted-risk owner, and how would you assign one?
+### Q13.5 [S] — Baselines and Benefit Claims
 
-**Q13.14 [S] (Scenario)** An urgent executive request displaces reliability work after repeated incidents.
+**How would you evaluate a modernization proposal that promises broad benefits but has no baseline measurements?**
 
-- **Q13.14.1:** How would you make the trade-off explicit?
-- **Q13.14.2:** What would you do if the executive dismissed the reliability concern?
-- **Q13.14.3:** How would you protect reliability work from being repeatedly displaced?
+- Which measures would you collect before investment, and what would you do when a perfect baseline is impossible?
+- How would you structure a limited pilot or staged investment to test the benefit claim?
 
-**Q13.15 [L] (Scenario)** You are managing technical debt across an organization.
+### Q13.6 [L] — Portfolio-Level Risk and Debt
 
-- **Q13.15.1:** How would you balance debt reduction with feature delivery?
-- **Q13.15.2:** How would you prevent it from accumulating invisibly?
+**How would you prioritize technical debt and risk across teams while avoiding a single simplistic scoring formula?**
 
-**Q13.16 [L] (Scenario)** You are prioritizing technical work across an organization.
-
-- **Q13.16.1:** What framework would you use?
-- **Q13.16.2:** How would you handle competing priorities between business units?
-
-**Q13.17 [L] (Scenario)** You are managing risk across an organization.
-
-- **Q13.17.1:** How would you balance risk across multiple initiatives?
-- **Q13.17.2:** How would you ensure risks are visible and owned?
-
-**Q13.18 [A] (Scenario)** You are governing technical debt and risk across an enterprise.
-
-- **Q13.18.1:** What governance would you put in place?
-- **Q13.18.2:** How would you measure effectiveness?
+- How would you account for shared dependencies, correlated risks, regulatory commitments, and differing business contexts?
+- What governance would ensure risks have accountable owners and that remediation capacity is not perpetually deferred?
 
 ---
 
-## 14. Delegation & Decision Authority
+## 14. Delegation, Decision Authority & Operating Cadence
 
-**Q14.1 [S]** How do you match scope to readiness, and what signals would you look for?
+### Q14.1 [S] — Delegating Outcomes and Boundaries
 
-**Q14.2 [S]** How do you set clear outcomes and constraints, and what would you include?
+**How do you delegate an ambiguous outcome while making the owner's authority, constraints, support, and accountability clear?**
 
-**Q14.3 [S]** How do you define decision authority, and how would you make it explicit?
+- How do readiness, impact, reversibility, and the cost of failure shape the scope delegated?
+- What information and access must be provided for the person to succeed independently?
 
-**Q14.4 [S]** What is a checkpoint cadence, and how would you set one without micromanaging?
+### Q14.2 [S] — Checkpoints Without Micromanagement
 
-**Q14.5 [S]** How do you provide context access, and what would you share and what would you hold back?
+**How do you set checkpoints that uncover risk early without taking control of the work back from the owner?**
 
-**Q14.6 [S]** How do you support without takeover, and what would you do if the person was struggling?
+- What events should trigger a checkpoint or escalation rather than a fixed meeting cadence?
+- How would you respond when progress is poor but the owner needs room to learn?
 
-**Q14.7 [S]** What is retrospective feedback, and how would you give it?
+### Q14.3 [S] (Scenario) — Weak Proposal, Valuable Growth Opportunity
 
-**Q14.8 [S] (Scenario)** An engineer's proposal is weak, but owning the project would accelerate their growth.
+**Scenario:** An engineer proposes a weak approach, but leading the project could accelerate their growth. The work is important and has meaningful delivery risk.
 
-- **Q14.8.1:** How would you balance coaching and risk?
-- **Q14.8.2:** What would you do if the project was critical to the business?
+**Question:** How would you structure ownership, coaching, review, and decision boundaries so the engineer can grow while the project remains safe?
 
-**Q14.9 [S]** How do you design a decision meeting, a working meeting, an information meeting, and a relationship meeting?
+- Which decisions should the engineer own, and which require an experienced reviewer or explicit approval?
+- How would you change the arrangement if the work proved more critical or less reversible than expected?
 
-**Q14.10 [S]** Who are required participants, and how would you decide who to invite?
+### Q14.4 [S] — Meeting Design and Alternatives
 
-**Q14.11 [S]** What is a pre-read, and why is it important?
+**How do you decide whether a problem needs a decision meeting, working session, written review, information update, or no meeting at all?**
 
-**Q14.12 [S]** What is a time-boxed agenda, and how would you create one?
+- How do pre-reads, required participants, time-boxed agendas, and recorded actions improve outcomes?
+- How would you redesign a recurring meeting that consumes time but produces no decisions or progress?
 
-**Q14.13 [S]** What are recorded decisions and actions, and how would you track them?
+### Q14.5 [S] — Decision and Commitment Tracking
 
-**Q14.14 [S]** What does it mean to cancel meetings without purpose, and why is it important?
+**How do you track decisions, actions, and commitments across distributed teams so that work remains discoverable without duplicating every conversation?**
 
-**Q14.15 [S] (Scenario)** A recurring meeting exists, but no decisions are made.
+- Where should authoritative records live, and how would you make ownership and due dates clear?
+- What would you do when recorded actions repeatedly remain incomplete?
 
-- **Q14.15.1:** How would you redesign or cancel it?
-- **Q14.15.2:** What would you do if attendees resisted the change?
+### Q14.6 [L] — Delegation and Decision Rights at Scale
 
-**Q14.16 [L] (Scenario)** You are delegating across an organization.
+**How would you distribute decision authority across an organization while keeping high-risk decisions consistent with enterprise constraints?**
 
-- **Q14.16.1:** What would you delegate, and what would you keep?
-- **Q14.16.2:** How would you ensure accountability without micromanagement?
-
-**Q14.17 [L] (Scenario)** You are designing meetings across an organization.
-
-- **Q14.17.1:** What standards would you set?
-- **Q14.17.2:** How would you reduce meeting load without losing alignment?
-
-**Q14.18 [A] (Scenario)** You are governing delegation and decision authority across an enterprise.
-
-- **Q14.18.1:** What governance would you put in place?
-- **Q14.18.2:** How would you measure effectiveness?
+- Which decisions should be local, consultative, delegated, or reserved for a designated authority?
+- How would you detect either over-centralization or decisions being made without the necessary context?
 
 ---
 
 ## 15. Incident Leadership & Project Recovery
 
-**Q15.1 [S]** What is clear incident command, and how would you establish it?
+### Q15.1 [S] — Incident Command and Parallel Workstreams
 
-**Q15.2 [S]** What does it mean to mitigate before root-cause certainty, and why does it matter?
+**How do you establish clear incident leadership, coordinate parallel investigation and mitigation work, and keep communication useful during a major outage?**
 
-**Q15.3 [S]** What are parallel workstreams, and how would you coordinate them?
+- How would you assign roles, maintain a decision log, and prevent duplicated or conflicting actions?
+- How would you hand over command safely across time zones or shifts?
 
-**Q15.4 [S]** What is a communication cadence, and how would you set one?
+### Q15.2 [S] — Mitigation Under Uncertainty
 
-**Q15.5 [S]** What is a decision log during an incident, and how would you maintain it?
+**How do you decide whether to apply a risky mitigation while customer impact is increasing and the root cause is not yet known?**
 
-**Q15.6 [S]** What are safe handoffs, and how would you do them across time zones?
+- How would you compare expected harm from waiting with the risk introduced by the mitigation?
+- What approval, blast-radius limits, monitoring, stop criteria, and recovery plan are needed?
 
-**Q15.7 [S]** What is blameless follow-up, and how would you conduct it?
+### Q15.3 [S] (Scenario) — Conflicting Fixes During an Outage
 
-**Q15.8 [S] (Scenario)** During a major outage, senior leaders propose conflicting fixes in the incident channel.
+**Scenario:** During a major outage, senior leaders propose different fixes in the incident channel and engineers begin acting on them independently.
 
-- **Q15.8.1:** How would you preserve incident command?
-- **Q15.8.2:** What would you do if they ignored your authority?
+**Question:** How would you restore a clear command structure and ensure technical input is heard without allowing parallel, uncoordinated changes?
 
-**Q15.9 [S] (Scenario)** The immediate mitigation is risky, but customer impact is increasing.
+- What would you do if leaders ignored the incident process or questioned the incident lead's authority?
+- How would you capture follow-up changes to the incident process after service is restored?
 
-- **Q15.9.1:** How would you frame and authorize the decision?
-- **Q15.9.2:** What would you do if the mitigation failed?
+### Q15.4 [S] (Scenario) — Blame-Oriented Post-Incident Review
 
-**Q15.10 [S] (Scenario)** A post-incident review blames one engineer's deployment.
+**Scenario:** A post-incident review attributes an outage to one engineer's deployment. Evidence shows that tests were weak, rollback was difficult, and pressure encouraged a rushed release.
 
-- **Q15.10.1:** How would you redirect it toward system conditions without avoiding accountability?
-- **Q15.10.2:** What would you do if the engineer was genuinely at fault?
+**Question:** How would you investigate the human action and system conditions fairly, and turn findings into effective corrective actions?
 
-**Q15.11 [S] (Scenario)** Corrective actions accumulate after incidents but are rarely completed.
+- How would you distinguish an understandable error from deliberate or reckless behavior?
+- How would you assign owners, secure capacity, and test whether corrective actions reduce recurrence or impact?
 
-- **Q15.11.1:** How would you connect risk to portfolio priority?
-- **Q15.11.2:** What would you do if the team had no capacity for corrective actions?
+### Q15.5 [S] (Scenario) — No End-to-End Owner
 
-**Q15.12 [S] (Scenario)** A recurring failure spans three teams, and no one owns the end-to-end path.
+**Scenario:** A recurring failure crosses three teams. Each team owns its service, but no one owns the customer journey or failure mode end to end.
 
-- **Q15.12.1:** How would you establish durable ownership?
-- **Q15.12.2:** What would you do if no team wanted to own the problem?
+**Question:** How would you establish durable operational ownership and resolve the gaps between team boundaries?
 
-**Q15.13 [S]** How do you revalidate the objective, and what would you do if the objective no longer made sense?
+- What changes to service ownership, escalation paths, observability, and joint testing are needed?
+- What would you do if no team could absorb the responsibility within its current remit?
 
-**Q15.14 [S]** How do you establish actual status, and what would you do if the team disagreed with your assessment?
+### Q15.6 [S] — Recovering a Failing Project
 
-**Q15.15 [S]** How do you identify the critical path, and what would you do if the critical path was outside your control?
+**How would you take over a failing project when its original objective, status, decisions, and stakeholder commitments are unreliable or undocumented?**
 
-**Q15.16 [S]** How do you reduce scope, and how would you decide what to cut?
+- How would you establish facts, reassess the critical path, validate whether the objective still matters, and rebuild trust?
+- Under what conditions would you reduce scope, reset the date, pause, or recommend stopping the project despite sunk cost?
 
-**Q15.17 [S]** How do you reset stakeholder expectations, and how would you handle a stakeholder who refused to accept the new reality?
+### Q15.7 [L] — Turning Recovery Into Prevention
 
-**Q15.18 [S] (Scenario)** A project should be stopped despite significant sunk cost.
+**How would you improve incident response and project recovery across multiple teams without turning emergency practices into permanent process?**
 
-- **Q15.18.1:** How would you build and communicate the case?
-- **Q15.18.2:** What would you do if leadership insisted on continuing?
-
-**Q15.19 [S] (Scenario)** You inherit an initiative whose previous leader left and whose decisions are undocumented.
-
-- **Q15.19.1:** What would you do first?
-- **Q15.19.2:** How would you rebuild trust with the team and stakeholders?
-
-**Q15.20 [L] (Scenario)** You are leading an incident across an organization.
-
-- **Q15.20.1:** What would you do differently for a multi-service outage?
-- **Q15.20.2:** How would you ensure consistent incident leadership?
-
-**Q15.21 [L] (Scenario)** You are recovering a failing project across an organization.
-
-- **Q15.21.1:** What would you do differently for a program versus a project?
-- **Q15.21.2:** How would you prevent projects from failing in the first place?
-
-**Q15.22 [L] (Scenario)** You are leading a turnaround.
-
-- **Q15.22.1:** What would you do differently for a technical versus organizational turnaround?
-- **Q15.22.2:** How would you prevent future crises?
-
-**Q15.23 [A] (Scenario)** You are governing incident response and project recovery across an enterprise.
-
-- **Q15.23.1:** What governance would you put in place?
-- **Q15.23.2:** How would you measure effectiveness?
+- Which common capabilities, exercises, escalation policies, and review mechanisms are worth standardizing?
+- How would you measure recovery time, recurrence, corrective-action effectiveness, forecast accuracy, and sustainable workload?
 
 ---
 
 ## 16. Platform, Standards & Build-Buy Decisions
 
-**Q16.1 [S]** Who are internal users, and how would you understand them?
+### Q16.1 [S] — Treating an Internal Platform as a Product
 
-**Q16.2 [S]** What is user research, and how would you conduct it for an internal platform?
+**How do you discover the needs of internal platform users and decide whether a shared capability is worth building?**
 
-**Q16.3 [S]** What are paved roads, and how would you build them?
+- How would you use interviews, workflow observation, support requests, adoption data, and local-team alternatives?
+- How would you distinguish a broad organizational need from a problem affecting only a few teams?
 
-**Q16.4 [S]** What is self-service, and how would you implement it?
+### Q16.2 [S] — Paved Roads and Self-Service
 
-**Q16.5 [S]** What is a reliability and support model, and how would you design it?
+**What makes a paved road or self-service platform genuinely useful rather than another mandatory layer of tooling?**
 
-**Q16.6 [S]** What are adoption and satisfaction metrics, and how would you measure them?
+- How do defaults, documentation, onboarding time, extensibility, support, and escape hatches affect adoption?
+- What reliability and support model should the platform team provide?
 
-**Q16.7 [S]** What does it mean to avoid mandatory low-value platforms, and how would you prevent it?
+### Q16.3 [S] (Scenario) — Strong Platform, Poor Adoption
 
-**Q16.8 [S] (Scenario)** A platform is technically strong but harder to use than teams' local solutions.
+**Scenario:** A platform is technically robust but harder to use than teams' local solutions, so adoption remains low.
 
-- **Q16.8.1:** How would you treat it as a product?
-- **Q16.8.2:** What would you change first?
-- **Q16.8.3:** How would you measure whether adoption improved?
+**Question:** How would you diagnose the adoption problem and prioritize improvements as the platform's product owner or technical leader?
 
-**Q16.9 [S] (Scenario)** A proposed enterprise standard solves a problem only two teams have.
+- What evidence would separate usability issues from migration cost, missing capabilities, lack of trust, or misaligned incentives?
+- Which adoption, satisfaction, reliability, and outcome measures would you track?
 
-- **Q16.9.1:** What evidence would justify or stop it?
-- **Q16.9.2:** What would you do if the sponsor insisted on proceeding?
+### Q16.4 [S] — Standards and Exceptions
 
-**Q16.10 [S] (Scenario)** A successful platform has become mandatory and stopped responding to users.
+**How do you decide when an enterprise standard is justified, and how should exceptions be requested, reviewed, and retired?**
 
-- **Q16.10.1:** How would you restore product accountability?
-- **Q16.10.2:** What would you do if users had no alternative?
+- How would you compare risk reduction and consistency with adoption cost, local constraints, and opportunity cost?
+- What should happen when repeated exceptions show that the standard itself is wrong or outdated?
 
-**Q16.11 [S] (Scenario)** Architecture review has become a central bottleneck.
+### Q16.5 [S] (Scenario) — Architecture Review as a Bottleneck
 
-- **Q16.11.1:** How would you replace approvals with appropriate guardrails?
-- **Q16.11.2:** What would you do if teams continued to seek approval?
+**Scenario:** Teams wait weeks for centralized architecture approval, while urgent work bypasses the process and creates inconsistent solutions.
 
-**Q16.12 [S] (Scenario)** Teams keep bypassing an architecture guardrail during urgent work.
+**Question:** How would you replace unnecessary approvals with clear principles, automated guardrails, and risk-based review?
 
-- **Q16.12.1:** Is the problem enforcement, usability, ownership, or the guardrail itself?
-- **Q16.12.2:** What would you do if the guardrail was genuinely too restrictive?
+- Which high-risk decisions still need specialist review or formal approval?
+- How would you address teams that continue seeking approval because decision boundaries are unclear?
 
-**Q16.13 [S]** What is strategic differentiation, and how would you assess it?
+### Q16.6 [S] — Build, Buy, or Partner
 
-**Q16.14 [S]** What is capability fit, and how would you evaluate it?
+**How would you decide whether to build a capability, buy a product, or partner with a vendor?**
 
-**Q16.15 [S]** What is total cost of ownership, and how would you calculate it?
+- How would you assess strategic differentiation, functional fit, integration effort, total cost of ownership, security, vendor viability, operational capability, and lock-in?
+- How would you account for exit cost and the practical feasibility of replacing a vendor, rather than merely stating that an exit plan exists?
 
-**Q16.16 [S]** What is vendor viability, and what is lock-in?
+### Q16.7 [S] (Scenario) — Vendor Lock-In and Changing Evidence
 
-**Q16.17 [S]** What is an exit strategy, and how would you create one?
+**Scenario:** A vendor product meets most requirements and has executive support, but it introduces substantial lock-in. After a year, new evidence suggests that the technology choice may not be sustainable.
 
-**Q16.18 [S] (Scenario)** A vendor product meets most requirements but creates significant lock-in.
+**Question:** How would you evaluate mitigation, renegotiation, continued use, or migration away from the vendor while retaining organizational trust?
 
-- **Q16.18.1:** How would you lead the build-versus-buy decision?
-- **Q16.18.2:** What would you do if leadership preferred the vendor for non-technical reasons?
-- **Q16.18.3:** How would you mitigate lock-in if the vendor was chosen?
+- Which assumptions and decision triggers should have been explicit at the outset?
+- How would you mitigate lock-in if the organization continues with the vendor?
 
-**Q16.19 [S] (Scenario)** A proposed enterprise standard solves a problem only two teams have.
+### Q16.8 [L] — Standardization Governance
 
-- **Q16.19.1:** What evidence would justify or stop it?
-- **Q16.19.2:** What would you do if the sponsor insisted on proceeding?
+**How would you govern platforms and standards across an enterprise so they remain useful, secure, supported, and responsive to internal users?**
 
-**Q16.20 [S] (Scenario)** A strategic technology choice proves wrong after one year.
-
-- **Q16.20.1:** How would you reverse course and retain trust?
-- **Q16.20.2:** What would you do if leadership resisted the change?
-
-**Q16.21 [L] (Scenario)** You are building a platform as a product.
-
-- **Q16.21.1:** How would you ensure it meets user needs?
-- **Q16.21.2:** How would you avoid creating a platform that becomes a bottleneck?
-
-**Q16.22 [L] (Scenario)** You are driving standardization across an organization.
-
-- **Q16.22.1:** How would you decide what to standardize?
-- **Q16.22.2:** How would you handle standards that become outdated?
-
-**Q16.23 [L] (Scenario)** You are making a build-buy-partner decision.
-
-- **Q16.23.1:** What framework would you use?
-- **Q16.23.2:** How would you ensure consistency in decision making?
-
-**Q16.24 [A] (Scenario)** You are governing platforms, standards, and build-buy decisions across an enterprise.
-
-- **Q16.24.1:** What governance would you put in place?
-- **Q16.24.2:** How would you measure effectiveness?
+- How would you define platform ownership, product feedback loops, deprecation policies, and exception authority?
+- How would you measure value beyond adoption percentage, particularly when use is mandated?
 
 ---
 
 ## 17. Organizational Design, Change & Leverage
 
-**Q17.1 [S]** What is Conway's Law, and how does it apply to your organization?
+### Q17.1 [S] — Conway's Law and Team Boundaries
 
-**Q17.2 [S]** What is cognitive load, and how does it affect architecture?
+**How can communication structures and team boundaries shape software architecture, and how should that influence organizational design decisions?**
 
-**Q17.3 [S]** What is a stream-aligned team, and how does it work?
+- How would you identify when team boundaries are causing excessive coupling or coordination?
+- Why is reorganization alone unlikely to fix an architectural problem without changes to ownership, interfaces, and delivery practices?
 
-**Q17.4 [S]** What is a platform team, and what does it optimize?
+### Q17.2 [S] — Cognitive Load and Team Design
 
-**Q17.5 [S]** What is an enabling team, and how does it work?
+**How do you assess whether a team's cognitive load is excessive, and what architectural or organizational changes could reduce it?**
 
-**Q17.6 [S]** What is complicated-subsystem ownership, and when would you use it?
+- How would you distinguish unavoidable domain complexity from complexity created by fragmented ownership, tooling, or unclear interfaces?
+- How would you validate that a proposed team boundary improves flow rather than simply moving dependencies elsewhere?
 
-**Q17.7 [S]** What does it mean to avoid structure changes as the only solution, and why is it important?
+### Q17.3 [S] — Team Topologies and Enabling Models
 
-**Q17.8 [S] (Scenario)** A reorganization is proposed to fix tightly coupled architecture.
+**When might stream-aligned, platform, enabling, or complicated-subsystem team patterns help, and what failure modes should you watch for?**
 
-- **Q17.8.1:** How would you reason about Conway's Law in both directions?
-- **Q17.8.2:** What would you do if the reorganization would disrupt high-performing teams?
+- What outcome should each team type optimize, and how should its interfaces with other teams work?
+- How would you avoid creating a platform queue or an enabling team that permanently owns the work it was meant to teach?
 
-**Q17.9 [S]** What is a reusable platform capability, and how would you build one?
+### Q17.4 [S] (Scenario) — Reorganization to Fix Tight Coupling
 
-**Q17.10 [S]** What are better defaults, and how would you set them?
+**Scenario:** Five teams coordinate every release because their systems are tightly coupled. Leadership proposes a reorganization, but the current teams are high-performing and a reorganization would be disruptive.
 
-**Q17.11 [S]** What are automated guardrails, and how would you implement them?
+**Question:** How would you determine whether to change team boundaries, architecture, ownership, delivery practices, or some combination?
 
-**Q17.12 [S]** What is shared knowledge, and how would you create it?
+- What evidence would you gather about coupling, change patterns, coordination cost, and domain boundaries?
+- How would you stage the change and evaluate whether it improves independent delivery?
 
-**Q17.13 [S]** What is a clear ownership model, and how would you design it?
+### Q17.5 [S] — Creating Organizational Leverage
 
-**Q17.14 [S]** What does it mean to remove coordination costs, and how would you do it?
+**Which interventions can create durable leverage across teams, and how do you choose between a reusable capability, a better default, an automated guardrail, shared knowledge, or clearer ownership?**
 
-**Q17.15 [S]** What does it mean to enable independent decisions, and how would you do it?
+- How would you assess reach, frequency of pain, adoption cost, maintenance burden, and unintended consequences?
+- How would you avoid building a platform or process for a problem that is better solved locally?
 
-**Q17.16 [S]** What are incentives, and how would you align them?
+### Q17.6 [S] — Change Adoption
 
-**Q17.17 [S]** What are habits, and what is workflow?
+**How do you lead a technical or cultural change so that it becomes part of daily work rather than stopping at an announcement or training session?**
 
-**Q17.18 [S]** What are skills, and what is support?
+- How would you use pilots, local champions, rollout waves, workflow integration, support, and feedback?
+- How would you distinguish resistance caused by poor fit from resistance caused by incentives, lack of skills, or change fatigue?
 
-**Q17.19 [S]** Who are local champions, and how would you find them?
+### Q17.7 [L] — Reducing Coordination Across an Organization
 
-**Q17.20 [S]** What are rollout waves, and how would you sequence them?
+**How would you redesign ownership and technical interfaces to reduce coordination while preserving safety, shared context, and enterprise consistency?**
 
-**Q17.21 [S]** What does it mean to avoid announcement-only change, and how would you do it?
-
-**Q17.22 [S]** What is a team API, and how would you design one?
-
-**Q17.23 [S]** What is a stable contract, and how would you maintain it?
-
-**Q17.24 [S] (Scenario)** Five teams must coordinate every release because of tightly coupled architecture.
-
-- **Q17.24.1:** Would process scaling solve the underlying problem?
-- **Q17.24.2:** What would you do if the teams resisted architectural change?
-
-**Q17.25 [S] (Scenario)** A successful platform has become mandatory and stopped responding to users.
-
-- **Q17.25.1:** How would you restore product accountability?
-- **Q17.25.2:** What would you do if users had no alternative?
-
-**Q17.26 [S] (Scenario)** A reorganization is proposed to fix tightly coupled architecture.
-
-- **Q17.26.1:** How would you reason about Conway's Law in both directions?
-- **Q17.26.2:** What would you do if the reorganization would disrupt high-performing teams?
-
-**Q17.27 [L] (Scenario)** You are applying organizational design.
-
-- **Q17.27.1:** What factors would you consider?
-- **Q17.27.2:** How would you ensure it supports technical strategy?
-
-**Q17.28 [L] (Scenario)** You are creating organizational leverage.
-
-- **Q17.28.1:** What would you do first?
-- **Q17.28.2:** How would you measure it?
-
-**Q17.29 [L] (Scenario)** You are reducing coordination across an organization.
-
-- **Q17.29.1:** What patterns would you establish?
-- **Q17.29.2:** How would you measure improvement?
-
-**Q17.30 [L] (Scenario)** You are leading organizational change.
-
-- **Q17.30.1:** What would you do differently for a cultural change versus a technical one?
-- **Q17.30.2:** How would you ensure it sticks?
-
-**Q17.31 [A] (Scenario)** You are governing organizational design, change, and leverage across an enterprise.
-
-- **Q17.31.1:** What governance would you put in place?
-- **Q17.31.2:** How would you measure effectiveness?
+- Which decisions should become independent, and which require collaboration because of shared risk or coupled outcomes?
+- What measurements would show that coordination overhead has fallen without increasing defects or fragmented solutions?
 
 ---
 
 ## 18. Executive Partnership & Metrics
 
-**Q18.1 [S]** What does it mean to lead with business outcome, and why does it matter?
+### Q18.1 [S] — Translating Technology Into Business Outcomes
 
-**Q18.2 [S]** What is customer impact, and what is operational impact?
+**How do you explain a technical investment in terms of customer outcomes, business impact, operational exposure, cost, and strategic options?**
 
-**Q18.3 [S]** What are options and recommendation, and how would you present them?
+- How would you present a recommendation, alternatives, confidence level, and the decision needed without hiding technical constraints?
+- How would you respond when the best technical option does not align with the business's immediate preference?
 
-**Q18.4 [S]** What is cost, and what is risk?
+### Q18.2 [S] — Choosing Metrics Without Gaming Them
 
-**Q18.5 [S]** What is decision needed, and how would you state it clearly?
+**How do you select a balanced set of measures for a technical initiative so that teams optimize real outcomes rather than the metric itself?**
 
-**Q18.6 [S]** What is confidence level, and how would you communicate it without undermining your recommendation?
+- How would you combine outcome measures with leading indicators and guardrails for reliability, security, quality, cost, and developer experience?
+- What unintended behavior might a metric encourage, and how would you detect it?
 
-**Q18.7 [S]** What does it mean to avoid unnecessary implementation detail, and how would you know when you have gone too deep?
+### Q18.3 [S] — Leading and Lagging Indicators
 
-**Q18.8 [S] (Scenario)** You believe an executive's deadline creates substantial operational risk.
+**How do leading and lagging indicators complement one another when measuring delivery performance, reliability, adoption, or developer experience?**
 
-- **Q18.8.1:** How would you communicate options and consequences?
-- **Q18.8.2:** What would you do if the executive said "make it work"?
+- How would you establish a baseline and account for external factors when attributing a change to an initiative?
+- What would you do when a metric improves while user or operational outcomes worsen?
 
-**Q18.9 [S] (Scenario)** Cost reduction targets threaten reliability and security.
+### Q18.4 [S] (Scenario) — Cost Reduction Versus Reliability and Security
 
-- **Q18.9.1:** How would you identify sustainable savings and non-negotiable controls?
-- **Q18.9.2:** What would you do if the executive dismissed your concerns?
+**Scenario:** An executive cost-reduction target threatens operational resilience and security controls. The requested savings are real, but the proposed cuts increase exposure.
 
-**Q18.10 [S] (Scenario)** Security discovers a critical vulnerability during a major launch.
+**Question:** How would you identify sustainable savings, quantify material risks, and present options that support an explicit business decision?
 
-- **Q18.10.1:** How would you coordinate containment, product impact, and communication?
-- **Q18.10.2:** What would you do if leadership wanted to launch anyway?
+- Which controls are required by law, regulation, contract, or policy, and which are discretionary trade-offs?
+- What would you do if leadership proceeded after being informed of the risk?
 
-**Q18.11 [S]** What are user outcomes, and how would you measure them?
+### Q18.5 [S] (Scenario) — Critical Vulnerability Before Launch
 
-**Q18.12 [S]** What is reliability, and what is security?
+**Scenario:** Security identifies a critical vulnerability during a major launch, and delaying the launch has material business consequences.
 
-**Q18.13 [S]** What is delivery performance, and how would you measure it?
+**Question:** How would you coordinate containment, security assessment, product impact, stakeholder communication, and the launch decision?
 
-**Q18.14 [S]** What is developer experience, and how would you measure it?
+- What information and risk acceptance authority are required before any decision to proceed?
+- How would you protect users and meet applicable disclosure or reporting obligations?
 
-**Q18.15 [S]** What is adoption, and how would you measure it?
+### Q18.6 [S] — Building Trusted Executive Partnership
 
-**Q18.16 [S]** What are leading indicators, and what are lagging indicators?
+**How do you build a working relationship in which executives trust your technical judgment and still feel able to challenge it?**
 
-**Q18.17 [S]** What is metric gaming, and how would you avoid it?
+- How do early risk visibility, no-surprise communication, and explicit uncertainty affect trust?
+- How would you respond when a manager undervalues technical leadership or treats engineering advice as a late-stage approval step?
 
-**Q18.18 [S] (Scenario)** A modernization proposal promises broad benefits but has no baseline metrics.
+### Q18.7 [L] — Metrics and Governance at Scale
 
-- **Q18.18.1:** Which outcomes should be measured before investment?
-- **Q18.18.2:** What would you do if the sponsor wanted to skip measurement?
+**How would you establish an organization-wide measurement approach that supports investment decisions without turning metrics into individual performance weapons?**
 
-**Q18.19 [S]** What is strategy translation, and how would you do it?
-
-**Q18.20 [S]** What is decision-quality improvement, and how would you achieve it?
-
-**Q18.21 [S]** What is early risk visibility, and how would you provide it?
-
-**Q18.22 [S]** What is honest uncertainty, and how would you communicate it?
-
-**Q18.23 [S]** What is no-surprise communication, and how would you ensure it?
-
-**Q18.24 [S]** What is trusted challenge, and how would you build it?
-
-**Q18.25 [L] (Scenario)** You are partnering with executives.
-
-- **Q18.25.1:** How would you build trust?
-- **Q18.25.2:** How would you ensure technical leadership has a seat at the table?
-
-**Q18.26 [L] (Scenario)** You are using metrics and evidence.
-
-- **Q18.26.1:** How would you avoid using metrics as a weapon?
-- **Q18.26.2:** How would you ensure they drive the right behavior?
-
-**Q18.27 [L] (Scenario)** You are partnering with engineering management.
-
-- **Q18.27.1:** How would you handle a manager who does not value technical leadership?
-- **Q18.27.2:** How would you ensure the partnership works at scale?
-
-**Q18.28 [A] (Scenario)** You are governing executive partnership and metrics across an enterprise.
-
-- **Q18.28.1:** What governance would you put in place?
-- **Q18.28.2:** How would you measure effectiveness?
+- What should be comparable across teams, and where would standardization create misleading comparisons?
+- How would you review the measures themselves for gaming, bias, privacy concerns, and unintended incentives?
 
 ---
 
-## 19. Staff-Level Failure Modes & Archetypes
+## 19. Staff-Level Failure Modes & Working Modes
 
-**Q19.1 [S]** What is excessive breadth without depth, and why is it a failure mode?
+### Q19.1 [S] — Excessive Breadth or Insufficient Depth
 
-**Q19.2 [S]** What is invisible strategy work, and how would you make it visible?
+**How can a Staff engineer tell whether broad involvement is creating leverage or merely spreading attention too thinly?**
 
-**Q19.3 [S]** What are too many initiatives, and how would you focus?
+- What signals suggest that a critical technical area is being neglected?
+- How would you narrow scope without abandoning important cross-team risks?
 
-**Q19.4 [S]** What is centralizing decisions, and how would you avoid it?
+### Q19.2 [S] — Invisible Work and Activity Metrics
 
-**Q19.5 [S]** What is neglecting implementation details, and why is it a risk?
+**How do you make strategy, mentoring, risk reduction, and coordination work legible without optimizing for visibility, documents, or meetings?**
 
-**Q19.6 [S]** What is creating followers instead of leaders, and how would you change it?
+- What evidence connects this work to changed decisions, lower risk, improved delivery, or stronger team capability?
+- How would you share credit with contributors and avoid overstating individual impact?
 
-**Q19.7 [S]** What is avoiding conflict, and why is it a failure mode?
+### Q19.3 [S] — Centralization and Bottlenecks
 
-**Q19.8 [S]** What is failing to close or retire work, and how would you address it?
+**What are the warning signs that a Staff engineer has become an approval gate or the default solver, and how would you change the operating model?**
 
-**Q19.9 [S] (Scenario)** Your strategy succeeds, but all key decisions still depend on you.
+- How would you transfer decision rights while preserving necessary guardrails and access to expertise?
+- What would you do if the organization continued to route every hard question to you?
 
-- **Q19.9.1:** Why is that a leadership failure, and how would you correct it?
-- **Q19.9.2:** What would you do if the organization expected you to be the decision maker?
+### Q19.4 [S] — Strategy Without Delivery Ownership
 
-**Q19.10 [S]** What is a Staff engineer as approval gate, and why is it problematic?
+**How can a Staff engineer avoid creating technically elegant strategies that teams cannot adopt or operate?**
 
-**Q19.11 [S]** What is heroic individual execution, and why is it an anti-pattern at Staff level?
+- How would you validate feasibility, migration cost, operational ownership, and team capacity early?
+- What would you do when implementation evidence invalidates the original design?
 
-**Q19.12 [S]** What is architecture without delivery ownership, and what problems does it cause?
+### Q19.5 [S] — Endless Consensus and Avoided Conflict
 
-**Q19.13 [S]** What are mandates without stakeholder input, and why do they fail?
+**How do you recognize when inclusiveness has turned into endless consensus-seeking or when politeness is preventing a necessary disagreement?**
 
-**Q19.14 [S]** What is endless consensus seeking, and how would you avoid it while still being inclusive?
+- How would you name the decision owner, deadline, and criteria for reopening a decision?
+- How would you ensure dissent is heard without allowing disagreement to block delivery indefinitely?
 
-**Q19.15 [S]** What is solving every problem personally, and how would you change this behavior?
+### Q19.6 [S] — Choosing the Right Working Mode
 
-**Q19.16 [S]** What does it mean to measure impact by meetings or documents, and how would you measure differently?
+**How do you decide whether a Staff engineer should operate primarily as a technical lead, architect, hands-on problem solver, or trusted partner to another leader for a given initiative?**
 
-**Q19.17 [S]** What is technology strategy disconnected from product outcomes, and how would you connect them?
+- What are the risks of using one mode for every problem?
+- How would you adapt the mode to the team's needs and deliberately transition ownership when the need changes?
 
-**Q19.18 [S]** What is a Staff engineer involved in every decision, and how would you change the operating model?
+### Q19.7 [L] — Detecting Anti-Patterns Across Teams
 
-**Q19.19 [S] (Scenario)** A Staff engineer is involved in every decision and becomes a bottleneck.
+**How would you identify recurring Staff-level anti-patterns across an organization without reducing individual leadership styles to a rigid archetype or scorecard?**
 
-- **Q19.19.1:** How would you change the operating model?
-- **Q19.19.2:** What would you do if the organization expected them to be involved in everything?
-
-**Q19.20 [S]** What is a Tech Lead, an Architect, a Solver, and a Right Hand?
-
-**Q19.21 [S] (Scenario)** A team needs a Tech Lead, but the Staff engineer operates as a Solver.
-
-- **Q19.21.1:** How would you address the mismatch?
-- **Q19.21.2:** What would you do if the Staff engineer preferred the Solver role?
-
-**Q19.22 [L] (Scenario)** You are eliminating Staff-level anti-patterns across an organization.
-
-- **Q19.22.1:** What would you do first?
-- **Q19.22.2:** How would you detect them early?
-
-**Q19.23 [L] (Scenario)** You are applying Staff archetypes.
-
-- **Q19.23.1:** How would you help a Staff engineer choose the right mode?
-- **Q19.23.2:** How would you ensure the right archetypes are in the right roles?
-
-**Q19.24 [A] (Scenario)** You are governing against anti-patterns and archetype mismatches across an enterprise.
-
-- **Q19.24.1:** What governance would you put in place?
-- **Q19.24.2:** How would you measure effectiveness?
+- What qualitative and quantitative signals would you use?
+- How would you address mismatches through coaching, role clarity, operating-model changes, or staffing decisions?
 
 ---
 
 ## 20. Personal Operating System & Sustainable Leadership
 
-**Q20.1 [S]** What is deliberate time allocation, and how would you do it?
+### Q20.1 [S] — Prioritizing Personal Attention
 
-**Q20.2 [S]** What is deep-work protection, and how would you achieve it?
+**How do you allocate your time across implementation, investigation, mentoring, strategy, stakeholder alignment, and operational risk?**
 
-**Q20.3 [S]** What is an information network, and how would you build one?
+- How would you identify work where your involvement adds unique value and work that should be delegated or stopped?
+- How often would you review priorities, commitments, and the value of ongoing initiatives?
 
-**Q20.4 [S]** What is decision tracking, and what is commitment tracking?
+### Q20.2 [S] (Scenario) — Too Many Critical Programs Depend on You
 
-**Q20.5 [S]** What is regular priority review, and how would you do it?
+**Scenario:** Several important programs are blocked without your input, and each sponsor considers their request urgent.
 
-**Q20.6 [S]** What is feedback from peers and partners, and how would you gather it?
+**Question:** How would you make the capacity constraint explicit, prioritize your involvement, and reduce future dependence on you?
 
-**Q20.7 [S]** What is a sustainable workload, and how would you maintain it?
+- How would you choose what to defer, delegate, simplify, or escalate?
+- What recurring mechanisms would help others resolve similar blockers independently?
 
-**Q20.8 [S] (Scenario)** Several important programs need your involvement.
+### Q20.3 [S] — Knowledge and Information Networks
 
-- **Q20.8.1:** How would you choose where your personal attention adds unique leverage?
-- **Q20.8.2:** What would you do if you were the only person who could unblock all of them?
+**How do you maintain a useful network of technical, product, operational, and business context without becoming a meeting hub or a single point of failure?**
 
-**Q20.9 [S] (Scenario)** A migration reaches 70 percent adoption and then stalls.
+- How do you combine direct relationships with discoverable documentation and distributed ownership?
+- How would you protect deep-work time while remaining responsive to important signals?
 
-- **Q20.9.1:** How would you address the difficult tail and legacy retirement?
-- **Q20.9.2:** What would you do if the remaining 30 percent refused to migrate?
+### Q20.4 [S] — Sustainable Workload and Role Boundaries
 
-**Q20.10 [L] (Scenario)** You are designing your personal operating system.
+**How do you recognize when your workload is no longer sustainable, and how do you reset expectations without abandoning critical responsibilities?**
 
-- **Q20.10.1:** How would you ensure you are spending time on what matters most?
-- **Q20.10.2:** How would you help other Staff engineers be effective?
+- What would you change if urgency became the default operating mode?
+- How would you ensure an emergency does not become a permanent dependency on personal heroics?
 
-**Q20.11 [L] (Scenario)** You are leading a turnaround.
+### Q20.5 [S] — Ethical Engineering Leadership
 
-- **Q20.11.1:** How do you stabilize the system and establish facts?
-- **Q20.11.2:** How do you avoid permanent emergency process?
+**How should a Staff engineer raise concerns involving user safety, privacy, accessibility, fairness, or harmful incentives when those concerns conflict with delivery or commercial pressure?**
 
-**Q20.12 [S]** What is user safety, and what is privacy?
+- How would you distinguish an ethical concern requiring a firm boundary from a trade-off that needs broader review?
+- How would you document and escalate material concerns while respecting confidentiality and applicable policy?
 
-**Q20.13 [S]** What is accessibility, and what is fairness?
+### Q20.6 [L] — Sustainable Effectiveness Across a Staff Group
 
-**Q20.14 [S]** What is honest risk communication, and how would you do it?
+**How would you help a group of Staff engineers manage attention, share context, support one another, and avoid recreating the same bottlenecks?**
 
-**Q20.15 [S]** What is challenging harmful incentives, and how would you do it?
-
-**Q20.16 [L] (Scenario)** You are leading ethically.
-
-- **Q20.16.1:** How would you handle an ethical dilemma?
-- **Q20.16.2:** How would you ensure ethical behavior is rewarded?
-
-**Q20.17 [A] (Scenario)** You are governing personal effectiveness and ethics across an enterprise.
-
-- **Q20.17.1:** What governance would you put in place?
-- **Q20.17.2:** How would you measure effectiveness?
+- What lightweight practices would improve priority visibility and peer feedback?
+- How would you evaluate effectiveness without measuring personal leadership by hours worked or number of initiatives owned?
 
 ---
 
-## 21. Code Reading & Situation Analysis
+## 21. Artifact Reading & Situation Analysis
 
-Read each situation. What is wrong, and how would you fix it?
+Read each short artifact. Identify the missing information or flawed assumption, explain its practical consequence, and propose a proportionate improvement. Do not assume that every missing artifact is automatically a defect: assess the risk and scale of the decision first.
 
-**Q21.1 [S] (Code)** What is wrong with this pattern?
+### Q21.1 [S] (Artifact Review) — Decision Without Rationale
 
-```
-# Decision made in a meeting, no written record
-# Six months later, no one remembers why the decision was made
-```
-
-- **Q21.1.1:** How would you prevent this from happening again?
-
-**Q21.2 [S] (Code)** What is wrong with this proposal?
-
-```
-# Technical proposal has goals but no non-goals
-# Scope expands to include everything
+```text
+Decision: Use Platform A.
+Status: Approved.
+No context, alternatives, rationale, owner, or review trigger recorded.
 ```
 
-- **Q21.2.1:** How would you fix it?
+**Question:** What would you add so future teams can understand, implement, and revisit this decision without reconstructing the entire debate?
 
-**Q21.3 [S] (Code)** What is wrong with this proposal?
+### Q21.2 [S] (Artifact Review) — Unbounded Proposal
 
-```
-# Proposal recommends one solution with no alternatives considered
-# Stakeholders cannot assess whether it is the best option
-```
-
-- **Q21.3.1:** Why does this matter to decision makers?
-
-**Q21.4 [S] (Code)** What is wrong with this proposal?
-
-```
-# Proposal has rollout but no rollback
-# If something goes wrong, there is no way to revert
+```text
+Goal: Modernize the service.
+Scope: Improve performance, security, deployment, observability, developer experience,
+and all related areas.
+Completion criteria: To be determined.
 ```
 
-**Q21.5 [S] (Code)** What is wrong with this strategy?
+**Question:** How would you make the proposal decision-ready and prevent scope from expanding without an explicit trade-off?
 
-```
-# Strategy has no outcome metrics defined
-# No one knows if the strategy is working
-```
+- Which goals, non-goals, constraints, acceptance criteria, and follow-on items are missing?
 
-**Q21.6 [S] (Code)** What is wrong with this decision?
+### Q21.3 [S] (Artifact Review) — One Option Presented
 
-```
-# Decision made without consulting affected teams
-# Teams resist implementation because they were not involved
+```text
+Recommendation: Rewrite the service in a new framework.
+Alternatives: Not evaluated.
+Evidence: The current implementation is difficult to maintain.
 ```
 
-- **Q21.6.1:** How would you rebuild trust with the affected teams?
+**Question:** What evidence and comparison would you require before supporting the recommendation?
 
-**Q21.7 [S] (Code)** What is wrong with this initiative?
+- How would you examine incremental refactoring, replacement, or leaving the system unchanged?
 
-```
-# Cross-team initiative has no named owner
-# No one is accountable for progress
-```
+### Q21.4 [S] (Artifact Review) — Rollback Assumed
 
-**Q21.8 [S] (Code)** What is wrong with this program?
-
-```
-# Program has no risk register
-# Risks are discovered late and cause delays
+```text
+Release plan: Deploy version 2 and migrate all records.
+Recovery plan: Roll back if errors increase.
+Data migration: Irreversible transformation; old application versions cannot read new records.
 ```
 
-**Q21.9 [S] (Code)** What is wrong with this initiative?
+**Question:** Why is the recovery plan inadequate, and what safer rollout or forward-recovery strategy would you consider?
 
-```
-# Initiative has no decision log
-# Decisions are revisited repeatedly
-```
+### Q21.5 [S] (Artifact Review) — Strategy Without Measures
 
-**Q21.10 [S] (Code)** What is wrong with this roadmap?
-
-```
-# Roadmap has no dependency visualization
-# Critical path is invisible
+```text
+Strategy: Improve developer productivity through a new internal platform.
+Baseline: Not collected.
+Success: Teams use the platform.
+Review date: None.
 ```
 
-**Q21.11 [S] (Code)** What is wrong with this platform?
+**Question:** How would you define meaningful outcomes, establish an appropriate baseline, and decide whether to continue investing?
 
-```
-# Platform built but no adoption plan
-# Teams do not use it
-```
+### Q21.6 [S] (Artifact Review) — Ownership Gap
 
-- **Q21.11.1:** How would you diagnose the adoption failure?
-
-**Q21.12 [S] (Code)** What is wrong with this proposal?
-
-```
-# Modernization proposal has no baseline metrics
-# Benefits cannot be measured
+```text
+Initiative: End-to-end customer identity migration
+Sponsors: Directors from three business units
+Delivery owners: Each team owns its own component
+End-to-end owner: Not defined
 ```
 
-**Q21.13 [S] (Code)** What is wrong with this standard?
+**Question:** What accountability and decision rights are missing, and how would you resolve the gap without removing team-level ownership?
 
-```
-# Standard enforced with no exception process
-# Teams work around it instead of using it
-```
+### Q21.7 [S] (Artifact Review) — Risk Register as a Checklist
 
-**Q21.14 [S] (Code)** What is wrong with this standard?
-
-```
-# Old standard still supported indefinitely
-# Teams have no incentive to migrate
-```
-
-**Q21.15 [S] (Code)** What is wrong with this operating model?
-
-```
-# Staff engineer owns all critical decisions
-# Team cannot operate without them
+```text
+Risk: Dependency may be late.
+Likelihood: Medium.
+Impact: High.
+Mitigation: Monitor.
+Owner: Unassigned.
+Trigger, response, and decision date: Not defined.
 ```
 
-**Q21.16 [S] (Code)** What is wrong with this staffing plan?
+**Question:** How would you make this risk actionable and determine whether it needs escalation now?
 
-```
-# No plan for who takes over when Staff engineer leaves
-# Critical knowledge is lost
-```
+### Q21.8 [S] (Artifact Review) — Standard With No Exception Path
 
-**Q21.17 [S] (Code)** What is wrong with this strategy?
-
-```
-# Strategy has no review cadence
-# Problems are discovered late
+```text
+Policy: Every team must use the shared deployment platform.
+Exceptions: Not allowed.
+Support and migration plan: Not defined.
+Observed result: Teams maintain undocumented workarounds.
 ```
 
-**Q21.18 [S] (Code)** What is wrong with this initiative?
+**Question:** How would you distinguish an enforcement problem from a poor standard, and what governance and migration support would you add?
 
-```
-# Initiative has no defined stop conditions
-# It continues indefinitely without delivering value
-```
+### Q21.9 [S] (Artifact Review) — Unowned Incident Actions
 
-**Q21.19 [S] (Code)** What is wrong with this proposal?
-
-```
-# Technical proposal starts with implementation details
-# Executives cannot understand the business impact
-```
-
-**Q21.20 [S] (Code)** What is wrong with this escalation?
-
-```
-# Escalation presents complaint without options
-# Decision maker cannot act on the escalation
+```text
+Post-incident actions:
+- Improve alerting.
+- Add tests.
+- Review deployment process.
+Owners: Not assigned.
+Due dates: Not assigned.
+Capacity: Not allocated.
 ```
 
-**Q21.21 [S] (Code)** What is wrong with this decision?
+**Question:** How would you turn these actions into a risk-based improvement plan and verify that they reduce the chance or impact of recurrence?
 
-```
-# Debate continues with no one empowered to decide
-# Progress is blocked indefinitely
-```
+### Q21.10 [S] (Artifact Review) — Activity Presented as Impact
 
-**Q21.22 [S] (Code)** What is wrong with this team?
-
-```
-# Decision made but team continues to debate
-# Implementation is delayed and inconsistent
+```text
+Quarterly report:
+- 18 architecture meetings held.
+- 12 proposals written.
+- 4 standards published.
+Business or engineering outcomes: Not reported.
 ```
 
-**Q21.23 [S] (Code)** What is wrong with this review?
+**Question:** How would you revise the report to show whether the work changed outcomes, reduced risk, improved decisions, or increased team capability?
 
-```
-# Post-incident review focuses on individual blame
-# People hide mistakes instead of learning from them
-```
+### Q21.11 [S] (Artifact Review) — Decision Paralysis
 
-**Q21.24 [S] (Code)** What is wrong with this incident follow-up?
-
-```
-# Incident actions have no owners or deadlines
-# The same incidents recur
+```text
+Decision: Select a message broker.
+Participants: 14 engineers and 5 managers.
+Decision rule: Everyone must agree.
+Deadline: Not defined.
+Status: Reopened for the fourth time.
 ```
 
-**Q21.25 [S] (Code)** What is wrong with this leadership pattern?
+**Question:** How would you establish an effective decision process while ensuring material constraints and dissent are considered?
 
-```
-# Staff engineer presents all work to executives
-# Others do not get visibility or credit
-```
+### Q21.12 [S] (Artifact Review) — Knowledge Concentration
 
-**Q21.26 [S] (Code)** What is wrong with this growth pattern?
-
-```
-# Same engineers get all high-visibility work
-# Others do not grow and may leave
+```text
+Operating model:
+- One Staff engineer approves all critical technical decisions.
+- Production escalations route directly to that engineer.
+- No deputy, documented decision boundaries, or succession plan exists.
 ```
 
-**Q21.27 [S] (Code)** What is wrong with this team?
-
-```
-# Team members afraid to raise concerns
-# Problems are hidden until they become crises
-```
-
-**Q21.28 [S] (Code)** What is wrong with this conflict pattern?
-
-```
-# Disagreement avoided rather than resolved
-# Underlying issues persist
-```
-
-**Q21.29 [S] (Code)** What is wrong with this distributed team?
-
-```
-# Remote team decisions lost in chat
-# Decisions cannot be found or understood later
-```
-
-**Q21.30 [S] (Code)** What is wrong with this distributed team?
-
-```
-# All decisions require synchronous meetings
-# Distributed team members are excluded
-```
+**Question:** What operational and organizational risks does this create, and how would you transition to a more resilient model without abruptly removing needed expertise?
 
 ---
 
 ## 22. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+These longer scenarios support a 20–40 minute interview conversation. Start with the main question, then choose follow-ups based on the candidate's reasoning; do not ask every bullet mechanically. Look for how the candidate gathers evidence, identifies decision rights, communicates trade-offs, defines success, and adapts when assumptions change.
 
-**Q22.1 [S] (Scenario)** Two teams disagree on an API contract, and neither reports to you.
+### Q22.1 [S] (Scenario) — Cross-Team API Decision
 
-*Short alternative (optional):* "Tell me how you've resolved a cross-team disagreement over an interface."
+**Scenario:** Two teams disagree on an API contract that will affect several consumers. Both have implementation work underway, neither reports to you, and changing the contract later will be expensive.
 
-- **Q22.1.1:** How would you move from positions to a decision?
-- **Q22.1.2:** What would you do if they still disagreed after your facilitation?
-- **Q22.1.3:** How would you prevent this from happening again?
+**Question:** How would you drive a timely decision that balances consumer needs, compatibility, team constraints, and long-term evolution?
 
-**Q22.2 [S] (Scenario)** A respected principal engineer publicly opposes your proposal.
+- What evidence and stakeholders would you gather before proposing a contract?
+- How would you resolve the disagreement if neither team accepts the other's preferred option?
+- What migration and governance practices would reduce similar disputes in future?
 
-- **Q22.2.1:** How would you test the disagreement without turning it into a contest?
-- **Q22.2.2:** What would you do if their concern turned out to be valid?
-- **Q22.2.3:** How would you preserve the relationship?
+### Q22.2 [S] (Scenario) — Platform Adoption Stalls
 
-**Q22.3 [S] (Scenario)** Leadership announces a technical direction before consulting affected teams.
+**Scenario:** A shared platform is technically reliable, but adoption has stalled at 70%. The remaining teams claim migration cost is too high, while platform leadership says the standard is mandatory.
 
-- **Q22.3.1:** How would you surface risks while preserving momentum?
-- **Q22.3.2:** What would you do if the direction was already public?
-- **Q22.3.3:** How would you prevent this from happening again?
+**Question:** How would you diagnose the remaining adoption gap and decide whether to improve the platform, assist migration, allow exceptions, or retire the legacy path?
 
-**Q22.4 [S] (Scenario)** A team agrees in meetings but does not adopt the shared platform.
+- How would you identify whether the remaining teams have legitimate constraints or are avoiding necessary change?
+- What would make legacy retirement safe and credible?
+- Which measures would distinguish genuine value from forced compliance?
 
-- **Q22.4.1:** How would you distinguish communication, product fit, incentives, and trust problems?
-- **Q22.4.2:** What would you do for each diagnosis?
-- **Q22.4.3:** How would you measure whether your intervention worked?
+### Q22.3 [S] (Scenario) — Vendor Decision Reconsidered
 
-**Q22.5 [S] (Scenario)** You believe an executive's deadline creates substantial operational risk.
+**Scenario:** A vendor product was selected a year ago because it accelerated delivery. Costs are rising, integration is difficult, and new requirements expose substantial lock-in. Executive sponsors still support it.
 
-- **Q22.5.1:** How would you communicate options and consequences?
-- **Q22.5.2:** What would you do if the executive disagreed?
-- **Q22.5.3:** How would you protect the system if overruled?
+**Question:** How would you evaluate continued use, renegotiation, an abstraction or containment strategy, and migration to an alternative?
 
-**Q22.6 [S] (Scenario)** A decision is blocked because everyone expects consensus.
+- Which assumptions from the original decision should be tested again?
+- How would you estimate total cost and exit cost without pretending the forecast is exact?
+- How would you preserve trust if the original recommendation was yours?
 
-- **Q22.6.1:** How would you identify the decision owner and close the debate?
-- **Q22.6.2:** What would you do if the team still resisted?
-- **Q22.6.3:** How would you prevent decision paralysis in the future?
+### Q22.4 [S] (Scenario) — Misleading Program Status
 
-**Q22.7 [S] (Scenario)** Another engineer presents your idea without attribution.
+**Scenario:** A high-profile program is behind schedule even though reports remain green. Teams have completed local deliverables, but integration is failing and a critical external dependency has no confirmed delivery date.
 
-- **Q22.7.1:** How would you address credit while protecting the initiative and relationship?
-- **Q22.7.2:** What would you do if it happened repeatedly?
-- **Q22.7.3:** How would you handle it if the person was more senior than you?
+**Question:** How would you establish a defensible forecast and present options to the sponsor?
 
-**Q22.8 [S] (Scenario)** A cross-team meeting repeatedly revisits settled questions.
+- How would you identify the true critical path and separate committed facts from assumptions?
+- What scope, sequencing, staffing, or date trade-offs would you present?
+- How would you prevent status reporting from masking integration and dependency risk in future?
 
-- **Q22.8.1:** Which decision records and facilitation changes would you introduce?
-- **Q22.8.2:** What would you do if the team refused to follow the process?
-- **Q22.8.3:** How would you measure improvement?
+### Q22.5 [S] (Scenario) — Reliability Versus an Urgent Feature
 
-**Q22.9 [S] (Scenario)** Every team uses a different solution for authentication, telemetry, and deployment.
+**Scenario:** Recent incidents show an increasing reliability risk, but an executive requests a time-sensitive feature and asks the team to defer remediation again.
 
-- **Q22.9.1:** Which capabilities should be standardized first?
-- **Q22.9.2:** How would you decide what not to standardize?
-- **Q22.9.3:** How would you drive adoption without mandates?
+**Question:** How would you make the risk and trade-offs explicit and seek a decision that protects customers and business outcomes?
 
-**Q22.10 [S] (Scenario)** A proposed enterprise standard solves a problem only two teams have.
+- What evidence would connect the reliability work to customer or financial impact?
+- What mitigations or scope reductions could preserve some feature value?
+- If leadership accepts the risk, how would you document ownership, safeguards, and review triggers?
 
-- **Q22.10.1:** What evidence would justify or stop it?
-- **Q22.10.2:** What would you do if the sponsor insisted on proceeding?
-- **Q22.10.3:** How would you prevent similar proposals in the future?
+### Q22.6 [S] (Scenario) — Incident Across Multiple Services
 
-**Q22.11 [S] (Scenario)** The architecture is sound, but migration requires years of coordinated work.
+**Scenario:** A multi-service outage is affecting customers. Senior leaders are posting competing fixes in the incident channel, the root cause is uncertain, and different teams are making changes independently.
 
-- **Q22.11.1:** How would you find smaller capability increments?
-- **Q22.11.2:** What would you do if the business wanted a faster timeline?
-- **Q22.11.3:** How would you measure progress and value along the way?
+**Question:** How would you establish command, coordinate diagnosis and mitigation, and keep stakeholder communication accurate?
 
-**Q22.12 [S] (Scenario)** A vendor product meets most requirements but creates significant lock-in.
+- How would you decide between a risky mitigation and waiting for more evidence?
+- What would you do if a senior leader bypassed the incident lead?
+- Which post-incident changes would improve readiness, ownership, or recovery?
 
-- **Q22.12.1:** How would you lead the build-versus-buy decision?
-- **Q22.12.2:** What would you do if leadership preferred the vendor for non-technical reasons?
-- **Q22.12.3:** How would you mitigate lock-in if the vendor was chosen?
+### Q22.7 [S] (Scenario) — Critical Vulnerability Before Launch
 
-**Q22.13 [S] (Scenario)** A platform is technically strong but harder to use than teams' local solutions.
+**Scenario:** A critical security vulnerability is discovered shortly before a major launch. Delaying the release would have a substantial commercial impact, but proceeding may expose customers or sensitive data.
 
-- **Q22.13.1:** How would you treat it as a product?
-- **Q22.13.2:** What would you change first?
-- **Q22.13.3:** How would you measure whether adoption improved?
+**Question:** How would you coordinate containment, risk assessment, launch options, and the decision process?
 
-**Q22.14 [S] (Scenario)** A modernization proposal promises broad benefits but has no baseline metrics.
+- Who must participate, and who has authority to accept residual risk?
+- Which legal, regulatory, contractual, or policy obligations constrain the decision?
+- How would you communicate the decision and prevent schedule pressure from repeatedly bypassing security review?
 
-- **Q22.14.1:** Which outcomes should be measured before investment?
-- **Q22.14.2:** What would you do if the sponsor wanted to skip measurement?
-- **Q22.14.3:** How would you ensure measurement does not become a bureaucratic burden?
+### Q22.8 [S] (Scenario) — Senior Engineer Developing Into Staff
 
-**Q22.15 [S] (Scenario)** Teams keep bypassing an architecture guardrail during urgent work.
+**Scenario:** A high-performing Senior engineer wants to progress to Staff. They are technically strong but take over difficult work, avoid delegation, and measure their value by the number of problems they personally solve.
 
-- **Q22.15.1:** Is the problem enforcement, usability, ownership, or the guardrail itself?
-- **Q22.15.2:** What would you do if the guardrail was genuinely too restrictive?
-- **Q22.15.3:** How would you balance safety and speed?
+**Question:** How would you help them build broader leverage and demonstrate readiness without prescribing a single personality or leadership style?
 
-**Q22.16 [S] (Scenario)** A strategic technology choice proves wrong after one year.
+- Which stretch responsibilities would expose the skills they need to develop?
+- How would you provide feedback and respond if they reject it?
+- What evidence would show sustained growth rather than one successful project?
 
-- **Q22.16.1:** How would you reverse course and retain trust?
-- **Q22.16.2:** What would you do if leadership resisted the change?
-- **Q22.16.3:** How would you prevent the same mistake in the future?
+### Q22.9 [S] (Scenario) — Unequal Visibility and Attribution
 
-**Q22.17 [S] (Scenario)** A critical cross-team program is six months late, and status reports remain green.
+**Scenario:** High-profile work repeatedly goes to a small group of engineers. Another engineer reports that their idea was presented by a more senior colleague without attribution, and the pattern is affecting trust.
 
-- **Q22.17.1:** How would you establish reality and reset it?
-- **Q22.17.2:** What would you do if the program sponsor resisted your assessment?
-- **Q22.17.3:** How would you prevent status blindness in the future?
+**Question:** How would you address the immediate attribution concern and examine whether the organization distributes meaningful opportunities fairly?
 
-**Q22.18 [S] (Scenario)** One dependency team cannot meet your timeline.
+- How would you establish facts without assuming intent prematurely?
+- What changes to ownership, presentation, sponsorship, or recognition would help?
+- How would you preserve delivery quality while creating opportunities for others to grow?
 
-- **Q22.18.1:** Would you change scope, create a temporary adapter, add support, or escalate?
-- **Q22.18.2:** What would you do if none of those options worked?
-- **Q22.18.3:** How would you prevent this dependency risk in the future?
+### Q22.10 [S] (Scenario) — Reorganization Proposed as an Architecture Fix
 
-**Q22.19 [S] (Scenario)** A migration reaches 70 percent adoption and then stalls.
+**Scenario:** Teams must coordinate every release because of tightly coupled systems. Leadership proposes moving people into new teams, but the current teams are productive and the underlying interfaces are poorly understood.
 
-- **Q22.19.1:** How would you address the difficult tail and legacy retirement?
-- **Q22.19.2:** What would you do if the remaining 30 percent refused to migrate?
-- **Q22.19.3:** How would you measure success?
+**Question:** How would you determine which changes should be organizational and which should be architectural or operational?
 
-**Q22.20 [S] (Scenario)** A high-profile project lacks a clear owner because several directors sponsor it.
+- What evidence would you gather about change coupling, domain boundaries, ownership, and coordination cost?
+- How would you test a new boundary or interface before a disruptive reorganization?
+- How would you measure whether the change improved independent delivery?
 
-- **Q22.20.1:** How would you establish accountability?
-- **Q22.20.2:** What would you do if no one wanted to own it?
-- **Q22.20.3:** How would you prevent ownership gaps in the future?
+### Q22.11 [S] (Scenario) — Long-Term Roadmap With Uncertain Requirements
 
-**Q22.21 [S] (Scenario)** Teams deliver components on schedule, but the integrated system fails.
+**Scenario:** Executives request a fixed three-year technology roadmap, but the business strategy and external dependencies may change substantially over that period.
 
-- **Q22.21.1:** Which milestones and testing model were missing?
-- **Q22.21.2:** What would you change about how the program was structured?
-- **Q22.21.3:** How would you prevent this from happening again?
+**Question:** How would you communicate a credible direction while preserving flexibility and avoiding false precision?
 
-**Q22.22 [S] (Scenario)** An urgent executive request displaces reliability work after repeated incidents.
+- How would you separate strategic intent, near-term commitments, options, and assumptions?
+- Which milestones or triggers would cause you to revisit the roadmap?
+- How would you keep investment decisions aligned with measurable business outcomes?
 
-- **Q22.22.1:** How would you make the trade-off explicit?
-- **Q22.22.2:** What would you do if the executive dismissed the reliability concern?
-- **Q22.22.3:** How would you protect reliability work from being repeatedly displaced?
+### Q22.12 [S] (Scenario) — Migration With a Difficult Final Tail
 
-**Q22.23 [S] (Scenario)** A project should be stopped despite significant sunk cost.
+**Scenario:** A migration has reached 70% adoption. The remaining systems are older, poorly documented, or owned by teams with different priorities; legacy retirement has no agreed date.
 
-- **Q22.23.1:** How would you build and communicate the case?
-- **Q22.23.2:** What would you do if leadership insisted on continuing?
-- **Q22.23.3:** How would you ensure the decision is revisited if conditions change?
+**Question:** How would you determine whether to assist, exempt, redesign, or escalate the remaining migrations and set a credible retirement plan?
 
-**Q22.24 [S] (Scenario)** You inherit an initiative whose previous leader left and whose decisions are undocumented.
+- How would you distinguish exceptional cases from migration friction that should be fixed once for everyone?
+- What compatibility, risk, ownership, and rollback constraints affect retirement?
+- How would you avoid celebrating adoption percentage while retaining the old system indefinitely?
 
-- **Q22.24.1:** What would you do first?
-- **Q22.24.2:** How would you rebuild trust with the team and stakeholders?
-- **Q22.24.3:** How would you ensure this does not happen again?
+### Q22.13 [L] (Scenario) — Turnaround of a Failing Program
 
-**Q22.25 [S] (Scenario)** A strong Senior engineer wants Staff scope but still solves every problem personally.
+**Scenario:** You inherit a failing program across several business units. The original leader has left, decisions are undocumented, the forecast is not trusted, and stakeholders disagree about whether the original objective still matters.
 
-- **Q22.25.1:** How would you coach the transition?
-- **Q22.25.2:** What would you do if they resisted the feedback?
-- **Q22.25.3:** How would you measure whether they are growing?
+**Question:** How would you stabilize delivery, establish facts, rebuild trust, and recommend whether to recover, rescope, pause, or stop the program?
 
-**Q22.26 [S] (Scenario)** A new technical lead avoids decisions for fear of being wrong.
+- What would you investigate in the first few weeks, and which commitments would you avoid making before you understand the facts?
+- How would you reset governance, decision rights, dependencies, and communication?
+- What conditions would justify terminating the program despite sunk cost?
 
-- **Q22.26.1:** How would you provide support without taking ownership back?
-- **Q22.26.2:** What would you do if the team started losing confidence in them?
-- **Q22.26.3:** How would you build their decision-making confidence?
+### Q22.14 [L] (Scenario) — Scaling Technical Leadership
 
-**Q22.27 [S] (Scenario)** One engineer dominates design discussions, and quieter experts stop contributing.
+**Scenario:** An organization has grown to dozens of teams. A few Staff engineers are involved in nearly every major design decision, creating a bottleneck, while teams apply inconsistent standards and often discover shared risks late.
 
-- **Q22.27.1:** How would you change the interaction?
-- **Q22.27.2:** What would you do if the dominant engineer was also the most technically capable?
-- **Q22.27.3:** How would you ensure all voices are heard without silencing the strong ones?
+**Question:** How would you scale technical leadership, distribute decision authority, and preserve coherence without creating a central architecture approval queue?
 
-**Q22.28 [S] (Scenario)** A team depends on you for every production incident.
+- What should be handled through shared principles, platform capabilities, automated guardrails, communities of practice, or specialist review?
+- How would you develop more technical leaders and make decision ownership explicit?
+- Which measures would expose both bottlenecks and harmful fragmentation?
 
-- **Q22.28.1:** How would you distribute context and decision authority?
-- **Q22.28.2:** What would you do if the team was resistant to taking ownership?
-- **Q22.28.3:** How would you measure whether dependency decreased?
+### Q22.15 [A] (Scenario) — Enterprise Standards Under Regulatory Constraints
 
-**Q22.29 [S] (Scenario)** A mentee rejects repeated feedback, and impact is growing.
+**Scenario:** You are responsible for technical leadership practices across an enterprise with legacy systems, independently operated business units, regulated workloads, and different levels of engineering maturity.
 
-- **Q22.29.1:** How would you make expectations and consequences clear?
-- **Q22.29.2:** What would you do if the behavior continued?
-- **Q22.29.3:** How would you balance being supportive with being honest?
+**Question:** How would you decide what to standardize globally, what to delegate locally, and how to govern exceptions and change over time?
 
-**Q22.30 [S] (Scenario)** High-visibility work repeatedly goes to the same people.
-
-- **Q22.30.1:** How would you broaden opportunity without risking delivery?
-- **Q22.30.2:** What would you do if the same people were also the most capable?
-- **Q22.30.3:** How would you measure whether opportunity is fairly distributed?
-
-**Q22.31 [S] (Scenario)** An engineer's proposal is weak, but owning the project would accelerate their growth.
-
-- **Q22.31.1:** How would you balance coaching and risk?
-- **Q22.31.2:** What would you do if the project was critical to the business?
-- **Q22.31.3:** How would you structure the project so they can grow while managing risk?
-
-**Q22.32 [S] (Scenario)** Two leaders give a team contradictory technical direction.
-
-- **Q22.32.1:** How would you resolve the leadership interface?
-- **Q22.32.2:** What would you do if they continued to disagree?
-- **Q22.32.3:** How would you protect the team from being caught in the middle?
-
-**Q22.33 [S] (Scenario)** During a major outage, senior leaders propose conflicting fixes in the incident channel.
-
-- **Q22.33.1:** How would you preserve incident command?
-- **Q22.33.2:** What would you do if they ignored your authority?
-- **Q22.33.3:** How would you prevent this from happening in future incidents?
-
-**Q22.34 [S] (Scenario)** The immediate mitigation is risky, but customer impact is increasing.
-
-- **Q22.34.1:** How would you frame and authorize the decision?
-- **Q22.34.2:** What would you do if the mitigation failed?
-- **Q22.34.3:** How would you communicate the decision to stakeholders?
-
-**Q22.35 [S] (Scenario)** A post-incident review blames one engineer's deployment.
-
-- **Q22.35.1:** How would you redirect it toward system conditions without avoiding accountability?
-- **Q22.35.2:** What would you do if the engineer was genuinely at fault?
-- **Q22.35.3:** How would you prevent blame culture from taking root?
-
-**Q22.36 [S] (Scenario)** Corrective actions accumulate after incidents but are rarely completed.
-
-- **Q22.36.1:** How would you connect risk to portfolio priority?
-- **Q22.36.2:** What would you do if the team had no capacity for corrective actions?
-- **Q22.36.3:** How would you measure whether corrective actions are effective?
-
-**Q22.37 [S] (Scenario)** A recurring failure spans three teams, and no one owns the end-to-end path.
-
-- **Q22.37.1:** How would you establish durable ownership?
-- **Q22.37.2:** What would you do if no team wanted to own the problem?
-- **Q22.37.3:** How would you prevent this from happening again?
-
-**Q22.38 [S] (Scenario)** An outage reveals that the documented architecture differs from production.
-
-- **Q22.38.1:** What operational and governance changes should follow?
-- **Q22.38.2:** How would you prevent documentation drift in the future?
-- **Q22.38.3:** How would you prioritize fixing the documentation versus fixing the system?
-
-**Q22.39 [S] (Scenario)** Security discovers a critical vulnerability during a major launch.
-
-- **Q22.39.1:** How would you coordinate containment, product impact, and communication?
-- **Q22.39.2:** What would you do if leadership wanted to launch anyway?
-- **Q22.39.3:** How would you prevent this from happening again?
-
-**Q22.40 [S] (Scenario)** Your organization asks you to improve developer productivity.
-
-- **Q22.40.1:** How would you discover the highest-leverage constraint before choosing tools?
-- **Q22.40.2:** What would you do if the constraint was cultural, not technical?
-- **Q22.40.3:** How would you measure success?
-
-**Q22.41 [S] (Scenario)** Architecture review has become a central bottleneck.
-
-- **Q22.41.1:** How would you replace approvals with appropriate guardrails?
-- **Q22.41.2:** What would you do if teams continued to seek approval?
-- **Q22.41.3:** How would you measure improvement?
-
-**Q22.42 [S] (Scenario)** A reorganization is proposed to fix tightly coupled architecture.
-
-- **Q22.42.1:** How would you reason about Conway's Law in both directions?
-- **Q22.42.2:** What would you do if the reorganization would disrupt high-performing teams?
-- **Q22.42.3:** How would you ensure the reorganization achieves its goals?
-
-**Q22.43 [S] (Scenario)** Leadership asks for a three-year technology roadmap in a rapidly changing market.
-
-- **Q22.43.1:** How would you express direction and uncertainty?
-- **Q22.43.2:** What would you do if leadership demanded false precision?
-- **Q22.43.3:** How would you update the roadmap as conditions change?
-
-**Q22.44 [S] (Scenario)** Several important programs need your involvement.
-
-- **Q22.44.1:** How would you choose where your personal attention adds unique leverage?
-- **Q22.44.2:** What would you do if you were the only person who could unblock all of them?
-- **Q22.44.3:** How would you reduce the dependency on you personally?
-
-**Q22.45 [S] (Scenario)** A successful platform has become mandatory and stopped responding to users.
-
-- **Q22.45.1:** How would you restore product accountability?
-- **Q22.45.2:** What would you do if users had no alternative?
-- **Q22.45.3:** How would you prevent a platform from becoming disconnected from its users?
-
-**Q22.46 [S] (Scenario)** Cost reduction targets threaten reliability and security.
-
-- **Q22.46.1:** How would you identify sustainable savings and non-negotiable controls?
-- **Q22.46.2:** What would you do if the executive dismissed your concerns?
-- **Q22.46.3:** How would you communicate the risk in business terms?
-
-**Q22.47 [S] (Scenario)** Your strategy succeeds, but all key decisions still depend on you.
-
-- **Q22.47.1:** Why is that a leadership failure, and how would you correct it?
-- **Q22.47.2:** What would you do if the organization expected you to be the decision maker?
-- **Q22.47.3:** How would you transition decision authority to others?
-
-**Q22.48 [L] (Scenario)** You are leading a large migration that spans multiple years and business units.
-
-- **Q22.48.1:** How would you find smaller capability increments?
-- **Q22.48.2:** What would you do if the business wanted a faster timeline?
-- **Q22.48.3:** How would you measure progress and value along the way?
-
-**Q22.49 [L] (Scenario)** You are leading a turnaround of a failing program in a large organization.
-
-- **Q22.49.1:** How would you establish facts and stabilize the system?
-- **Q22.49.2:** How would you rebuild stakeholder trust?
-- **Q22.49.3:** How would you prevent the same crisis from happening again?
-
-**Q22.50 [A] (Scenario)** You are governing Staff engineering and technical leadership across an enterprise with many teams, legacy systems, and regulatory obligations.
-
-- **Q22.50.1:** What would you standardize, and what would you leave to teams?
-- **Q22.50.2:** How would you handle regulated workloads?
-- **Q22.50.3:** How would you measure whether the standards are succeeding?
-- **Q22.50.4:** How would you evolve the standards over time without breaking teams?
-
----
-
-*End of question bank.*
+- How would regulatory, security, data-residency, audit, and operational requirements alter the approach?
+- How would you avoid treating uniform implementation as the only route to consistent risk control?
+- How would you measure whether standards improve outcomes, reduce risk, and remain usable for delivery teams?

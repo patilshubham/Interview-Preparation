@@ -1,10 +1,8 @@
 # SOLID Principles & Design — Interview Question Bank
 
-**Purpose:** A curated, interview-ready question bank covering the SOLID principles and their practical application in real codebases. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+**Purpose:** A curated interview bank covering the SOLID principles and the practical design judgment required to apply them in real codebases. Questions progress from fundamentals to architect-level reasoning and include scenarios involving maintainability, compatibility, testability, performance, and production behavior.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic.
-
----
+**How to use:** Difficulty levels indicate expected depth: [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. **Scenario** questions describe realistic engineering situations; **Code** questions require candidates to read and critique a snippet. Discussion bullets identify useful areas to explore, not a checklist that every answer must exhaust. SOLID is treated as design guidance, not a set of mechanical rules.
 
 ## Table of Contents
 
@@ -33,686 +31,1101 @@
 
 ## 1. SOLID Fundamentals
 
-**Q1.1 [J]** What does SOLID stand for, and what problem was each principle introduced to address?
+### Q1.1 [J] — What SOLID Means
 
-- **Q1.1.1:** Which principle is the hardest to apply correctly in practice, and why?
-- **Q1.1.2:** Which one is most often misunderstood or reduced to a slogan?
+**What does SOLID stand for, and what design problem is each principle intended to help address?**
 
-**Q1.2 [J–M]** Is SOLID a set of rules or a set of guidelines?
+- Explain each principle in your own words rather than only reciting its name.
+- Give a simple example of how a principle can make a change safer or easier.
+- What problems does SOLID not solve by itself, such as unclear requirements, poor domain boundaries, or operational failure?
 
-- **Q1.2.1:** What happens in a codebase when a team treats them as rules rather than heuristics?
-- **Q1.2.2:** Give an example of a situation where following a SOLID principle literally would make the design worse.
+### Q1.2 [J–M] — Principles vs. Rules
 
-**Q1.3 [M]** What problem was SOLID originally introduced to solve, and what problem does it not solve?
+**Should SOLID be treated as a set of mandatory rules or as design heuristics?**
 
-**Q1.4 [M]** Which SOLID principles reinforce each other, and which ones are most often in tension?
+- What can go wrong when a team applies each principle mechanically?
+- Give an example where a simpler conditional or concrete dependency would be clearer than introducing an abstraction.
+- What evidence would make you revisit that decision as the code evolves?
 
-- **Q1.4.1:** Give a concrete example of two principles pulling in opposite directions on the same design decision.
+### Q1.3 [M] — Recognizing Design Pressure
 
-**Q1.5 [M]** Which SOLID principle is violated most often in real codebases you've seen, and why?
+**How do you identify when a design is becoming difficult to change, and which SOLID principle—if any—helps explain the problem?**
 
-**Q1.6 [S]** When does applying SOLID make a system worse rather than better?
+- What signals would you look for in change history, defects, tests, dependencies, and recurring code review comments?
+- How would you distinguish an actual design problem from a class that is simply large or unfamiliar?
+- Why should you identify the source of change pressure before choosing a refactoring?
 
-- **Q1.6.1:** Give a concrete example from your experience.
+### Q1.4 [S] — Interactions and Trade-offs
 
-**Q1.7 [L]** How would you teach SOLID to a team without it becoming dogma?
+**How can two SOLID principles pull a design in different directions, and how would you resolve the trade-off?**
 
-- **Q1.7.1:** What would you emphasize, and what would you de-emphasize, compared to how SOLID is usually presented?
+- Give an example involving extensibility versus simplicity, interface segregation versus fragmentation, or dependency inversion versus indirection.
+- What criteria would guide the decision: expected change, risk, runtime cost, ownership, or testability?
+- How would you document an intentional exception so future developers understand it?
+
+### Q1.5 [L] — Teaching SOLID Without Dogma
+
+**How would you teach SOLID to a team so that it improves design judgment rather than becoming a checklist?**
+
+- Which code-review questions would you emphasize?
+- How would you help the team recognize both under-engineering and over-engineering?
+- How would you evaluate whether the guidance improves maintainability over time?
 
 ---
 
 ## 2. Single Responsibility Principle (SRP)
 
-**Q2.1 [J]** What does the Single Responsibility Principle say, and what does "one reason to change" actually mean?
+### Q2.1 [J] — One Reason to Change
 
-- **Q2.1.1:** What counts as a "reason" in this context?
+**What does the Single Responsibility Principle mean, and what does “one reason to change” mean in practice?**
 
-**Q2.2 [M]** How do you identify the responsibilities of a class?
+- How do responsibility, method count, and class size differ?
+- How can a class with many methods still have one cohesive responsibility, while a small class can have several unrelated ones?
+- How do business actors, capabilities, or independent sources of change help identify responsibility boundaries?
 
-- **Q2.2.1:** What signals in the code tell you a class has more than one responsibility?
+### Q2.2 [M] — Finding Responsibility Boundaries
 
-**Q2.3 [M]** Can a large class satisfy SRP, and can a small class violate it?
+**How would you determine whether a class has more than one responsibility?**
 
-- **Q2.3.1:** What's the difference between responsibility and method count?
+- What signals might indicate divergent change, shotgun surgery, duplicated decisions, or unrelated dependencies?
+- How would you use change history and tests to validate your hypothesis?
+- When might two activities legitimately belong together because they represent one cohesive policy or invariant?
 
-**Q2.4 [M]** What is a god class, and how would you recognize one before it becomes a problem?
+### Q2.3 [S] — Business Rules vs. Infrastructure
 
-**Q2.5 [S]** How do business actors help identify class responsibilities?
+**How would you separate business policy from persistence, presentation, transport, and other infrastructure concerns without scattering one workflow across too many classes?**
 
-- **Q2.5.1:** Give an example where two different actors share a class, and explain what breaks when their requirements diverge.
+- What belongs in a domain object, an application service, and an infrastructure adapter?
+- Where should orchestration live when a use case coordinates several domain operations and external systems?
+- How would you avoid extracting classes that have no independent responsibility or meaningful contract?
 
-**Q2.6 [S]** What is divergent change, and how does it relate to SRP?
+### Q2.4 [S] (Scenario) — Refactoring an Order Processor
 
-**Q2.7 [S]** What is shotgun surgery, and how does it relate to SRP?
+An `OrderProcessor` validates orders, calculates discounts, saves to a database, charges a card, writes audit records, and sends email. A change to one concern repeatedly breaks unrelated behavior.
 
-- **Q2.7.1:** How are divergent change and shotgun surgery different failure modes of the same underlying problem?
+**How would you identify the actual responsibilities and refactor the class incrementally?**
 
-**Q2.8 [S]** How do you separate business logic from persistence, presentation, and infrastructure concerns?
+- Which change actors or policies are represented, and which responsibilities should remain together?
+- What characterization tests would you add before changing the design?
+- How would you handle failure boundaries—for example, payment succeeds but persistence or notification fails?
+- If two responsibilities frequently change together, what evidence would support keeping them together?
 
-- **Q2.8.1:** Where does orchestration belong — in the domain, in an application service, or somewhere else?
+### Q2.5 [S] — Divergent Change vs. Shotgun Surgery
 
-**Q2.9 [S] (Scenario)** An `OrderProcessor` validates an order, calculates discounts, saves it to the database, charges a card, writes audit logs, and sends email. Which responsibilities and change actors are present, and how would you refactor it?
+**How do divergent change and shotgun surgery differ, and what do they reveal about responsibility placement?**
 
-- **Q2.9.1:** What would you deliberately keep together, and why?
-- **Q2.9.2:** What if two of those responsibilities always change together in practice?
-- **Q2.9.3:** What tests would you write first before splitting the class?
+- In divergent change, why might one class be responding to unrelated change drivers?
+- In shotgun surgery, why might one logical change require edits across many classes?
+- What refactoring would address each problem, and why would simply splitting a class not necessarily solve both?
 
-**Q2.10 [S] (Scenario)** A 2,000-line class changes every week, and every change risks breaking something unrelated. How would you refactor it incrementally?
+### Q2.6 [L] — SRP Across a Large System
 
-- **Q2.10.1:** What tests do you need before starting?
-- **Q2.10.2:** How do you sequence the change without stopping delivery?
+**How would you establish and maintain useful responsibility boundaries across a large codebase with multiple teams?**
 
-**Q2.11 [L]** How do you decide whether a class has too many responsibilities?
-
-- **Q2.11.1:** What evidence would you collect before making that call?
-
-**Q2.12 [A]** How do you establish SRP boundaries across a large system with many teams?
-
-- **Q2.12.1:** How do you prevent boundaries from drifting as teams change?
+- How would you use domain capabilities, ownership, change patterns, and dependency direction to identify boundaries?
+- How would you prevent boundaries from drifting without making the architecture process bureaucratic?
+- Which indicators would show that the boundaries are helping teams change the system independently?
 
 ---
 
 ## 3. Open/Closed Principle (OCP)
 
-**Q3.1 [J]** What does the Open/Closed Principle say, and what does "open for extension, closed for modification" mean in practice?
+### Q3.1 [J] — Open for Extension, Closed for Modification
 
-**Q3.2 [M]** How do you extend behavior without modifying existing code, and what mechanisms in C# enable this?
+**What does the Open/Closed Principle mean, and how should it influence the design of code expected to evolve?**
 
-**Q3.3 [M]** Does OCP mean existing code must never change?
+- What does “closed for modification” mean as a design goal rather than an absolute prohibition on editing existing code?
+- How can polymorphism, composition, strategies, or configuration support extension?
+- Why is it usually impossible or undesirable to anticipate every possible future change?
 
-- **Q3.3.1:** What is the intent behind the principle, and how does that intent differ from a literal reading?
+### Q3.2 [M] — Conditionals vs. Polymorphism
 
-**Q3.4 [M]** When is polymorphism preferable to conditional logic, and when is a `switch` compatible with OCP?
+**When should a growing conditional be replaced with polymorphism or a strategy, and when is a `switch` the better design?**
 
-**Q3.5 [S]** What is a speculative extension point, and why is it harmful?
+- How do the number and rate of variation, the stability of the cases, and the location of behavior affect the choice?
+- Why is a small, stable switch expression not inherently an OCP violation?
+- What costs do extra types, registration, and indirection introduce?
 
-- **Q3.5.1:** How would you detect one during code review?
-- **Q3.5.2:** What's the difference between OCP and speculative generality?
+### Q3.3 [S] — Avoiding Speculative Extension Points
 
-**Q3.6 [S] (Scenario)** A payment service contains a growing `switch` over provider names, and new providers arrive monthly. How would you redesign it?
+**What is a speculative extension point, and how is it different from a useful application of OCP?**
 
-- **Q3.6.1:** Where would provider selection belong after the refactor?
-- **Q3.6.2:** What happens to the existing tests?
-- **Q3.6.3:** What signals tell you to make this change now versus later?
+- How would you distinguish an evidenced change requirement from a hypothetical future need?
+- What signals would you look for in code review, such as unused hooks, generic frameworks with one implementation, or indirection without meaningful variation?
+- How can you keep today's design simple while leaving a practical path for likely change?
 
-**Q3.7 [S] (Scenario)** A stable tax calculation has three fixed categories represented by a `switch` expression, and a teammate wants to replace it with polymorphism. Would you make the change?
+### Q3.4 [S] (Scenario) — Payment Providers Keep Growing
 
-- **Q3.7.1:** What signals would tell you the abstraction is worth introducing?
+A payment service contains a switch over provider names. New providers are added regularly, and provider-specific validation, authorization, and error handling increasingly complicate the same method.
 
-**Q3.8 [L]** How do you decide when a class should be open for extension?
+**How would you redesign the service, and where should provider selection occur?**
 
-- **Q3.8.1:** What evidence tells you a change is actually coming, versus what you're just anticipating?
+- Which behavior belongs behind a common contract, and which differences should remain explicit?
+- How would you register and select providers without hiding runtime selection behind a service locator?
+- How would you test provider-specific behavior and the shared workflow?
+- What evidence would justify introducing the abstraction now rather than later?
 
-**Q3.9 [A] (Scenario)** You are designing a public SDK where extension points must remain stable and versioned across many releases. How do you decide which extension points to expose, and how do you keep them stable?
+### Q3.5 [S] (Scenario) — Stable Conditional Logic
+
+A tax calculation has three fixed categories and a clear switch expression. A teammate proposes replacing it with separate strategy classes to “follow OCP.”
+
+**Would you accept the change? Explain what would make the abstraction worthwhile or unnecessary.**
+
+- How likely is the set of categories to change, and who owns those changes?
+- Does each case contain independent behavior or merely return a constant?
+- How would you keep the design open to real variation without adding classes solely to satisfy a principle?
+
+### Q3.6 [L–A] — Stable Extension Points
+
+**When designing a public SDK or framework, how do you decide which parts should be extensible and which should remain closed?**
+
+- How do inheritance hooks, interfaces, delegates, composition, and configuration differ as extension mechanisms?
+- How do versioning, compatibility, security, and support obligations constrain public extension points?
+- How would you test and document the extension contract so consumer implementations remain valid over time?
 
 ---
 
 ## 4. Liskov Substitution Principle (LSP)
 
-**Q4.1 [J]** What does the Liskov Substitution Principle say, and what does "substitutable" mean?
+### Q4.1 [J] — Behavioral Substitutability
 
-**Q4.2 [M]** What makes a subtype behaviorally substitutable for its base type?
+**What does the Liskov Substitution Principle require beyond matching method signatures?**
 
-- **Q4.2.1:** Is substitutability just about matching method signatures? What else does it require?
+- How do preconditions, postconditions, invariants, side effects, and observable behavior affect substitutability?
+- Why should a caller be able to use a subtype without needing unexpected subtype-specific checks?
+- How would you tell whether a subtype violates the base contract rather than merely implementing behavior differently?
 
-**Q4.3 [M]** What are preconditions and postconditions, and how do they interact with inheritance?
+### Q4.2 [M] — Preconditions, Postconditions, and Exceptions
 
-**Q4.4 [M]** Can a derived class strengthen a precondition, weaken a postcondition, or throw a more general exception than the base declares?
+**How can an override or implementation break a behavioral contract by changing accepted inputs, results, or failure behavior?**
 
-- **Q4.4.1:** What about returning null when the base contract never does?
+- Why should a subtype not strengthen preconditions or weaken postconditions expected by callers?
+- What happens if a subtype unexpectedly returns `null`, silently ignores an operation, or introduces side effects absent from the contract?
+- C# does not enforce checked exception declarations. How would you reason about exception behavior as part of a documented contract instead?
 
-**Q4.5 [M]** What is the rectangle-square problem, and how would you model it correctly?
+### Q4.3 [M–S] — The Rectangle-Square Problem
 
-**Q4.6 [S]** Why does throwing `NotSupportedException` from an implemented interface member often indicate an LSP violation?
+**Why is the rectangle-square example often used to explain an LSP violation, and what does it teach about modeling inheritance?**
 
-- **Q4.6.1:** When is throwing `NotSupportedException` actually acceptable?
+- Which assumptions about independent width and height mutation make the subtype incompatible?
+- How could immutable geometry values, a shared abstraction, or composition provide a better model?
+- Why should you model the operations clients need rather than rely only on a conceptual “is-a” relationship?
 
-**Q4.7 [S] (Scenario)** A `Penguin` inherits from `Bird` but `Fly()` throws `NotSupportedException`. How would you remodel the hierarchy?
+### Q4.4 [S] (Scenario) — Subtype Cannot Support the Base Operation
 
-- **Q4.7.1:** What about a `Duck` that swims, or a `Sparrow` that flies?
-- **Q4.7.2:** How would you evolve the design without breaking existing callers?
+A `Penguin` derives from `Bird`, but its implementation of `Fly()` throws `NotSupportedException`. Callers that accept any `Bird` unexpectedly fail.
 
-**Q4.8 [S] (Scenario)** A repository subtype adds caching and may return stale data while the base contract implies current data. Is this subtype substitutable?
+**How would you redesign the hierarchy and migrate existing callers safely?**
 
-- **Q4.8.1:** How should the contract or the design change?
-- **Q4.8.2:** What if callers genuinely cannot handle staleness?
+- What behavior does the base type promise that the subtype cannot honor?
+- Would a capability interface, narrower abstractions, or composition better represent flying and swimming behavior?
+- How would you preserve compatibility while moving callers away from the invalid assumption?
+- When is `NotSupportedException` legitimate rather than evidence of a broken abstraction?
 
-**Q4.9 [S]** How can nullability break LSP?
+### Q4.5 [S] (Scenario) — Cached Repository Returns Stale Data
 
-- **Q4.9.1:** What about mutable collections?
-- **Q4.9.2:** What about exceptions thrown by an override?
-- **Q4.9.3:** What about side effects the base contract doesn't mention?
+A repository subtype adds caching, but the base contract implies that `Get` returns current data. The cached implementation can return stale values.
 
-**Q4.10 [S] (Scenario)** One implementation of an interface ignores `CancellationToken`, and another throws `OperationCanceledException` after committing data. How would you define a substitutable cancellation contract?
+**Is the implementation substitutable, and how would you change the design or contract?**
 
-- **Q4.10.1:** How would you enforce it across implementations?
-- **Q4.10.2:** What tests would you write?
+- Is freshness guaranteed by the original contract, or was it only an unstated assumption?
+- When should cache behavior be hidden behind an implementation, and when should freshness or consistency be explicit in the API?
+- How would you handle callers that cannot tolerate stale data?
 
-**Q4.11 [S]** What are the invariants of a base class, and who is responsible for maintaining them across a hierarchy?
+### Q4.6 [S] — Nullability, Cancellation, and Mutable Outputs
 
-**Q4.12 [S]** How does array covariance in C# relate to LSP?
+**How can nullability, cancellation behavior, and mutable collection contracts create LSP violations?**
 
-- **Q4.12.1:** What hazard does array covariance create at runtime?
+- What should implementations preserve when a base contract specifies nullability or cancellation expectations?
+- Why can throwing `OperationCanceledException` after committing a non-idempotent operation surprise callers, and what contract should define the commit boundary?
+- How can a subtype that returns a mutable object or collection introduce behavior inconsistent with the base contract?
+- How would you test these behavioral requirements across multiple implementations?
 
-**Q4.13 [S]** Can a subclass override `Equals` in a way that breaks LSP?
+### Q4.7 [S] — Array Covariance as a Runtime Hazard
 
-- **Q4.13.1:** Give an example of a broken equality implementation that violates substitutability.
+**How does array covariance in C# illustrate the difference between type compatibility and safe mutation?**
 
-**Q4.14 [L]** How would you enforce behavioral subtyping across a codebase?
+- Why can a `string[]` be assigned to an `object[]` variable but reject assigning a non-string at runtime?
+- What exception can occur, and why are generic mutable collections invariant instead?
+- What design lesson does this provide for substitutability and writable abstractions?
 
-- **Q4.14.1:** What tests would you write to catch LSP violations between a base and its subtypes?
+### Q4.8 [L–A] — Enforcing Behavioral Contracts
 
-**Q4.15 [A] (Scenario)** You publish a public SDK where consumers write their own subclasses. How do you govern LSP expectations so consumers don't create broken subtypes?
+**How would you establish and enforce behavioral substitutability across a public hierarchy or SDK?**
+
+- How would you document preconditions, postconditions, nullability, cancellation, consistency, and side effects?
+- What contract tests should every implementation satisfy?
+- How would you govern consumer-written subclasses when you do not control their source code?
 
 ---
 
 ## 5. Interface Segregation Principle (ISP)
 
-**Q5.1 [J]** What does the Interface Segregation Principle say, and what is a fat interface?
+### Q5.1 [J] — The Interface Segregation Principle
 
-**Q5.2 [M]** What makes an interface cohesive?
+**What does the Interface Segregation Principle say, and what problem does a fat interface create?**
 
-- **Q5.2.1:** How would you split a bloated interface without creating fragmentation?
+- Why should consumers not be forced to depend on operations they do not need?
+- How can unused methods lead to meaningless implementations, exceptions, or difficult test doubles?
+- Why is interface size alone not enough to judge cohesion?
 
-**Q5.3 [M]** Who should own an interface — the consumer or the implementation?
+### Q5.2 [M] — Cohesive Interfaces and Ownership
 
-- **Q5.3.1:** Why does the ownership decision matter for ISP?
+**How do you determine whether an interface is cohesive and which consumers should own or depend on it?**
 
-**Q5.4 [M]** What is the difference between applying ISP and simply creating many small interfaces?
+- How can consumer use cases reveal that one interface combines unrelated capabilities?
+- Why might a consumer-focused interface differ from a provider's broad interface?
+- When does splitting an interface help, and when does it create fragmentation and unnecessary indirection?
 
-- **Q5.4.1:** When does splitting interfaces go too far?
+### Q5.3 [S] (Scenario) — A Fat Reporting Interface
 
-**Q5.5 [S] (Scenario)** An `IReportService` requires PDF export, Excel export, printing, scheduling, and email delivery, but most implementations support only two of those operations. How would you redesign the interfaces?
+An `IReportService` requires PDF export, Excel export, printing, scheduling, and email delivery, but most implementations support only a subset of these operations.
 
-- **Q5.5.1:** How would you migrate existing implementations?
-- **Q5.5.2:** What if it's a public interface with external implementers?
+**How would you split the contract while keeping the public API usable and evolvable?**
 
-**Q5.6 [S] (Scenario)** An interface has ten methods but most implementations use only three, and consumers mock the whole interface in tests. What's wrong with the design, and how would you split it?
+- Which capabilities should be separate interfaces, and which operations naturally belong together?
+- How would you migrate existing implementations and consumers incrementally?
+- If external consumers implement the interface, how would you avoid an abrupt breaking change?
+- How would you keep the design cohesive without creating a separate interface for every method?
 
-- **Q5.6.1:** What happens to the tests after the split?
+### Q5.4 [S] — Interface Fragmentation and Interface-per-Class
 
-**Q5.7 [S] (Scenario)** A shared library interface is implemented by twenty services, and adding one member would break all of them. How would ISP, contract versioning, and adapters reduce the impact?
+**What is the difference between useful interface segregation and interface fragmentation?**
 
-- **Q5.7.1:** What about default interface members as an alternative?
+- When is an interface with only one implementation justified by a genuine boundary, variation point, or testing need?
+- Why is creating an interface for every class—including DTOs and immutable value objects—not automatically good design?
+- What costs can arise from needless interfaces, registrations, mocks, navigation, and versioning?
+- How would you simplify an over-fragmented design without removing valuable extension points?
 
-**Q5.8 [S]** What is interface fragmentation, and how would you detect it?
+### Q5.5 [S] (Scenario) — A Widely Implemented Interface Must Change
 
-- **Q5.8.1:** How would you fix a fragmented interface landscape?
+A shared library interface is implemented by twenty services, including external consumers. Adding a new member would break many implementations.
 
-**Q5.9 [S]** What is interface-per-class design, and when is it justified versus when is it a smell?
+**How would you evolve the contract while reducing the impact on consumers?**
 
-**Q5.10 [S] (Scenario)** A team adds an interface for every class, including immutable value objects and DTOs, resulting in 500 single-implementation interfaces. Which would you keep, which would you remove, and how would you introduce the change?
+- Would you introduce a new capability interface, an adapter, a versioned interface, or a default interface implementation?
+- What are the compatibility benefits and limitations of default interface members?
+- How would you track migration and determine when an older contract can be retired?
 
-- **Q5.10.1:** What's the actual cost of the current approach beyond visual noise?
+### Q5.6 [L–A] — Governing Interfaces Across Teams
 
-**Q5.11 [L]** What's your rule for when a class should implement multiple interfaces?
+**How would you manage interface design and evolution across many teams and independently deployed components?**
 
-**Q5.12 [A]** How do you manage interface contracts across many teams and services over time?
+- What standards would you establish for cohesion, ownership, naming, compatibility, and deprecation?
+- How would you identify interfaces that have become too broad or too fragmented?
+- How would you balance local consumer needs with organization-wide reuse?
 
 ---
 
 ## 6. Dependency Inversion Principle (DIP)
 
-**Q6.1 [J]** What does the Dependency Inversion Principle say, and what is a high-level versus low-level module?
+### Q6.1 [J] — The Dependency Inversion Principle
 
-**Q6.2 [M]** What does "depend on abstractions, not on concretions" mean, and what's the alternative?
+**What does the Dependency Inversion Principle say, and how does it distinguish high-level policy from low-level details?**
 
-**Q6.3 [M]** What is the difference between DIP, dependency injection, and inversion of control?
+- What does “depend on abstractions, not concretions” mean in a design with business rules and infrastructure services?
+- How can the direction of source-code dependencies differ from the direction of runtime calls?
+- Why does an interface by itself not guarantee that a design follows DIP?
 
-- **Q6.3.1:** Can you apply one without the others? Give an example of each combination.
+### Q6.2 [M] — DIP vs. Dependency Injection vs. Inversion of Control
 
-**Q6.4 [M]** Can depending on an interface still violate DIP?
+**How do DIP, dependency injection, and inversion of control differ, and how can they be used independently?**
 
-- **Q6.4.1:** Give an example of an interface dependency that violates the spirit of DIP.
+- How can a program follow DIP while constructing dependencies manually?
+- How does a DI container provide dependencies without being the principle itself?
+- Can a system use a DI container extensively while still violating DIP, such as when high-level policy depends on infrastructure-specific abstractions?
 
-**Q6.5 [M]** When is depending directly on a concrete type appropriate?
+### Q6.3 [M–S] — When Not to Introduce an Abstraction
 
-- **Q6.5.1:** What signals tell you that you actually need to invert?
+**When is depending directly on a concrete type reasonable, and what signals indicate that dependency inversion would provide meaningful value?**
 
-**Q6.6 [M]** What is a composition root, and what belongs there?
+- How do volatility, external side effects, test requirements, ownership, and expected variation affect the decision?
+- Why can wrapping a stable, trivial type in a single-method interface add little value?
+- How would you avoid introducing abstractions solely to make a class mockable?
 
-- **Q6.6.1:** What doesn't belong in a composition root?
+### Q6.4 [S] (Scenario) — Business Logic Creates Infrastructure Clients
 
-**Q6.7 [S] (Scenario)** A controller directly creates `SqlConnection`, `SmtpClient`, and a payment SDK client, and tests can't run without a database and an SMTP server. How would you invert these dependencies?
+A controller directly creates a `SqlConnection`, SMTP client, and payment SDK client. Tests cannot run without external infrastructure.
 
-- **Q6.7.1:** How would you avoid creating meaningless wrapper interfaces?
-- **Q6.7.2:** What if the SDK only exposes a static API?
-- **Q6.7.3:** How would you test without the SDK after the refactor?
+**How would you invert the dependencies while preserving useful separation and avoiding meaningless wrapper interfaces?**
 
-**Q6.8 [S] (Scenario)** Business code calls `IServiceProvider.GetRequiredService<T>()` based on runtime conditions. How would you replace this service-locator design?
+- Which ports should represent application needs, and which details should remain in infrastructure adapters?
+- How would you adapt a third-party SDK that exposes only static methods or concrete types?
+- How would you test business behavior independently from the database, mail server, and payment provider?
+- Which tests would still need real infrastructure to verify integration behavior?
 
-- **Q6.8.1:** What's the impact on testability?
-- **Q6.8.2:** What if the type is genuinely chosen at runtime based on data?
+### Q6.5 [S] — Service Locator in Business Logic
 
-**Q6.9 [S]** Why is injecting `IServiceProvider` into business logic usually a design smell, and when is it acceptable?
+**Why is calling `IServiceProvider.GetRequiredService<T>()` from business logic often a design smell, and when can runtime resolution be justified?**
 
-**Q6.10 [S] (Scenario)** A service has fourteen constructor dependencies, and every change touches the constructor. Would parameter grouping solve the problem, or does the class need different responsibility boundaries?
+- How does a service locator hide dependencies from constructors, callers, and tests?
+- If the implementation genuinely depends on runtime data, when would a factory, keyed strategy registry, or explicit resolver be clearer?
+- What would make an abstraction a real runtime selection mechanism rather than a service locator in disguise?
 
-- **Q6.10.1:** How would you decide between the two?
-- **Q6.10.2:** How would you handle the existing tests during the change?
+### Q6.6 [S] — Composition Root and Dependency Construction
 
-**Q6.11 [S]** What is a stable dependency versus a volatile dependency, and why does the direction of the dependency matter?
+**What is a composition root, and which responsibilities belong there?**
 
-**Q6.12 [S]** What is the difference between an abstract dependency and a concrete dependency in a layered architecture?
+- Why should application composition and lifetime registration remain separate from business decision-making?
+- What belongs in the composition root besides adding registrations—for example, selecting environment-specific adapters and configuring decorators?
+- How can you validate the dependency graph without spreading container-specific knowledge through business code?
 
-- **Q6.12.1:** Where should each type of dependency live?
+### Q6.7 [S] (Scenario) — Fourteen Constructor Dependencies
 
-**Q6.13 [L]** How do you decide when to introduce an abstraction for a dependency?
+A service has fourteen constructor dependencies, and every change touches its constructor. A teammate proposes grouping them into a single façade to reduce the parameter count.
 
-**Q6.14 [A]** How do you govern DIP across a large system with many teams and services?
+**How would you determine whether the real problem is constructor noise or incorrect responsibility boundaries?**
+
+- Which dependencies participate in the same cohesive operation, and which indicate unrelated responsibilities?
+- When is a parameter object or façade meaningful, and when does it merely hide the original dependency count?
+- How would you refactor without breaking callers or losing useful tests?
+
+### Q6.8 [L–A] — Governing Dependency Inversion
+
+**How would you govern DIP across a large system without requiring an interface for every dependency?**
+
+- Where should abstraction boundaries be strongest, such as volatile infrastructure, external systems, and independently owned modules?
+- How would you enforce dependency direction through project structure, architecture tests, and code review?
+- How would you handle legitimate concrete dependencies and exceptions consistently?
 
 ---
 
 ## 7. SOLID Interactions & Trade-offs
 
-**Q7.1 [M]** How do OCP and DIP reinforce each other?
+### Q7.1 [M] — How the Principles Reinforce One Another
 
-- **Q7.1.1:** What about LSP and ISP?
+**How do SRP, OCP, LSP, ISP, and DIP reinforce one another in a well-designed system?**
 
-**Q7.2 [S]** Which SOLID principles can conflict?
+- Give an example where separating a responsibility creates a useful abstraction, which then enables safe extension.
+- How can a failure to respect LSP undermine the benefits of OCP?
+- How can ISP and DIP together reduce unnecessary dependencies on large contracts?
 
-- **Q7.2.1:** Give a concrete example of a design decision where two principles pull in opposite directions.
-- **Q7.2.2:** How would you resolve the conflict?
+### Q7.2 [S] — Conflicting Design Goals
 
-**Q7.3 [S]** How does SRP interact with DRY?
+**Describe a design decision where two SOLID principles appear to conflict, and explain how you would resolve the trade-off.**
 
-- **Q7.3.1:** When do SRP and DRY genuinely conflict?
+- When can SRP lead to excessive class fragmentation, or OCP lead to speculative abstraction?
+- When can ISP increase the number of interfaces without improving consumer independence?
+- How would expected change, operational cost, performance, and team ownership guide the decision?
 
-**Q7.4 [S]** How does OCP interact with simplicity?
+### Q7.3 [S] — SRP vs. DRY
 
-- **Q7.4.1:** When does applying OCP lead to over-engineering?
+**How do SRP and DRY interact, and when should similar code not be consolidated?**
 
-**Q7.5 [S]** How does ISP interact with cohesion?
+- Why can two pieces of similar-looking code represent different business rules or independent change drivers?
+- When does duplication become a maintenance risk rather than a way to preserve independent policies?
+- How would you decide whether to extract shared logic or allow the duplication to remain?
 
-- **Q7.5.1:** When does interface splitting reduce cohesion rather than improve it?
+### Q7.4 [S] — OCP vs. Simplicity
 
-**Q7.6 [S]** How does DIP interact with performance?
+**When does designing for extension make a solution more complex than the expected change justifies?**
 
-- **Q7.6.1:** When does indirection cost too much?
+- How would you identify speculative generality, unused hooks, and abstractions with no meaningful variation?
+- What evidence would justify introducing a strategy, plugin mechanism, or factory?
+- How would you retain a simple design while preserving an affordable path to future change?
 
-**Q7.7 [S]** Which two principles are most often in tension in real codebases, and why?
+### Q7.5 [S] — DIP vs. Runtime Cost
 
-**Q7.8 [L]** How do you decide which principle takes priority when two conflict?
+**How would you evaluate an abstraction that introduces additional allocations, dispatch, or indirection on a performance-critical path?**
 
-**Q7.9 [A]** How do you document principled exceptions to SOLID in a codebase so future readers understand why a rule was bent?
+- Which costs are measurable, and which are likely to be optimized by the compiler or JIT?
+- What must profiling show before you remove or specialize the abstraction?
+- How would you preserve testability and changeability while simplifying a proven hot path?
+
+### Q7.6 [L–A] — Deciding Which Principle Takes Priority
+
+**When two design principles point toward different choices, how do you decide which one to prioritize and explain that decision to the team?**
+
+- What decision criteria would you use, such as change frequency, risk, comprehension, runtime cost, and ownership?
+- What evidence and alternatives would you record?
+- How would you revisit the exception if the system's requirements or workload changed?
 
 ---
 
 ## 8. Type Choices for SOLID in C#
 
-**Q8.1 [M]** When should a C# design use an interface, an abstract class, a delegate, or a concrete class?
+### Q8.1 [M] — Choosing an Abstraction Mechanism
 
-- **Q8.1.1:** What does each option enable that the others don't?
-- **Q8.1.2:** What does each option cost?
+**When would you use an interface, abstract class, delegate, or concrete class to model a dependency or variation point?**
 
-**Q8.2 [S]** How do covariance and contravariance relate to LSP?
+- What does each option provide in terms of contract, shared state, behavior, composition, and extension?
+- What are the costs in complexity, versioning, discoverability, and runtime behavior?
+- How would you choose the simplest option that accommodates the variation you actually need?
 
-- **Q8.2.1:** Give an example of each from the BCL.
+### Q8.2 [S] — Variance and Substitutability
 
-**Q8.3 [S]** When would you use a generic constraint instead of an interface?
+**How do covariance and contravariance relate to substitutability in C#?**
 
-- **Q8.3.1:** What's the trade-off compared to an interface-based design?
+- Why can `IEnumerable<Derived>` be used where `IEnumerable<Base>` is expected, while `IList<Derived>` cannot be used as `IList<Base>`?
+- How do producer and consumer positions constrain variance?
+- How can variant interfaces make abstractions more flexible without allowing unsafe writes?
 
-**Q8.4 [S]** When would you use a record instead of a class for a domain concept, and how does that choice affect substitutability?
+### Q8.3 [S] — Generic Constraints vs. Interface-Based Polymorphism
 
-**Q8.5 [S]** When would you use a struct instead of a class, and how does that choice affect polymorphism?
+**When would you use a generic constraint instead of passing an interface reference?**
 
-**Q8.6 [S]** How does the `sealed` keyword affect LSP and OCP?
+- How does `where T : IOperation` differ from accepting an `IOperation` parameter in terms of API shape and type information?
+- How can constrained generics enable value-type implementations to avoid boxing in some cases?
+- What trade-offs arise from generic specialization, code size, flexibility, and API complexity?
 
-- **Q8.6.1:** When would you seal a class that consumers might want to extend?
+### Q8.4 [S] — Records, Classes, and Substitutability
 
-**Q8.7 [S]** How do default interface members affect SOLID?
+**When would you choose a record rather than a class for a domain concept, and how does that choice affect equality and substitutability?**
 
-- **Q8.7.1:** What problems do they solve?
-- **Q8.7.2:** What problems do they create?
+- How do value equality, entity identity, mutability, and inheritance expectations influence the choice?
+- Why can a record containing a mutable reference-type member still have surprising equality or mutation behavior?
+- How would you avoid using a record simply because it generates convenient syntax?
 
-**Q8.8 [L]** How do you choose between an interface, an abstract class, and a delegate when designing a new abstraction?
+### Q8.5 [S] — Structs and Polymorphism
+
+**When would you choose a struct over a class, and what trade-offs arise when the value type is used polymorphically?**
+
+- How do copying, mutability, identity, and expected size influence the choice?
+- When can interface conversions box a struct, and how can generic constraints alter the runtime behavior?
+- Why should performance be measured rather than inferred solely from whether a type is a struct?
+
+### Q8.6 [S] — `sealed`, OCP, and LSP
+
+**How does sealing a class or override affect extensibility and substitutability?**
+
+- When does sealing prevent unsupported inheritance and protect invariants?
+- How can sealing a public extension point break consumers that derive from it?
+- How would you decide whether to provide extension through composition or interfaces instead?
+
+### Q8.7 [S–L] — Default Interface Members
+
+**How do default interface members affect interface segregation, versioning, and implementation contracts?**
+
+- How can a default implementation preserve compatibility when adding a member to an existing interface?
+- What behavior, ambiguity, or design limitations remain for existing implementers and consumers?
+- When would a new capability interface or adapter be safer than extending the original contract?
 
 ---
 
 ## 9. Dependency Injection & Composition
 
-**Q9.1 [M]** What are the three standard DI lifetimes, and what risk is attached to each one?
+### Q9.1 [M] — DI Lifetimes and Design Contracts
 
-**Q9.2 [S]** What is a captive dependency, and what's the symptom in production?
+**What are the transient, scoped, and singleton lifetimes, and how can incorrect lifetime choices violate design expectations?**
 
-- **Q9.2.1:** How would you detect a captive dependency at startup rather than in production?
+- How do creation, reuse, disposal, and thread safety differ across lifetimes?
+- What is a captive dependency, and why can injecting a scoped service into a singleton preserve request-specific state too long?
+- How would you validate the dependency graph during startup or in tests?
 
-**Q9.3 [S] (Scenario)** A singleton service receives a scoped `DbContext` through constructor injection, and data is stale across requests. What failure modes can occur, and how would you correct the lifetime design?
+### Q9.2 [S] (Scenario) — Singleton Requires Scoped Work
 
-- **Q9.3.1:** What's the correct pattern when a singleton genuinely needs scoped work?
+A singleton orchestrator genuinely needs to perform database operations that require a scoped `DbContext` for each independent job.
 
-**Q9.4 [S] (Scenario)** A `BackgroundService` directly injects a scoped repository. It works in tests but misbehaves in production. How should scopes and disposal be handled?
+**How would you structure the work without retaining a scoped service in the singleton?**
 
-- **Q9.4.1:** What if the work is long-running?
-- **Q9.4.2:** What if the work fails halfway through?
+- When is `IServiceScopeFactory` appropriate, and how should the created scope be disposed?
+- How would you handle long-running work, cancellation, failures, and retry boundaries?
+- When would an explicit factory or separate scoped worker be clearer than resolving services from the container inside the singleton?
 
-**Q9.5 [S] (Scenario)** Two application services depend on each other, causing a circular DI registration failure. What responsibility or workflow problem does this reveal, and how would you break the cycle?
+### Q9.3 [S] — Disposable Services and the Root Scope
 
-- **Q9.5.1:** What if the cycle is inherent to the domain?
+**How does the built-in DI container track disposal, and what can go wrong when disposable transient services are resolved from the root provider?**
 
-**Q9.6 [S]** What is a service locator, and why is it often considered an anti-pattern?
+- How does disposal differ for services resolved from root and child scopes?
+- What retention or delayed-disposal problems can occur when short-lived resources are tracked by the root provider?
+- How would you design a factory or scope boundary to make resource ownership explicit?
 
-- **Q9.6.1:** When might it be acceptable?
+### Q9.4 [S] (Scenario) — Background Service Lifetime
 
-**Q9.7 [S]** How do you handle environment-specific composition and feature-flagged implementations in a DI container?
+A `BackgroundService` constructor-injects a scoped repository. The worker processes multiple jobs and occasionally observes stale data or disposed dependencies.
 
-**Q9.8 [S]** How would you validate a DI graph at startup, and what would you check?
+**How would you manage scope creation, disposal, failure, and retries for each unit of work?**
 
-**Q9.9 [L]** What's your team's DI convention for lifetimes and scoping?
+- Why should a hosted service generally not retain a scoped dependency for its entire lifetime?
+- How would you scope each iteration or message-processing operation?
+- What happens if a job fails halfway through, and how do you make restart and retry behavior safe?
 
-**Q9.10 [A]** How do you design a composition root for a large multi-module application with many teams?
+### Q9.5 [S] — Circular Dependencies
+
+**Two application services depend on each other, causing a circular dependency during DI activation. How would you investigate and break the cycle?**
+
+- What responsibility or workflow boundary might the cycle reveal?
+- When would extracting a domain service, application workflow, event, or mediator help?
+- Why is resolving one service lazily from `IServiceProvider` not necessarily a real solution?
+- How would you test that the new dependency graph remains acyclic?
+
+### Q9.6 [S] — Environment-Specific Implementations
+
+**How would you compose environment-specific or feature-flagged implementations without spreading selection logic throughout business classes?**
+
+- When would DI registration be sufficient, and when is runtime selection required?
+- How would a factory or strategy registry express a real selection decision?
+- How would you test each registration path and handle missing or ambiguous implementations?
+
+### Q9.7 [L–A] — DI Governance
+
+**What DI conventions would you establish for lifetime selection, service discovery, validation, and composition across a large application?**
+
+- How would you prevent singleton-by-convenience, service-locator usage, and circular registrations?
+- Which checks would run during startup, in unit tests, and in CI?
+- How would you preserve team autonomy without allowing inconsistent lifetime and ownership patterns?
 
 ---
 
 ## 10. Decorators, Middleware & Cross-Cutting Concerns
 
-**Q10.1 [M]** What is a decorator, and how does it relate to SOLID?
+### Q10.1 [M] — Decorator Pattern and SOLID
 
-**Q10.2 [S]** When are decorators preferable to adding logging, caching, retries, or authorization directly to a service?
+**What is the decorator pattern, and how can it support SRP and OCP?**
 
-- **Q10.2.1:** What's the cost of a decorator-based approach?
-- **Q10.2.2:** What ordering concerns arise when you stack several decorators?
+- How does a decorator add behavior while preserving the wrapped contract?
+- Which concerns are natural candidates, such as metrics, caching, logging, or retries?
+- When would decorators introduce unnecessary indirection or obscure the execution flow?
 
-**Q10.3 [S] (Scenario)** A notification pipeline requires logging, retry, metrics, authorization, and caching. How would decorators or middleware preserve SRP across these concerns?
+### Q10.2 [S] — Choosing Decorators, Middleware, or Direct Logic
 
-- **Q10.3.1:** What order should the decorators run in?
-- **Q10.3.2:** How would you test each independently?
-- **Q10.3.3:** What about a decorator that needs to run on both sync and async paths?
+**When should a cross-cutting concern be implemented as a decorator, middleware, or behavior within the service itself?**
 
-**Q10.4 [S]** What's the difference between a decorator and a middleware?
+- How do the request pipeline, service call boundary, and domain policy affect the choice?
+- What are the trade-offs in ordering, observability, testing, error handling, and dependency lifetime?
+- When is a concern so central to business correctness that hiding it in infrastructure would be misleading?
 
-- **Q10.4.1:** When would you pick each?
+### Q10.3 [S] (Scenario) — Ordering a Notification Pipeline
 
-**Q10.5 [S]** How would you apply a cross-cutting concern to a sealed third-party type you cannot modify?
+A notification pipeline requires authorization, caching, retries, metrics, and logging. The order of these components affects both correctness and observability.
 
-**Q10.6 [L]** Which cross-cutting concerns belong in infrastructure, which in decorators, and which in the domain?
+**How would you structure and order the behaviors, and how would you prove the composition is correct?**
 
-**Q10.7 [A] (Scenario)** You are designing a pipeline that allows teams to add cross-cutting behavior without modifying the core code. How would you structure the extension points?
+- Why must authorization be enforced before protected data is returned, and how should cache keys and cache contents respect identity and tenant boundaries?
+- Where should retries sit relative to metrics and logging if you need to distinguish individual attempts from the overall operation?
+- Which operations are safe to retry, and how would idempotency affect the design?
+- How would you test each decorator independently and test the combined pipeline?
+
+### Q10.4 [S] — Sync and Async Decorator Contracts
+
+**How would you design a decorator for a dependency whose contract includes synchronous or asynchronous operations?**
+
+- Why should a decorator preserve cancellation, exception, return-value, and disposal semantics?
+- When is implementing parallel sync and async APIs justified, and when would it create maintenance burden?
+- How would you avoid blocking on asynchronous work inside a synchronous decorator?
+
+### Q10.5 [S] — Decorating Third-Party Types
+
+**How would you add behavior to a sealed third-party type that cannot be modified?**
+
+- When would composition, an adapter, a wrapper, or a decorator be appropriate?
+- How would you avoid duplicating the third-party contract or leaking third-party details into application code?
+- What would you do if the type has no interface or virtual extension point?
+
+### Q10.6 [L–A] — Cross-Cutting Concern Ownership
+
+**How would you decide which cross-cutting concerns belong in infrastructure, decorators, middleware, or the domain model?**
+
+- How do you distinguish technical policy from business rules that affect outcomes?
+- How would you govern extension points so teams can add behavior without changing core code arbitrarily?
+- What observability and testing standards would you require for a configurable pipeline?
 
 ---
 
 ## 11. Contract Evolution & Versioning
 
-**Q11.1 [S]** What is a backward-compatible change to an interface, and what counts as a breaking change?
+### Q11.1 [S] — Compatible Interface Changes
 
-**Q11.2 [S]** How do default interface members help with versioning?
+**What makes a change to a public interface source-compatible, binary-compatible, or breaking?**
 
-- **Q11.2.1:** What are their limitations, both at runtime and for consumers?
+- Why can adding an abstract member break existing implementations?
+- How can default interface members help, and what limitations remain?
+- When would you introduce a separate capability interface, versioned interface, or adapter instead?
 
-**Q11.3 [S]** How does semantic versioning relate to SOLID?
+### Q11.2 [S] — Adapters for Contract Evolution
 
-**Q11.4 [S] (Scenario)** You need to deprecate a public method while giving consumers time to migrate. How would you sequence the deprecation, and how do you track adoption?
+**How can adapters help evolve a public contract without requiring every consumer to migrate at once?**
 
-- **Q11.4.1:** When is it safe to remove the old method?
+- How would an adapter bridge an old interface to a new one or isolate incompatible implementations?
+- What risks arise if the adapter cannot faithfully preserve the old semantics?
+- How would you test, deprecate, measure adoption, and eventually remove the compatibility layer?
 
-**Q11.5 [S]** What is an adapter for a contract change, and when would you introduce one?
+### Q11.3 [S] — Covariant Return Types
 
-**Q11.6 [S]** What is a versioned interface, and when would you use one instead of evolving the existing interface in place?
+**What are covariant return types in C#, and when can they make an override more specific without changing the base contract?**
 
-**Q11.7 [L]** What's your deprecation and migration policy for a public interface?
+- What compatibility and usability benefits can they provide for extensible APIs?
+- What restrictions apply, and when would a new overload or factory method be clearer?
 
-**Q11.8 [A] (Scenario)** You own a public SDK across multiple versions with external consumers. How do you evolve interfaces without breaking consumers who cannot upgrade on your schedule?
+### Q11.4 [L–A] (Scenario) — Long-Lived Public SDK
+
+You own a public SDK with external consumers. A new feature needs to change an extension contract, but some consumers cannot upgrade for a year or longer.
+
+**How would you evolve the API safely and govern its deprecation?**
+
+- How would you choose between a new interface, an adapter, a default implementation, or a major-version change?
+- How would you publish compatibility tests, migration guidance, deprecation policy, and support timelines?
+- What evidence would justify retiring the old contract, and how would you account for consumers you cannot observe directly?
 
 ---
 
 ## 12. Architectural Dependency Direction
 
-**Q12.1 [S]** What is the dependency rule in Clean Architecture, and what does it protect?
+### Q12.1 [S] — Dependency Rule and Policy
 
-**Q12.2 [S]** What is policy-mechanism separation, and how does it apply to object and module design?
+**What is the dependency rule in Clean or Hexagonal Architecture, and what does it protect?**
 
-**Q12.3 [S]** What are ports and adapters, and how do they relate to DIP?
+- How should source-code dependencies flow between domain policy, application orchestration, and infrastructure details?
+- How can runtime calls point outward while compile-time references point toward stable abstractions?
+- What becomes difficult when domain code directly depends on frameworks, databases, or external SDKs?
 
-**Q12.4 [S]** What is framework isolation, and why does it matter for long-term maintainability?
+### Q12.2 [S] — Policy vs. Mechanism
 
-**Q12.5 [S]** What is persistence ignorance, and why is it valuable?
+**What is policy-mechanism separation, and how does it apply to object and module design?**
 
-**Q12.6 [S] (Scenario)** How would you keep domain code independent of infrastructure when the ORM requires public setters and a parameterless constructor?
+- Which decisions express business policy, and which implement the mechanisms used to carry them out?
+- How do abstractions and adapters allow mechanisms to change without rewriting policy?
+- When can separating them too aggressively obscure a simple workflow?
 
-- **Q12.6.1:** What are the trade-offs of introducing a separate persistence model?
+### Q12.3 [S] — Ports, Adapters, and Persistence Ignorance
 
-**Q12.7 [S] (Scenario)** An external API client mixes transport, retries, authentication, mapping, and domain decisions, and failures are hard to reason about. How would you separate these responsibilities?
+**What are ports and adapters, and how do they relate to DIP and persistence ignorance?**
 
-- **Q12.7.1:** How would you preserve failure semantics through the separation?
-- **Q12.7.2:** What would the new design look like?
+- Who should own an abstraction: the application that needs a capability or the infrastructure implementation that provides it?
+- How would you keep domain rules independent of persistence without pretending an ORM imposes no constraints?
+- What trade-offs arise when a separate persistence model is introduced?
 
-**Q12.8 [L]** How do you enforce dependency direction across a large codebase?
+### Q12.4 [S] (Scenario) — Infrastructure Leaks into a Domain Model
 
-**Q12.9 [A]** How do you balance domain purity against framework and infrastructure requirements that cannot be changed?
+An external API client mixes HTTP transport, retries, authentication, mapping, and domain decisions. Failures are hard to diagnose, and business code depends directly on SDK-specific types.
+
+**How would you separate responsibilities and reverse the dependencies where appropriate?**
+
+- What should the application-facing contract expose, and what should remain hidden in the adapter?
+- How would you preserve error semantics, timeouts, cancellation, and retry policy across the boundary?
+- How would you test policy independently from the real endpoint while retaining integration tests for the adapter?
+
+### Q12.5 [S] — Different Meanings for the Same Concept
+
+**Two bounded contexts both use a concept named `Customer`, but each has different rules and data. Should they share a class library?**
+
+- How would you determine whether the concepts represent the same domain meaning or only share a label?
+- What risks arise from a shared model that forces both contexts to change together?
+- How would explicit translation or an anti-corruption layer preserve each context's model?
+
+### Q12.6 [L–A] — Enforcing Dependency Direction
+
+**How would you keep a large codebase's dependency graph acyclic and aligned with its intended architecture?**
+
+- How would you organize assemblies, project references, package boundaries, and ownership?
+- Which architecture tests or build checks would detect forbidden dependencies?
+- How would you handle legacy cycles and legitimate workflows without creating a central module that depends on everything?
 
 ---
 
 ## 13. SOLID at Module and Service Boundaries
 
-**Q13.1 [S]** How does SRP apply at the module level and at the service level?
+### Q13.1 [S] — SRP Beyond a Class
 
-**Q13.2 [S]** Is a microservice automatically compliant with SRP because it's small?
+**How does SRP apply at the module and service levels, and why is a small service not automatically cohesive?**
 
-- **Q13.2.1:** What else matters beyond size?
+- How do business capability, change frequency, ownership, and deployment requirements influence boundaries?
+- Why can splitting every responsibility into a separate microservice increase coupling and operational complexity?
+- What evidence would justify changing a module boundary or service decomposition?
 
-**Q13.3 [S] (Scenario)** Business rules are duplicated across an API, a background worker, and a desktop client. Where should the high-level policy live, and which dependencies should point toward it?
+### Q13.2 [S] (Scenario) — Duplicated Business Rules Across Clients
 
-- **Q13.3.1:** How would you consolidate without a rewrite?
-- **Q13.3.2:** What about a client that cannot use the shared library?
+Business rules are duplicated across an API, a background worker, and a desktop client.
 
-**Q13.4 [S] (Scenario)** A modular monolith has circular project references between Sales, Billing, and Shipping. How would you identify ownership boundaries and reverse the dependencies?
+**Where should the high-level policy live, and how would you reduce drift without requiring every client to share the same runtime library?**
 
-- **Q13.4.1:** What if the cycle exists because of a legitimate workflow?
-- **Q13.4.2:** How would you enforce the new boundaries going forward?
+- How would you decide which rules belong centrally on a server, in a domain library, or in client-side validation?
+- How would you handle clients that cannot use the same library or release on the same schedule?
+- How would you keep policy ownership clear and test consistency across implementations?
 
-**Q13.5 [S] (Scenario)** A company splits every responsibility into a separate microservice to follow SRP, and operations become complex, latency increases, and coupling grows. What operational and coupling problems result, and what would you have done instead?
+### Q13.3 [S] (Scenario) — Circular Dependencies in a Modular Monolith
 
-**Q13.6 [S]** What is a bounded context, and how does it relate to SRP at the architectural level?
+A modular monolith has circular project references between Sales, Billing, and Shipping.
 
-**Q13.7 [S]** How do team ownership boundaries influence SOLID design decisions?
+**How would you identify the ownership problem, break the dependency cycle, and prevent it from returning?**
 
-**Q13.8 [L]** How do you decide what becomes a module, what becomes a service, and what becomes a shared library?
+- How would you distinguish a legitimate business workflow from an incorrect compile-time dependency?
+- When would you introduce an application-level orchestration service, events, or narrow ports?
+- How would you enforce the new boundaries through project structure and architecture tests?
 
-**Q13.9 [A]** How do you govern SOLID principles across an organization with many teams and services?
+### Q13.4 [S] — Bounded Contexts and Team Ownership
+
+**How do bounded contexts and team ownership influence SOLID decisions at module boundaries?**
+
+- Why might two teams need separate representations of a concept even when the data appears similar?
+- How can shared libraries create coordinated-release pressure or blur ownership?
+- What would you share—contracts, schemas, utilities, or domain models—and what would you keep local?
+
+### Q13.5 [L–A] — Module, Library, or Service?
+
+**How would you decide whether a capability should become an internal module, shared library, or separately deployed service?**
+
+- How do runtime coupling, deployment cadence, latency, consistency, resilience, and independent ownership affect the decision?
+- How would you avoid introducing a distributed system merely to satisfy SRP or eliminate code duplication?
+- What operational and governance responsibilities follow from choosing a service boundary?
 
 ---
 
 ## 14. Testability & SOLID
 
-**Q14.1 [M]** How does SOLID design affect testability?
+### Q14.1 [M] — Testability as a Design Signal
 
-**Q14.2 [S]** What is a dependency seam, and how does DIP create one?
+**How does SOLID design influence testability, and what does test difficulty reveal about an object's boundaries?**
 
-**Q14.3 [S]** Why can excessive mocking indicate poor responsibility boundaries?
+- How do hidden dependencies, global state, direct I/O, and multiple responsibilities complicate testing?
+- Why does making every dependency an interface not guarantee a testable or maintainable design?
+- How would you balance isolated unit tests with integration tests that verify real wiring and behavior?
 
-- **Q14.3.1:** What would you change about the design to reduce the mocking?
+### Q14.2 [S] — Dependency Seams and Doubles
 
-**Q14.4 [S] (Scenario)** Unit tests mock every collaborator and break after harmless internal refactoring, and developers avoid touching the class as a result. What does this indicate about test boundaries and about the design?
+**What is a dependency seam, and how do stubs, fakes, and mocks support tests at that boundary?**
 
-- **Q14.4.1:** How would you restructure both the tests and the object boundaries?
-- **Q14.4.2:** What would you change first?
+- When should you use a fake implementation rather than a strict interaction mock?
+- How can excessive mocking couple tests to method calls rather than observable behavior?
+- Which dependencies deserve an abstraction because they are volatile, expensive, nondeterministic, or externally owned?
 
-**Q14.5 [S]** What is the difference between testing behavior and testing implementation, and how does SOLID affect the choice?
+### Q14.3 [S] (Scenario) — Tests Break After Harmless Refactoring
 
-**Q14.6 [S] (Scenario)** A class has many dependencies, all expressed as interfaces, but there are fifteen of them. How would you test it?
+A test suite mocks nearly every collaborator and breaks after harmless internal refactoring. Developers avoid changing the class because the tests are too brittle.
 
-- **Q14.6.1:** Does the number of interfaces change the test strategy?
+**What does this reveal about the tests and the design, and how would you restructure both?**
 
-**Q14.7 [S]** How do you test for LSP violations between a base type and its subtypes?
+- Which tests should verify public behavior, and which external boundaries still warrant interaction verification?
+- Would a smaller set of collaborators improve the object design, or is the number of dependencies a misleading signal?
+- How would you migrate incrementally while preserving confidence in existing behavior?
 
-- **Q14.7.1:** What tests would you write, and where would they live?
+### Q14.4 [S] — Testing LSP Contracts
 
-**Q14.8 [S]** What is a characterization test, and when would you write one?
+**How would you test that multiple implementations satisfy the same behavioral contract?**
 
-**Q14.9 [L]** What's your rule for when a class should be testable in isolation versus when tests should go through a public API?
+- How can a shared contract-test suite verify nullability, cancellation, consistency, errors, and state transitions?
+- Where should such tests live when implementations are owned by different teams?
+- How would you keep tests from requiring identical implementations while still enforcing required behavior?
 
-**Q14.10 [A]** How do you balance test coverage against design simplicity in a large codebase?
+### Q14.5 [S] — Time, Randomness, and External State
+
+**How would you make a class testable when it depends on the current time, random identifiers, or the file system?**
+
+- When would `TimeProvider`, an injected generator, or a small file-system abstraction be justified?
+- When is using a temporary directory or deterministic test data simpler than adding another interface?
+- How would you verify that the abstraction provides real value rather than creating indirection solely for unit tests?
+
+### Q14.6 [S] — Testing Through Public Behavior
+
+**When should tests target a class in isolation, and when should they exercise behavior through a public API or broader integration boundary?**
+
+- Which internal details are likely to change without changing the contract?
+- How can characterization tests help stabilize legacy behavior before refactoring?
+- What balance of unit, integration, contract, and end-to-end tests gives confidence without excessive duplication?
+
+### Q14.7 [L–A] — Test Coverage vs. Design Simplicity
+
+**How would you balance test coverage and design simplicity across a large codebase?**
+
+- Which risks require fast isolated tests, and which require real infrastructure or system-level tests?
+- How can test architecture drift toward oversized mocks and unnecessary abstractions?
+- What evidence would you use to simplify a test strategy while maintaining defect detection?
 
 ---
 
 ## 15. Refactoring Toward SOLID
 
-**Q15.1 [S]** What is Extract Class, and when would you apply it?
+### Q15.1 [S] — Choosing a Refactoring
 
-**Q15.2 [S]** What is Replace Conditional with Polymorphism, and when would you avoid it?
+**How would you choose among Extract Class, Extract Interface, Replace Conditional with Polymorphism, and Replace Inheritance with Delegation?**
 
-**Q15.3 [S]** What is Replace Inheritance with Delegation, and when would you apply it?
+- What problem does each refactoring solve, and what problem does it not solve?
+- What evidence tells you a refactoring is useful rather than merely stylistic?
+- How would you preserve behavior and avoid introducing too many small abstractions?
 
-**Q15.4 [S]** What is Extract Interface, and when is it the wrong move?
+### Q15.2 [S] — Branch by Abstraction
 
-**Q15.5 [S]** What is branch by abstraction, and how does it help with legacy modernization?
+**What is branch by abstraction, and how can it reduce risk during legacy modernization?**
 
-**Q15.6 [S] (Scenario)** A legacy 5,000-line class has no tests and changes weekly, and the team is afraid to touch it. What is the safest sequence for characterization testing and incremental extraction?
+- How would you introduce a seam around an existing implementation and migrate callers gradually?
+- How would you compare the old and new behavior before switching all traffic or callers?
+- What cleanup is needed after the transition so the temporary abstraction does not become permanent complexity?
 
-- **Q15.6.1:** What are the risks of the sequence you chose?
-- **Q15.6.2:** How would you sequence the change without stopping delivery?
+### Q15.3 [S] (Scenario) — Refactoring a Large Untested Class
 
-**Q15.7 [S] (Scenario)** You need to introduce SOLID design into legacy code without a large rewrite. What is the first step, and what would you avoid?
+A legacy 5,000-line class has no reliable tests and changes weekly. The team is afraid to touch it.
 
-**Q15.8 [S] (Scenario)** Two modules have a dependency cycle, and you need to remove it. What are your options, and what does each cost?
+**What is the safest sequence for building confidence and extracting responsibilities without stopping delivery?**
 
-**Q15.9 [L]** What's your playbook for modernizing a legacy system incrementally?
+- What characterization tests would you write first, and which behavior would remain difficult to characterize?
+- How would you identify seams for incremental extraction?
+- What changes would you avoid combining in one step?
+- How would you use feature flags, adapters, or parallel validation if the behavior has high business risk?
 
-**Q15.10 [A]** How do you govern SOLID refactoring across a large codebase with many teams?
+### Q15.4 [S] — Breaking a Dependency Cycle
+
+**How would you remove a dependency cycle between two modules while preserving the workflow that requires both modules to collaborate?**
+
+- Would you introduce a shared abstraction, move orchestration to a higher-level module, or use an event or message?
+- How would you determine which module owns the contract?
+- What new coupling or complexity could each option create?
+
+### Q15.5 [L–A] — Modernization Without a Big-Bang Rewrite
+
+**What is your playbook for introducing SOLID improvements into a legacy system while continuing feature delivery?**
+
+- How would you prioritize refactoring by business risk, change frequency, defect history, and delivery friction?
+- Which quality gates would you add first, and how would you avoid flooding teams with thousands of existing violations?
+- How would you measure whether the refactoring improves change lead time, defect rates, and operational reliability?
 
 ---
 
 ## 16. Over-Application & Limits of SOLID
 
-**Q16.1 [S]** What are the common signs that SOLID has been over-applied?
+### Q16.1 [S] — Recognizing Over-Engineering
 
-- **Q16.1.1:** Give three concrete signals you'd look for.
+**What are the signs that SOLID has been over-applied, and how would you distinguish them from a legitimately modular design?**
 
-**Q16.2 [S]** What is excessive indirection, and how would you detect it?
+- What do unnecessary interfaces, multiple layers of forwarding, one-use strategies, and excessive indirection reveal—or fail to reveal—about design quality?
+- How would you evaluate whether developers can understand and safely change a workflow?
+- What concrete evidence would justify simplifying the design?
 
-**Q16.3 [S]** What is premature extensibility, and how does it differ from speculative generality?
+### Q16.2 [S] — Premature Extensibility
 
-**Q16.4 [S] (Scenario)** A design follows all five principles but requires navigating thirty types to understand one workflow, and new developers take weeks to onboard. How would you simplify it?
+**How does premature extensibility differ from useful abstraction and speculative generality?**
 
-- **Q16.4.1:** What would you keep?
-- **Q16.4.2:** How would you avoid over-correcting into an under-engineered design?
+- When does a framework or extension point encode hypothetical future requirements rather than a demonstrated need?
+- How would you leave room for change without supporting scenarios that may never occur?
+- What would tell you that a concrete implementation has reached the point where abstraction would be worthwhile?
 
-**Q16.5 [S] (Scenario)** Removing a conditional would require six tiny strategy classes with no independent behavior. Which design is clearer and easier to change?
+### Q16.3 [S] (Scenario) — Too Many Types for One Workflow
 
-- **Q16.5.1:** What signals tell you to keep the conditional?
+A design follows SOLID closely but requires navigating thirty types to understand one workflow. Simple changes require editing many files, and onboarding takes weeks.
 
-**Q16.6 [S] (Scenario)** A codebase has a mock-heavy architecture where every test mocks twenty collaborators. What's wrong, and how would you fix it?
+**How would you simplify the design without swinging toward a large, unstructured class?**
 
-**Q16.7 [S]** What are the limits of SOLID as design guidance, and when does it stop helping?
+- Which abstractions represent meaningful policies or boundaries, and which merely forward calls?
+- How would you combine responsibilities that change for the same reason while keeping volatile concerns separate?
+- How would you measure improvement in comprehension and change effort after simplification?
 
-**Q16.8 [S]** When should simplicity take precedence over a theoretically more SOLID design?
+### Q16.4 [S] (Scenario) — Strategy Classes for a Stable Conditional
 
-- **Q16.8.1:** Give a concrete example.
+Removing one stable conditional would require six small strategy classes with no independent behavior.
 
-**Q16.9 [S]** When is a concrete dependency appropriate, and when would DIP be overkill?
+**Would you introduce those classes or keep the conditional? Explain the decision.**
 
-**Q16.10 [S]** When is a `switch` the right answer instead of polymorphism?
+- What signals would indicate that the variation is likely to grow or needs independent testing?
+- How do discoverability, runtime configuration, and maintenance cost influence the choice?
+- How would you explain why keeping the conditional is consistent with good design rather than a rejection of OCP?
 
-- **Q16.10.1:** What signals tell you to keep it?
+### Q16.5 [S] — Concrete Dependencies and Switches
 
-**Q16.11 [S]** When is inheritance the right call, and when is it wrong?
+**When are concrete dependencies and switch statements appropriate, and when do they become design problems?**
 
-**Q16.12 [L]** How would you identify over-engineering during a code review, and what questions would you ask the author?
+- How do volatility, variation, ownership, and test requirements influence the need for an abstraction?
+- When does a switch make a finite set of cases easier to reason about than polymorphism?
+- What specific change history or operational requirement would cause you to revisit the design?
 
-**Q16.13 [A]** How do you prevent over-application of SOLID across an organization without suppressing legitimate abstraction?
+### Q16.6 [L–A] — Avoiding Design Dogma
+
+**How would you prevent over-application of SOLID across an organization without discouraging good abstraction?**
+
+- What questions should code reviews ask instead of requiring every class to have an interface?
+- How would you teach trade-off reasoning and handle legitimate exceptions to guidance?
+- How would you know whether the team's standards are improving code quality or merely increasing the number of types?
 
 ---
 
 ## 17. Performance & SOLID
 
-**Q17.1 [S]** What performance costs do abstractions introduce?
+### Q17.1 [S] — Measuring Abstraction Costs
 
-- **Q17.1.1:** Consider virtual dispatch, allocation, indirection, and DI resolution.
+**What runtime costs can abstractions introduce, and how would you decide whether they matter?**
 
-**Q17.2 [S] (Scenario)** DIP introduces indirection on a performance-critical path, and every request now goes through three interfaces. What measurements would guide the decision to keep or remove the abstraction?
+- Consider allocation, virtual or interface dispatch, indirection, dependency resolution, and retained object graphs.
+- Which costs might the compiler or JIT optimize away, and which can remain measurable?
+- Why should you profile the real workload before removing an abstraction for performance reasons?
 
-- **Q17.2.1:** What alternatives exist?
+### Q17.2 [S] (Scenario) — Indirection in a Hot Path
 
-**Q17.3 [S] (Scenario)** A calculation creates millions of small class instances and causes heavy GC pressure. How would SOLID principles influence your design decisions here?
+DIP has introduced several layers of interfaces and decorators on a latency-sensitive path. A team suspects the indirection is hurting performance.
 
-- **Q17.3.1:** When would you sacrifice a principle for performance?
-- **Q17.3.2:** What evidence would justify that sacrifice?
+**What measurements would you require before changing the design, and which alternatives would you consider?**
 
-**Q17.4 [S] (Scenario)** Profiling shows interface dispatch inside a hot loop. What evidence would you require before changing the design?
+- How would you identify dispatch cost separately from I/O, allocation, contention, or downstream latency?
+- What would a representative benchmark need to include?
+- If the abstraction is costly, how would you specialize the hot path without spreading infrastructure dependencies or undermining testability elsewhere?
 
-**Q17.5 [S]** How do DI startup and resolution costs affect a large application, and how would you measure them?
+### Q17.3 [S] (Scenario) — High Allocation Rate
 
-**Q17.6 [L]** How do you balance SOLID against performance in a system with strict latency requirements?
+A calculation creates millions of short-lived objects and causes heavy GC activity.
 
-**Q17.7 [A]** How do you decide where abstractions add value versus where they add cost?
+**How would SOLID influence your optimization choices, and what evidence would justify changing the object model?**
+
+- How would you distinguish allocations that represent useful domain concepts from allocations caused by unnecessary wrappers or repeated transformations?
+- When might a value type, pooling, batching, or a more data-oriented representation help—and when could it make the code less safe or more expensive?
+- How would you benchmark and validate correctness before accepting a less obvious design?
+
+### Q17.4 [S] — Interface Dispatch in a Hot Loop
+
+**Profiling shows interface dispatch in a hot loop. What evidence would you require before changing the design?**
+
+- How would you determine whether the JIT can devirtualize or inline the call?
+- What would you compare: direct calls, generic constrained calls, delegates, or the existing interface design?
+- How would you account for code size, maintainability, and specialization costs?
+
+### Q17.5 [S–L] — DI Startup and Resolution Costs
+
+**How can dependency-injection configuration affect startup time, allocation, and resolution overhead in a large application?**
+
+- Which costs occur during registration, provider construction, scope creation, and service resolution?
+- How would you measure whether DI is a genuine bottleneck rather than attributing unrelated startup work to it?
+- When would simplifying registrations or composition improve performance without weakening the design?
+
+### Q17.6 [L–A] — SOLID Under Strict Latency Requirements
+
+**How would you balance SOLID, readability, and measurable performance requirements in a low-latency system?**
+
+- Which areas would receive more abstraction, and which hot paths might warrant simpler or specialized code?
+- How would you document and isolate performance exceptions so they do not spread through the whole design?
+- What performance budget and regression checks would you use to ensure the trade-off remains justified?
 
 ---
 
 ## 18. Production Troubleshooting
 
-**Q18.1 [S] (Scenario)** DI activation fails at startup after a refactor, and the error message is unhelpful. How would you diagnose it?
+### Q18.1 [S] (Scenario) — DI Activation Failure
 
-- **Q18.1.1:** How would you prevent this class of failure in the future?
-- **Q18.1.2:** What startup validation would you add?
+DI activation fails at startup after a refactor, and the top-level error message does not make the underlying problem obvious.
 
-**Q18.2 [S] (Scenario)** A service intermittently throws `ObjectDisposedException` after a lifetime refactor. What lifetime defect is likely?
+**How would you diagnose the failure and prevent similar wiring defects?**
 
-- **Q18.2.1:** How would you trace ownership to confirm it?
+- How would you inspect the full exception chain, missing registrations, constructor ambiguity, and lifetime violations?
+- What validation could run during startup or in a dedicated composition test?
+- How would you ensure validation does not accidentally require connecting to every external dependency during service registration?
 
-**Q18.3 [S] (Scenario)** A circular DI registration causes startup failure. What does it reveal about the design, and how would you break the cycle?
+### Q18.2 [S] (Scenario) — `ObjectDisposedException` After a Lifetime Change
 
-**Q18.4 [S] (Scenario)** A contract version mismatch between a library and a consumer causes a runtime failure. How would you detect this before deployment, and how would you prevent it?
+A service intermittently throws `ObjectDisposedException` after a dependency was shared across scopes.
 
-**Q18.5 [S] (Scenario)** A captive dependency causes stale data to appear across requests in production. What's the symptom, how would you detect it at startup, and how would you fix it?
+**How would you trace the ownership and lifetime defect?**
 
-**Q18.6 [S] (Scenario)** A decorator chain is ordered incorrectly, causing caching to happen before authorization and one user to see another user's cached data. How would you detect the misordering, and how would you enforce the correct order going forward?
+- Which code created the resource, which scope owns it, and which component disposed it?
+- How would a dump, logs, or targeted tracing help identify use-after-dispose behavior?
+- How would you redesign ownership and test both normal completion and exception paths?
 
-- **Q18.6.1:** How would you test for this class of bug?
+### Q18.3 [S] (Scenario) — Circular DI Registration
 
-**Q18.7 [L]** What startup validation would you add to catch SOLID-related wiring mistakes before they reach production?
+A circular dependency causes startup failure after two application services gain new responsibilities.
+
+**What does the cycle reveal about the design, and how would you break it without hiding the problem behind service-locator calls?**
+
+- How would you distinguish a real workflow dependency from an incorrect dependency direction?
+- When would moving orchestration to a higher-level component or introducing a narrow event/port help?
+- How would you add tests or architecture rules to prevent the cycle from returning?
+
+### Q18.4 [S] (Scenario) — Contract Version Mismatch
+
+A library and its consumer are deployed with incompatible contract versions, causing a runtime failure.
+
+**How would you detect the mismatch before deployment and prevent recurrence?**
+
+- What source- and binary-compatibility tests would be useful?
+- How would you manage package versions, release notes, and staged consumer upgrades?
+- When would an adapter or compatibility layer be appropriate?
+
+### Q18.5 [S] (Scenario) — Captive Dependency in Production
+
+A captive dependency causes stale request-specific data to appear across requests.
+
+**How would you confirm the lifetime error and correct it?**
+
+- What would DI scope validation detect, and why might it have been missed in the original environment?
+- How would you redesign the constructor dependencies or introduce a scoped operation boundary?
+- Which isolation tests would prove that data does not cross requests?
+
+### Q18.6 [S] (Scenario) — Incorrect Decorator Ordering
+
+A service pipeline has caching and authorization decorators. A cache key omits tenant identity, and a cache hit can return data before the caller's permissions are checked.
+
+**How would you determine whether the failure comes from decorator order, an incomplete cache key, or both?**
+
+- What ordering guarantees should protect authorization and sensitive output?
+- How would you design cache keys and cache contents so one tenant's result cannot be returned to another?
+- How would you test pipeline composition and enforce the required order in registration?
+
+### Q18.7 [L] — Startup and Architecture Validation
+
+**Which architecture and dependency checks would you run before production to catch SOLID-related wiring errors?**
+
+- Which checks belong in unit tests, architecture tests, container validation, and integration tests?
+- How would you keep validation fast enough to run consistently in CI?
+- What kinds of runtime failures cannot be ruled out by startup validation alone?
 
 ---
 
 ## 19. Code Reading & Review
 
-For each snippet: state what the code does, identify which SOLID principles are violated, and describe how you would fix it.
+For each snippet, ask the candidate to explain the behavior, identify the relevant design pressure, propose a proportionate change, and discuss the migration or testing implications. Do not assume every conditional or concrete dependency is automatically a SOLID violation.
 
-**Q19.1 [S] (Code)** What SOLID principles does this violate, and how would you refactor it?
+### Q19.1 [S] (Code) — Multiple Responsibilities
+
+**What design risks are visible in this class, and how would you decide what to extract?**
 
 ```csharp
-class OrderProcessor {
-    public void Process(Order o) {
-        Validate(o);
-        var discount = CalculateDiscount(o);
-        SaveToDatabase(o);
-        ChargeCard(o);
-        SendEmail(o);
-        LogAudit(o);
+class OrderProcessor
+{
+    public void Process(Order order)
+    {
+        Validate(order);
+        var discount = CalculateDiscount(order);
+        SaveToDatabase(order);
+        ChargeCard(order);
+        SendEmail(order);
+        LogAudit(order);
     }
 }
 ```
 
-- **Q19.1.1:** Which responsibilities could legitimately stay together?
+- Which operations represent distinct reasons to change, and which may legitimately belong to one use case?
+- How would you test the existing behavior before extraction?
+- How would you handle the failure boundary if payment succeeds but a later operation fails?
 
-**Q19.2 [S] (Code)** What SOLID principle is at stake here, and how would you decide whether to change the design?
+### Q19.2 [S] (Code) — Conditional Logic and OCP
+
+**Would you refactor this method to follow OCP, or keep the switch? What evidence would guide the decision?**
 
 ```csharp
-public decimal CalculateShipping(Order o, string country) {
-    switch (country) {
-        case "US": return 5m;
-        case "CA": return 7m;
-        case "UK": return 8m;
-        // ... 40 more cases added over time
-    }
+decimal CalculateShipping(Order order, string country) => country switch
+{
+    "US" => 5m,
+    "CA" => 7m,
+    "UK" => 8m,
+    _ => throw new NotSupportedException($"Unsupported country: {country}")
+};
+```
+
+- How would you decide whether country-specific behavior is stable data or a growing family of policies?
+- What would justify a strategy or provider abstraction?
+- How would you handle unknown values without silently returning an incorrect result?
+
+### Q19.3 [S] (Code) — LSP and Unsupported Behavior
+
+**What contract problem does this hierarchy reveal, and how would you remodel it?**
+
+```csharp
+class Bird
+{
+    public virtual void Fly() { }
+}
+
+class Penguin : Bird
+{
+    public override void Fly() => throw new NotSupportedException();
 }
 ```
 
-- **Q19.2.1:** What signals tell you to refactor this versus leave it alone?
+- Which assumption does the base type make that the subtype cannot honor?
+- Would a capability interface or a different abstraction be appropriate?
+- How would you migrate existing callers safely?
 
-**Q19.3 [S] (Code)** Which SOLID principle does this violate, and how would you remodel it?
+### Q19.4 [S] (Code) — A Fat Repository Interface
 
-```csharp
-class Bird { public virtual void Fly() { } }
-class Penguin : Bird { public override void Fly() => throw new NotSupportedException(); }
-```
-
-- **Q19.3.1:** How would you evolve the hierarchy without breaking existing callers?
-
-**Q19.4 [S] (Code)** Which SOLID principles are violated here, and how would you redesign the interface?
+**Which design problems are present in this interface, and how would you identify cohesive contracts without splitting it mechanically?**
 
 ```csharp
-interface IRepository<T> {
+interface IRepository<T>
+{
     T Get(int id);
     void Add(T item);
     void Update(T item);
@@ -726,306 +1139,329 @@ interface IRepository<T> {
 }
 ```
 
-- **Q19.4.1:** Which methods belong together, and which don't?
+- Which operations form a coherent persistence contract, and which may belong to a unit of work, transaction abstraction, or logging system?
+- Is `IRepository<T>` necessarily a problem for every application, or does its usefulness depend on the persistence model and consumer needs?
+- How would you migrate existing implementations without breaking consumers?
 
-**Q19.5 [S] (Code)** What SOLID principle does this violate, and how would you fix it?
+### Q19.5 [S] (Code) — Concrete Infrastructure Dependency
+
+**What limits testability or flexibility in this service, and what change would add meaningful value?**
 
 ```csharp
-class EmailService {
-    public void Send(string to, string body) {
-        var smtp = new SmtpClient("smtp.example.com");
-        // ...
+class EmailService
+{
+    public void Send(string to, string body)
+    {
+        var client = new SmtpClient("smtp.example.com");
+        // Configure and send the message.
     }
 }
 ```
 
-- **Q19.5.1:** How would you make this testable without an SMTP server?
+- How does direct construction affect the ability to control external effects in tests?
+- Would you introduce a mail-sending abstraction, an adapter, or another design, and why?
+- How would you retain integration tests for the real transport?
 
-**Q19.6 [S] (Code)** Which SOLID principle is violated here, and how would you redesign it?
+### Q19.6 [S] (Code) — Responsibility Boundaries in Reporting
+
+**What design concerns would you investigate in this class, and when would separating its operations be justified?**
 
 ```csharp
-class ReportGenerator {
-    public void GeneratePdf(Report r) { }
-    public void GenerateExcel(Report r) { }
-    public void Print(Report r) { }
-    public void Schedule(Report r) { }
-    public void Email(Report r) { }
+class ReportGenerator
+{
+    public void GeneratePdf(Report report) { }
+    public void GenerateExcel(Report report) { }
+    public void Print(Report report) { }
+    public void Schedule(Report report) { }
+    public void Email(Report report) { }
 }
 ```
 
-**Q19.7 [S] (Code)** Which SOLID principles are involved in this constructor, and what would you change?
+- Which operations generate a representation of a report, and which orchestrate delivery or scheduling?
+- How do independent change drivers and concrete consumer needs guide the split?
+- How would you avoid creating an interface for each method without a real capability boundary?
+
+### Q19.7 [S] (Code) — Too Many Dependencies
+
+**Does this constructor indicate a responsibility problem, a collaboration-heavy use case, or simply an overly large dependency list? How would you investigate?**
 
 ```csharp
-class CustomerService {
+class CustomerService
+{
     public CustomerService(
-        ICustomerRepo repo, IOrderRepo orderRepo, IEmailService email,
-        ISmsService sms, ILogger logger, ICache cache, IPaymentGateway pay,
-        IShippingService ship, ITaxCalculator tax, IInventoryService inv,
-        INotificationService notif, IAuditService audit, IMetricsService metrics,
-        IConfig config) { }
+        ICustomerRepo customerRepo,
+        IOrderRepo orderRepo,
+        IEmailService email,
+        ISmsService sms,
+        ILogger logger,
+        ICache cache,
+        IPaymentGateway payment,
+        IShippingService shipping,
+        ITaxCalculator tax,
+        IInventoryService inventory,
+        INotificationService notification,
+        IAuditService audit,
+        IMetricsService metrics,
+        IConfig config)
+    {
+    }
 }
 ```
 
-- **Q19.7.1:** Would grouping these parameters into a façade help, or is the class itself the problem?
+- Which dependencies are used together, and which may indicate separate responsibilities?
+- Would grouping parameters behind a façade improve cohesion, or merely conceal the same complexity?
+- How would you refactor incrementally while preserving meaningful tests?
 
-**Q19.8 [S] (Code)** What SOLID principle is violated here, and how would you fix it without introducing meaningless wrappers?
+### Q19.8 [S] (Code) — Hidden Construction and DIP
+
+**What makes this design difficult to substitute or test, and what would you change without introducing meaningless wrappers?**
 
 ```csharp
-class Program {
-    static void Main() {
+class Program
+{
+    static void Main()
+    {
         var service = new OrderService();
         var result = service.Process(order);
     }
 }
-// OrderService internally does: new SqlConnection(), new SmtpClient(), new PaymentClient()
+
+// OrderService internally constructs SqlConnection, SmtpClient,
+// and PaymentClient instances.
 ```
 
-- **Q19.8.1:** What if the SDK is static and cannot be wrapped cleanly?
+- Which dependencies are volatile or have external side effects?
+- What should the composition root construct, and which interfaces or adapters would represent genuine application needs?
+- How would you handle a third-party SDK that exposes only a static API?
 
-**Q19.9 [S] (Code)** Which SOLID principle is at risk here, and how should the contract or design change?
+### Q19.9 [S] (Code) — Cache Changes Observable Semantics
+
+**What contract is at risk, and how would you decide whether the cache belongs behind the same abstraction?**
 
 ```csharp
-class CachedUserRepository : IUserRepository {
-    public User Get(int id) {
-        if (_cache.TryGet(id, out var user)) return user;
-        var u = _inner.Get(id);
-        _cache.Set(id, u, TimeSpan.FromHours(1));
-        return u;
+class CachedUserRepository : IUserRepository
+{
+    public User Get(int id)
+    {
+        if (_cache.TryGet(id, out var user))
+            return user;
+
+        var result = _inner.Get(id);
+        _cache.Set(id, result, TimeSpan.FromHours(1));
+        return result;
     }
-    // Base contract: Get returns current data. Cache may be stale.
 }
+
+// Assume the documented contract promises fresh data on each Get call.
 ```
 
-- **Q19.9.1:** What if callers genuinely cannot tolerate staleness?
+- Why can freshness be a behavioral contract rather than an implementation detail?
+- How could you change the contract or offer separate cached and fresh operations?
+- How would you test invalidation and consistency requirements?
 
-**Q19.10 [S] (Code)** Which SOLID principles are violated by this interface, and how would you split it?
+### Q19.10 [S] (Code) — Mixed Responsibilities in a Notification Interface
+
+**Which methods belong together, which may need separate capabilities, and how would you evolve the contract?**
 
 ```csharp
-interface INotificationSender {
-    void Send(Notification n);
-    void SendAsync(Notification n, CancellationToken ct);
-    void SendBulk(IEnumerable<Notification> ns);
-    void Schedule(Notification n, DateTime when);
+interface INotificationSender
+{
+    void Send(Notification notification);
+    Task SendAsync(Notification notification, CancellationToken ct);
+    void SendBulk(IEnumerable<Notification> notifications);
+    void Schedule(Notification notification, DateTimeOffset when);
     void Cancel(int id);
     void Retry(int id);
-    void Log(string msg);
+    void Log(string message);
     void Authenticate(string key);
 }
 ```
 
-**Q19.11 [S] (Code)** Which SOLID principle is at stake, and how would you decide whether to refactor?
+- Which methods represent sending, scheduling, retry orchestration, logging, or credential management?
+- Are sync, async, bulk, and scheduled operations necessarily separate interfaces, or could some be cohesive parts of one contract?
+- How would you migrate consumers and external implementers safely?
+
+### Q19.11 [S] (Code) — Growing Payment Switch
+
+**Would you introduce a payment-provider abstraction here, and where would provider selection belong?**
 
 ```csharp
-class PaymentProcessor {
-    public void Process(Payment p) {
-        if (p.Type == "CreditCard") { /* ... */ }
-        else if (p.Type == "PayPal") { /* ... */ }
-        else if (p.Type == "ApplePay") { /* ... */ }
-        else if (p.Type == "GooglePay") { /* ... */ }
-        // 20 more, added monthly
+class PaymentProcessor
+{
+    public void Process(Payment payment)
+    {
+        switch (payment.Type)
+        {
+            case "CreditCard": /* process card */ break;
+            case "PayPal": /* process PayPal */ break;
+            case "ApplePay": /* process Apple Pay */ break;
+            case "GooglePay": /* process Google Pay */ break;
+            default: throw new NotSupportedException();
+        }
     }
 }
 ```
 
-- **Q19.11.1:** What would the refactored design look like, and where would provider selection live?
+- Which provider-specific behavior is likely to change independently?
+- How would you register providers, validate unsupported payment types, and preserve the shared workflow?
+- What would make keeping the switch a reasonable choice?
 
 ---
 
 ## 20. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+These scenarios are intended for 20–40 minute discussions. Start with the main problem, ask the candidate to reason from evidence, and use the discussion points to explore trade-offs, migration, verification, and prevention. Avoid asking every follow-up mechanically; select the ones that best reveal the candidate's reasoning.
 
-**Q20.1 [S] (Scenario)** An `OrderProcessor` validates an order, calculates discounts, saves it to the database, charges a card, writes audit logs, and sends email. It's 2,000 lines and every change breaks something.
+### Q20.1 [S] (Scenario) — The Order God Class
 
-*Short alternative (optional):* "Tell me about the worst god class you've had to work with — how did you take it apart?"
+An `OrderProcessor` validates orders, calculates discounts, persists records, charges cards, sends email, and writes audit logs. It is around 2,000 lines long, changes every week, and unrelated edits frequently cause regressions.
 
-- **Q20.1.1:** Which responsibilities and change actors are present?
-- **Q20.1.2:** How would you split them?
-- **Q20.1.3:** What tests do you need before you start?
-- **Q20.1.4:** How do you sequence the change without stopping delivery?
-- **Q20.1.5:** What would you deliberately keep together?
+**How would you identify its true responsibilities and refactor it incrementally while continuing delivery?**
 
-**Q20.2 [S] (Scenario)** A payment service contains a growing `switch` over provider names. New providers arrive monthly, and every addition risks breaking existing code.
+- What evidence from change history and tests would you gather before splitting the class?
+- Which responsibilities should become separate components, and which may need to stay together because they enforce a cohesive policy?
+- How would you handle failure and consistency when external payment succeeds but a later operation fails?
+- Which characterization and integration tests would you add first?
+- How would you sequence the migration and measure whether it reduced regression risk?
 
-- **Q20.2.1:** How would you redesign it?
-- **Q20.2.2:** Where would provider selection belong?
-- **Q20.2.3:** What about the existing tests?
-- **Q20.2.4:** What signals tell you to change now versus later?
+### Q20.2 [S] (Scenario) — A Subtype Violates Its Contract
 
-**Q20.3 [S] (Scenario)** A stable tax calculation has three fixed categories represented by a `switch` expression, and a teammate wants to replace it with polymorphism.
+A `Penguin` inherits from `Bird`, but calling `Fly()` throws `NotSupportedException`. The defect appears in production because callers assume every `Bird` can fly.
 
-- **Q20.3.1:** Would you make the change? Justify the trade-off.
-- **Q20.3.2:** What signals would tell you the abstraction is worth it?
-- **Q20.3.3:** How would you respond to the teammate if you disagreed?
+**How would you correct the model and migrate existing consumers?**
 
-**Q20.4 [S] (Scenario)** A `Penguin` derives from `Bird`, but `Fly()` throws `NotSupportedException`. Callers are surprised, and the bug was found in production.
+- What assumption in the base contract makes the subtype unsafe?
+- Would a `IFlyable` capability, a narrower hierarchy, or composition provide the clearest model?
+- How would you deal with existing code that relies on the old base type?
+- What contract tests and review guidance would prevent similar violations?
 
-- **Q20.4.1:** What's the design flaw?
-- **Q20.4.2:** How would you remodel the types?
-- **Q20.4.3:** How would you evolve this without breaking existing callers?
-- **Q20.4.4:** What would you add to the code review process to catch this class of issue earlier?
+### Q20.3 [S] (Scenario) — A Public Interface Cannot Evolve Safely
 
-**Q20.5 [S] (Scenario)** A repository subtype adds caching and may return stale data while the base contract implies current data.
+A shared library interface is implemented by multiple services and external consumers. Adding a required member would break many implementations, but the new capability is needed.
 
-- **Q20.5.1:** Is it substitutable?
-- **Q20.5.2:** How should the contract change?
-- **Q20.5.3:** How would you test for it?
-- **Q20.5.4:** What if callers cannot handle staleness?
+**How would you evolve the contract and manage adoption over time?**
 
-**Q20.6 [S] (Scenario)** `IReportService` requires PDF export, Excel export, printing, scheduling, and email delivery. Most implementations support only two operations, and consumers mock the whole interface in tests.
+- Would you add a capability interface, default implementation, adapter, or new versioned contract?
+- What behavioral and compatibility risks remain for each option?
+- How would you track adoption, deprecate the old contract, and support consumers with long release cycles?
 
-- **Q20.6.1:** How would you redesign the interfaces?
-- **Q20.6.2:** How would you migrate existing implementations?
-- **Q20.6.3:** What if it's a public interface with external implementers?
+### Q20.4 [S] (Scenario) — Shared State Breaks Under Load
 
-**Q20.7 [S] (Scenario)** A controller directly creates `SqlConnection`, `SmtpClient`, and a payment SDK client. Tests can't run without a database and an SMTP server.
+A singleton contains mutable state. Under load, users intermittently receive inconsistent results; restarting the process temporarily hides the symptoms.
 
-- **Q20.7.1:** How would you invert these dependencies?
-- **Q20.7.2:** How would you avoid creating meaningless wrappers?
-- **Q20.7.3:** What if the SDK has a static API?
-- **Q20.7.4:** How would you test without the SDK?
+**How would you prove whether the problem is unsafe shared state, cache invalidation, a lifetime error, or another concurrency issue?**
 
-**Q20.8 [S] (Scenario)** A service has fourteen constructor dependencies, and every change touches the constructor.
+- What trace, dump, or targeted instrumentation would you collect?
+- When would immutability, locking, partitioning, or redesign be appropriate?
+- How would you prevent the problem structurally and test the fix under concurrent access?
 
-- **Q20.8.1:** Would parameter grouping solve the problem, or does the class need different responsibility boundaries?
-- **Q20.8.2:** How would you decide?
-- **Q20.8.3:** How would you handle the tests during the change?
+### Q20.5 [S] (Scenario) — Too Many Interfaces
 
-**Q20.9 [S] (Scenario)** A team adds an interface for every class, including immutable value objects and DTOs, resulting in 500 single-implementation interfaces.
+A team introduces an interface for every class, including DTOs and immutable value objects. The codebase now has hundreds of single-implementation interfaces and requires many files to understand one workflow.
 
-- **Q20.9.1:** Which abstractions would you keep, and which would you remove?
-- **Q20.9.2:** What is the cost of the current approach beyond visual noise?
-- **Q20.9.3:** How would you introduce the change without a mass refactor?
+**How would you distinguish valuable boundaries from unnecessary abstraction and simplify the design safely?**
 
-**Q20.10 [S] (Scenario)** A singleton service receives a scoped `DbContext` through constructor injection. Data is stale across requests.
+- Which interfaces represent actual variation, external dependencies, consumer-owned contracts, or useful test seams?
+- Which are only mirroring a concrete type without adding flexibility or protecting a boundary?
+- How would you remove unnecessary indirection without breaking callers or deleting genuinely useful contracts?
 
-- **Q20.10.1:** What failure modes can occur?
-- **Q20.10.2:** How would you correct the lifetime design?
-- **Q20.10.3:** How would you detect this at startup rather than in production?
-- **Q20.10.4:** What's the correct pattern when a singleton genuinely needs scoped work?
+### Q20.6 [S] (Scenario) — A Remote Dependency Looks Local
 
-**Q20.11 [S] (Scenario)** A `BackgroundService` directly injects a scoped repository. It works in tests but misbehaves in production.
+A remote service is hidden behind an interface that looks like a local repository. Callers assume calls are fast and reliable, and they do not consider timeouts, partial failure, or cancellation.
 
-- **Q20.11.1:** How should scopes and disposal be handled for each iteration?
-- **Q20.11.2:** What if the work is long-running?
-- **Q20.11.3:** What if it fails halfway through?
+**How would you redesign the boundary so remote behavior is represented honestly without coupling the entire application to transport details?**
 
-**Q20.12 [S] (Scenario)** Business code calls `IServiceProvider.GetRequiredService<T>()` based on runtime conditions.
+- Which failure, latency, consistency, and cancellation semantics need to be explicit?
+- How would you separate application policy from HTTP or messaging implementation details?
+- What would you do with existing callers of the local-looking interface?
+- How would you test compatibility and failure handling during the transition?
 
-- **Q20.12.1:** How would you replace this design?
-- **Q20.12.2:** What's the impact on testability?
-- **Q20.12.3:** What if the type is genuinely chosen at runtime based on data?
+### Q20.7 [S] (Scenario) — Mock-Heavy Tests Block Refactoring
 
-**Q20.13 [S] (Scenario)** Two application services depend on each other, causing a startup failure from circular DI registration.
+Tests mock nearly every collaborator and break after harmless implementation changes. Developers avoid making improvements because the test suite is brittle.
 
-- **Q20.13.1:** What responsibility or workflow problem might this reveal?
-- **Q20.13.2:** How would you break the cycle?
-- **Q20.13.3:** What if the cycle is inherent to the domain?
+**How would you redesign the tests and the underlying object boundaries without losing confidence in behavior?**
 
-**Q20.14 [S] (Scenario)** One implementation of an interface ignores `CancellationToken`; another throws `OperationCanceledException` after committing data.
+- Which tests are coupled to implementation details rather than observable contracts?
+- What should remain mocked, and what could use a fake or a real integration dependency?
+- Would reducing the number of collaborators improve cohesion, or is the number itself misleading?
+- How would you migrate tests incrementally while retaining coverage of important failure cases?
 
-- **Q20.14.1:** How would you define a substitutable cancellation contract?
-- **Q20.14.2:** How would you enforce it across implementations?
-- **Q20.14.3:** How would you test it?
+### Q20.8 [S] (Scenario) — ORM Requirements vs. Domain Invariants
 
-**Q20.15 [S] (Scenario)** A notification pipeline requires logging, retry, metrics, authorization, and caching.
+The domain model has private setters, value objects, and no public parameterless constructors. The ORM cannot map it without adding workarounds that risk weakening the invariants.
 
-- **Q20.15.1:** How would decorators or middleware preserve SRP?
-- **Q20.15.2:** What order should they run in?
-- **Q20.15.3:** How would you test each independently?
-- **Q20.15.4:** What about a decorator that needs to run on both sync and async paths?
+**What options would you evaluate, and how would you preserve the domain model's correctness?**
 
-**Q20.16 [S] (Scenario)** Unit tests mock every collaborator and fail after harmless internal refactoring. Developers avoid touching the class.
+- Can the ORM map the required members through supported constructors, backing fields, or configuration without making the domain API public and mutable?
+- When would a separate persistence model be justified, and what mapping and maintenance cost would it introduce?
+- How would you handle invalid or legacy persisted data during materialization?
+- What performance measurements would guide the choice between direct mapping and a separate model?
 
-- **Q20.16.1:** What does this indicate about test boundaries and about the design?
-- **Q20.16.2:** How would you restructure the tests and the object boundaries?
-- **Q20.16.3:** What would you change first?
+### Q20.9 [S] (Scenario) — Business Logic Is Duplicated Across Applications
 
-**Q20.17 [S] (Scenario)** Business rules are duplicated across an API, a background worker, and a desktop client.
+Business rules are duplicated across an API, background worker, and desktop client. Each implementation has drifted, and fixes do not reach every consumer at the same time.
 
-- **Q20.17.1:** Where should the high-level policy live, and which dependencies should point toward it?
-- **Q20.17.2:** How would you consolidate without a rewrite?
-- **Q20.17.3:** What about the desktop client that cannot use the shared library?
+**How would you determine which rules should have a single authoritative owner and reduce drift without forcing every application into the same deployment model?**
 
-**Q20.18 [S] (Scenario)** A modular monolith has circular project references between Sales, Billing, and Shipping.
+- Which rules must be enforced on a server boundary, and which client-side checks exist mainly for usability?
+- When would a shared library help, and when would versioned service contracts or generated clients be safer?
+- How would you test and monitor consistency while consumers migrate at different rates?
 
-- **Q20.18.1:** How would you identify ownership boundaries?
-- **Q20.18.2:** How would you reverse the dependencies?
-- **Q20.18.3:** What if the cycle exists for a legitimate workflow?
-- **Q20.18.4:** How would you enforce the new boundaries?
+### Q20.10 [S] (Scenario) — Circular Modules
 
-**Q20.19 [S] (Scenario)** A company splits every responsibility into a separate microservice to follow SRP. Operations become complex, latency increases, and coupling grows.
+A modular monolith has circular project dependencies between Sales, Billing, and Shipping. The cycle is partly caused by services calling each other to coordinate a business workflow.
 
-- **Q20.19.1:** What operational and coupling problems result?
-- **Q20.19.2:** What would you have done instead?
-- **Q20.19.3:** How would you consolidate without a full rewrite?
+**How would you determine ownership and remove the compile-time cycle without breaking the workflow?**
 
-**Q20.20 [S] (Scenario)** A shared library interface is implemented by twenty services. Adding one member would break all of them, and some implementers are external.
+- What should own the orchestration, and which module should define each contract?
+- When would a higher-level application service, event, or port be appropriate?
+- How would you prevent another cycle through a shared “common” module?
+- Which architecture tests would keep the dependency graph acyclic?
 
-- **Q20.20.1:** How would ISP, contract versioning, and adapters reduce the impact?
-- **Q20.20.2:** What about default interface members?
-- **Q20.20.3:** How would you deprecate the old interface?
+### Q20.11 [S] (Scenario) — Decorator Pipeline Leaks Data
 
-**Q20.21 [S] (Scenario)** An external API client mixes transport, retries, authentication, mapping, and domain decisions. Failures are hard to reason about.
+A notification pipeline has authorization, caching, retries, metrics, and logging decorators. Under certain requests, one tenant receives data cached for another tenant.
 
-- **Q20.21.1:** How would you separate these responsibilities?
-- **Q20.21.2:** How would you preserve failure semantics through the separation?
-- **Q20.21.3:** What would the new design look like?
+**How would you identify whether the failure comes from ordering, cache-key design, or a broken contract, and how would you prevent recurrence?**
 
-**Q20.22 [S] (Scenario)** A legacy 5,000-line class has no tests and changes weekly. The team is afraid to touch it.
+- How should authorization, tenant context, cache lookup, and protected response handling interact?
+- What must a cache key include, and what data should never be shared across security boundaries?
+- How would you test the composed pipeline rather than only the individual decorators?
+- How would you encode required ordering in configuration or registration so it cannot be changed accidentally?
 
-- **Q20.22.1:** What is the safest sequence for characterization testing and incremental extraction?
-- **Q20.22.2:** What are the risks of that sequence?
-- **Q20.22.3:** How would you sequence the change without stopping delivery?
+### Q20.12 [S] (Scenario) — SOLID Principles Become Dogma
 
-**Q20.23 [S] (Scenario)** A design follows all five principles but requires navigating thirty types to understand one workflow. New developers take weeks to onboard.
+A team requires every class to have an interface, every conditional to become polymorphism, and each method to have its own class. Simple changes now require editing many files, and onboarding is slow.
 
-- **Q20.23.1:** How would you simplify it?
-- **Q20.23.2:** What would you keep?
-- **Q20.23.3:** How would you avoid over-correcting into an under-engineered design?
+**How would you reset the team's design standards without swinging toward an unstructured codebase?**
 
-**Q20.24 [S] (Scenario)** Removing a conditional would require six tiny strategy classes with no independent behavior.
+- Which abstractions would you keep, remove, or defer until real variation appears?
+- How would you frame code-review guidance around change pressure, cohesion, ownership, and evidence rather than a checklist?
+- How would you help the team identify both over-engineering and under-engineering?
+- How would you measure whether the simplification improves comprehension, delivery lead time, and defect rates?
 
-- **Q20.24.1:** Which design is clearer and easier to change?
-- **Q20.24.2:** What signals tell you to keep the conditional?
+### Q20.13 [L] (Scenario) — Modernizing a Legacy System Under Delivery Pressure
 
-**Q20.25 [S] (Scenario)** DIP introduces indirection on a performance-critical path, and every request now goes through three interfaces.
+A legacy system violates several SOLID principles. Leadership wants a rewrite, but product delivery cannot stop and the team has limited test coverage.
 
-- **Q20.25.1:** What measurements would guide the decision?
-- **Q20.25.2:** What alternatives exist?
-- **Q20.25.3:** How would you know when the indirection costs too much?
+**How would you plan a modernization program that reduces risk incrementally rather than starting a big-bang rewrite?**
 
-**Q20.26 [S] (Scenario)** DI activation fails at startup after a refactor, and the error message is unhelpful.
+- How would you establish characterization tests, identify high-risk change areas, and prioritize boundaries for extraction?
+- Which improvements would you deliver first, and what would you intentionally leave alone?
+- How would you budget modernization alongside product commitments and communicate the trade-offs to leadership?
+- Which metrics would show progress in change lead time, production defects, release confidence, and operational reliability?
 
-- **Q20.26.1:** How would you diagnose it?
-- **Q20.26.2:** How would you prevent it?
-- **Q20.26.3:** What startup validation would you add?
+### Q20.14 [A] (Scenario) — Public SDK Extension Governance
 
-**Q20.27 [S] (Scenario)** A decorator chain has the wrong order — caching happens before authorization, and a user sees another user's cached data.
+You are designing a public SDK with extension points used by consumers across multiple major versions. Consumer implementations sometimes violate the intended behavioral contract, while changes to the SDK risk breaking their code.
 
-- **Q20.27.1:** How would you detect it?
-- **Q20.27.2:** How would you enforce order?
-- **Q20.27.3:** How would you test for this class of bug?
+**How would you design, version, document, and govern extension points that must remain usable over many years?**
 
-**Q20.28 [L] (Scenario)** A legacy system violates every SOLID principle. The team wants to rewrite it, but leadership wants to keep shipping features.
-
-- **Q20.28.1:** What's your sequence?
-- **Q20.28.2:** What would you modernize first?
-- **Q20.28.3:** What would you leave alone?
-- **Q20.28.4:** How would you measure progress so the effort is visible to leadership?
-
-**Q20.29 [L] (Scenario)** A team treats SOLID as a checklist. Every class must have an interface, every conditional must become polymorphism, and every responsibility must be its own class. Onboarding takes weeks, and simple changes require touching many files.
-
-- **Q20.29.1:** What's the underlying problem?
-- **Q20.29.2:** How would you push back without being seen as anti-SOLID?
-- **Q20.29.3:** What conventions would you establish to prevent the same drift?
-
-**Q20.30 [A] (Scenario)** You are designing a public SDK with extension points for consumers. Over three major versions, you need to evolve the extension points without breaking existing consumers.
-
-- **Q20.30.1:** How do you choose which extension points to expose?
-- **Q20.30.2:** How do you version them?
-- **Q20.30.3:** How do you deprecate an extension point that consumers depend on?
-- **Q20.30.4:** How do you prevent consumers from creating broken subtypes that violate LSP?
+- How would you choose between interfaces, abstract classes, delegates, and composition?
+- How would you document and test behavioral contracts so consumer-written implementations remain substitutable?
+- How would you evolve contracts, deprecate old extension points, and provide adapters or compatibility tests?
+- What checks and support policies would prevent accidental breaking changes while still allowing the SDK to evolve?
 
 ---
 

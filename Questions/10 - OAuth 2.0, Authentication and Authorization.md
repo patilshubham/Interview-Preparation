@@ -1,8 +1,8 @@
 # OAuth 2.0, Authentication & Authorization — Interview Question Bank
 
-**Purpose:** A curated, interview-ready question bank covering identity fundamentals, OAuth 2.0, OpenID Connect, token validation, authorization models, session management, and identity architecture for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+**Purpose:** An interview-ready question bank covering identity fundamentals, OAuth 2.0, OpenID Connect, token validation, authorization models, session management, client and workload identity, and identity architecture. Questions progress from foundational concepts to senior, lead, and architect-level reasoning. They emphasize accurate protocol understanding, practical engineering judgment, trade-offs, and production failure modes.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on identity and access management; ASP.NET Core hosting, .NET runtime, and general web platform topics have separate banks.
+**How to use:** Difficulty markers indicate expected depth: [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation; **(Code)** asks the candidate to inspect a snippet. Discussion bullets are prompts, not mandatory sub-questions. The bank focuses on identity and access management; general .NET runtime, ASP.NET Core hosting, and web-platform fundamentals belong in their respective banks.
 
 ---
 
@@ -50,1331 +50,1212 @@
 
 ## 1. Identity Fundamentals
 
-**Q1.1 [J]** What is identity, and what are credentials?
+### Q1.1 [J] — Identity and Credentials
+**What is a digital identity, and how do credentials help establish control of that identity?**
+- Distinguish an identity record from the evidence used to authenticate a subject.
 
-**Q1.2 [J]** What is a principal, and what is a claim?
+### Q1.2 [J] — Principals and Claims
+**What are a principal and a claim, and how can an application use them after authentication?**
+- Explain why a claim is an assertion with an issuer and context, not automatically a trustworthy authorization decision.
 
-**Q1.3 [J]** What is authentication, and how does it differ from authorization?
+### Q1.3 [J] — Authentication vs. Authorization
+**How does authentication differ from authorization?**
+- Give an example in which authentication succeeds but authorization fails.
 
-**Q1.4 [J]** What is delegated authorization?
+### Q1.4 [J] — Delegated Authorization
+**What does delegated authorization allow a client to do, and how is it different from giving the client the user's credentials?**
 
-**Q1.5 [M]** What is federation, and how does it differ from Single Sign-On?
+### Q1.5 [M] — Federation and SSO
+**What are identity federation and Single Sign-On (SSO), and how are they related without being the same thing?**
+- Describe how federation establishes trust between identity domains and how SSO depends on session and application behavior.
 
-**Q1.6 [M]** What are knowledge, possession, and inherence factors, and how does multi-factor authentication combine them?
+### Q1.6 [M] — Authentication Factors
+**What are knowledge, possession, and inherence factors, and what makes an authentication process multi-factor?**
+- Explain why two methods from the same factor category do not automatically constitute MFA.
 
-**Q1.7 [M]** What is passwordless authentication, and what is step-up authentication?
+### Q1.7 [M] — Passwordless and Step-Up Authentication
+**What is passwordless authentication, and how does step-up authentication address higher-risk actions?**
+- Discuss phishing resistance, user experience, and risk-based triggers.
 
-**Q1.8 [S]** What is the difference between authentication and authorization in a distributed system?
+### Q1.8 [S] — Identity Boundaries in Distributed Systems
+**In a distributed system, which responsibilities normally belong to the identity provider, the API, and the business domain?**
+- Distinguish proof of identity, token issuance, coarse-grained access, and resource-specific business rules.
 
-- **Q1.8.1:** Where should each decision live?
+### Q1.9 [S] — Least Privilege and Default Deny
+**How do least privilege and deny-by-default shape an authorization design?**
+- Discuss explicit exceptions, safe failure behavior, and how to avoid accidentally granting access when policy evaluation fails.
 
-**Q1.9 [S]** What is the principle of least privilege, and what is deny by default?
+### Q1.10 [L] (Scenario) — Explaining Identity Boundaries
+**Scenario:** A product team treats successful login as proof that a user can perform every action in the application.
 
-**Q1.10 [L] (Scenario)** You need to explain identity boundaries to a product team that assumes authentication and authorization are the same thing.
-
-- **Q1.10.1:** How would you draw the boundary between what the identity provider owns and what each application owns?
-- **Q1.10.2:** What would you standardize to keep the boundary consistent across teams?
+**Question:** How would you explain and document the boundary between authentication, identity data, and application authorization?
+- What responsibilities should be standardized platform-wide, and what should remain domain-owned?
 
 ---
 
 ## 2. Authorization Models
 
-**Q2.1 [J]** What is Role-Based Access Control, and what are its limitations?
+### Q2.1 [J] — Role-Based Access Control
+**What is Role-Based Access Control (RBAC), and what kinds of authorization problems does it handle poorly?**
+- Consider role explosion, resource-specific conditions, and separation of duties.
 
-**Q2.2 [M]** What is claims-based authorization, and how does it differ from roles?
+### Q2.2 [M] — Claims, Roles, and Permissions
+**How do claims, roles, and permissions differ, and how should an application avoid treating them as interchangeable?**
 
-**Q2.3 [M]** What is Attribute-Based Access Control, and when would you use it?
+### Q2.3 [M] — Attribute-Based Access Control
+**What is Attribute-Based Access Control (ABAC), and when are attributes a better fit than fixed roles?**
+- Consider attribute provenance, freshness, policy complexity, and auditability.
 
-**Q2.4 [M]** What is resource-based authorization, and when is it needed?
+### Q2.4 [M] — Resource-Based Authorization
+**What is resource-based authorization, and why may a decision need to inspect the specific resource being accessed?**
 
-**Q2.5 [S]** What is the difference between RBAC, ABAC, and relationship-based authorization, and when would you choose each?
+### Q2.5 [S] — RBAC, ABAC, and Relationship-Based Authorization
+**Compare RBAC, ABAC, and relationship-based access control. What characteristics of the domain would lead you to choose or combine them?**
 
-**Q2.6 [S]** What is a Policy Decision Point, and what is a Policy Enforcement Point?
+### Q2.6 [S] — Policy Decision and Enforcement Points
+**What are a Policy Decision Point (PDP) and a Policy Enforcement Point (PEP), and how do they cooperate?**
+- Explain what happens when the decision service is unavailable and how the enforcement point should fail for high-risk operations.
 
-**Q2.7 [S]** How would you centralize policy while enforcing it locally?
+### Q2.7 [S] — Central Policy, Local Enforcement
+**How can policy be centrally governed while authorization is enforced close to the protected resource?**
+- Discuss versioning, distribution, caching, domain ownership, and safe rollout.
 
-- **Q2.7.1:** What are the trade-offs of centralizing policy versus keeping it domain-owned?
+### Q2.8 [S] — Authorization Decision Caching
+**When is it safe to cache authorization decisions, and how would you control staleness after a permission or relationship changes?**
 
-**Q2.8 [S]** What is decision caching, and how would you invalidate it?
+### Q2.9 [S] — Explainable Decisions
+**What evidence should an authorization decision expose for troubleshooting and audit without leaking sensitive policy data?**
 
-**Q2.9 [S]** What is an explainable authorization decision, and why does it matter?
+### Q2.10 [L] (Scenario) — Multi-Tenant Authorization Design
+**Scenario:** A multi-tenant SaaS platform has common platform permissions, tenant-specific rules, and resource-level ownership constraints.
 
-**Q2.10 [L] (Scenario)** You are designing an authorization model for a multi-tenant SaaS application.
+**Question:** Design an authorization model that preserves tenant isolation while allowing domain teams to evolve independently.
+- Which policies and attributes would be centrally governed?
+- How would you roll out policy changes and prove that the right resources remain protected?
 
-- **Q2.10.1:** What would you centralize, and what would you leave to each service?
-- **Q2.10.2:** How would you handle permissions that change frequently without redeploying every service?
+### Q2.11 [A] (Scenario) — Authorization Governance at Scale
+**Scenario:** Several domain teams want independent authorization rules, but duplicated rules have begun to diverge.
 
-**Q2.11 [A] (Scenario)** You must balance centralized policy against domain-owned authorization rules across many teams.
-
-- **Q2.11.1:** What governance would you put around shared policy?
-- **Q2.11.2:** How would you keep domain teams able to move independently?
+**Question:** How would you establish shared guardrails without turning the policy platform into a delivery bottleneck?
+- Define ownership, review, versioning, exception handling, and measurable governance outcomes.
 
 ---
 
 ## 3. OAuth 2.0 Purpose, Roles & Clients
 
-**Q3.1 [J]** What problem does OAuth 2.0 solve, and what is delegated access?
+### Q3.1 [J] — OAuth's Purpose
+**What problem does OAuth 2.0 solve, and what does delegated access mean in practice?**
 
-**Q3.2 [J]** What are the OAuth roles — resource owner, client, authorization server, resource server?
+### Q3.2 [J] — OAuth Roles
+**What are the resource owner, client, authorization server, and resource server, and how do they interact in a typical authorization-code flow?**
 
-**Q3.3 [M]** Why is OAuth 2.0 an authorization framework rather than an authentication protocol?
+### Q3.3 [M] — OAuth vs. Authentication
+**Why is OAuth 2.0 an authorization framework rather than, by itself, an end-user authentication protocol?**
+- What standardized identity information and login semantics does OpenID Connect add?
 
-- **Q3.3.1:** What does OpenID Connect add on top of OAuth 2.0?
+### Q3.4 [M] — Public and Confidential Clients
+**What distinguishes a public client from a confidential client, and why is the distinction based on the ability to protect credentials rather than on whether the software is trusted?**
+- Explain why a secret embedded in an SPA or mobile package cannot be treated as confidential.
 
-**Q3.4 [M]** What is the difference between a public and a confidential client, and how does client capability affect flow choice?
+### Q3.5 [M] — First-Party and Third-Party Clients
+**How do first-party and third-party clients differ in ownership, trust, consent, and governance, and why does neither label replace a threat model?**
 
-**Q3.5 [M]** What are first-party and third-party clients, and how do their trust models differ?
+### Q3.6 [S] — Client Types and Flow Selection
+**How should flow selection differ for browser-based, native, server-side, and machine clients?**
+- Base the decision on client capability and threat model, not merely on organizational ownership.
 
-**Q3.6 [S]** What are browser, native, and server applications, and which OAuth flows suit each?
+### Q3.7 [S] — OAuth Endpoints and Discovery
+**What are the main OAuth/OIDC endpoints, and how should a client discover the correct endpoints and signing keys?**
+- Distinguish authorization-server metadata from the JWKS URI and explain why endpoint URLs should not be guessed or accepted from an untrusted token.
 
-**Q3.7 [S]** What is an OAuth endpoint, and what are the common ones?
+### Q3.8 [L] (Scenario) — Client Registration Standards
+**Scenario:** A platform contains SPAs, server-rendered applications, mobile apps, partner integrations, and scheduled workers.
 
-**Q3.8 [S]** What is the discovery metadata endpoint, and what is the JWKS endpoint?
-
-**Q3.9 [L] (Scenario)** You are classifying clients for a new platform.
-
-- **Q3.9.1:** What policies would you set per client type?
-- **Q3.9.2:** How would you handle exceptions for partners or legacy clients?
+**Question:** What registration policies would you establish for each client category, and how would you govern exceptions for legacy or partner clients?
+- Consider redirect URIs, grant types, authentication methods, scopes, ownership, and credential rotation.
 
 ---
 
 ## 4. OAuth Artifacts & Scopes
 
-**Q4.1 [J]** What is an authorization code?
+### Q4.1 [J] — Authorization Code
+**What is an authorization code, and why should it be short-lived, bound to the client and redirect URI, and usable only once?**
 
-**Q4.2 [J]** What is an access token?
+### Q4.2 [J] — Access Token
+**What does an access token represent, and how does a resource server use it to determine whether a request may proceed?**
 
-**Q4.3 [J]** What is a refresh token?
+### Q4.3 [J] — Refresh Token
+**What does a refresh token allow a client to do, and why should it be protected more carefully than a short-lived access token?**
 
-**Q4.4 [M]** What are client credentials, and when are they used?
+### Q4.4 [M] — Client Credentials
+**What credentials or client assertions can authenticate a confidential client, and how does that differ from the access token issued to it?**
 
-**Q4.5 [M]** What is a scope, and what is consent?
+### Q4.5 [M] — Scope and Consent
+**What is a scope, and how does it relate to the permissions a client requests and the authorization server grants?**
+- Explain why requesting a scope does not guarantee that consent is granted or that every operation is authorized.
 
-**Q4.6 [S]** What is the difference between a scope and an application permission, and how would you design scopes for least privilege?
+### Q4.6 [S] — Scopes vs. Application Permissions
+**How do delegated scopes differ from application permissions or roles assigned to a workload?**
+- Design examples for both user-delegated access and app-only access.
 
-**Q4.7 [S]** What is incremental consent, and when would you use it?
+### Q4.7 [S] — Least-Privilege Scope Taxonomy
+**How would you design scopes for a large API estate so that they express useful capabilities without becoming excessively broad or fragmented?**
 
-**Q4.8 [S]** What is user consent versus administrator consent, and how do they differ in multi-tenant systems?
+### Q4.8 [S] — Incremental and Administrator Consent
+**How do incremental consent, user consent, and administrator consent differ, and what controls are important in a multi-tenant product?**
 
-**Q4.9 [S] (Scenario)** You need to design a scope taxonomy for a large API estate.
+### Q4.9 [L] (Scenario) — Governing Scope Growth
+**Scenario:** Teams keep adding overlapping scopes, and client registrations accumulate permissions that their applications no longer use.
 
-- **Q4.9.1:** What would you avoid in the taxonomy?
-- **Q4.9.2:** How would you govern scope additions?
+**Question:** How would you govern scope additions, detect over-privileged clients, and retire obsolete permissions safely?
 
 ---
 
 ## 5. OAuth 2.0 Flows
 
-**Q5.1 [J]** What is Authorization Code with PKCE, and why is PKCE important?
+### Q5.1 [J] — Authorization Code with PKCE
+**Walk through Authorization Code with PKCE from authorization request to token exchange. What does the code challenge bind together?**
+- Explain why PKCE is important for public clients and beneficial beyond only one client category.
 
-**Q5.2 [J]** What is Client Credentials, and when is it used?
+### Q5.2 [J] — Client Credentials Grant
+**How does the Client Credentials grant work, and when is it appropriate?**
+- What should the API use to authorize the client, and what user context is absent?
 
-**Q5.3 [M]** What is Device Authorization, and when is it appropriate?
+### Q5.3 [M] — Device Authorization Grant
+**How does the Device Authorization grant work, and which devices or interaction constraints make it appropriate?**
+- Explain polling interval, expiry, user denial, and the `slow_down` response.
 
-**Q5.4 [M]** What is the Refresh Token flow, and why should refresh tokens be rotated?
+### Q5.4 [M] — Refresh Token Grant
+**How does a refresh-token grant obtain a new access token, and what security controls are needed around rotation, sender constraint, and reuse detection?**
 
-**Q5.5 [S]** How do you choose a flow by client capability, and what would you avoid?
+### Q5.5 [S] — Flow Selection and Deprecated Grants
+**How would you choose a grant for a given client capability, and why are the Implicit and Resource Owner Password Credentials grants not appropriate for new designs?**
+- Explain the role of Authorization Code with PKCE and client credentials where applicable; avoid implying that one flow fits every client.
 
-**Q5.6 [S]** Why are the Implicit and Resource Owner Password Credentials grants avoided, and what replaced them?
+### Q5.6 [S] — `state`, `nonce`, and PKCE
+**What do `state`, OIDC `nonce`, and the PKCE verifier each protect, and at what point is each value validated?**
+- Distinguish client-side authorization-response correlation/CSRF protection, ID-token request binding, and authorization-code interception or injection mitigation.
 
-**Q5.7 [S]** What is the difference between `state`, `nonce`, and a PKCE verifier, and what does each protect against?
+### Q5.7 [S] (Scenario) — Authorization-Code Exchange Fails
+**Scenario:** A SPA receives an authorization code, but the token endpoint rejects the exchange.
 
-**Q5.8 [S] (Scenario)** An SPA receives an authorization code, but the token endpoint rejects its exchange.
+**Question:** How would you diagnose the failure systematically?
+- Check redirect URI equality, verifier/challenge pairing, code expiry or reuse, client registration, issuer/endpoint configuration, and the actual protocol error without logging secrets.
 
-- **Q5.8.1:** How would you diagnose redirect URI, PKCE, client, and code-lifetime issues?
+### Q5.8 [S] (Scenario) — Intermittent `state` Mismatch
+**Scenario:** Login fails intermittently with a `state` mismatch, especially with multiple tabs or behind a reverse proxy.
 
-**Q5.9 [S] (Scenario)** Login intermittently fails with a `state` mismatch.
+**Question:** How would you isolate whether the problem is correlation storage, concurrent transactions, cookies, callback routing, or proxy configuration?
 
-- **Q5.9.1:** Which browser, cookie, proxy, and concurrent-login behaviors would you investigate?
+### Q5.9 [S] (Scenario) — Unsafe Mobile OAuth Client
+**Scenario:** A mobile app uses an embedded webview and ships a client secret in its package.
 
-**Q5.10 [S] (Scenario)** A mobile application uses an embedded webview and stores a client secret in the package.
+**Question:** How would you redesign authentication and phase out existing versions?
+- Address system-browser authentication, Authorization Code with PKCE, redirect handling, telemetry, and forced-upgrade constraints.
 
-- **Q5.10.1:** How would you redesign the flow?
-- **Q5.10.2:** What would you migrate to first?
+### Q5.10 [L] (Scenario) — Platform Flow Standards
+**Scenario:** Multiple teams use different OAuth grants, including flows no longer recommended for new deployments.
 
-**Q5.11 [S] (Scenario)** A Device Authorization client polls too quickly and receives errors.
-
-- **Q5.11.1:** How should it respect interval, expiration, and user-decision responses?
-
-**Q5.12 [L] (Scenario)** You are standardizing OAuth flow selection across a platform.
-
-- **Q5.12.1:** What flows would you allow, and what would you enforce?
-- **Q5.12.2:** How would you handle legacy clients on discouraged flows?
+**Question:** How would you define the approved flow matrix and migrate exceptions without creating an uncontrolled long-term exemption process?
 
 ---
 
 ## 6. OpenID Connect
 
-**Q6.1 [J]** What is OpenID Connect, and how does it relate to OAuth 2.0?
+### Q6.1 [J] — OpenID Connect
+**What is OpenID Connect (OIDC), and how does it use OAuth 2.0 to provide an interoperable authentication layer?**
 
-**Q6.2 [J]** What is an ID token, and how does it differ from an access token?
+### Q6.2 [J] — ID Token vs. Access Token
+**What is an ID token, who is its intended audience, and why should an API normally require an access token instead?**
 
-**Q6.3 [M]** What is the UserInfo endpoint, and when would you call it?
+### Q6.3 [M] — UserInfo Endpoint
+**What is the OIDC UserInfo endpoint, how is it called, and when might an application use it rather than rely only on ID-token claims?**
 
-**Q6.4 [M]** What are standard identity claims, and what do `sub`, `name`, and `email` mean?
+### Q6.4 [M] — Standard Identity Claims and Scopes
+**What do `sub`, `name`, and `email` represent, and what do the `openid`, `profile`, and `email` scopes request?**
+- Do not assume every requested optional claim will be returned or that email is a permanent, globally unique identifier.
 
-**Q6.5 [M]** What are the `openid`, `profile`, and `email` scopes, and what does each request?
+### Q6.5 [S] — Authentication Context
+**What do the OIDC `acr` and `amr` claims communicate, and what limitations should an application consider when using them for step-up or risk decisions?**
 
-**Q6.6 [S]** What is an authentication session, and how does it differ from an application session?
+### Q6.6 [S] — Identity Provider and Application Sessions
+**How does an identity-provider session differ from an application's local session, and why can ending one leave the other active?**
 
-**Q6.7 [S]** What is `acr` and `amr`, and when would you use them?
+### Q6.7 [S] — OIDC Request Binding
+**How do `state` and `nonce` differ in an OIDC authorization-code flow, and what should a client verify when the response returns?**
 
-**Q6.8 [S] (Scenario)** An ID token is valid, but the API rejects it.
+### Q6.8 [L] (Scenario) — OIDC Integration Standardization
+**Scenario:** Dozens of applications use OIDC with inconsistent issuer, callback, claim-mapping, and environment settings.
 
-- **Q6.8.1:** Why should the client obtain and send an access token instead?
-- **Q6.8.2:** How would you prevent this pattern across the platform?
-
-**Q6.9 [S]** How do `state` and `nonce` differ in OpenID Connect, and what does each protect?
-
-**Q6.10 [L] (Scenario)** You are integrating OpenID Connect across many applications.
-
-- **Q6.10.1:** What would you standardize?
-- **Q6.10.2:** How would you keep configuration consistent across environments?
+**Question:** Which configuration and validation behaviors would you standardize, and how would you detect drift without assuming every application has the same session architecture?
 
 ---
 
 ## 7. Token Types & Intended Use
 
-**Q7.1 [M]** What is the difference between access, ID, and refresh tokens, and what is each for?
+### Q7.1 [M] — Token Purpose
+**Compare authorization codes, access tokens, ID tokens, and refresh tokens by purpose, intended consumer, sensitivity, and lifetime.**
 
-**Q7.2 [M]** What is an authorization code, and why is it short-lived and one-time?
+### Q7.2 [S] — Bearer Tokens and Replay
+**What makes a token a bearer credential, and what happens if an attacker obtains a copy?**
+- Discuss TLS, secure storage, audience restriction, short lifetimes, and sender-constrained alternatives.
 
-**Q7.3 [S]** Why should an ID token not be sent to an API, and what is token-type substitution?
+### Q7.3 [S] — JWT and Opaque Access Tokens
+**How do JWT and opaque access tokens differ, and what security, latency, availability, and revocation trade-offs influence the choice?**
 
-**Q7.4 [S]** What is a bearer token, and what are its risks?
+### Q7.4 [S] — Audience Restriction
+**What is token audience restriction, and how does it reduce the impact of a token leaked to an unintended API?**
 
-**Q7.5 [S]** What is an opaque token, and how does it differ from a JWT?
+### Q7.5 [S] (Scenario) — Oversized Access Token
+**Scenario:** An access token exceeds proxy or HTTP-header limits after hundreds of roles and group memberships are added.
 
-**Q7.6 [S]** How would you decide between JWT and opaque access tokens, and what security, latency, and availability trade-offs matter?
+**Question:** How would you reduce token size without weakening authorization?
+- Evaluate compact permission representations, resource-specific claims, lookup or policy services, and the freshness and availability implications of each option.
 
-**Q7.7 [S]** What is audience restriction, and how does it reduce blast radius?
+### Q7.6 [L] (Scenario) — Token Architecture Across Services
+**Scenario:** Several internal services demand incompatible token formats, audiences, and revocation guarantees.
 
-**Q7.8 [S] (Scenario)** A token becomes too large for proxy headers after hundreds of roles are added.
-
-- **Q7.8.1:** How would you redesign permissions and claims to bring the token back under size limits?
-
-**Q7.9 [L] (Scenario)** You are designing a token architecture for a multi-service platform.
-
-- **Q7.9.1:** What would you standardize?
-- **Q7.9.2:** How would you handle services with conflicting token requirements?
+**Question:** How would you define a common token contract while allowing legitimate differences for high-risk or legacy resources?
 
 ---
 
 ## 8. JWT Structure & Validation
 
-**Q8.1 [J]** What is a JWT, and what are its three parts?
+### Q8.1 [J] — JWT Structure
+**What is a JWT, and what are its compact serialization components?**
+- Explain that a signed JWT is generally readable by anyone holding it unless it is separately encrypted; Base64url encoding is not encryption.
 
-**Q8.2 [M]** What is a JOSE header, and what claims are in a JWT payload?
+### Q8.2 [M] — JOSE Header, Payload, and Signature
+**What information can appear in a JOSE header and payload, and what security property does a JWS signature provide?**
+- Explain why header values such as `kid`, `jku`, or `x5u` must not be treated as trusted merely because they appear in a token.
 
-**Q8.3 [M]** What is the signature, and how does it protect integrity?
+### Q8.3 [M] — Signed vs. Encrypted Tokens
+**How do a signed JWT/JWS and an encrypted JWT/JWE differ in integrity, authenticity, and confidentiality?**
 
-**Q8.4 [S]** What are registered claims, and what are custom claims?
+### Q8.4 [S] — Registered and Application Claims
+**What are registered JWT claims, and how should application-specific claims be named, sourced, and interpreted?**
 
-**Q8.5 [S]** What is the difference between a signed and encrypted token?
+### Q8.5 [S] — Resource-Server Validation
+**Which checks should a resource server perform on an access token, and why are signature, issuer, audience, lifetime, and token-purpose checks distinct?**
+- Include authorization after token validation; a valid token is not by itself proof that a particular operation is permitted.
 
-- **Q8.5.1:** What is JWS, and what is JWE?
+### Q8.6 [S] — Time and Identifier Claims
+**What do `exp`, `nbf`, `iat`, `iss`, `aud`, `sub`, and `jti` mean, and which of them must or should be checked for a given token profile?**
+- Avoid treating every registered claim as universally required in every JWT profile; validate the requirements of the issuer and protocol being used.
 
-**Q8.6 [S]** What claims must an API validate, and why are issuer and audience both required?
+### Q8.7 [S] — Algorithm and Key-Source Restrictions
+**How should a JWT validator constrain acceptable signing algorithms and trusted keys, and how can algorithm-confusion or key-substitution vulnerabilities arise?**
 
-**Q8.7 [S]** What are `exp`, `nbf`, `iat`, `iss`, `aud`, `sub`, and `jti`, and what does each mean?
+### Q8.8 [S] — Clock Skew
+**What is clock skew in token validation, and how would you set a narrow, justified tolerance while diagnosing clock-synchronization defects?**
 
-**Q8.8 [S]** How do you prevent algorithm confusion, and what is the `none` algorithm risk?
+### Q8.9 [S] (Scenario) — Token for the Wrong API
+**Scenario:** An API accepts a cryptographically valid token issued for a different API.
 
-**Q8.9 [S]** What is clock skew, and how would you configure it safely?
+**Question:** Which validation boundary failed, and how would you assess every service for the same defect?
 
-**Q8.10 [S] (Scenario)** An API accepts a correctly signed token issued for another API.
+### Q8.10 [S] (Scenario) — JWT Key Reference Manipulation
+**Scenario:** A request contains a signed-token-like value with an unfamiliar `kid` and a key URL supplied in its header.
 
-- **Q8.10.1:** Which validation check is missing?
-- **Q8.10.2:** How would you audit other services for the same gap?
+**Question:** How should the validator handle unknown key identifiers and key-source metadata without fetching keys from attacker-controlled locations?
 
-**Q8.11 [S] (Scenario)** An attacker changes a JWT algorithm or supplies an untrusted key reference.
+### Q8.11 [L] (Scenario) — Fleet-Wide JWT Validation Standard
+**Scenario:** Teams have independently configured token validation, and some services have relaxed issuer or audience checks.
 
-- **Q8.11.1:** How would strict algorithm and key-source configuration prevent acceptance?
-
-**Q8.12 [S] (Scenario)** Servers reject valid tokens for several minutes because their clocks differ.
-
-- **Q8.12.1:** How would you fix time synchronization without allowing excessive clock skew?
-
-**Q8.13 [L] (Scenario)** You are standardizing JWT validation across a fleet of services.
-
-- **Q8.13.1:** What validation settings would you enforce uniformly?
-- **Q8.13.2:** How would you catch a service that has drifted from the standard?
+**Question:** What settings, approved exceptions, automated checks, and deployment controls would you enforce across the fleet?
 
 ---
 
 ## 9. Signing Keys, Rotation & Trust
 
-**Q9.1 [S]** What is asymmetric signing, and why is it preferred for OAuth?
+### Q9.1 [S] — Symmetric and Asymmetric Signing
+**How do symmetric and asymmetric token-signing approaches differ, and why is asymmetric signing often useful when many independent APIs validate tokens?**
+- Discuss trust distribution and private-key custody without claiming that one algorithm family is universally mandatory for OAuth.
 
-**Q9.2 [S]** What is a key identifier, and why is it important?
+### Q9.2 [S] — `kid` and JWKS
+**What is `kid`, what is a JWKS document, and how should a validator use trusted discovery metadata and cache signing keys?**
 
-**Q9.3 [S]** What is JWKS, and how is it retrieved and cached?
+### Q9.3 [S] — Planned Key Rotation
+**How would you rotate an identity provider's signing key while allowing old and new tokens to validate during a controlled overlap?**
+- Consider publication timing, token lifetime, cache refresh, and removal of the old key.
 
-**Q9.4 [S]** What is key rotation, and how would you handle overlapping validity?
+### Q9.4 [S] — Unknown-Key Refresh and Fail-Closed Behavior
+**What should happen when a token references an unknown `kid`, and how can a validator refresh keys without enabling a request-triggered fetch storm or trusting arbitrary key material?**
 
-**Q9.5 [S]** What is unknown-key refresh, and why is it needed?
+### Q9.5 [S] (Scenario) — Signing-Key Rollover Outage
+**Scenario:** API requests begin failing immediately after a planned signing-key rollover.
 
-**Q9.6 [S]** What is fail-closed behavior, and why does it matter in key handling?
+**Question:** How would you restore service safely and prevent recurrence?
+- Inspect metadata, JWKS publication, cache behavior, clock and deployment timing, and validation errors before bypassing signature verification.
 
-**Q9.7 [S] (Scenario)** All API requests fail immediately after an identity-provider signing-key rollover.
+### Q9.6 [S] — Emergency Key Rollover
+**What differs between a planned key rotation and an emergency response to a suspected signing-key compromise?**
+- Discuss trust removal, affected-token exposure, investigation, communication, and whether old tokens can safely remain accepted.
 
-- **Q9.7.1:** How should JWKS caching and unknown-key refresh work to avoid this class of failure?
-- **Q9.7.2:** What would you change to make the next rollover safe?
+### Q9.7 [L] (Scenario) — Multi-Region Key Lifecycle
+**Scenario:** An identity platform serves APIs from multiple regions with independent caches and staggered deployments.
 
-**Q9.8 [S]** What is emergency key rollover, and what would you do if it were needed?
+**Question:** Design key distribution and rotation so that normal rollover is reliable and emergency revocation can be executed with a known maximum propagation delay.
 
-**Q9.9 [L] (Scenario)** You are designing a key lifecycle for a high-availability identity system.
+### Q9.8 [A] (Scenario) — Suspected Signing-Key Compromise
+**Scenario:** A signing private key may have been exposed, and the identity service operates across several regions.
 
-- **Q9.9.1:** How would you coordinate rotation across regions and cached keys?
-- **Q9.9.2:** How would you test rotation without disrupting production?
-
-**Q9.10 [A] (Scenario)** A signing key may have been compromised.
-
-- **Q9.10.1:** How would you handle rotation, revocation, and communication across a multi-region deployment?
-- **Q9.10.2:** What would you change about the key lifecycle to limit future blast radius?
+**Question:** How would you contain the incident, decide what to distrust, coordinate recovery, and reduce the future blast radius?
 
 ---
 
 ## 10. Opaque Token Validation
 
-**Q10.1 [S]** What is token introspection, and how does it work?
+### Q10.1 [S] — Token Introspection
+**What is OAuth token introspection, and what information can a resource server obtain from the authorization server?**
 
-**Q10.2 [S]** What is the `active` status, and what does it indicate?
+### Q10.2 [S] — Meaning of `active`
+**What does an introspection response with `active: true` indicate, and what additional checks may still be required by the resource server?**
+- Treat the precise meaning of `active` as dependent on the authorization server's implementation and contract.
 
-**Q10.3 [S]** How is introspection authenticated, and why does it matter?
+### Q10.3 [S] — Securing Introspection
+**How should an introspection endpoint authenticate and authorize its callers, and why should it avoid leaking information about arbitrary tokens?**
 
-**Q10.4 [S]** What are the caching trade-offs for introspection?
+### Q10.4 [S] — Introspection Caching
+**How would you choose an introspection cache lifetime based on revocation freshness, latency, authorization-server availability, and token risk?**
 
-- **Q10.4.1:** How would you balance freshness and availability?
+### Q10.5 [S] (Scenario) — Introspection Dependency Failure
+**Scenario:** Every API request performs remote introspection, and the endpoint becomes slow or unavailable.
 
-**Q10.5 [S]** What is the authorization-server dependency, and how would you mitigate it?
+**Question:** How would you preserve the required security posture while controlling latency and failure propagation?
+- Compare bounded caching, timeouts, concurrency limits, circuit breaking, and a change to the token-validation model.
 
-**Q10.6 [S] (Scenario)** An opaque-token introspection endpoint slows down, causing every API request to stall.
+### Q10.6 [L] (Scenario) — High-Throughput Token Validation
+**Scenario:** An API processes high request volume but has a strict revocation objective.
 
-- **Q10.6.1:** How would you balance caching, revocation freshness, and availability?
-- **Q10.6.2:** What would you change about the validation path?
-
-**Q10.7 [S]** How do local JWT validation and introspection differ, and when would you use each?
-
-**Q10.8 [L] (Scenario)** You are designing token validation for a high-throughput API.
-
-- **Q10.8.1:** What would you choose, and why?
-- **Q10.8.2:** How would you test revocation behavior under load?
+**Question:** Would you choose local JWT validation, introspection, or a hybrid design, and how would you verify the real revocation window under load?
 
 ---
 
 ## 11. Refresh Token Security
 
-**Q11.1 [S]** What is refresh-token rotation, and why is it important?
+### Q11.1 [S] — Rotation and Reuse Detection
+**How does refresh-token rotation work, and how can reuse detection indicate replay or theft?**
+- Explain token-family handling, atomic updates, and the possibility of legitimate parallel-refresh races.
 
-**Q11.2 [S]** What is reuse detection, and what happens when reuse is detected?
+### Q11.2 [S] — Revocation and Lifetime
+**How do absolute and inactivity lifetimes differ, and how should refresh-token revocation interact with user sign-out, account disablement, and risk events?**
 
-**Q11.3 [S]** What is revocation, and how does it work?
+### Q11.3 [S] — Client and Sender Binding
+**What does binding a refresh token to a client or cryptographic key mean, and when does it provide meaningful protection?**
 
-**Q11.4 [S]** What are absolute and inactivity lifetimes, and how do they differ?
+### Q11.4 [S] — Secure Storage
+**How should browser, mobile, and server applications store refresh tokens, and what storage or logging patterns should be prohibited?**
 
-**Q11.5 [S]** What is client binding, and why does it matter?
+### Q11.5 [S] (Scenario) — Refresh-Token Reuse
+**Scenario:** A rotated refresh token is presented again, but the client reports that multiple tabs or requests may have refreshed concurrently.
 
-**Q11.6 [S]** How should refresh tokens be stored, and what would you avoid?
+**Question:** How would you distinguish a replay attack from a client race, and what containment behavior is appropriate?
+- Consider revoking the affected token family, forcing reauthentication, recording the event, and preventing repeated legitimate races.
 
-**Q11.7 [S] (Scenario)** Refresh-token reuse is detected after rotation.
+### Q11.6 [L] (Scenario) — Mobile Refresh-Token Security
+**Scenario:** A mobile application must remain signed in for long periods while limiting damage from a compromised device.
 
-- **Q11.7.1:** Which token family should be revoked?
-- **Q11.7.2:** What should the user experience be, and how would you communicate the security event?
+**Question:** Design refresh-token storage, lifetime, rotation or sender constraint, and recovery policies that balance risk and usability.
 
-**Q11.8 [S] (Scenario)** A leaked confidential-client secret is used from an unexpected region.
+### Q11.7 [A] (Scenario) — Global Replay Detection
+**Scenario:** Refresh-token use is distributed across multiple regions, and replay detection must work consistently without frequently locking out legitimate users.
 
-- **Q11.8.1:** How would you contain the client without disrupting unrelated applications?
-
-**Q11.9 [L] (Scenario)** You are designing refresh-token security for a mobile application.
-
-- **Q11.9.1:** What storage and binding protections would you require?
-- **Q11.9.2:** How would you handle replay at scale without blocking legitimate users?
-
-**Q11.10 [A] (Scenario)** You must handle refresh-token replay at scale across a global deployment.
-
-- **Q11.10.1:** How would you coordinate detection across regions?
-- **Q11.10.2:** How would you minimize false positives that disrupt real users?
+**Question:** How would you coordinate token-family state, handle concurrent requests, and set an explicit consistency and response-time objective?
 
 ---
 
 ## 12. Revocation, Logout & Session Termination
 
-**Q12.1 [S]** What is the token revocation endpoint, and how does it work?
+### Q12.1 [S] — Token Revocation Endpoint
+**What does the OAuth token revocation endpoint do, and what guarantees does a client have about how quickly a resource server stops accepting a revoked token?**
 
-**Q12.2 [S]** Why is immediate JWT revocation difficult, and what strategies exist?
+### Q12.2 [S] — Revoking JWT Access
+**Why does revoking a self-contained JWT not automatically invalidate copies already held by APIs, and which patterns can reduce that window?**
+- Consider shorter lifetimes, introspection, revocation events, deny lists for selected high-risk tokens, and live policy checks.
 
-**Q12.3 [S]** What is local application sign-out, and what is identity-provider session sign-out?
+### Q12.3 [S] — Sign-Out Boundaries
+**How do local application sign-out, identity-provider sign-out, and token revocation differ?**
 
-**Q12.4 [S]** What is front-channel logout, and what is back-channel logout?
+### Q12.4 [S] — Front-Channel and Back-Channel Logout
+**How do front-channel and back-channel logout differ, and what delivery, browser, and application-session limitations should be considered?**
 
-**Q12.5 [S] (Scenario)** A user signs out of one application but remains signed in at the identity provider and other applications.
+### Q12.5 [S] (Scenario) — Access Persists After Logout
+**Scenario:** A user signs out of one application but remains signed in to the identity provider and continues to use another application.
 
-- **Q12.5.1:** Which sessions and logout mechanisms are involved?
-- **Q12.5.2:** What would you change to make sign-out behave as users expect?
+**Question:** Trace the relevant application sessions, identity-provider session, and tokens, then define the logout experience the system can reliably promise.
 
-**Q12.6 [S] (Scenario)** A JWT has not expired, but the user's access was revoked.
+### Q12.6 [S] (Scenario) — Immediate Privilege Removal
+**Scenario:** An administrator's privileges must be removed during an incident, but the administrator already has valid JWTs and active sessions.
 
-- **Q12.6.1:** Which short-lifetime, introspection, event, or high-risk recheck strategies could apply?
+**Question:** Which session, token, policy, and cache controls would you use, and how would you verify the maximum time until access is denied?
 
-**Q12.7 [S] (Scenario)** An administrator permission must be removed immediately during an incident.
+### Q12.7 [L] (Scenario) — Distributed Revocation Strategy
+**Scenario:** Security requires fast revocation while product availability and API latency have strict objectives.
 
-- **Q12.7.1:** Which token, session, cache, and policy controls would you use?
-- **Q12.7.2:** How would you verify the revocation took effect everywhere?
-
-**Q12.8 [L] (Scenario)** You are designing a revocation strategy for a distributed system.
-
-- **Q12.8.1:** What revocation latency would you target, and what would you sacrifice to hit it?
-
-**Q12.9 [A] (Scenario)** You must balance revocation speed against availability and performance.
-
-- **Q12.9.1:** How would you explain the trade-off to security and product stakeholders?
-- **Q12.9.2:** Where would you apply stricter or looser policies based on risk?
+**Question:** Define different revocation guarantees for different risk levels and explain the resulting consistency, performance, and availability trade-offs.
 
 ---
 
 ## 13. Consent & Scope Governance
 
-**Q13.1 [S]** How would you design scopes around delegated capabilities, and what would you avoid?
+### Q13.1 [S] — Consent Phishing
+**What is consent phishing, how can an attacker exploit legitimate OAuth consent screens, and which preventive and detective controls are effective?**
+- Cover publisher verification, permission-risk review, administrator consent policies, consent auditing, and revocation of malicious grants.
 
-**Q13.2 [S]** What is incremental consent, and when would you use it?
+### Q13.2 [S] — Permission Review and Least Privilege
+**How would you identify clients whose granted permissions exceed their current needs, and how would you remove those grants safely?**
 
-**Q13.3 [S]** What is least-privilege scope request, and how would you enforce it?
+### Q13.3 [S] — Scope Governance
+**What standards should govern scope ownership, naming, granularity, documentation, deprecation, and compatibility?**
 
-**Q13.4 [S]** What is user consent versus administrator consent, and how do they differ?
+### Q13.4 [L] (Scenario) — Consent at Enterprise Scale
+**Scenario:** Different business units have different consent practices, and a third-party integration requests broad permissions without a clear business owner.
 
-**Q13.5 [S]** What is the difference between a scope and an application permission, and how would you map them?
-
-**Q13.6 [S]** What is consent phishing, and how would you prevent it?
-
-**Q13.7 [L] (Scenario)** You are governing scopes across a large API estate.
-
-- **Q13.7.1:** What would you standardize in scope naming and granularity?
-- **Q13.7.2:** How would you prevent scope sprawl over time?
+**Question:** Design an approval and ongoing-review model that distinguishes delegated consent from app-only privilege and provides an auditable exception path.
 
 ---
 
 ## 14. API Authorization
 
-**Q14.1 [M]** What is a scope check, and what is a role check?
+### Q14.1 [M] — Scope, Role, and Permission Checks
+**How do scope, role, and permission checks differ at an API boundary?**
+- Explain why scope validation alone may not authorize access to a particular resource instance.
 
-**Q14.2 [M]** What is a permission check, and how does it differ from scope and role checks?
+### Q14.2 [S] — Resource Ownership
+**How should an API enforce ownership, tenant membership, and other resource-specific rules after validating an access token?**
 
-**Q14.3 [S]** What is resource ownership, and where should it be enforced?
+### Q14.3 [S] — Policy-Based Authorization
+**How does policy-based authorization work, and when should a policy invoke resource- or domain-specific checks?**
 
-**Q14.4 [S]** What is policy-based authorization, and how does it work?
+### Q14.4 [S] — Coarse- and Fine-Grained Decisions
+**How would you divide authorization between the gateway, service boundary, and domain logic without relying on a single coarse decision for every operation?**
 
-**Q14.5 [S]** How do you separate coarse and fine-grained decisions, and where does each belong?
+### Q14.5 [S] (Scenario) — Scope Check Allows Cross-Resource Access
+**Scenario:** An API checks for `invoice.write`, but any user with that scope can edit invoices belonging to other customers.
 
-**Q14.6 [S] (Scenario)** A user can edit any invoice because the API checks only an `invoice.write` scope.
+**Question:** Where should resource authorization occur, and how would you identify similar object-level access-control gaps across the API?
 
-- **Q14.6.1:** Where should resource ownership be enforced?
-- **Q14.6.2:** How would you audit other endpoints for the same gap?
+### Q14.6 [S] (Scenario) — Valid Token, `403` Response
+**Scenario:** A request has a valid access token but receives `403 Forbidden`.
 
-**Q14.7 [S] (Scenario)** A user receives `403` despite having a valid access token.
+**Question:** How would you distinguish scope, role, tenant, resource-policy, and business-rule failures without confusing authentication failure with authorization denial?
 
-- **Q14.7.1:** How would you separate authentication, scope, role, tenant, and resource-policy failures?
+### Q14.7 [S] (Scenario) — Gateway-Only Authorization
+**Scenario:** A gateway validates tokens and applies route rules, while internal services trust any request that reaches them.
 
-**Q14.8 [S] (Scenario)** A gateway validates tokens and authorizes routes, but internal services trust every forwarded request.
+**Question:** What happens if an internal service is reachable through another path, and how can you enforce a real service security boundary without centralizing every domain rule?
 
-- **Q14.8.1:** What bypass risk exists?
-- **Q14.8.2:** How would you fix it without duplicating every authorization decision?
+### Q14.8 [S] — Relationship-Based Resource Access
+**How would you model a rule such as “a user can read a document if they belong to its owning team,” and how would you keep the relationship data and decision auditable?**
 
-**Q14.9 [S] (Scenario)** A relationship-based rule checks whether a user belongs to a document's owning team.
+### Q14.9 [L] (Scenario) — Microservice Authorization Architecture
+**Scenario:** A platform has a gateway, many domain services, and a shared policy engine.
 
-- **Q14.9.1:** Where should the relationship data and decision logic live?
-- **Q14.9.2:** How would you keep the decision explainable during an audit?
-
-**Q14.10 [L] (Scenario)** You are designing API authorization for a microservice estate.
-
-- **Q14.10.1:** How would you divide responsibility between the gateway, services, and a policy service?
-- **Q14.10.2:** What would you standardize so teams do not diverge?
-
-**Q14.11 [A] (Scenario)** You must balance centralized policy against local enforcement across many teams.
-
-- **Q14.11.1:** What governance would you put around shared policy decisions?
-- **Q14.11.2:** How would you keep domain teams able to move independently?
+**Question:** Define which checks belong at each layer, how services prove that the correct enforcement occurred, and how policy changes can be rolled out safely.
 
 ---
 
 ## 15. Browser Application Patterns
 
-**Q15.1 [S]** What is Authorization Code with PKCE for SPAs, and how does it work?
+### Q15.1 [S] — SPA Authorization Code with PKCE
+**How does a single-page application use Authorization Code with PKCE, and what risks remain when access tokens are available to browser JavaScript?**
 
-**Q15.2 [S]** What is Backend for Frontend, and what problem does it solve?
+### Q15.2 [S] — Backend for Frontend
+**What is a Backend for Frontend (BFF), and how does it change where OAuth tokens are held and where browser requests are authenticated?**
+- Include the residual risks of XSS, CSRF, session theft, and compromise of the BFF itself.
 
-**Q15.3 [S]** What is server-side token storage, and why is it safer?
+### Q15.3 [S] — Cookie Security and CSRF
+**How do `Secure`, `HttpOnly`, and `SameSite` cookie attributes help, and why do they not by themselves eliminate every CSRF risk?**
+- Explain when an antiforgery token, origin validation, or additional request controls are appropriate.
 
-**Q15.4 [S]** What are secure, HttpOnly, SameSite cookies, and how do they protect tokens?
+### Q15.4 [S] — Browser Token Exposure
+**How can XSS expose browser-held tokens, and which preventive controls reduce the likelihood and impact of token theft?**
 
-**Q15.5 [S]** What is CSRF protection for cookie-authenticated requests, and how would you implement it?
+### Q15.5 [S] (Scenario) — BFF Has CSRF Exposure
+**Scenario:** A BFF keeps OAuth tokens server-side, but a cookie-authenticated transfer endpoint accepts cross-site POST requests.
 
-**Q15.6 [S]** What is XSS risk for browser-held tokens, and how would you mitigate it?
+**Question:** How would you redesign the endpoint's request protections, and how would you test that legitimate and malicious cross-site requests behave correctly?
 
-**Q15.7 [S] (Scenario)** An XSS vulnerability steals access and refresh tokens from browser storage.
+### Q15.6 [S] (Scenario) — Cookie Fails Across Sites
+**Scenario:** Authentication works locally, but a production callback no longer carries the expected cookie.
 
-- **Q15.7.1:** Would a Backend for Frontend reduce the exposure, and what risks remain?
-- **Q15.7.2:** How would you migrate without forcing every user to re-authenticate?
+**Question:** How would you diagnose `SameSite`, `Secure`, domain/path scope, HTTPS termination, browser restrictions, and proxy forwarding without weakening cookie protections indiscriminately?
 
-**Q15.8 [S] (Scenario)** A BFF stores tokens server-side, but cookie-authenticated POST requests are vulnerable to CSRF.
+### Q15.7 [L] (Scenario) — Choosing a Browser Architecture
+**Scenario:** A new application could use browser-held OAuth tokens, a BFF, or a server-side session.
 
-- **Q15.8.1:** Which defenses are required?
-- **Q15.8.2:** How would you verify they are correctly applied?
-
-**Q15.9 [S] (Scenario)** A cookie works in development but is not sent in a cross-site production flow.
-
-- **Q15.9.1:** How would you reason about `SameSite`, `Secure`, domains, and browser rules?
-
-**Q15.10 [L] (Scenario)** You are choosing between SPA tokens, BFF, and server-side sessions.
-
-- **Q15.10.1:** How would threat model and deployment constraints determine the choice?
-- **Q15.10.2:** What would you choose for a regulated environment?
-
-**Q15.11 [A] (Scenario)** You are designing browser identity architecture for a complex application.
-
-- **Q15.11.1:** How would you standardize the pattern across applications?
-- **Q15.11.2:** How would you handle applications with different risk profiles?
+**Question:** Choose a pattern based on the threat model, application topology, scale, operational constraints, and user experience; identify what evidence would cause you to revisit the decision.
 
 ---
 
 ## 16. Native & Mobile Applications
 
-**Q16.1 [S]** Why should native applications use the system browser, and what are the risks of embedded webviews?
+### Q16.1 [S] — System Browser vs. Embedded WebView
+**Why do native OAuth clients generally use an external system browser rather than an embedded webview?**
+- Consider credential exposure, SSO, browser security controls, and the ability of an app to inspect or manipulate login interaction.
 
-**Q16.2 [S]** What is a claimed HTTPS redirect URI, and how does it work?
+### Q16.2 [S] — Native Redirect URIs
+**Compare claimed HTTPS redirects, private-use URI schemes, and loopback redirects where applicable. What interception or redirect-collision risks does each have?**
 
-**Q16.3 [S]** What are custom URI scheme risks, and how would you mitigate them?
+### Q16.3 [S] — PKCE for Native Clients
+**What does PKCE protect in a native-app authorization flow, and what does it not protect if the device or application is fully compromised?**
 
-**Q16.4 [S]** How does PKCE help native applications, and what does it protect?
+### Q16.4 [S] — Secure Token Storage
+**How should a mobile application store refresh tokens and other sensitive credentials using platform capabilities, and what must the application do when a device is lost or compromised?**
 
-**Q16.5 [S]** What is platform secure storage, and how would you use it?
+### Q16.5 [S] (Scenario) — Custom Scheme Can Be Claimed by Another App
+**Scenario:** Another installed app can register the same private URI scheme as your OAuth client.
 
-**Q16.6 [S] (Scenario)** A native application's custom redirect URI can be claimed by another installed application.
+**Question:** How would you reduce the risk, and what redirect strategy would you migrate to where platform support permits?
 
-- **Q16.6.1:** Which redirect and PKCE protections reduce the risk?
-- **Q16.6.2:** What would you migrate the app to if the custom scheme cannot be retired?
+### Q16.6 [L] (Scenario) — Mobile Identity Standards
+**Scenario:** A company operates iOS and Android applications with different release cadences and identity-provider integrations.
 
-**Q16.7 [S] (Scenario)** A mobile application uses an embedded webview and stores a client secret in the package.
-
-- **Q16.7.1:** How would you redesign the flow?
-- **Q16.7.2:** What would you do about existing installs?
-
-**Q16.8 [L] (Scenario)** You are designing authentication for a mobile application estate.
-
-- **Q16.8.1:** What would you standardize across apps?
-- **Q16.8.2:** How would you handle platform differences between iOS and Android?
+**Question:** What would you standardize across applications, and where would platform-specific behavior or staged client migration be necessary?
 
 ---
 
 ## 17. Service-to-Service Authentication
 
-**Q17.1 [S]** What is Client Credentials, and when would you use it?
+### Q17.1 [S] — Workload Identity
+**What is workload identity, and how does it reduce the risks associated with static client secrets?**
+- Distinguish workload authentication from the permissions granted to that workload.
 
-**Q17.2 [S]** What is workload identity, and how does it differ from static credentials?
+### Q17.2 [S] — Client Authentication Methods
+**Compare client secrets, mutual TLS, private-key JWT, and platform-provided workload or managed identity. What determines the appropriate choice?**
 
-**Q17.3 [S]** What is managed identity, and when would you use it?
+### Q17.3 [S] — App-Only vs. User-Delegated Access
+**Why does a Client Credentials token normally represent a client or workload rather than a signed-in user?**
+- How should an API audit workload actions and represent an originating user when a separate, valid delegation mechanism exists?
 
-**Q17.4 [S]** What are certificate or private-key credentials, and why are they preferred over secrets?
+### Q17.4 [S] (Scenario) — Background Worker Without a User
+**Scenario:** A scheduled worker must call a protected API, but no user is signed in when the job runs.
 
-**Q17.5 [S]** Why does Client Credentials not represent a user, and what is missing?
+**Question:** Choose the identity and grant, define its least-privilege permissions, and design audit records that distinguish the workload from any business initiator.
 
-**Q17.6 [S] (Scenario)** A background worker needs to call an API with no signed-in user.
+### Q17.5 [S] (Scenario) — Secrets Duplicated Across Deployments
+**Scenario:** A client secret has been copied to hundreds of workloads and cannot be rotated without a coordinated deployment.
 
-- **Q17.6.1:** Which grant and identity should it use?
-- **Q17.6.2:** How would you keep it auditable when the originating user is not present?
+**Question:** Design a migration to workload identity or asymmetric client authentication, including staged cutover, fallback constraints, and verification that the old secret is no longer accepted.
 
-**Q17.7 [S] (Scenario)** Static client secrets are copied into hundreds of deployments.
+### Q17.6 [L] (Scenario) — Service Identity Standards
+**Scenario:** A microservice estate contains managed cloud workloads, on-premises services, and legacy jobs that cannot yet use workload federation.
 
-- **Q17.7.1:** How would workload or managed identity change the credential lifecycle?
-- **Q17.7.2:** How would you migrate without breaking every deployment at once?
-
-**Q17.8 [S] (Scenario)** A service uses Client Credentials but attempts to audit actions as the end user.
-
-- **Q17.8.1:** What identity information is missing, and how would you add it?
-
-**Q17.9 [L] (Scenario)** You are designing service identity for a microservice estate.
-
-- **Q17.9.1:** What identity model would you standardize?
-- **Q17.9.2:** How would you handle legacy services that cannot use workload identity?
-
-**Q17.10 [A] (Scenario)** You must balance workload identity, certificate management, and operational complexity.
-
-- **Q17.10.1:** Where would you accept higher operational cost for stronger security?
-- **Q17.10.2:** How would you evaluate the trade-off across teams?
+**Question:** Define the target identity standard and the time-bounded exception process for systems that cannot meet it immediately.
 
 ---
 
 ## 18. ASP.NET Core Authentication & Authorization
 
-**Q18.1 [M]** How does authentication middleware work, and where does it fit in the pipeline?
+### Q18.1 [M] — Authentication Middleware
+**Where do authentication and authorization middleware fit in an ASP.NET Core request pipeline, and what can go wrong if their order is inappropriate?**
+- Relate the explanation to the application's actual endpoint-routing and middleware configuration.
 
-**Q18.2 [M]** What is an authentication scheme, and how do multiple schemes work together?
+### Q18.2 [M] — Authentication Schemes and Handlers
+**What are authentication schemes, and how do cookie, OpenID Connect, and JWT Bearer handlers serve different purposes?**
 
-**Q18.3 [M]** What is the Cookie handler, the OpenID Connect handler, and the JWT Bearer handler?
+### Q18.3 [S] — Authenticate, Challenge, and Forbid
+**How do the default authenticate, challenge, and forbid schemes affect requests, and how can multiple schemes be selected intentionally?**
 
-**Q18.4 [S]** What are default authenticate, challenge, and forbid schemes, and how do they interact?
+### Q18.4 [S] — Policies and Custom Requirements
+**How do authorization policies, claims requirements, and custom authorization handlers fit together?**
+- When should a requirement use resource-based authorization rather than only the authenticated principal?
 
-**Q18.5 [S]** Why does authentication middleware order matter, and what happens if it is wrong?
+### Q18.5 [S] — Fallback Policy and Default Deny
+**What is a fallback authorization policy, and how can it help protect endpoints by default without accidentally breaking intended anonymous endpoints?**
 
-**Q18.6 [S]** How would you configure multiple authentication schemes, and when would you use them?
+### Q18.6 [S] (Scenario) — Authentication Callback Behind a Proxy
+**Scenario:** OIDC login intermittently fails because a correlation cookie is missing behind a load balancer.
 
-**Q18.7 [S] (Scenario)** Authentication succeeds, but the callback loses its correlation cookie behind a load balancer.
+**Question:** How would you inspect callback routing, HTTPS termination, forwarded headers, cookie attributes, data protection keys, and multi-instance session behavior?
 
-- **Q18.7.1:** Which HTTPS and forwarded-header settings would you inspect?
+### Q18.7 [S] — Policy Testing
+**How would you test ASP.NET Core authorization policies across anonymous, authenticated, insufficiently privileged, cross-tenant, and resource-owner cases?**
 
-**Q18.8 [S] (Scenario)** Users are redirected repeatedly between the application and identity provider.
+### Q18.8 [L] (Scenario) — Standardizing ASP.NET Core Security
+**Scenario:** Many ASP.NET Core APIs have inconsistent authentication defaults, authorization attributes, and token validation.
 
-- **Q18.8.1:** How would you diagnose cookie policy, callback handling, proxy headers, and session state?
-
-**Q18.9 [M]** What is `[Authorize]`, and how do roles work with it?
-
-**Q18.10 [M]** How do policies work, and how do they differ from roles?
-
-**Q18.11 [S]** What are claims requirements, and how would you implement one?
-
-**Q18.12 [S]** What is a custom authorization requirement, and what is a handler?
-
-**Q18.13 [S]** What is resource-based authorization in ASP.NET Core, and when is it needed?
-
-**Q18.14 [S]** What is a fallback authorization policy, and why is it important?
-
-**Q18.15 [S]** What is the difference between `Challenge` and `Forbid`, and when would each occur?
-
-**Q18.16 [S] (Scenario)** A user receives `403` despite having a valid access token.
-
-- **Q18.16.1:** How would you separate authentication, scope, role, tenant, and resource-policy failures?
-
-**Q18.17 [S]** How would you test authorization policies, and what would you cover?
-
-**Q18.18 [L] (Scenario)** You are designing an authorization architecture for ASP.NET Core.
-
-- **Q18.18.1:** What would you standardize across services?
-- **Q18.18.2:** How would you keep authorization consistent with the identity platform?
-
-**Q18.19 [A] (Scenario)** You must govern authorization across many ASP.NET Core services.
-
-- **Q18.19.1:** What would you enforce centrally, and what would you leave to each service?
-- **Q18.19.2:** How would you measure whether the governance is working?
+**Question:** Which parts should be standardized in shared packages or templates, which must remain service-specific, and how would you measure adoption and detect insecure drift?
 
 ---
 
 ## 19. OAuth 2.0 Threat Model
 
-**Q19.1 [S]** What is authorization-code interception, and how does PKCE prevent it?
+### Q19.1 [S] — Code Interception and PKCE
+**How can an attacker intercept or inject an authorization code, and how does PKCE limit the value of a stolen code?**
 
-**Q19.2 [S]** What is redirect-URI manipulation, and how do exact matches prevent it?
+### Q19.2 [S] — Redirect URI Manipulation and Open Redirects
+**Why must registered redirect URIs be validated precisely, and how can an open redirect in an otherwise trusted application undermine that protection?**
 
-**Q19.3 [S]** What is login CSRF, and how does `state` prevent it?
+### Q19.3 [S] — Login CSRF and Response Injection
+**What are login CSRF and authorization-response injection, and how should a client bind a response to the authentication transaction it initiated?**
 
-**Q19.4 [S]** What is authorization-response injection, and how would you prevent it?
+### Q19.4 [S] — Mix-Up Attacks
+**What is an OAuth/OIDC mix-up attack, and what checks or protocol mechanisms help a client avoid accepting a response from the wrong authorization server?**
 
-**Q19.5 [S]** What is a mix-up attack, and how would you prevent it?
+### Q19.5 [S] — Token Replay and Leakage
+**How can tokens leak through URLs, logs, browser storage, referrers, crash reports, or tracing systems, and how would you reduce both exposure and replay risk?**
 
-**Q19.6 [S]** What is access-token replay, and how do sender-constrained tokens help?
+### Q19.6 [S] — Refresh-Token Theft and Consent Phishing
+**How do refresh-token rotation or sender constraint, consent governance, and monitoring address different stages of an OAuth compromise?**
 
-**Q19.7 [S]** What is refresh-token theft, and how does rotation help?
+### Q19.7 [S] (Scenario) — Untrusted Return URL
+**Scenario:** A login callback redirects to a caller-supplied `returnUrl` without validating the destination.
 
-**Q19.8 [S]** What is an open redirector, and how does it enable attacks?
+**Question:** What attacks are possible, and how would you redesign return-path handling and audit comparable callbacks?
 
-**Q19.9 [S]** What is token leakage through URLs, logs, referrers, or telemetry, and how would you prevent it?
+### Q19.8 [L] (Scenario) — Threat Modeling a Platform
+**Scenario:** A platform supports browser, mobile, partner, and service clients, each with different trust assumptions.
 
-**Q19.10 [S]** What is consent phishing, and how would you prevent it?
-
-**Q19.11 [S] (Scenario)** A login callback accepts an arbitrary return URL.
-
-- **Q19.11.1:** What attack is possible, and how would redirect validation change?
-
-**Q19.12 [L] (Scenario)** You are threat-modeling an OAuth deployment.
-
-- **Q19.12.1:** What would you check across each client type?
-- **Q19.12.2:** How would you prioritize remediation?
+**Question:** How would you build a threat model for each client type and prioritize mitigations by exploitability, impact, and exposure?
 
 ---
 
 ## 20. Security Best Current Practice
 
-**Q20.1 [S]** What is Authorization Code with PKCE, and why is it required?
+### Q20.1 [S] — Current OAuth Security Baseline
+**What security requirements would you establish for new OAuth clients and resource servers, and how would you distinguish protocol requirements from organization-specific policy?**
+- Consider Authorization Code with PKCE where appropriate, redirect validation, audience restriction, secure client authentication, and elimination of obsolete flows.
 
-**Q20.2 [S]** Why is exact redirect-URI matching required, and what attacks does it prevent?
+### Q20.2 [S] — Refresh-Token Protection Choice
+**For public clients, under what conditions would you use refresh-token rotation with reuse detection, sender-constrained refresh tokens, or both?**
+- Explain that the appropriate requirement depends on the authorization server, client capability, and current security profile; do not assume both controls are universally mandatory.
 
-**Q20.3 [S]** What are sender-constrained tokens, and when are they justified?
+### Q20.3 [S] — Security Profiles and Exceptions
+**How would you translate OAuth security guidance into enforceable client-registration defaults, resource-server checks, and exception policies?**
 
-**Q20.4 [S]** What is refresh-token rotation or sender constraint, and why is one required?
+### Q20.4 [L] (Scenario) — Platform-Wide Security Audit
+**Scenario:** An enterprise needs to assess a large OAuth deployment against current security best practice.
 
-**Q20.5 [S]** Why are deprecated grants avoided, and what replaced them?
-
-**Q20.6 [S]** What is audience restriction, and why is it important?
-
-**Q20.7 [S] (Scenario)** You are implementing Security Best Current Practice across a platform.
-
-- **Q20.7.1:** What would you enforce, and how would you roll it out?
-
-**Q20.8 [L] (Scenario)** You need to audit an OAuth deployment against best current practice.
-
-- **Q20.8.1:** What would you check across clients, tokens, and endpoints?
-- **Q20.8.2:** How would you prioritize the findings?
+**Question:** How would you inventory clients and grants, evaluate token validation and redirect settings, prioritize findings, and roll out remediation with measurable risk reduction?
 
 ---
 
 ## 21. Sender-Constrained Tokens & Advanced Request Protection
 
-**Q21.1 [S]** What is Demonstrating Proof of Possession, and how does it work?
+### Q21.1 [S] — Proof of Possession and DPoP
+**What is a sender-constrained access token, and how does Demonstrating Proof of Possession (DPoP) differ from a bearer-token design?**
+- Explain the binding between the token and proof key, and the remaining risks if the client or key is compromised.
 
-**Q21.2 [S]** What is mutual TLS certificate binding, and when would you use it?
+### Q21.2 [S] — Mutual-TLS-Bound Tokens
+**How does OAuth mutual TLS client authentication and certificate-bound access tokens work, and what infrastructure constraints influence their suitability?**
 
-**Q21.3 [S]** How does sender constraint reduce replay risk?
+### Q21.3 [S] — Operational Trade-Offs
+**What key lifecycle, proxy, client-library, certificate, and recovery concerns must be considered before adopting sender-constrained tokens?**
 
-**Q21.4 [S]** What are the key lifecycle and deployment trade-offs of sender-constrained tokens?
+### Q21.4 [S] — PAR and Signed Authorization Requests
+**What are Pushed Authorization Requests (PAR) and JWT-secured authorization requests (JAR), and what distinct problems do they address?**
+- Explain that PAR sends request parameters directly to the authorization server and returns a reference; JAR protects the request object cryptographically.
 
-**Q21.5 [S]** How do sender-constrained tokens differ from bearer tokens?
+### Q21.5 [S] (Scenario) — Certificate Rotation Breaks Bound Tokens
+**Scenario:** A certificate rotation causes requests using certificate-bound access tokens to fail.
 
-**Q21.6 [S] (Scenario)** A certificate rotation breaks mutual-TLS-bound access tokens.
+**Question:** How would you diagnose the mismatch and design overlapping trust, coordinated rollout, and rollback for the next rotation?
 
-- **Q21.6.1:** How would overlapping trust and coordinated rollout prevent the outage?
-- **Q21.6.2:** How would you test the next rotation?
+### Q21.6 [L] (Scenario) — High-Assurance Client Profile
+**Scenario:** Some clients handle high-value transactions, while others have lower risk and limited capacity to adopt stronger protections.
 
-**Q21.7 [S]** What is Pushed Authorization Requests, and when would you use it?
+**Question:** Define a risk-based profile for sender constraint, PAR/JAR, client authentication, and rollout; identify where additional friction is justified.
 
-**Q21.8 [S]** What is a signed authorization request, and what does it protect?
+### Q21.7 [A] (Scenario) — Choosing DPoP or mTLS
+**Scenario:** An organization wants sender-constrained tokens for browser-adjacent, mobile, and machine-to-machine clients.
 
-**Q21.9 [S]** What is request integrity and confidentiality, and how would you implement it?
-
-**Q21.10 [L] (Scenario)** You are designing for high-assurance OAuth clients.
-
-- **Q21.10.1:** What would you require beyond standard flows?
-- **Q21.10.2:** How would you phase the requirements in for clients that cannot adopt them immediately?
-
-**Q21.11 [A] (Scenario)** You must balance security against usability and operational cost for high-assurance clients.
-
-- **Q21.11.1:** Where would you accept more friction in exchange for stronger protection?
-- **Q21.11.2:** How would you decide between DPoP and mTLS for the platform?
+**Question:** How would you choose between DPoP and mTLS by client capability, key custody, TLS termination, deployment complexity, and threat model?
 
 ---
 
 ## 22. Token Exchange & Delegation
 
-**Q22.1 [S]** What is on-behalf-of access, and how does it work?
+### Q22.1 [S] — Token Exchange and On-Behalf-Of
+**What is OAuth token exchange, and how does an on-behalf-of pattern use it to obtain a token for a downstream audience?**
+- Distinguish the general token-exchange standard from vendor-specific on-behalf-of implementations.
 
-**Q22.2 [S]** What is token exchange, and when would you use it?
+### Q22.2 [S] — Delegation vs. Impersonation
+**How do delegation and impersonation differ, and how should a downstream service identify both the subject and the acting client or service?**
 
-**Q22.3 [S]** What is delegation, and what is impersonation, and how do they differ?
+### Q22.3 [S] — Audience Downscoping
+**Why should a service avoid forwarding a broad inbound access token to every downstream API, and how can audience-specific tokens reduce exposure?**
 
-**Q22.4 [S]** What is audience downscoping, and why is it important?
+### Q22.4 [S] — Asynchronous Delegated Work
+**How should a system represent authorization context for a queued operation that executes after the user's access token has expired?**
+- Separate durable business approval and audit context from blindly persisting and replaying the original bearer token.
 
-**Q22.5 [S]** How do you preserve user and service identity, and what would you avoid?
+### Q22.5 [S] (Scenario) — Broad Token Forwarding
+**Scenario:** Service A forwards a user's broad access token to every downstream service, even when each service needs a different audience or capability.
 
-**Q22.6 [S] (Scenario)** Service A forwards the user's broad access token to every downstream service.
+**Question:** Design a safer delegation contract, including token exchange where supported, least privilege, actor/subject semantics, and auditability.
 
-- **Q22.6.1:** How would audience-specific token exchange reduce exposure?
-- **Q22.6.2:** What would you change about the service-to-service contract?
+### Q22.6 [L] (Scenario) — Delegation Across Microservices
+**Scenario:** A workflow crosses several services, and each hop needs to retain end-user context without granting every service the user's full privileges.
 
-**Q22.7 [S] (Scenario)** Service and user identities are combined into one ambiguous claim set.
+**Question:** Define the delegation model and controls that prevent unrestricted forwarding while preserving accountability.
 
-- **Q22.7.1:** How would you preserve delegation and distinguish the actor from the subject?
+### Q22.7 [A] (Scenario) — Enforcing Delegation Policy
+**Scenario:** Teams request broader delegated access for legitimate cases, but existing platform rules permit unrestricted token forwarding.
 
-**Q22.8 [S] (Scenario)** A queue message triggers a privileged action hours after the user's token expires.
-
-- **Q22.8.1:** How should authorization context and business approval be represented?
-- **Q22.8.2:** How would you audit the action when the originating user is not present?
-
-**Q22.9 [L] (Scenario)** You are designing delegation for a microservice architecture.
-
-- **Q22.9.1:** What delegation model would you standardize?
-- **Q22.9.2:** How would you prevent unrestricted token forwarding?
-
-**Q22.10 [A] (Scenario)** You must prevent unrestricted token forwarding across a service estate.
-
-- **Q22.10.1:** What enforcement would you put at the platform level?
-- **Q22.10.2:** How would you handle services that need broader access for legitimate reasons?
+**Question:** What platform-level constraints and exception processes would you introduce, and how would you validate that the resulting chains of delegation remain bounded?
 
 ---
 
 ## 23. Claims & Authorization Design
 
-**Q23.1 [S]** What is a stable subject identifier, and why is it important?
+### Q23.1 [S] — Stable Subject Identifiers
+**What makes a subject identifier stable within its intended identity domain, and why should applications avoid using mutable email addresses as the primary identity key?**
 
-**Q23.2 [S]** What is a pairwise subject identifier, and when would you use it?
+### Q23.2 [S] — Pairwise Subject Identifiers
+**What is a pairwise subject identifier in OIDC, and how can it reduce cross-client correlation while complicating account linking?**
 
-**Q23.3 [S]** What is the difference between roles and permissions, and when would you use each?
+### Q23.3 [S] — Roles and Permission Semantics
+**How would you define the boundaries between identity claims, application roles, API permissions, and domain policy so different services interpret them consistently?**
 
-**Q23.4 [S]** What are tenant and organization claims, and how would you use them?
+### Q23.4 [S] — Tenant Claims and Trust
+**How should tenant or organization information be represented and validated, and why is a tenant claim not by itself proof that the caller may access that tenant's resources?**
 
-**Q23.5 [S]** What is claims transformation, and when would you use it?
+### Q23.5 [S] — Claims Transformation and Dynamic Data
+**When is claims transformation appropriate, and when should authorization use fresh domain data or a policy decision instead of enriching the principal?**
 
-**Q23.6 [S]** What is dynamic policy data, and how would you incorporate it?
+### Q23.6 [S] — Stale Claims and Token Size
+**How do long-lived or oversized claims create security and operational problems, and which information should be embedded in a token versus looked up separately?**
 
-**Q23.7 [S]** What is stale-claim risk, and how would you mitigate it?
+### Q23.7 [S] (Scenario) — Role Change Does Not Take Effect
+**Scenario:** A user's role is removed, but a long-lived JWT continues to authorize the action.
 
-**Q23.8 [S]** What are token-size limits, and how would you stay within them?
+**Question:** Trace the stale authorization state and propose a proportionate fix that improves revocation freshness without requiring reauthentication or a remote database lookup for every low-risk request.
 
-**Q23.9 [S] (Scenario)** Multiple services interpret the same role differently.
+### Q23.8 [L] (Scenario) — Shared Role Means Different Things
+**Scenario:** Several services interpret a role such as `Administrator` differently, leading to inconsistent privileges.
 
-- **Q23.9.1:** Would scopes, permissions, domain policies, or a central policy service create clearer boundaries?
-- **Q23.9.2:** How would you reconcile the definitions across teams?
-
-**Q23.10 [S] (Scenario)** Role changes take hours to affect active users because roles are embedded in long-lived JWTs.
-
-- **Q23.10.1:** How would you improve revocation freshness without forcing re-authentication on every change?
-
-**Q23.11 [L] (Scenario)** You are designing claims for a multi-tenant platform.
-
-- **Q23.11.1:** What would you include in tokens, and what would you fetch separately?
-- **Q23.11.2:** How would you keep tokens small as the platform grows?
+**Question:** How would you establish stable permission semantics, migrate existing callers, and retain domain-specific rules where a global role is too coarse?
 
 ---
 
 ## 24. Fine-Grained Authorization
 
-**Q24.1 [S]** What is relationship-based authorization, and how does it work?
+### Q24.1 [S] — Relationship-Based Authorization
+**How does relationship-based authorization represent access through relationships among users, teams, and resources, and what are its main scaling and consistency challenges?**
 
-**Q24.2 [S]** What is a Policy Decision Point, and what is a Policy Enforcement Point?
+### Q24.2 [S] — Temporary Privileged Access
+**How would you design temporary elevated access for a support engineer working on a single tenant?**
+- Include approval, scope limitation, step-up authentication where appropriate, expiration, session/device considerations, and immutable audit history.
 
-**Q24.3 [S]** How would you centralize policy while enforcing it locally?
+### Q24.3 [S] — Policy Cache Correctness
+**How would you invalidate cached fine-grained authorization decisions when resource relationships or policy versions change?**
 
-**Q24.4 [S]** What is decision caching, and how would you invalidate it?
+### Q24.4 [S] (Scenario) — Emergency Privilege Removal
+**Scenario:** An administrator permission must be removed immediately, but the privilege appears in tokens, application caches, and a central policy service.
 
-**Q24.5 [S]** What is an explainable authorization decision?
+**Question:** Design the containment path and define how you would verify that enforcement points have stopped granting access.
 
-**Q24.6 [S] (Scenario)** An administrator permission must be removed immediately during an incident.
+### Q24.5 [L] (Scenario) — Fine-Grained Authorization at Scale
+**Scenario:** A complex domain needs ownership, team relationships, contextual attributes, and a shared policy service, but teams are concerned about latency and unclear denials.
 
-- **Q24.6.1:** Which token, session, cache, and policy controls would you use?
-- **Q24.6.2:** How would you verify the removal took effect everywhere?
+**Question:** Design an approach that balances domain ownership, centralized governance, explainability, decision latency, and measurable correctness.
 
-**Q24.7 [S] (Scenario)** A support engineer needs temporary elevated access to one tenant.
+### Q24.6 [A] (Scenario) — Policy Governance and Domain Autonomy
+**Scenario:** A domain team wants to bypass a shared policy because its rules are unusual.
 
-- **Q24.7.1:** How would you design approval, expiration, step-up authentication, and audit?
-- **Q24.7.2:** How would you revoke the access if the support engineer's session is lost?
-
-**Q24.8 [L] (Scenario)** You are designing fine-grained authorization for a complex domain.
-
-- **Q24.8.1:** What would you centralize, and what would stay domain-owned?
-- **Q24.8.2:** How would you measure decision latency and correctness?
-
-**Q24.9 [A] (Scenario)** You must balance centralized policy against domain-owned rules.
-
-- **Q24.9.1:** What governance would you put around shared policy decisions?
-- **Q24.9.2:** How would you handle a domain team that wants to diverge?
+**Question:** How would you determine whether the exception is justified, constrain its blast radius, and prevent the exception from becoming an undocumented second policy system?
 
 ---
 
 ## 25. Multi-Tenant Identity
 
-**Q25.1 [S]** What are tenant-specific issuers and shared issuers, and what are the trade-offs?
+### Q25.1 [S] — Issuers and Tenant Validation
+**How do tenant-specific and shared issuer models differ, and how should issuer validation work when an API accepts tokens from several tenants?**
+- Validate against an explicit trust policy; do not accept any token merely because its issuer belongs to a broad provider family.
 
-**Q25.2 [S]** How does issuer validation work in multi-tenant systems?
+### Q25.2 [S] — Membership and Tenant Isolation
+**How do identity-provider tenant, application tenant, organization membership, and resource ownership differ, and where should each be enforced?**
 
-**Q25.3 [S]** What are tenant membership and role boundaries?
+### Q25.3 [S] — Cross-Tenant Access
+**How would you support legitimate cross-tenant collaboration without allowing a valid token for one tenant to authorize access to another tenant's data?**
 
-**Q25.4 [S]** What is cross-tenant access, and how would you control it?
+### Q25.4 [S] — Home-Realm Discovery and Tenant Routing
+**What is home-realm discovery, and what security and user-experience risks arise when choosing an identity provider based on a tenant or email hint?**
 
-**Q25.5 [S]** What is home-realm discovery, and when would you use it?
+### Q25.5 [S] (Scenario) — Unapproved Tenant Token
+**Scenario:** A multi-tenant API accepts a token issued by a tenant that has not been approved to use the service.
 
-**Q25.6 [S]** What is tenant isolation beyond token claims?
+**Question:** Trace issuer trust, tenant allow-listing, audience, membership, and resource authorization; design tests that prevent recurrence.
 
-**Q25.7 [S] (Scenario)** A multi-tenant API accepts a token from an unapproved tenant.
+### Q25.6 [S] (Scenario) — Enterprise Tenants Bring Their Own IdP
+**Scenario:** A SaaS platform serves enterprise customers with separate identity providers and requires SSO across a suite of applications.
 
-- **Q25.7.1:** How should issuer and tenant authorization be enforced?
-- **Q25.7.2:** How would you test that this cannot happen again?
+**Question:** Design tenant routing, federation trust, account linking, provisioning, and behavior when a tenant's provider is unavailable.
 
-**Q25.8 [S] (Scenario)** A SaaS platform serves enterprise tenants with separate identity providers.
+### Q25.7 [L] (Scenario) — Tenant Identity Architecture
+**Scenario:** New customers expect easy onboarding, while some require a dedicated identity provider, strict separation, or custom authentication policies.
 
-- **Q25.8.1:** How would federation, tenant routing, issuer trust, and account linking work?
-- **Q25.8.2:** What would you do when a tenant's identity provider is unavailable?
+**Question:** Choose a tenant identity model and define which capabilities are shared, configurable, or isolated.
 
-**Q25.9 [L] (Scenario)** You are designing identity for a multi-tenant SaaS platform.
+### Q25.8 [A] (Scenario) — Residency and Regional Isolation
+**Scenario:** Tenant identity data and sessions must comply with different regional residency requirements.
 
-- **Q25.9.1:** What tenancy model would you choose for identity, and why?
-- **Q25.9.2:** How would you handle tenants that require their own identity provider?
-
-**Q25.10 [A] (Scenario)** You must handle tenant isolation across regions and data residency requirements.
-
-- **Q25.10.1:** How would you align identity data residency with the rest of the platform?
-- **Q25.10.2:** What would you do about tenants whose residency requirements conflict with the platform design?
+**Question:** Align identity storage, keys, logs, session state, recovery, and failover with the residency boundary; identify conflicts the platform cannot safely abstract away.
 
 ---
 
 ## 26. Federation
 
-**Q26.1 [S]** What is identity-provider brokering, and when would you use it?
+### Q26.1 [S] — Identity-Provider Brokering
+**What is identity-provider brokering, and when does it simplify an application estate compared with integrating every application directly with every external provider?**
 
-**Q26.2 [S]** What is SAML-to-OIDC federation, and how does it work?
+### Q26.2 [S] — SAML-to-OIDC Federation
+**How can an identity broker accept SAML assertions from an upstream provider and issue OIDC tokens to downstream applications?**
+- Explain trust validation and protocol translation; do not assume claims or assurance levels map one-to-one.
 
-**Q26.3 [S]** What is account linking, and what are the risks?
+### Q26.3 [S] — Account Linking and Provisioning
+**What are account linking and just-in-time provisioning, and how can unsafe linking create account-takeover or privilege-assignment risks?**
 
-**Q26.4 [S]** What is just-in-time provisioning, and when would you use it?
+### Q26.4 [S] — Federation Trust Lifecycle
+**What must be managed over the lifecycle of a federation relationship, including metadata, certificates, claims, subject identifiers, account disablement, and offboarding?**
 
-**Q26.5 [S]** What is federation trust lifecycle?
+### Q26.5 [L] (Scenario) — Merger and Identity Consolidation
+**Scenario:** A merger introduces multiple identity providers and incompatible role models.
 
-**Q26.6 [S] (Scenario)** A merger introduces several identity providers and incompatible role models.
+**Question:** Plan the federation and authorization migration, including user matching, duplicate identities, provisioning, cutover, rollback, and communication.
 
-- **Q26.6.1:** How would you phase federation and authorization migration?
-- **Q26.6.2:** What would you standardize before integrating the first new identity provider?
+### Q26.6 [A] (Scenario) — Consolidation Without Disruption
+**Scenario:** An enterprise wants to consolidate several identity providers but cannot force all applications or users to migrate simultaneously.
 
-**Q26.7 [L] (Scenario)** You are designing a federation architecture across multiple identity providers.
-
-- **Q26.7.1:** How would you handle trust, provisioning, and role mapping?
-- **Q26.7.2:** How would you sequence adoption across business units?
-
-**Q26.8 [A] (Scenario)** You must consolidate multiple identity providers into a single platform.
-
-- **Q26.8.1:** What would you keep separate, and what would you merge?
-- **Q26.8.2:** How would you migrate users without disrupting their sessions?
+**Question:** Decide what to centralize, what must remain federated, and how to manage coexistence and session continuity without weakening account-linking controls.
 
 ---
 
 ## 27. Session Management
 
-**Q27.1 [S]** What is the difference between an application session and an identity-provider session?
+### Q27.1 [S] — Session Fixation
+**What is session fixation, and what must an application do to prevent a pre-authentication session identifier from remaining valid after login?**
 
-**Q27.2 [S]** What is session fixation prevention, and how would you implement it?
+### Q27.2 [S] — Idle and Absolute Timeouts
+**How do idle and absolute session timeouts differ, and how should risk, reauthentication cost, and session renewal influence their values?**
 
-**Q27.3 [S]** What are idle and absolute timeouts, and how do they differ?
+### Q27.3 [S] — Reauthentication and Step-Up
+**When should an application require reauthentication or step-up authentication for a sensitive action, and which signals can drive that decision?**
 
-**Q27.4 [S]** What is reauthentication, and when would you require it?
+### Q27.4 [S] — Concurrent Sessions and Global Sign-Out
+**How would you enforce concurrent-session policies and explain the limitations of global sign-out across applications, browsers, devices, and already-issued access tokens?**
 
-**Q27.5 [S]** What is step-up authentication, and when would you use it?
+### Q27.5 [L] (Scenario) — Multi-Application Session Policy
+**Scenario:** A platform needs SSO, consistent inactivity controls, and rapid termination for compromised accounts across many applications.
 
-**Q27.6 [S]** What is concurrent-session policy, and how would you enforce it?
+**Question:** Define the common session policy and explain which guarantees depend on the identity provider, each application's session implementation, and token-validation design.
 
-**Q27.7 [S]** What are global sign-out limitations?
+### Q27.6 [A] (Scenario) — Regional Session Failover
+**Scenario:** An identity platform must fail over between regions while keeping sessions secure and revocation behavior predictable.
 
-**Q27.8 [S] (Scenario)** A user signs out of one application but remains signed in at the identity provider and other applications.
-
-- **Q27.8.1:** Which sessions and logout mechanisms are involved?
-- **Q27.8.2:** What would you change to make sign-out behave as users expect?
-
-**Q27.9 [L] (Scenario)** You are designing session management for a multi-application platform.
-
-- **Q27.9.1:** What session policies would you standardize?
-- **Q27.9.2:** How would you balance session continuity with security?
-
-**Q27.10 [A] (Scenario)** You must handle session consistency across regions.
-
-- **Q27.10.1:** How would you design session replication or failover?
-- **Q27.10.2:** What consistency trade-offs would you explain to stakeholders?
+**Question:** Compare session replication, reauthentication, and regional isolation; make the consistency and availability trade-offs explicit.
 
 ---
 
 ## 28. Key & Secret Lifecycle
 
-**Q28.1 [S]** What are signing keys, and what are encryption keys?
+### Q28.1 [S] — Signing and Encryption Keys
+**How do signing keys differ from encryption keys, and why should key purpose, access policy, storage, rotation, and audit be separated?**
 
-**Q28.2 [S]** What is client-secret rotation, and how would you implement it?
+### Q28.2 [S] — Client-Secret Rotation
+**How would you rotate a confidential-client secret when the identity provider and client deployment cannot be updated at exactly the same time?**
 
-**Q28.3 [S]** What is certificate rotation, and how would you handle overlapping validity?
+### Q28.3 [S] — Certificate and Hardware-Backed Keys
+**When are certificate-based credentials or hardware-backed keys justified, and what operational capabilities must exist before adopting them?**
 
-**Q28.4 [S]** What are hardware-backed keys, and when would you use them?
+### Q28.4 [S] — Trust-Store and Cache Refresh
+**How do trust stores, certificate chains, metadata, and cached public keys affect credential rotation, and how should they be updated safely?**
 
-**Q28.5 [S]** What is emergency key rollover, and what would you do?
+### Q28.5 [S] (Scenario) — Client Secret Misuse
+**Scenario:** A confidential-client secret is used from an unexpected region, and several applications depend on the same credential.
 
-**Q28.6 [S]** What is trust-store and cache refresh?
+**Question:** Contain the compromised client, identify impacted resources, rotate credentials with minimal collateral disruption, and prevent credential sharing across applications.
 
-**Q28.7 [S] (Scenario)** A signing private key may have been exposed.
+### Q28.6 [L] (Scenario) — High-Availability Key Lifecycle
+**Scenario:** Key and credential rotation must continue during rolling deployments and regional failures.
 
-- **Q28.7.1:** What must be rotated, revoked, investigated, and communicated?
-- **Q28.7.2:** How would you minimize user disruption while rotating?
-
-**Q28.8 [S] (Scenario)** A leaked confidential-client secret is used from an unexpected region.
-
-- **Q28.8.1:** How would you contain the client without disrupting unrelated applications?
-- **Q28.8.2:** How would you prevent the leaked secret from being reused elsewhere?
-
-**Q28.9 [L] (Scenario)** You are designing a key lifecycle for a high-availability system.
-
-- **Q28.9.1:** How would you coordinate rotation across regions and cached keys?
-- **Q28.9.2:** How would you test rotation without disrupting production?
-
-**Q28.10 [A] (Scenario)** You must handle key compromise across a multi-region deployment.
-
-- **Q28.10.1:** How would you coordinate emergency rotation across regions?
-- **Q28.10.2:** How would you limit the blast radius of a future compromise?
+**Question:** Design ownership, overlapping validity, automated checks, emergency procedures, and production-safe rotation tests.
 
 ---
 
 ## 29. API Gateway & Service Authentication Patterns
 
-**Q29.1 [S]** Should token validation happen at the gateway, at the service, or both?
+### Q29.1 [S] — Token Validation at Gateway and Service
+**When should a token be validated at the API gateway, at the backend service, or at both layers?**
+- Consider direct service reachability, identity propagation, defense in depth, and whether the gateway-to-service channel has a separate authenticated identity.
 
-**Q29.2 [S]** What is gateway token exchange, and when would you use it?
+### Q29.2 [S] — External and Internal Audiences
+**How would you separate token audiences for external clients and internal APIs, and what are the trade-offs of issuing audience-specific downstream tokens?**
 
-**Q29.3 [S]** What are external versus internal audiences, and how would you separate them?
+### Q29.3 [S] — User Context vs. Service Identity
+**How should a service propagate delegated user context while proving its own workload identity to downstream services?**
 
-**Q29.4 [S]** How do you propagate user context, and how do you propagate service identity?
+### Q29.4 [S] (Scenario) — Internal API Trusts Network Location
+**Scenario:** An internal API accepts any request from a trusted subnet without authenticating the caller.
 
-**Q29.5 [S]** What is the risk of gateway-only authorization, and how would you prevent it?
+**Question:** How would you introduce workload authentication and authorization, and how would you migrate without breaking legitimate callers?
 
-**Q29.6 [S] (Scenario)** A gateway validates tokens and authorizes routes, but internal services trust every forwarded request.
+### Q29.5 [S] (Scenario) — Gateway Depends on the IdP for Every Request
+**Scenario:** The identity provider is unavailable, and the gateway fails requests even though presented JWTs could be validated locally with cached trusted keys.
 
-- **Q29.6.1:** What bypass risk exists?
-- **Q29.6.2:** How would you fix it without requiring every service to duplicate the gateway's policy?
+**Question:** Which runtime dependency can be removed, and what security, key-refresh, and revocation limitations should remain explicit during the outage?
 
-**Q29.7 [S] (Scenario)** An internal API trusts network location instead of validating tokens.
+### Q29.6 [L] (Scenario) — Gateway and Service Boundary Standards
+**Scenario:** Teams depend on gateway authorization but have inconsistent backend protections.
 
-- **Q29.7.1:** How would a Zero Trust design change this boundary?
-- **Q29.7.2:** What would you migrate first?
+**Question:** Define responsibilities at the gateway and service, then explain how deployment checks can prove that services are not reachable through an unprotected path.
 
-**Q29.8 [S] (Scenario)** An API Gateway goes down whenever the identity provider is unavailable, even for requests with locally verifiable tokens.
+### Q29.7 [A] (Scenario) — Central Enforcement vs. Service Autonomy
+**Scenario:** Central enforcement reduces inconsistency but risks making a shared gateway or policy service a bottleneck.
 
-- **Q29.8.1:** Which runtime dependencies are unnecessary?
-- **Q29.8.2:** How would you redesign so that locally verifiable requests continue during an identity-provider outage?
-
-**Q29.9 [L] (Scenario)** You are designing gateway and service authentication for a platform.
-
-- **Q29.9.1:** What would you enforce at the gateway, and what would you require of each service?
-- **Q29.9.2:** How would you make this verifiable during deployment?
-
-**Q29.10 [A] (Scenario)** You must balance centralized enforcement against service autonomy.
-
-- **Q29.10.1:** What would you standardize, and what would you leave to services?
-- **Q29.10.2:** How would you measure whether the balance is working?
+**Question:** Design a boundary model with explicit ownership, failure behavior, observability, and measurable limits on central dependencies.
 
 ---
 
 ## 30. Performance, Reliability & Observability
 
-**Q30.1 [S]** What is local JWT validation versus introspection, and how do they differ in performance?
+### Q30.1 [S] — Validation Cost and Dependency
+**Compare local JWT validation and remote introspection in terms of latency, dependency availability, revocation freshness, and key distribution.**
 
-**Q30.2 [S]** What is JWKS caching, and how would you handle refresh?
+### Q30.2 [S] — JWKS and Authorization Caching
+**How would you cache signing keys and authorization decisions while preventing refresh storms and unacceptable stale permissions?**
 
-**Q30.3 [S]** What is authorization-decision caching, and how would you invalidate it?
+### Q30.3 [S] — Identity-Provider Outage Behavior
+**Which identity operations should continue during an identity-provider outage, which should fail, and how should that depend on token type and operation risk?**
 
-**Q30.4 [S]** What is identity-provider outage behavior, and what would you design?
+### Q30.4 [S] — Token Endpoint Capacity and Refresh Storms
+**What causes a refresh storm, and how can expiry distribution, refresh coordination, backoff, and client-side concurrency controls reduce it?**
 
-**Q30.5 [S]** What are token endpoint rate limits, and how would you handle them?
+### Q30.5 [S] — Timeouts and Rate Limits
+**How would you set timeout, retry, concurrency, and rate-limit behavior for calls to token, discovery, JWKS, introspection, and policy endpoints?**
+- Explain why indiscriminate retries can amplify an outage.
 
-**Q30.6 [S]** What is a refresh storm, and how would you prevent it?
+### Q30.6 [S] — Security Logging and Correlation
+**Which identity and authorization events should be logged, and how can requests be correlated without recording access tokens, refresh tokens, client secrets, or unnecessary personal data?**
 
-**Q30.7 [S]** What are authentication dependency timeouts, and how would you set them?
+### Q30.7 [S] — Safe Failure Telemetry
+**How would you classify token-validation and authorization failures for diagnosis while avoiding sensitive token contents and attacker-controlled log injection?**
 
-**Q30.8 [S] (Scenario)** The token endpoint receives a traffic spike when many access tokens expire simultaneously.
+### Q30.8 [S] (Scenario) — Sensitive Data in Identity Logs
+**Scenario:** Logs and traces contain email addresses, token claims, and client secrets; some of the data has already been exported to a third-party telemetry service.
 
-- **Q30.8.1:** How would lifetime variation, refresh coordination, and caching help?
-- **Q30.8.2:** What would you change about token lifetimes going forward?
+**Question:** Contain the exposure, remediate stored copies where possible, assess credential impact, and redesign telemetry retention and redaction.
 
-**Q30.9 [S] (Scenario)** Authorization checks call a central policy service on every request and add unacceptable latency.
+### Q30.9 [L] (Scenario) — Identity High Availability
+**Scenario:** Identity and authorization dependencies have strict availability targets, but a regional outage or central-policy outage can affect many services.
 
-- **Q30.9.1:** Which local enforcement and caching trade-offs would you evaluate?
-- **Q30.9.2:** How would you keep decisions consistent despite caching?
+**Question:** Define failure-mode behavior, recovery objectives, observability, and fault-injection tests; state which security guarantees may not be relaxed during an outage.
 
-**Q30.10 [S]** What authentication and authorization events should be logged?
+### Q30.10 [A] (Scenario) — Regional Failover and Audit
+**Scenario:** A global identity platform requires regional failover while preserving revocation behavior, data residency, and audit evidence.
 
-**Q30.11 [S]** How would you correlate requests without logging tokens?
-
-**Q30.12 [S]** What are failed-validation reason categories, and how would you log them safely?
-
-**Q30.13 [S]** What consent and privilege changes should be audited?
-
-**Q30.14 [S]** What token issuance and revocation should be audited?
-
-**Q30.15 [S]** What is privacy-aware telemetry, and how would you implement it?
-
-**Q30.16 [S] (Scenario)** Identity logs contain email addresses, token claims, and client secrets.
-
-- **Q30.16.1:** How would you redesign telemetry for security and privacy?
-- **Q30.16.2:** What would you do about logs already stored?
-
-**Q30.17 [S] (Scenario)** Access tokens appear in application logs and tracing tags.
-
-- **Q30.17.1:** How would you contain the incident and prevent recurrence?
-- **Q30.17.2:** How would you communicate the incident internally?
-
-**Q30.18 [L] (Scenario)** You are designing identity observability for a platform.
-
-- **Q30.18.1:** What would you standardize across services?
-- **Q30.18.2:** How would you balance observability against privacy requirements?
-
-**Q30.19 [A] (Scenario)** You must balance audit requirements against privacy across the platform.
-
-- **Q30.19.1:** What data would you retain, for how long, and where?
-- **Q30.19.2:** How would you prove compliance without retaining unnecessary sensitive data?
-
-**Q30.20 [L] (Scenario)** You are designing identity for high availability.
-
-- **Q30.20.1:** What failure modes would you plan for?
-- **Q30.20.2:** How would you test the design?
-
-**Q30.21 [A] (Scenario)** You must handle identity-provider regional failover.
-
-- **Q30.21.1:** How would you design active-active or active-passive identity services?
-- **Q30.21.2:** How would you handle sessions and revocation across regions?
+**Question:** Design the operating model and measurements that demonstrate both resilience and compliance without retaining unnecessary sensitive data.
 
 ---
 
 ## 31. Identity Boundary & Authorization Architecture
 
-**Q31.1 [S]** What are workforce, customer, partner, and workload identities, and how do they differ?
+### Q31.1 [S] — Identity Domains and Authorities
+**How do workforce, customer, partner, and workload identities differ, and when should they share or separate identity authorities?**
 
-**Q31.2 [S]** What are identity domains and trust boundaries?
+### Q31.2 [S] — Authoritative Identity Sources
+**What is an authoritative identity source, and how should identity attributes be divided between the identity provider, application profile, and business system?**
 
-**Q31.3 [S]** What is a centralized identity provider, and what does it own versus each application?
+### Q31.3 [S] — Authentication Provider vs. Business Authorization
+**Which responsibilities belong to the authentication provider, and which should remain with the business domain that owns the protected resource?**
 
-**Q31.4 [S]** What are application-owned profiles versus identity data?
+### Q31.4 [S] — Authorization at Architecture Boundaries
+**Where should coarse-grained API permissions, tenant checks, and fine-grained domain rules be enforced in a distributed architecture?**
 
-**Q31.5 [S]** What are authoritative identity sources?
+### Q31.5 [S] — Policy Versioning and Auditability
+**How should a central policy service version, distribute, explain, and audit decisions without owning every domain's data model?**
 
-**Q31.6 [S]** What is the difference between the authentication provider and business authorization?
+### Q31.6 [L] (Scenario) — Enterprise Identity Boundaries
+**Scenario:** An enterprise is introducing shared identity services across workforce, customer, partner, and machine workloads.
 
-**Q31.7 [S]** What are coarse-grained scopes at API boundaries?
+**Question:** Draw the trust boundaries and define shared standards, domain-owned responsibilities, and migration constraints.
 
-**Q31.8 [S]** What are fine-grained domain rules near protected resources?
+### Q31.7 [A] (Scenario) — Central Policy vs. Domain Autonomy
+**Scenario:** A central security team wants common policy enforcement while domain teams need to release independently and retain resource-specific logic.
 
-**Q31.9 [S]** When would you use a central policy service, and what is policy versioning and rollout?
-
-**Q31.10 [S]** What is authorization decision auditability?
-
-**Q31.11 [S] (Scenario)** A company must choose JWT or opaque access tokens for high-risk APIs that require rapid revocation.
-
-- **Q31.11.1:** Which security, latency, and availability trade-offs matter?
-- **Q31.11.2:** What would you recommend, and how would you explain the trade-off?
-
-**Q31.12 [S] (Scenario)** Business permissions change frequently across dozens of services.
-
-- **Q31.12.1:** Which authorization decisions should be centralized, and which should remain local?
-- **Q31.12.2:** How would you keep policy changes auditable?
-
-**Q31.13 [L] (Scenario)** You are designing identity boundaries for an enterprise.
-
-- **Q31.13.1:** How would you separate workforce, customer, and machine identity?
-- **Q31.13.2:** What trust boundaries would you draw?
-
-**Q31.14 [L] (Scenario)** You are designing authorization architecture for a large system.
-
-- **Q31.14.1:** What would you centralize, and what would you leave to each service?
-- **Q31.14.2:** How would you keep decision latency acceptable?
-
-**Q31.15 [A] (Scenario)** You must balance central policy against domain autonomy.
-
-- **Q31.15.1:** What governance would you put around shared policy?
-- **Q31.15.2:** How would you handle a domain team that wants to bypass central policy?
+**Question:** Propose a governance and enforcement model, including exceptions, latency targets, audit evidence, and how bypass attempts would be detected.
 
 ---
 
 ## 32. Zero Trust & Enterprise Identity
 
-**Q32.1 [S]** What is explicit authentication and authorization in Zero Trust?
+### Q32.1 [S] — Zero Trust Identity Principles
+**How does Zero Trust change the way an application evaluates identity, device or workload context, and authorization instead of trusting network location?**
 
-**Q32.2 [S]** What are short-lived credentials, and why do they matter?
+### Q32.2 [S] — Short-Lived Credentials and Risk Signals
+**How do short-lived credentials, workload identity, and continuous risk signals contribute to Zero Trust, and what limitations do they have?**
 
-**Q32.3 [S]** What is workload identity, and why does network location not establish trust?
+### Q32.3 [S] — Identity Lifecycle Ownership
+**How should provisioning, role changes, deprovisioning, and access reviews be owned and reconciled across an enterprise with several identity domains?**
 
-**Q32.4 [S]** What are continuous risk signals, and how do they affect authorization?
+### Q32.4 [S] — Federation Topology
+**What are the trade-offs among hub-and-spoke, direct federation, and brokered federation topologies?**
 
-**Q32.5 [S]** What is least privilege in Zero Trust?
+### Q32.5 [L] (Scenario) — Transition from Network Trust
+**Scenario:** An enterprise has internal APIs that trust subnet location and shared credentials, and a full migration cannot happen at once.
 
-**Q32.6 [S] (Scenario)** An internal API trusts network location instead of validating tokens.
+**Question:** Sequence the shift toward workload identity and explicit authorization, prioritizing high-risk paths and measuring both adoption and exposure reduction.
 
-- **Q32.6.1:** How would a Zero Trust design change this boundary?
-- **Q32.6.2:** What would you migrate first?
+### Q32.6 [A] (Scenario) — Enterprise Zero Trust Program
+**Scenario:** Multiple business units have different applications, regulatory requirements, and existing identity controls.
 
-**Q32.7 [L] (Scenario)** You are designing Zero Trust identity for an enterprise.
-
-- **Q32.7.1:** What would you standardize across identity, workload, and authorization?
-- **Q32.7.2:** How would you phase the transition from a network-trust model?
-
-**Q32.8 [A] (Scenario)** You must migrate an enterprise to Zero Trust without disrupting existing services.
-
-- **Q32.8.1:** How would you sequence the migration?
-- **Q32.8.2:** What would you measure to know the migration is succeeding?
-
-**Q32.9 [S]** What are identity domains and authorities in an enterprise?
-
-**Q32.10 [S]** What is federation topology, and what are the trade-offs of different topologies?
-
-**Q32.11 [S]** What is identity lifecycle ownership?
-
-**Q32.12 [S]** What is the tenant and organization model, and how does it map to identity?
-
-**Q32.13 [L] (Scenario)** You are designing enterprise identity architecture.
-
-- **Q32.13.1:** How would you separate workforce, customer, partner, and machine identity?
-- **Q32.13.2:** How would you govern identity lifecycle across those domains?
-
-**Q32.14 [A] (Scenario)** You must govern identity across an enterprise with many business units.
-
-- **Q32.14.1:** What central standards would you enforce?
-- **Q32.14.2:** How would you handle business units with legitimate local requirements?
+**Question:** Define central guardrails, local flexibility, exception expiry, assurance measures, and a migration plan that avoids treating a product purchase as proof of Zero Trust.
 
 ---
 
 ## 33. Identity Provider Evaluation & Governance
 
-**Q33.1 [S]** What standards compliance would you check when evaluating an identity provider?
+### Q33.1 [S] — Identity Provider Evaluation Criteria
+**What standards, security, federation, lifecycle, key-management, multi-tenancy, extensibility, availability, and operational capabilities would you assess when selecting an identity provider?**
 
-**Q33.2 [S]** What security profiles are supported?
+### Q33.2 [S] — Portability and Lock-In
+**How would you distinguish portable protocol behavior from vendor-specific identity features, and what exit costs should be tested before selecting a provider?**
 
-**Q33.3 [S]** What key-management capabilities matter?
+### Q33.3 [S] — Proof of Concept
+**How would you design an identity-provider proof of concept that tests failure behavior and operational constraints, not just a successful login demonstration?**
 
-**Q33.4 [S]** What is the multi-tenancy model?
+### Q33.4 [S] — Client Onboarding Governance
+**What should an identity platform govern for client ownership, flow approval, redirect URIs, scopes, permissions, credential lifecycle, and security review?**
 
-**Q33.5 [S]** What are extensibility boundaries?
+### Q33.5 [S] (Scenario) — Inconsistent OAuth Usage
+**Scenario:** Teams use OAuth terminology inconsistently, and client registrations reveal insecure or undocumented configurations.
 
-**Q33.6 [S]** What are portability and vendor lock-in concerns?
+**Question:** Establish safe defaults, automated policy checks, onboarding guidance, exception ownership, and drift detection without making every routine change a central-team ticket.
 
-**Q33.7 [S]** What operational maturity matters?
+### Q33.6 [L] (Scenario) — Competing Identity Providers
+**Scenario:** An enterprise wants one common identity standard, but a business unit has a provider with strong existing integrations and contractual constraints.
 
-**Q33.8 [S] (Scenario)** You are evaluating an identity provider or authorization platform for a platform-wide rollout.
+**Question:** Decide where standards are mandatory, where federation is sufficient, and how to compare total cost, risk, portability, and migration impact.
 
-- **Q33.8.1:** What would you test in a proof of concept?
-- **Q33.8.2:** What exit costs would you evaluate before committing?
+### Q33.7 [A] (Scenario) — Enterprise Identity Security Program
+**Scenario:** An organization needs a sustainable identity-security program across many business units and application teams.
 
-**Q33.9 [L] (Scenario)** You must choose an identity provider.
-
-- **Q33.9.1:** How would you balance standards compliance against vendor capabilities?
-- **Q33.9.2:** How would you handle a business unit that already uses a different provider?
-
-**Q33.10 [A] (Scenario)** You must balance standards compliance against vendor capabilities across an enterprise.
-
-- **Q33.10.1:** Where would you accept proprietary features, and where would you insist on standards?
-- **Q33.10.2:** How would you govern changes to the standard over time?
-
-**Q33.11 [S]** What are approved OAuth flows and client types?
-
-**Q33.12 [S]** What is redirect-URI registration, and what policies would you set?
-
-**Q33.13 [S]** What is client onboarding and ownership?
-
-**Q33.14 [S]** What is scope and permission governance?
-
-**Q33.15 [S]** What are key and secret standards?
-
-**Q33.16 [S]** What is threat modeling and security review for identity?
-
-**Q33.17 [S]** What is incident-response ownership for identity?
-
-**Q33.18 [S] (Scenario)** Teams use OAuth terminology inconsistently and deploy insecure flows.
-
-- **Q33.18.1:** Which platform defaults, policies, testing, and governance would you establish?
-- **Q33.18.2:** How would you detect a team that has drifted?
-
-**Q33.19 [L] (Scenario)** You must govern identity security across many teams.
-
-- **Q33.19.1:** What would you standardize, and what would you leave to teams?
-- **Q33.19.2:** How would you handle a team that resists the standard?
-
-**Q33.20 [A] (Scenario)** You must build an identity security program across an enterprise.
-
-- **Q33.20.1:** What would the program own, and what would it delegate?
-- **Q33.20.2:** How would you measure the program's effectiveness?
+**Question:** Define program ownership, delegated responsibilities, exception governance, incident response, and outcome measures such as insecure-client reduction and time to revoke access.
 
 ---
 
 ## 34. Legacy Modernization
 
-**Q34.1 [S]** How would you migrate basic or custom authentication to OpenID Connect?
+### Q34.1 [S] — Migrating Custom Authentication to OIDC
+**How would you migrate a legacy application from basic or custom authentication to OIDC while preserving account identity, authorization semantics, and recovery options?**
 
-**Q34.2 [S]** How would you migrate long-lived API keys to workload identity?
+### Q34.2 [S] — Migrating Long-Lived API Keys
+**How would you migrate long-lived API keys to workload identity or stronger client authentication when consumers cannot all be upgraded at once?**
 
-**Q34.3 [S]** How would you migrate the Implicit flow to Authorization Code with PKCE?
+### Q34.3 [S] — Migrating Implicit Flow and Embedded Login
+**How would you migrate an SPA using the Implicit flow or a native app using embedded login to a safer pattern, and what compatibility or release constraints affect the plan?**
 
-**Q34.4 [S]** How would you migrate embedded login to system-browser redirect?
+### Q34.4 [S] — Coexistence and Rollback
+**How would you run old and new authentication paths side by side during migration without creating a permanent weaker fallback?**
 
-**Q34.5 [S]** What is incremental application migration, and how would you sequence it?
+### Q34.5 [S] (Scenario) — Legacy Application Migration
+**Scenario:** A critical application must migrate to OAuth/OIDC while retaining a legacy session and several downstream integrations.
 
-**Q34.6 [S]** What is coexistence and rollback during an identity migration?
+**Question:** Define migration phases, identity mapping, coexistence controls, acceptance criteria, rollback triggers, and the point at which the old route must be disabled.
 
-**Q34.7 [S] (Scenario)** A merger introduces several identity providers and incompatible role models.
+### Q34.6 [L] (Scenario) — Prioritizing an Application Portfolio
+**Scenario:** Hundreds of applications use a mixture of custom authentication, shared secrets, old OAuth flows, and different identity providers.
 
-- **Q34.7.1:** How would you phase federation and authorization migration?
-- **Q34.7.2:** What would you do about users who belong to both organizations?
+**Question:** How would you prioritize migration by risk and business impact, create repeatable migration patterns, and manage exceptions for critical applications?
 
-**Q34.8 [S] (Scenario)** A legacy application must migrate to OAuth 2.0 and OpenID Connect.
+### Q34.7 [A] (Scenario) — Enterprise Identity Modernization
+**Scenario:** An enterprise must modernize identity across on-premises and cloud applications owned by business units with different maturity levels.
 
-- **Q34.8.1:** How would you sequence the migration?
-- **Q34.8.2:** How would you run old and new authentication side by side?
-
-**Q34.9 [L] (Scenario)** You are planning a legacy authentication migration across many applications.
-
-- **Q34.9.1:** How would you prioritize which applications to migrate first?
-- **Q34.9.2:** How would you manage the risk of a broken migration in a critical application?
-
-**Q34.10 [A] (Scenario)** You must modernize identity across an enterprise with hundreds of applications.
-
-- **Q34.10.1:** What would you standardize, and what would you leave to application teams?
-- **Q34.10.2:** How would you measure progress?
+**Question:** Define the target standards, migration waves, coexistence limits, local responsibilities, and metrics for risk reduction and adoption.
 
 ---
 
 ## 35. Testing
 
-**Q35.1 [S]** How would you test valid and invalid issuer or audience?
+### Q35.1 [S] — Token Validation Test Matrix
+**How would you test token validation for valid and invalid issuer, audience, signature, algorithm, lifetime, key identifier, and token purpose?**
 
-**Q35.2 [S]** How would you test expired and not-yet-valid tokens?
+### Q35.2 [S] — Permission and Tenant Boundaries
+**How would you test missing or insufficient permissions, resource ownership, tenant membership, cross-tenant access, and deny-by-default behavior?**
 
-**Q35.3 [S]** How would you test missing and insufficient permissions?
+### Q35.3 [S] — Rotation and Revocation
+**How would you test signing-key rollover, unknown-key refresh, token revocation, refresh-token reuse, and the promised time-to-effect under concurrency?**
 
-**Q35.4 [S]** How would you test signing-key rollover?
+### Q35.4 [S] — Browser and Native Flow Security
+**How would you test redirect handling, `state`, `nonce`, PKCE, cookie policy, CSRF, and native redirect interception?**
 
-**Q35.5 [S]** How would you test revocation and refresh-token reuse?
+### Q35.5 [S] — Failure and Resilience Testing
+**How would you test discovery, JWKS, introspection, token, and policy-service outages, including timeout and retry behavior?**
 
-**Q35.6 [S]** How would you test cross-tenant access?
+### Q35.6 [L] (Scenario) — Platform Identity Test Strategy
+**Scenario:** Each service writes its own identity tests, leaving gaps and duplicated setup across a large platform.
 
-**Q35.7 [S]** How would you test authorization policies, and what would you cover?
+**Question:** Design a shared test harness and conformance suite while allowing provider-specific behavior and service-specific domain rules to be tested separately.
 
-**Q35.8 [S]** How would you test browser redirect and CSRF?
+### Q35.7 [A] (Scenario) — Testing Against Unavailable External IdPs
+**Scenario:** Production tenants use external identity providers that cannot be called reliably from automated test environments.
 
-**Q35.9 [S]** How would you test token-validation failures?
-
-**Q35.10 [L] (Scenario)** You are defining a testing strategy for identity across a platform.
-
-- **Q35.10.1:** What would you require of each service?
-- **Q35.10.2:** How would you automate identity testing?
-
-**Q35.11 [A] (Scenario)** You must automate identity testing across a large service estate.
-
-- **Q35.11.1:** What would you standardize in the test harness?
-- **Q35.11.2:** How would you handle identity providers that cannot be exercised in test environments?
+**Question:** Decide which tests should use contract fixtures, simulators, dedicated test tenants, or limited live tests, and explain how you would avoid treating mocked identity behavior as proof of end-to-end security.
 
 ---
 
 ## 36. Code Reading & Debugging
 
-For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+For each snippet, ask the candidate to explain what the code does, identify the security or correctness issue, and propose a repair. Snippets are deliberately small; where a snippet omits surrounding configuration, candidates should state what additional context they need rather than infer guarantees from incomplete code.
 
-**Q36.1 [S] (Code)** What is wrong with this SPA authorization request?
-
-```javascript
-// No state parameter
-const url = `https://auth.example.com/authorize?response_type=code&client_id=spa&redirect_uri=${redirectUri}&scope=openid`;
-```
-
-- **Q36.1.1:** What attack does the missing parameter enable?
-
-**Q36.2 [S] (Code)** What is wrong with this authorization request, and how would you fix it?
+### Q36.1 [S] (Code) — Missing Authorization-Response Correlation
+**What security and correctness concerns arise in this authorization request, and what else must a production client do?**
 
 ```javascript
-// Authorization request without code_challenge
-const url = `https://auth.example.com/authorize?response_type=code&client_id=spa&redirect_uri=${redirectUri}`;
+const url = `https://auth.example.com/authorize?response_type=code&client_id=spa&redirect_uri=${encodeURIComponent(redirectUri)}&scope=openid`;
 ```
 
-- **Q36.2.1:** What attack does PKCE prevent?
+- Discuss unpredictable transaction-bound `state`, safe construction of request parameters, PKCE, and the client's callback validation.
 
-**Q36.3 [S] (Code)** What is wrong with this token exchange?
+### Q36.2 [S] (Code) — Missing PKCE
+**What protection is missing from this authorization-code request, and what must be retained and checked during token exchange?**
+
+```javascript
+const url = new URL("https://auth.example.com/authorize");
+url.search = new URLSearchParams({
+  response_type: "code",
+  client_id: "spa-client",
+  redirect_uri: redirectUri
+});
+```
+
+- Discuss generation and storage of a high-entropy verifier, sending its challenge, and submitting the matching verifier to the token endpoint.
+
+### Q36.3 [S] (Code) — Secret Embedded in a Public Client
+**What is wrong with this token exchange, and how should a public SPA identify itself?**
 
 ```javascript
 const response = await fetch("https://auth.example.com/token", {
-    method: "POST",
-    body: JSON.stringify({
-        grant_type: "authorization_code",
-        code: code,
-        client_id: "spa-client",
-        client_secret: "secret-in-browser"
-    })
+  method: "POST",
+  headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  body: new URLSearchParams({
+    grant_type: "authorization_code",
+    code,
+    client_id: "spa-client",
+    client_secret: "secret-in-browser",
+    redirect_uri: redirectUri,
+    code_verifier: codeVerifier
+  })
 });
 ```
 
-- **Q36.3.1:** Why can the client secret not establish the SPA's identity?
+- Explain why a distributed client secret is not confidential and why the server must validate the grant's required parameters.
 
-**Q36.4 [S] (Code)** What is wrong with this token usage?
+### Q36.4 [S] (Code) — ID Token Sent to an API
+**Why should a resource server reject this token when it is an OIDC ID token rather than an access token?**
 
 ```javascript
 fetch("/api/data", {
-    headers: { "Authorization": `Bearer ${idToken}` }
+  headers: { Authorization: `Bearer ${idToken}` }
 });
 ```
 
-- **Q36.4.1:** Why should the API reject this, and what should be sent instead?
+- Discuss intended audience and token purpose; do not rely only on whether the token happens to be a JWT.
 
-**Q36.5 [S] (Code)** What is wrong with this JWT validation configuration?
+### Q36.5 [S] (Code) — Disabled Token Validation
+**Which security guarantees are lost or weakened by this configuration, and what issuer-, audience-, lifetime-, and signature-validation settings should be defined for the API's token profile?**
 
 ```csharp
 options.TokenValidationParameters = new TokenValidationParameters
@@ -1385,273 +1266,197 @@ options.TokenValidationParameters = new TokenValidationParameters
 };
 ```
 
-- **Q36.5.1:** What attacks does each disabled check enable?
-
-**Q36.6 [S] (Code)** What is wrong with this algorithm configuration, and how would you fix it?
+### Q36.6 [S] (Code) — Unconstrained Algorithm or Key Source
+**Why is this configuration insufficient as a security policy, and how should acceptable algorithms and trusted signing keys be configured?**
 
 ```csharp
 options.TokenValidationParameters = new TokenValidationParameters
 {
-    ValidAlgorithms = null // accept any
+    // No explicit algorithm allow-list or issuer-specific key policy is shown.
 };
 ```
 
-- **Q36.6.1:** What is the algorithm confusion attack?
+- Candidates should distinguish library defaults from an explicit security contract and avoid claiming that a null property always means every algorithm is accepted.
 
-**Q36.7 [S] (Code)** What is wrong with this response?
+### Q36.7 [S] (Code) — Token in a URL
+**What exposure risks arise from putting an access token in a URL, and how would you redesign the flow?**
 
 ```csharp
-var url = $"/callback?access_token={token}";
+var url = $"/callback?access_token={Uri.EscapeDataString(token)}";
 ```
 
-- **Q36.7.1:** How do tokens leak through URLs, and how would you redesign the flow?
+- Consider browser history, proxy and server logs, analytics, referrer leakage, and the intended OAuth response mode.
 
-**Q36.8 [S] (Code)** What is wrong with this token lifetime?
+### Q36.8 [S] (Code) — Long Token Lifetime
+**What concerns would you raise about this token-issuance code, and what additional context is required to assess the token's security?**
 
 ```csharp
 var token = new JwtSecurityToken(
-    expires: DateTime.UtcNow.AddYears(1)
-);
+    expires: DateTime.UtcNow.AddYears(1));
 ```
 
-- **Q36.8.1:** What blast radius does the lifetime create?
+- Discuss the unusually long expiry, but do not assume this snippet alone demonstrates a signed, correctly issued, or otherwise valid access token.
 
-**Q36.9 [S] (Code)** What is wrong with this audience validation?
+### Q36.9 [S] (Code) — Audience Validation Disabled
+**Why is disabling audience validation unsafe for a resource server, and how would you configure the expected audience?**
 
 ```csharp
 options.TokenValidationParameters = new TokenValidationParameters
 {
-    ValidateAudience = false // token for any API accepted
+    ValidateAudience = false
 };
 ```
 
-- **Q36.9.1:** What attack does the missing check enable?
-
-**Q36.10 [S] (Code)** What is wrong with this service endpoint, and how would you fix it?
+### Q36.10 [S] (Code) — Unprotected Internal Endpoint
+**What security boundary is missing here, and what must be verified if the endpoint is meant to be internal-only?**
 
 ```csharp
-// Gateway validates token, but service trusts all requests
 [HttpGet("/internal/data")]
 public IActionResult GetData() => Ok(_data);
 ```
 
-- **Q36.10.1:** What bypass is possible if the network is compromised?
+- Consider service authentication, authorization, network reachability, and whether the gateway is the only possible route.
 
-**Q36.11 [S] (Code)** What is wrong with this BFF endpoint?
+### Q36.11 [S] (Code) — Cookie-Authenticated State Change
+**What attack could affect this endpoint, and what protections should surround a state-changing cookie-authenticated request?**
 
 ```csharp
 [HttpPost("/transfer")]
 public IActionResult Transfer(TransferRequest request)
 {
-    // cookie-authenticated, no antiforgery
     return Ok();
 }
 ```
 
-- **Q36.11.1:** What attack is possible, and how would you fix it?
+- Address antiforgery protections appropriate to the framework, origin checks where applicable, authentication, and business authorization.
 
-**Q36.12 [S] (Code)** What is wrong with this refresh-token flow?
+### Q36.12 [S] (Code) — Reusable Refresh Token
+**What security weakness might this refresh-token flow create, and which server-side controls would you expect?**
 
 ```csharp
-// Refresh token used repeatedly without rotation
 var newToken = await RefreshAsync(refreshToken);
-// refreshToken remains valid
+// No rotation, sender constraint, or reuse handling is shown here.
 ```
 
-- **Q36.12.1:** What detection and containment would you add?
-
-**Q36.13 [S] (Code)** What is wrong with this logging statement?
+### Q36.13 [S] (Code) — Token Logging
+**What incident can this logging statement create, and how would you prevent and respond to token exposure?**
 
 ```csharp
 _logger.LogInformation("Token: {Token}", accessToken);
 ```
 
-- **Q36.13.1:** How would you contain the incident and prevent recurrence?
-
-**Q36.14 [S] (Code)** What is wrong with this client secret handling?
+### Q36.14 [S] (Code) — Hardcoded Client Secret
+**Why is this secret-handling pattern unsafe, and how would you migrate the application to a managed secret or stronger client-authentication mechanism?**
 
 ```csharp
 var clientSecret = "hardcoded-secret";
 ```
 
-- **Q36.14.1:** What migration path would you recommend?
-
-**Q36.15 [S] (Code)** What is wrong with this redirect URI registration?
+### Q36.15 [S] (Code) — Wildcard Redirect URI
+**Why can a wildcard redirect registration be dangerous, and what exact registration policy would you enforce?**
 
 ```csharp
 RedirectUris = { "https://app.example.com/*" }
 ```
 
-- **Q36.15.1:** What attacks does the wildcard enable?
-
-**Q36.16 [S] (Code)** What is wrong with this introspection pattern?
+### Q36.16 [S] (Code) — Introspection on Every Request
+**What availability and latency risks does this validation pattern create, and how would you set caching and failure behavior based on the required revocation window?**
 
 ```csharp
-// Every API request calls introspection endpoint
-var active = await IntrospectAsync(token);
+var result = await IntrospectAsync(token);
+if (!result.Active) return Unauthorized();
 ```
 
-- **Q36.16.1:** What is the availability risk, and how would you mitigate it?
+- Explain that an `active` result is not automatically equivalent to authorization for the requested resource or operation.
 
 ---
 
 ## 37. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+These scenarios are intended for a 20–40 minute discussion. Each should test diagnosis, containment, design choices, and verification rather than reward memorization of protocol terminology. Avoid reusing a scenario already covered in a topical section unless the interview deliberately assesses the candidate's ability to synthesize across topics.
 
-**Q37.1 [S] (Scenario)** Access tokens appear in application logs and tracing tags across several services.
+### Q37.1 [S] (Scenario) — Identity Incident: Tokens in Telemetry
+**Scenario:** Access tokens appear in logs and tracing tags across multiple services, and the telemetry data has been exported to a third party.
 
-*Short alternative (optional):* "Tell me how you'd handle discovering tokens in your logs."
+**Question:** Lead the incident response from containment through remediation.
+- How would you assess which credentials are exposed and whether revocation or rotation is needed?
+- How would you remove or restrict stored data and prevent recurrence across the engineering organization?
 
-- **Q37.1.1:** How would you contain the incident?
-- **Q37.1.2:** What would you rotate?
-- **Q37.1.3:** How would you prevent recurrence across the team?
+### Q37.2 [S] (Scenario) — Authentication Outage After Key Rotation
+**Scenario:** API authentication fails across several services shortly after a signing-key rollover.
 
-**Q37.2 [S] (Scenario)** All API requests fail immediately after an identity-provider signing-key rollover.
+**Question:** Restore service without disabling token validation, identify the root cause, and design a repeatable rotation test.
+- How would you distinguish a JWKS publication or cache problem from issuer misconfiguration or a genuinely untrusted token?
 
-- **Q37.2.1:** How would you recover immediately?
-- **Q37.2.2:** What would you change about JWKS caching and unknown-key refresh?
-- **Q37.2.3:** How would you test the next rotation?
+### Q37.3 [S] (Scenario) — Refresh Storm
+**Scenario:** The token endpoint is overwhelmed after a large population of access tokens expires within a short period.
 
-**Q37.3 [S] (Scenario)** The token endpoint receives a traffic spike when many access tokens expire simultaneously.
+**Question:** Diagnose and mitigate the event, then redesign the refresh behavior so the same failure is less likely.
+- Consider synchronized expiry, duplicate refresh requests, retry amplification, and client coordination.
 
-- **Q37.3.1:** How would you diagnose the cause?
-- **Q37.3.2:** What would you change about token lifetimes and refresh coordination?
-- **Q37.3.3:** How would you prevent this class of stampede?
+### Q37.4 [S] (Scenario) — Cross-Tenant Data Exposure
+**Scenario:** A customer discovers that a user from another tenant can read its data.
 
-**Q37.4 [S] (Scenario)** A user retains access after a role change.
+**Question:** Contain the incident and find the authorization boundary that failed.
+- How would you inspect issuer trust, tenant membership, resource-level authorization, caches, and direct service access?
+- What automated tests and deployment checks would prevent similar defects?
 
-- **Q37.4.1:** How would you investigate where the stale permission is coming from?
-- **Q37.4.2:** What would you change to improve revocation freshness?
-- **Q37.4.3:** How would you test the fix?
+### Q37.5 [S] (Scenario) — Malicious OAuth Consent
+**Scenario:** Several users have granted a third-party application permission to access sensitive organizational data.
 
-**Q37.5 [S] (Scenario)** A user can access another tenant's data.
+**Question:** Investigate and contain the consent-phishing incident, then address the process failures that allowed it.
+- How would you identify affected grants, assess the permissions and actual use, revoke access, and communicate impact?
 
-- **Q37.5.1:** How would you investigate how the token was accepted?
-- **Q37.5.2:** What would you fix in issuer validation and tenant authorization?
-- **Q37.5.3:** How would you test for cross-tenant leakage across the platform?
+### Q37.6 [S] (Scenario) — Mobile Client Compromise
+**Scenario:** A mobile app embeds a client secret and uses an embedded webview; the current version is installed on a large number of devices.
 
-**Q37.6 [S] (Scenario)** A login callback accepts arbitrary URLs.
+**Question:** Define immediate containment and a migration to a safer native-app flow without assuming every device can upgrade at once.
 
-- **Q37.6.1:** How would you detect the vulnerability?
-- **Q37.6.2:** What would you fix?
-- **Q37.6.3:** How would you audit other callbacks for the same issue?
+### Q37.7 [S] (Scenario) — Role Change Is Not Effective
+**Scenario:** A user's access remains after a role is removed, and different services stop accepting the privilege at different times.
 
-**Q37.7 [S] (Scenario)** A mobile app embeds a client secret in the package.
+**Question:** Trace token claims, local caches, policy decisions, sessions, and data replication to find every source of stale authorization; define a measurable revocation objective.
 
-- **Q37.7.1:** How would you redesign the flow?
-- **Q37.7.2:** What would you change first?
-- **Q37.7.3:** How would you migrate existing installs?
+### Q37.8 [S] (Scenario) — Identity Provider Regional Outage
+**Scenario:** One identity-provider region becomes unavailable, while APIs in other regions still receive requests carrying existing tokens.
 
-**Q37.8 [S] (Scenario)** An identity provider goes down regionally.
+**Question:** Decide which operations may continue, which must stop, and how to preserve security guarantees during recovery.
+- Discuss local signature validation, metadata/key availability, introspection, refresh, new logins, session consistency, and communication.
 
-- **Q37.8.1:** What continues working for existing sessions?
-- **Q37.8.2:** What fails, and how would you communicate that?
-- **Q37.8.3:** How would you improve resilience?
+### Q37.9 [L] (Scenario) — Inconsistent OAuth Adoption
+**Scenario:** Teams register clients and implement authorization independently, resulting in insecure exceptions and inconsistent audit evidence.
 
-**Q37.9 [S] (Scenario)** A company merges with another and must federate identities.
+**Question:** Design paved-road templates, conformance tests, exception governance, and drift detection while preserving team autonomy.
 
-- **Q37.9.1:** How would you plan the federation?
-- **Q37.9.2:** What would you migrate first?
-- **Q37.9.3:** How would you validate the result for users in both organizations?
+### Q37.10 [L] (Scenario) — One Token for Every Internal API
+**Scenario:** An enterprise wants one access token to be accepted by every internal API to simplify integration.
 
-**Q37.10 [S] (Scenario)** Users grant access to a malicious application through consent.
+**Question:** Explain the audience and blast-radius risks, then propose a design that supports legitimate multi-service workflows without turning one token into a platform-wide credential.
 
-- **Q37.10.1:** How would you detect the consent phishing attack?
-- **Q37.10.2:** What would you do about granted consents?
-- **Q37.10.3:** How would you prevent future consent phishing?
+### Q37.11 [L] (Scenario) — Choosing JWT or Opaque Tokens for a High-Risk API
+**Scenario:** A high-risk API needs rapid permission revocation, low latency, and resilience when the authorization server is unavailable.
 
-**Q37.11 [S] (Scenario)** An attacker exploits JWT validation to bypass authentication.
+**Question:** Recommend a token-validation approach and make the security and availability trade-offs explicit.
+- Define how you would load-test the design and prove that revocation meets the required objective.
 
-- **Q37.11.1:** How would you detect the attack?
-- **Q37.11.2:** What would you fix immediately?
-- **Q37.11.3:** How would you test that no other services have the same gap?
+### Q37.12 [L] (Scenario) — SaaS Federation for Enterprise Tenants
+**Scenario:** A SaaS platform must support many enterprise identity providers, SSO across products, tenant-specific policies, and reliable offboarding.
 
-**Q37.12 [S] (Scenario)** Internal services trust all forwarded requests because the gateway already validated the token.
+**Question:** Design tenant routing, federation trust, account linking, provisioning, and authorization mapping, including failure behavior when an upstream provider is unavailable.
 
-- **Q37.12.1:** How would you detect the bypass risk?
-- **Q37.12.2:** What would you fix at the service level?
-- **Q37.12.3:** How would you verify the fix without disrupting legitimate traffic?
+### Q37.13 [L] (Scenario) — Identity Modernization After a Merger
+**Scenario:** Hundreds of applications across two organizations depend on different identity providers and role models.
 
-**Q37.13 [S] (Scenario)** An attacker fixes a session before login.
+**Question:** Plan the target architecture and migration waves, accounting for duplicate users, business-critical applications, coexistence, rollback, and user communications.
 
-- **Q37.13.1:** How would you detect session fixation?
-- **Q37.13.2:** What would you fix?
-- **Q37.13.3:** How would you prevent it in the future?
+### Q37.14 [L] (Scenario) — Active-Active Global Identity
+**Scenario:** A global platform requires active-active identity services across regions, with different data-residency rules and emergency key-rotation requirements.
 
-**Q37.14 [S] (Scenario)** Teams deploy inconsistent OAuth flows across the platform.
+**Question:** Design key distribution, session behavior, revocation state, regional failure handling, and tests for a region failing during a security incident.
 
-- **Q37.14.1:** How would you audit the current state?
-- **Q37.14.2:** What would you standardize?
-- **Q37.14.3:** How would you enforce the standard without blocking teams?
+### Q37.15 [A] (Scenario) — Enterprise Identity Architecture Review
+**Scenario:** An enterprise has hundreds of applications, on-premises and cloud systems, multiple business units, and a mixture of workforce, customer, partner, and workload identities.
 
-**Q37.15 [S] (Scenario)** A background worker needs to call an API with no signed-in user, and there is no clear identity model.
-
-- **Q37.15.1:** Which grant and identity should it use?
-- **Q37.15.2:** How would you audit actions when the originating user is not present?
-- **Q37.15.3:** How would you migrate from the current approach to the new one?
-
-**Q37.16 [S] (Scenario)** A public API needs to be consumed by first-party apps, partners, and internal services with different trust levels.
-
-- **Q37.16.1:** How would you classify the clients?
-- **Q37.16.2:** What flow and identity would you require for each class?
-- **Q37.16.3:** How would you keep the platform standards consistent across them?
-
-**Q37.17 [L] (Scenario)** A new browser application can use SPA tokens, a BFF, or a server-side session.
-
-- **Q37.17.1:** How would threat model and deployment constraints determine the choice?
-- **Q37.17.2:** What would you choose for a high-risk application, and why?
-- **Q37.17.3:** How would you migrate if the initial choice proves wrong?
-
-**Q37.18 [L] (Scenario)** A company must choose JWT or opaque access tokens for high-risk APIs that require rapid revocation.
-
-- **Q37.18.1:** Which security, latency, and availability trade-offs matter?
-- **Q37.18.2:** What would you recommend?
-- **Q37.18.3:** How would you test that revocation works within the required window?
-
-**Q37.19 [L] (Scenario)** Business permissions change frequently across dozens of services.
-
-- **Q37.19.1:** Which authorization decisions should be centralized, and which should remain local?
-- **Q37.19.2:** What would you centralize, and how would you keep local enforcement simple?
-- **Q37.19.3:** How would you measure the impact of the change?
-
-**Q37.20 [L] (Scenario)** A SaaS platform serves enterprise tenants with separate identity providers.
-
-- **Q37.20.1:** How would federation, tenant routing, issuer trust, and account linking work?
-- **Q37.20.2:** How would you handle tenants that require their own identity provider but also single sign-on across a suite of applications?
-- **Q37.20.3:** What would you do when a tenant's identity provider is unavailable?
-
-**Q37.21 [L] (Scenario)** A merger introduces several identity providers and incompatible role models.
-
-- **Q37.21.1:** How would you phase federation and authorization migration?
-- **Q37.21.2:** What would you standardize before integrating the first new identity provider?
-- **Q37.21.3:** How would you communicate the migration to users?
-
-**Q37.22 [L] (Scenario)** An enterprise wants one access token valid for every internal API.
-
-- **Q37.22.1:** What blast-radius, audience, and least-privilege problems would you raise?
-- **Q37.22.2:** What would you propose instead?
-- **Q37.22.3:** How would you handle services that legitimately need to call many APIs?
-
-**Q37.23 [L] (Scenario)** A global platform requires active-active identity services.
-
-- **Q37.23.1:** How would you handle keys, sessions, revocation, and data residency?
-- **Q37.23.2:** What would you test before going active-active?
-- **Q37.23.3:** How would you handle a regional failure during a key rotation?
-
-**Q37.24 [L] (Scenario)** Teams use OAuth terminology inconsistently and deploy insecure flows, and the platform team is asked to fix it.
-
-- **Q37.24.1:** Which platform defaults, policies, testing, and governance would you establish?
-- **Q37.24.2:** How would you bring teams onto the standard without blocking them?
-- **Q37.24.3:** How would you measure whether the standards are being applied in practice?
-
-**Q37.25 [A] (Scenario)** You must modernize identity across an enterprise with hundreds of applications, multiple business units, and a mix of on-premises and cloud systems.
-
-- **Q37.25.1:** What would you standardize, and what would you leave to application teams?
-- **Q37.25.2:** How would you sequence the migration across business units?
-- **Q37.25.3:** How would you handle business units that already have strong local identity solutions?
-- **Q37.25.4:** How would you measure progress and reduce risk throughout?
-
----
-
-*End of question bank.*
+**Question:** Present a target architecture and governance model that establishes consistent security boundaries without centralizing every business decision.
+- What would be mandatory platform-wide, and what would remain domain- or business-unit-owned?
+- How would you sequence migration, manage exceptions, measure risk reduction, and prove that the controls work in production?

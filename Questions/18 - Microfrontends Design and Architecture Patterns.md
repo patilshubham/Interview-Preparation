@@ -1,10 +1,8 @@
 # Microfrontends Design & Architecture Patterns — Interview Question Bank
 
-**Purpose:** A curated, interview-ready question bank covering microfrontend fundamentals, boundary design, composition strategies, runtime integration, state and communication, security, performance, deployment, migration, and enterprise governance for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+**Purpose:** A curated interview bank covering microfrontend fundamentals, boundary design, composition, runtime integration, state and communication, security, performance, delivery, migration, and organizational architecture. It is intended for engineers, senior engineers, technical leads, and software architects.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on microfrontend design and architecture; general microservices, DDD, .NET/ASP.NET Core, and Angular topics have separate banks, though cross-references are noted where useful.
-
----
+**How to use:** Difficulty markers describe the expected depth: [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Scenario questions assess diagnosis, trade-offs, and engineering judgment. Code questions ask candidates to critique behavior and propose changes; they do not assume that every example has one universally correct solution. Choose questions relevant to the role rather than treating the bank as a checklist. General microservices, DDD, .NET, Angular, and application-security fundamentals may be covered in separate banks; this guide focuses on their implications for microfrontend architecture.
 
 ## Table of Contents
 
@@ -34,1578 +32,1476 @@
 
 ## 1. Frontend Fundamentals & Microfrontend Concepts
 
-**Q1.1 [J]** What is a component, and how does component-based development work?
+### Q1.1 [J] — Component-Based Development
 
-**Q1.2 [J]** What is client-side routing, and how does browser navigation work?
+**What problem does component-based frontend development solve, and how do components differ from independently deployable applications?**
 
-**Q1.3 [M]** What is HTTP caching, and how does it differ from CDN caching?
+- Explain composition, reuse, encapsulation, and the limits of component-level ownership.
+- Identify when a normal component or package is sufficient and when a separately delivered application may be justified.
 
-**Q1.4 [M]** What is a JavaScript module, what is a package, and what is bundling?
+### Q1.2 [J] — Modules, Packages, and Bundles
 
-**Q1.5 [S]** What is Domain-Driven Design, and what is a bounded context?
+**How do JavaScript modules, packages, and build bundles differ, and why does the distinction matter in a microfrontend system?**
 
-**Q1.6 [S]** What is an independently deployable unit, and why does it matter?
+- Explain source-level imports versus package boundaries and deployable artifacts.
+- Discuss how build-time dependencies differ from code loaded from a remote at runtime.
 
-**Q1.7 [L] (Scenario)** You need to explain microfrontends to a backend developer.
+### Q1.3 [M] — Client-Side Routing and Browser Navigation
 
-- **Q1.7.1:** What misconceptions would you correct?
-- **Q1.7.2:** What analogy would you use to make it concrete?
+**How does client-side routing interact with browser history, direct navigation, refreshes, and server/CDN routing?**
 
-**Q1.8 [J]** What is a microfrontend, and what problem does it solve?
+- Explain deep-link handling, the History API, and why a client route can work in-app but fail on refresh.
+- Distinguish client-side route resolution from the server's responsibility to deliver the application entry point or the correct resource.
 
-**Q1.9 [J]** What is an independently owned frontend slice, and why does ownership matter?
+### Q1.4 [M] — Caching Layers
 
-**Q1.10 [M]** What is business-domain alignment, and how does it guide boundaries?
+**How do browser caching, CDN caching, and application-level caching differ in a composed frontend?**
 
-**Q1.11 [M]** What is end-to-end team ownership, and what does it include?
+- Discuss cache keys, freshness, invalidation, immutable assets, and mutable entry points such as HTML or manifests.
+- Explain how stale shell code and newly deployed remotes can produce version skew.
 
-**Q1.12 [S]** What is independent delivery, and why is it the primary goal?
+### Q1.5 [S] — Microfrontend Definition and Independence
 
-**Q1.13 [S]** What is incremental integration, and how does it work?
+**What makes a frontend independently owned and deployable, and how would you distinguish meaningful autonomy from merely splitting a codebase?**
 
-**Q1.14 [S]** Is microfrontends an organizational architecture or a technical one, and why does it matter?
+- Discuss ownership of code, delivery pipeline, runtime integration contract, production support, and release decisions.
+- Explain why separate repositories or bundles alone do not prove independent delivery.
 
-**Q1.15 [L] (Scenario)** You are defining what microfrontends mean for your organization.
+### Q1.6 [S] — Business and Organizational Alignment
 
-- **Q1.15.1:** What criteria would you set?
-- **Q1.15.2:** How would you handle teams that interpret the definition loosely?
+**How do business capabilities, bounded contexts, and team ownership influence microfrontend design?**
 
-**Q1.16 [A] (Scenario)** You are governing microfrontend adoption across an enterprise.
+- Explain how domain language and change patterns can inform boundaries without requiring a one-to-one mapping to backend services.
+- Discuss the risk of copying backend service topology directly into the UI.
 
-- **Q1.16.1:** What governance would you put in place?
-- **Q1.16.2:** How would you handle teams that resist?
+### Q1.7 [L] (Scenario) — Establishing a Shared Definition
+
+**Scenario:** Teams across an organization call independently built widgets, shared packages, and route-based applications “microfrontends,” although these arrangements have different ownership and release properties.
+
+**Question:** How would you establish a useful architectural definition and adoption criteria without turning terminology into a bureaucratic exercise?
+
+- Which minimum characteristics would you require, and which implementation choices would remain flexible?
+- How would you make ownership, production accountability, and independent release claims verifiable?
+- What would you do when a design is better described as a modular monolith or shared component library?
 
 ---
 
 ## 2. When to Use (and Not Use) Microfrontends
 
-**Q2.1 [J]** When do microfrontends help? Give examples.
+### Q2.1 [J] — Appropriate Use Cases
 
-**Q2.2 [M]** How do multiple autonomous product teams benefit?
+**What organizational or product problems can microfrontends solve, and what outcomes should improve if the architecture is successful?**
 
-**Q2.3 [M]** What is independent release cadence, and why does it matter?
+- Relate the design to team autonomy, independent delivery, incremental modernization, or genuinely different product lifecycles.
+- Distinguish the expected benefit from the implementation mechanism.
 
-**Q2.4 [S]** How does incremental modernization benefit from microfrontends?
+### Q2.2 [M] — Costs and Constraints
 
-**Q2.5 [S]** What are different lifecycle needs across domains, and how do they affect architecture?
+**What new costs do microfrontends introduce compared with a well-structured single frontend?**
 
-**Q2.6 [S] (Scenario)** A company has one frontend team but wants microfrontends for future scaling.
+- Consider duplicated runtime and dependencies, integration contracts, cross-boundary testing, design consistency, observability, platform support, and operational ownership.
+- Explain how these costs change with the number of teams, remotes, routes, and shared dependencies.
 
-- **Q2.6.1:** What simpler architecture would you recommend now?
-- **Q2.6.2:** What signals would justify revisiting the decision?
+### Q2.3 [S] (Scenario) — One Team, One Product
 
-**Q2.7 [J]** When should microfrontends not be used?
+**Scenario:** A company has one frontend team, one release cadence, a relatively small product, and no immediate organizational constraint, but proposes microfrontends to prepare for future growth.
 
-**Q2.8 [M]** Why is a small product or team a poor fit?
+**Question:** Would you adopt microfrontends now, choose a modular frontend, or prepare an extraction path for later? Defend your recommendation.
 
-**Q2.9 [M]** What are tightly coupled user journeys, and why do they resist splitting?
+- What evidence would justify the added complexity today?
+- Which signals—such as change coupling, release contention, ownership changes, or lead time—would prompt reassessment?
+- How would you keep future extraction feasible without building speculative infrastructure?
 
-**Q2.10 [S]** What is shared release ownership, and why is it incompatible?
+### Q2.4 [M] — Tightly Coupled Journeys
 
-**Q2.11 [S]** What is insufficient engineering platform, and how does it affect success?
+**Why are some end-to-end user journeys difficult to split across independently delivered frontend teams?**
 
-**Q2.12 [S]** Why is technology choice as the only motivation dangerous?
+- Discuss shared validation, transactional workflows, cross-domain state, user-perceived consistency, and coordinated changes.
+- Explain how a journey owner or composition layer can coordinate the experience without owning every domain's business rules.
 
-**Q2.13 [S] (Scenario)** A team proposes microfrontends primarily to use different frameworks.
+### Q2.5 [S] — Framework Diversity as a Motivation
 
-- **Q2.13.1:** How would you evaluate the proposal?
-- **Q2.13.2:** What would you recommend?
+**When is framework diversity a legitimate constraint, and why is “each team may choose any framework” insufficient as an architecture strategy?**
 
-**Q2.14 [L] (Scenario)** You are assessing whether microfrontends are justified for a specific organization.
+- Weigh migration constraints, specialized capabilities, hiring and support costs, runtime weight, interoperability, accessibility, and debugging complexity.
+- Explain why common web standards do not eliminate all framework-runtime or lifecycle differences.
 
-- **Q2.14.1:** What factors would you consider?
-- **Q2.14.2:** How would you document the decision?
+### Q2.6 [S] — Platform Readiness
 
-**Q2.15 [L] (Scenario)** You need to redirect a team away from microfrontends.
+**What platform capabilities are needed before independent microfrontend delivery becomes operationally sustainable?**
 
-- **Q2.15.1:** What alternatives would you propose?
-- **Q2.15.2:** How would you frame the conversation constructively?
+- Consider CI/CD templates, artifact hosting, runtime discovery, compatibility policies, observability, security controls, local integration, rollback, and team support.
+- Separate minimum viable platform capabilities from features that can be added as evidence justifies them.
 
-**Q2.16 [A] (Scenario)** You are establishing criteria for when microfrontends are appropriate across an enterprise.
+### Q2.7 [L] (Scenario) — Architecture Decision Record
 
-- **Q2.16.1:** What criteria would you set?
-- **Q2.16.2:** How would you handle teams that disagree?
+**Scenario:** Two senior teams disagree about adopting microfrontends. One emphasizes autonomy and modernization; the other expects higher operational and user-experience costs.
+
+**Question:** How would you run the evaluation and record a defensible architecture decision?
+
+- Compare a modular monolith, route-based extraction, build-time composition, and runtime composition against the same requirements.
+- Identify measurable success criteria, constraints, reversibility, and a time-boxed validation or pilot.
+- Describe what evidence would cause you to reject or reverse the decision.
 
 ---
 
 ## 3. Boundary Design & Decomposition
 
-**Q3.1 [J]** What is a vertical business capability, and how does it guide boundaries?
+### Q3.1 [M] — Choosing Boundaries
 
-**Q3.2 [J]** What is a bounded context, and how does it apply to the frontend?
+**How would you identify a good microfrontend boundary using business capability, user journey, ownership, route, and change-coupling signals?**
 
-**Q3.3 [M]** What is route ownership, and what is page ownership?
+- Discuss which responsibilities change together and which teams can make decisions independently.
+- Explain why route count, visual layout, or backend service count alone is not enough to determine boundaries.
 
-**Q3.4 [M]** What is data ownership, and what is API ownership?
+### Q3.2 [M] — Route, Page, and Data Ownership
 
-**Q3.5 [S]** Why avoid splits by technical layer, and what problems do they cause?
+**How should route ownership, page composition, data ownership, and API ownership relate to one another?**
 
-**Q3.6 [S]** Why avoid components that require coordinated changes, and what would you do instead?
+- Distinguish the team that owns a route from the shell that owns global navigation and layout.
+- Explain how a UI boundary can span multiple APIs, and why a microfrontend should not implicitly become the owner of shared backend data.
 
-**Q3.7 [S] (Scenario)** Two proposed microfrontends always change together and share one release deadline.
+### Q3.3 [S] — Technical-Layer Splits
 
-- **Q3.7.1:** Should they remain separate?
-- **Q3.7.2:** What would you recommend, and what evidence would you collect first?
+**Why do boundaries based only on technical layers—such as separate teams for forms, tables, navigation, or API calls—often create coupling instead of autonomy?**
 
-**Q3.8 [S] (Scenario)** A team wants one microfrontend for every dashboard widget.
+- Discuss coordinated changes, distributed ownership, release dependencies, and unclear accountability.
+- Identify cases where a shared platform or design-system component is more appropriate than an independently deployed application.
 
-- **Q3.8.1:** How would you evaluate granularity, ownership, and runtime cost?
-- **Q3.8.2:** What would you recommend?
+### Q3.4 [S] (Scenario) — Two Remotes That Always Change Together
 
-**Q3.9 [S] (Scenario)** Checkout crosses catalog, cart, pricing, and payment domains on one page.
+**Scenario:** Two microfrontends share release deadlines, frequently modify the same workflow, and often require coordinated deployments.
 
-- **Q3.9.1:** Where would you place composition and workflow ownership?
-- **Q3.9.2:** What would you design?
+**Question:** How would you determine whether to merge them, redesign their contracts, or keep them separate?
 
-**Q3.10 [S] (Scenario)** A settings area has many routes but one team and one deployment cadence.
+- Examine change history, dependency direction, team ownership, user journeys, and the reasons coordination is required.
+- Compare the cost of a larger boundary with the cost of frequent cross-boundary changes.
+- Describe a reversible experiment and the evidence that would support consolidation.
 
-- **Q3.10.1:** Would route count alone justify multiple microfrontends?
-- **Q3.10.2:** What would you recommend?
+### Q3.5 [S] (Scenario) — One Remote per Widget
 
-**Q3.11 [S] (Scenario)** Teams disagree whether a boundary should follow UI layout or backend services.
+**Scenario:** A team proposes a separately deployed microfrontend for every dashboard widget to maximize reuse and autonomy.
 
-- **Q3.11.1:** Which business and change-coupling signals would you use?
-- **Q3.11.2:** How would you resolve the disagreement?
+**Question:** How would you evaluate the proposed granularity and recommend an alternative if necessary?
 
-**Q3.12 [S] (Scenario)** A microfrontend only wraps shared components and owns no business capability.
+- Assess runtime loading, dependency duplication, deployment overhead, widget ownership, and whether widgets change independently.
+- Distinguish a reusable component, a package, a framework-managed parcel, and an application-level microfrontend.
 
-- **Q3.12.1:** What evidence would justify keeping it independent?
-- **Q3.12.2:** What would you do instead?
+### Q3.6 [S] (Scenario) — Cross-Domain Checkout
 
-**Q3.13 [S]** How would you decompose by business capability, subdomain, route, user journey, or independently changeable area?
+**Scenario:** Checkout displays catalog information, cart contents, pricing, inventory, and payment steps in a tightly coordinated journey.
 
-**Q3.14 [S]** Why prefer coarse-grained boundaries before fine-grained widgets?
+**Question:** Where would you place page composition, workflow ownership, and domain-specific behavior?
 
-**Q3.15 [L] (Scenario)** You are leading boundary discovery for a microfrontend architecture.
+- Discuss a journey or workflow owner, explicit inputs and outputs, and authoritative server-side validation.
+- Explain how to prevent the shell from accumulating domain logic or becoming responsible for the correctness of backend transactions.
 
-- **Q3.15.1:** What techniques would you use?
-- **Q3.15.2:** How would you validate the boundaries before committing?
+### Q3.7 [S] — Boundary Validation
 
-**Q3.16 [A] (Scenario)** You are governing boundaries across an enterprise.
+**How would you validate proposed boundaries before committing to a large-scale decomposition?**
 
-- **Q3.16.1:** What governance would you put in place?
-- **Q3.16.2:** How would you detect boundary drift over time?
+- Use domain workshops, change-history analysis, dependency maps, ownership interviews, prototypes, and a small production-like pilot.
+- Identify measurable evidence: independent releases, reduced coordination, lower change coupling, acceptable user experience, and supportable operational cost.
+
+### Q3.8 [L] (Scenario) — Boundary Drift
+
+**Scenario:** Over time, shared libraries acquire business rules, remotes import one another's internals, and several teams edit the shell to complete routine features.
+
+**Question:** How would you detect and correct boundary drift without destabilizing delivery?
+
+- What architecture checks, dependency graphs, ownership metadata, and change-coupling metrics would you use?
+- How would you prioritize boundary changes and migrate consumers without a big-bang rewrite?
 
 ---
 
 ## 4. Core Architecture Elements & Composition Strategies
 
-**Q4.1 [J]** What is an Application Shell, and what is a microfrontend?
+### Q4.1 [J] — Shell, Remote, and Composition Layer
 
-**Q4.2 [J]** What is a composition layer, and what is a shared design system?
+**What are the responsibilities of an application shell, a microfrontend, a composition layer, and a design system?**
 
-**Q4.3 [M]** What is a Backend for Frontend, and how does it relate to microfrontends?
+- Explain which concerns are normally cross-product concerns (for example, top-level navigation, session bootstrap, and global error handling) and which remain domain-owned.
+- Distinguish visual composition from shared business logic and shared UI primitives.
 
-**Q4.4 [M]** What is runtime configuration, and what is a manifest?
+### Q4.2 [M] — Build-Time and Runtime Composition
 
-**Q4.5 [S]** What is the role of a composition layer, and how does it work?
+**How do build-time composition and runtime composition differ in deployment coupling, compatibility management, rollback, and operational complexity?**
 
-**Q4.6 [S]** What is a shared design system, and what belongs in it?
+- Explain the release artifact and when code is resolved in each approach.
+- Discuss when a shared package or a single build is the more appropriate choice.
 
-**Q4.7 [S] (Scenario)** A shared header contains increasingly complex business rules from every domain.
+### Q4.3 [M] — Route-Level and Component-Level Composition
 
-- **Q4.7.1:** How would you keep the shell from becoming a frontend monolith?
-- **Q4.7.2:** What would you change?
+**How do route-level and component-level composition differ, and what are the implications for ownership and user experience?**
 
-**Q4.8 [J]** What is build-time composition, and what is runtime composition?
+- Compare coarse-grained route ownership with fine-grained widgets embedded within a page.
+- Consider layout coordination, state communication, load performance, fault containment, and accessibility.
 
-**Q4.9 [J]** What is route-level composition, and what is component-level composition?
+### Q4.4 [S] — Choosing a Composition Strategy
 
-**Q4.10 [M]** What is server-side composition, and what is iframe composition?
+**How would you choose among build-time packages, client-side runtime loading, server-side fragments, Web Components, and iframes for a given requirement?**
 
-**Q4.11 [M]** What is hybrid composition, and when would you use it?
+- Consider independent release needs, framework constraints, SEO, first render, security isolation, interaction complexity, hosting constraints, and team capabilities.
+- Explain why these options are not exact substitutes: they operate at different boundaries and can be combined in a hybrid architecture.
 
-**Q4.12 [S]** What are the trade-offs of build-time composition, runtime composition, route-level composition, component-level composition, server-side composition, and iframes?
+### Q4.5 [S] (Scenario) — A Legacy UI in a New Shell
 
-**Q4.13 [S] (Scenario)** A team wants component-level composition for every widget.
+**Scenario:** A legacy application must coexist with a new shell. It is expensive to rewrite, has its own routing and styling, and is not yet safe to expose as a set of modules.
 
-- **Q4.13.1:** What would you evaluate?
-- **Q4.13.2:** What would you recommend?
+**Question:** Would you initially use route isolation, an iframe, a Web Component, or runtime module integration? Explain your choice and exit path.
 
-**Q4.14 [S] (Scenario)** A legacy application must be integrated into a new shell.
+- Identify the minimum integration needed for navigation, authentication, sizing, telemetry, and session continuity.
+- Compare isolation benefits with accessibility, theming, performance, and cross-window communication costs.
+- Define how the temporary integration would be retired or made maintainable.
 
-- **Q4.14.1:** Would you use an iframe, Web Components, or Module Federation?
-- **Q4.14.2:** What trade-offs would you weigh?
+### Q4.6 [S] — Backend for Frontend
 
-**Q4.15 [L] (Scenario)** You are designing the core architecture for a microfrontend platform.
+**What is a Backend for Frontend (BFF), and which problems can it solve for a microfrontend architecture that composition alone cannot?**
 
-- **Q4.15.1:** What composition strategy would you choose, and why?
-- **Q4.15.2:** What would you standardize across teams?
+- Discuss session and token containment, client-specific API aggregation, and reducing browser orchestration.
+- Distinguish a BFF from an edge router, API gateway, domain service, and UI composition layer.
 
-**Q4.16 [L] (Scenario)** You are choosing a composition strategy for a specific system.
+### Q4.7 [L] (Scenario) — Platform Composition Standard
 
-- **Q4.16.1:** What factors matter?
-- **Q4.16.2:** How would you sequence adoption?
+**Scenario:** Multiple product areas need different composition mechanisms, but inconsistent choices are increasing support burden and cross-team integration failures.
 
-**Q4.17 [A] (Scenario)** You are governing core architecture and composition strategies across an enterprise.
+**Question:** How would you define a small set of approved patterns without forcing every use case into one mechanism?
 
-- **Q4.17.1:** What would you standardize, and what would you leave to teams?
-- **Q4.17.2:** How would you handle teams that want different strategies?
+- Which platform-wide contracts must remain stable, regardless of composition technology?
+- What evidence should teams provide to justify an exception?
+- How would you review the policy periodically to avoid turning standards into permanent constraints?
 
 ---
 
 ## 5. Shell Design, Routing & Navigation
 
-**Q5.1 [J]** What is an Application Shell, and what does it contain?
+### Q5.1 [M] — Shell Responsibilities
 
-**Q5.2 [M]** What is the page frame and layout, and who owns it?
+**What should an application shell own, and what should remain outside it to prevent the shell becoming a frontend monolith?**
 
-**Q5.3 [M]** What is top-level navigation, and who owns it?
+- Consider page frame, global navigation, authentication bootstrap, remote discovery, cross-cutting telemetry, and top-level error handling.
+- Discuss how domain features in a shared header or shell can be delegated to domain-owned modules rather than implemented centrally.
 
-**Q5.4 [S]** What is authentication bootstrap, and how should it work?
+### Q5.2 [S] — Routing Ownership and Contracts
 
-**Q5.5 [S]** What is microfrontend discovery, and what is loading?
+**How should top-level routes, nested routes, route registration, and browser-history ownership be divided between the shell and remotes?**
 
-**Q5.6 [S]** What is global error handling, and how should it work?
+- Define who owns route matching, route changes, not-found behavior, navigation events, and URL query parameters.
+- Explain how a navigation contract avoids two routers competing over browser history.
 
-**Q5.7 [S]** What business logic should not be in the shell, and why?
+### Q5.3 [S] — Deep Links and Refreshes
 
-**Q5.8 [S] (Scenario)** A shared header contains increasingly complex business rules from every domain.
+**A deep link works after in-app navigation but returns 404 when opened directly or refreshed. How would you diagnose and fix it?**
 
-- **Q5.8.1:** How would you keep the shell from becoming a frontend monolith?
-- **Q5.8.2:** What would you change?
+- Inspect server/CDN fallback rules, asset paths, base paths, route rewrites, and authorization redirects.
+- Explain how to avoid rewriting asset requests or API paths to the SPA entry point.
 
-**Q5.9 [S]** What is a stable shell contract, and why does it matter?
+### Q5.4 [S] — Remote Discovery and Configuration
 
-**Q5.10 [S]** What is route registration, remote discovery, shared context bootstrap, and shell version compatibility?
+**How should a shell discover remotes and apply environment- or tenant-specific runtime configuration?**
 
-**Q5.11 [S]** What is shell-owned top-level routing, and what is microfrontend-owned nested routing?
+- Compare a static route map, a runtime manifest, and service-based discovery.
+- Discuss schema validation, allowed origins, cache behavior, fallback values, configuration ownership, and how secrets must be kept out of public frontend configuration.
 
-**Q5.12 [S]** What is the URL as shared application state, and why does it matter?
+### Q5.5 [S] (Scenario) — Navigation and History Conflict
 
-**Q5.13 [S]** What is a navigation contract, and how would you define it?
+**Scenario:** The shell and a remote both push browser-history entries for the same user action. Back navigation skips pages or repeatedly returns to a route.
 
-**Q5.14 [S] (Scenario)** The shell and a remote both control browser history, causing duplicate navigation and broken back buttons.
+**Question:** How would you assign routing responsibilities and diagnose the existing conflict?
 
-- **Q5.14.1:** How should routing ownership change?
-- **Q5.14.2:** What would you fix?
+- Identify duplicate listeners, multiple routers, base-path mistakes, and navigation events that trigger each other.
+- Explain how the system should support direct links, back/forward navigation, and unmounting a remote.
 
-**Q5.15 [S] (Scenario)** Deep links work from in-app navigation but return `404` on browser refresh.
+### Q5.6 [S] — Session and Global Error Bootstrap
 
-- **Q5.15.1:** Which CDN or server routing rule is missing?
-- **Q5.15.2:** What would you fix?
+**How should the shell coordinate authentication readiness, remote startup, and global error handling without making every remote dependent on shell internals?**
 
-**Q5.16 [J]** What is route-level composition, and how does it work?
+- Discuss explicit context contracts, loading states, cancellation, timeout handling, and recovery when session bootstrap fails.
+- Distinguish authentication UI state from authorization enforcement by backend APIs.
 
-**Q5.17 [M]** What is one microfrontend per major route, and why does it help?
+### Q5.7 [L] (Scenario) — Route-Level Ownership Model
 
-**Q5.18 [S]** What is independent loading, and how does it work?
+**Scenario:** A platform has multiple product teams, nested routes, a shared navigation system, and both optional and critical remotes.
 
-**Q5.19 [S]** What is coarse-grained integration, and what are the trade-offs?
+**Question:** Design a routing and navigation model that allows teams to release independently while preserving a coherent product experience.
 
-**Q5.20 [L] (Scenario)** You are designing route-level composition and routing for a platform.
-
-- **Q5.20.1:** How would you assign route ownership?
-- **Q5.20.2:** How would you keep the navigation consistent?
-
-**Q5.21 [A] (Scenario)** You are governing shell and routing design across an enterprise.
-
-- **Q5.21.1:** What would you standardize?
-- **Q5.21.2:** How would you handle teams that resist?
+- Describe route ownership, metadata or registration, not-found behavior, redirects, and compatibility requirements.
+- Explain how navigation and accessibility are tested across shell and remote boundaries.
+- State what the shell should do when a remote cannot be discovered or loaded.
 
 ---
 
 ## 6. Communication, State & UI Consistency
 
-**Q6.1 [J]** What is URL-driven communication, and how does it work?
+### Q6.1 [J–M] — Choosing a Communication Mechanism
 
-**Q6.2 [M]** What is a browser event, and when would you use one?
+**How would you choose between URL state, explicit props/callbacks, browser events, a shared package, and backend-mediated communication between microfrontends?**
 
-**Q6.3 [M]** What is an explicit callback, and what is an interface?
+- Match the mechanism to the lifetime, scope, ownership, and consistency needs of the information.
+- Discuss why the URL is useful for shareable navigation state but not a suitable store for secrets or arbitrary application data.
 
-**Q6.4 [S]** What is backend-mediated state, and when would you use it?
+### Q6.2 [M] — State Ownership
 
-**Q6.5 [S]** Why avoid a global shared store by default?
+**How would you separate local UI state, server state, session context, and genuinely cross-application state?**
 
-**Q6.6 [S] (Scenario)** Two microfrontends emit events with the same name but incompatible payloads.
+- Explain why sharing a state library or store does not automatically create a sound ownership model.
+- Discuss cache invalidation, stale data, optimistic updates, and which domain is authoritative for a piece of data.
 
-- **Q6.6.1:** How would you version and govern event contracts?
-- **Q6.6.2:** What would you change?
+### Q6.3 [S] — Event Contracts and Hidden Coupling
 
-**Q6.7 [S] (Scenario)** A user updates a profile in one microfrontend, but another displays stale data.
+**How can browser events or an event bus introduce hidden coupling, and how would you keep event-based integration understandable and evolvable?**
 
-- **Q6.7.1:** Would you use an event, cache invalidation, or server refetch?
-- **Q6.7.2:** What would you choose, and why?
+- Discuss namespacing, typed or schema-validated payloads, ownership, compatibility, lifecycle cleanup, and event documentation.
+- Explain when direct contracts, a shared API, or backend workflow orchestration are more suitable than chained events.
 
-**Q6.8 [S] (Scenario)** An event bus contains dozens of undocumented events and hidden workflows.
+### Q6.4 [S] (Scenario) — Stale Cross-Domain Data
 
-- **Q6.8.1:** When should communication move to explicit contracts or backend orchestration?
-- **Q6.8.2:** What would you change?
+**Scenario:** A user changes a profile in one remote, but a second remote continues to show the old value. The applications use different server-state caches and refresh at different times.
 
-**Q6.9 [S]** What is event schema evolution, event ordering, and duplicate handling?
+**Question:** How would you establish the required consistency behavior and choose between invalidation events, refetching, shared cache mechanisms, and backend changes?
 
-**Q6.10 [S]** What is a shared server-state cache boundary, and what is an optimistic update across domains?
+- Identify the source of truth and whether immediate consistency is actually required.
+- Consider duplicated requests, race conditions, optimistic rollback, cache keys, and offline or failure behavior.
 
-**Q6.11 [S]** What is cross-tab communication, and what is cross-window communication?
+### Q6.5 [S] (Scenario) — The Global Store
 
-**Q6.12 [S]** What is URL consistency, and why does it matter?
+**Scenario:** A proposed global store contains authentication details, theme, cart, search filters, and each domain's full server data model. Every schema change causes coordinated releases.
 
-**Q6.13 [S]** How would you avoid event-driven hidden coupling?
+**Question:** How would you reduce coupling while preserving the interactions the product genuinely needs?
 
-**Q6.14 [S] (Scenario)** A shared store is proposed for authentication, cart, theme, and all domain data.
+- Classify state by ownership, lifetime, sensitivity, and shareability.
+- Explain what should move to URLs, domain-owned stores, server APIs, session context, or design tokens.
+- Describe a staged migration that can coexist with the current store.
 
-- **Q6.14.1:** Which state is truly global?
-- **Q6.14.2:** What would you recommend?
+### Q6.6 [M] — Design System Scope
 
-**Q6.15 [S] (Scenario)** Several microfrontends mutate one global Redux store, and every schema change requires coordinated releases.
+**What belongs in a shared design system, and how is it different from a shared business-feature library?**
 
-- **Q6.15.1:** How would you restore domain ownership?
-- **Q6.15.2:** What would you change?
+- Discuss design tokens, accessible primitives, component APIs, visual guidance, and version compatibility.
+- Explain why domain workflows and policy rules should not be added to the design system merely because multiple teams need them.
 
-**Q6.16 [J]** What is a design token, and why is it important?
+### Q6.7 [S] — Consistency Without Centralized Business Logic
 
-**Q6.17 [M]** What is a reusable design-system component, and what belongs in it?
+**How can a platform maintain consistent navigation, localization, theming, errors, loading states, and accessibility while allowing domains to own their behavior?**
 
-**Q6.18 [M]** What is an accessibility standard, and how would you enforce it?
+- Consider shared standards, versioned UI packages, conformance tests, documented extension points, and escape hatches.
+- Discuss who owns global overlays, focus handling, locale context, and shared interaction patterns.
 
-**Q6.19 [S]** What are product-wide navigation conventions, and how would you maintain them?
+### Q6.8 [S] (Scenario) — Event Bus Becomes a Workflow Engine
 
-**Q6.20 [S]** How would you achieve central consistency without shared business logic?
+**Scenario:** An event bus has dozens of undocumented event types. Business processes rely on event ordering and implicit side effects, so changes frequently break unrelated remotes.
 
-**Q6.21 [S] (Scenario)** A remote's global CSS changes buttons in every other domain.
+**Question:** How would you map and simplify the communication model?
 
-- **Q6.21.1:** Which isolation and design-system strategies would you apply?
-- **Q6.21.2:** What would you change?
+- Identify consumers and producers, payload schemas, ordering assumptions, duplicate handling, and failure recovery.
+- Decide which notifications can remain events and which workflows need an explicit owner or authoritative backend process.
+- Define how event contracts will be tested and deprecated.
 
-**Q6.22 [S] (Scenario)** Each team implements modals independently, producing z-index and focus-management failures.
+### Q6.9 [L] (Scenario) — UI and State Governance
 
-- **Q6.22.1:** What belongs in shared platform primitives?
-- **Q6.22.2:** What would you change?
+**Scenario:** An enterprise wants consistent UI behavior but teams use different frameworks, release at different rates, and own separate product domains.
 
-**Q6.23 [S] (Scenario)** Design-system updates require all teams to release simultaneously.
+**Question:** Propose a governance model for shared state, interaction contracts, and design-system evolution.
 
-- **Q6.23.1:** How would versioning and backward compatibility improve autonomy?
-- **Q6.23.2:** What would you change?
-
-**Q6.24 [L] (Scenario)** You are designing communication and state management for a platform.
-
-- **Q6.24.1:** How would you define state ownership and communication contracts?
-- **Q6.24.2:** How would you keep the design understandable?
-
-**Q6.25 [L] (Scenario)** You are governing UI consistency and design systems across an enterprise.
-
-- **Q6.25.1:** What would you standardize?
-- **Q6.25.2:** How would you balance consistency against team autonomy?
-
-**Q6.26 [A] (Scenario)** You are governing communication and state across an enterprise.
-
-- **Q6.26.1:** What governance would you put in place?
-- **Q6.26.2:** How would you measure effectiveness?
-
-**Q6.27 [A] (Scenario)** You are building a design-system governance model.
-
-- **Q6.27.1:** Who owns the design system?
-- **Q6.27.2:** How would you handle exceptions?
+- State which contracts and accessibility requirements are mandatory and which implementation choices remain local.
+- Explain how backward compatibility, consumer feedback, adoption metrics, and deprecation windows will work.
 
 ---
 
 ## 7. Client-Side & Build-Time Composition
 
-**Q7.1 [S]** What is a host application, and what is a remote application?
+### Q7.1 [S] — Runtime Module Loading
 
-**Q7.2 [S]** What is runtime module loading, and how does it work?
+**How does client-side runtime composition load and initialize a remote module, and where can loading fail?**
 
-**Q7.3 [S]** What is Module Federation, and what problem does it solve?
+- Discuss discovery, entry-point retrieval, chunk loading, module evaluation, lifecycle initialization, and rendering.
+- Consider network failures, CORS, Content Security Policy (CSP), MIME types, base/public paths, stale caches, and incompatible exports.
 
-**Q7.4 [S]** What are import maps, and when would you use them?
+### Q7.2 [S] — Module Federation and Alternatives
 
-**Q7.5 [S]** What are Web Components, and how do they support microfrontends?
+**What problem does Module Federation solve, and when would import maps, Web Components, an orchestration framework, or build-time packages be a better fit?**
 
-**Q7.6 [S]** What is a microfrontend orchestration framework?
+- Explain that these approaches have different responsibilities: dependency/module sharing, URL-to-module resolution, standard DOM integration, lifecycle orchestration, and build-time reuse.
+- Compare operational complexity, versioning, framework coupling, and runtime discovery rather than treating the mechanisms as interchangeable.
 
-**Q7.7 [S]** What is a loading boundary, and what is an error boundary?
+### Q7.3 [S] — Loading and Error Boundaries
 
-**Q7.8 [S] (Scenario)** A remote works in local development but fails behind the production CDN.
+**How should a client-composed application handle loading, initialization, rendering, and unmount failures for an individual remote?**
 
-- **Q7.8.1:** Which origin, MIME type, CSP, caching, and public-path settings would you inspect?
-- **Q7.8.2:** What would you fix?
+- Distinguish a loading fallback from an error boundary and from transport retry logic.
+- Discuss timeout budgets, bounded retries, cancellation where supported, cleanup, critical versus optional remotes, and recovery without blanking the entire application.
 
-**Q7.9 [S]** What is a shared package dependency, and when would you use it?
+### Q7.4 [S] (Scenario) — Works Locally, Fails Behind the CDN
 
-**Q7.10 [S]** What is simple local integration?
+**Scenario:** A remote works in local development but fails in production, where assets are served from a CDN and the remote uses a different origin.
 
-**Q7.11 [S]** What is single build and release coupling, and why is it a problem?
+**Question:** How would you isolate the cause and verify the fix?
 
-**Q7.12 [S]** What is version alignment, and how would you manage it?
+- Inspect request/response status, CORS headers, CSP, MIME types, public paths, cache headers, remote entry URLs, and chunk URLs.
+- Explain how you would distinguish a network or configuration failure from an API or runtime compatibility failure.
 
-**Q7.13 [S]** When is build-time composition appropriate?
+### Q7.5 [S] — Build-Time Composition and Release Coupling
 
-**Q7.14 [S] (Scenario)** A stable shared UI library is needed across teams.
+**When is build-time composition appropriate, and how can a shared package remain reusable without creating unnecessary coordinated releases?**
 
-- **Q7.14.1:** Would you use build-time or runtime composition?
-- **Q7.14.2:** What would you choose, and why?
+- Discuss semver, API stability, consumer testing, package ownership, and whether the package contains primitives or domain behavior.
+- Explain the trade-off between deployment independence and a simpler, reproducible build.
 
-**Q7.15 [L] (Scenario)** You are designing client-side and build-time composition for a platform.
+### Q7.6 [S] — Web Components and Orchestration
 
-- **Q7.15.1:** What would you standardize?
-- **Q7.15.2:** How would you handle teams that need different approaches?
+**What do Web Components and a microfrontend orchestration framework provide, and what problems do they not solve automatically?**
 
-**Q7.16 [L] (Scenario)** You are choosing build-time composition for a specific use case.
+- Cover browser-level component contracts, lifecycle registration, routing activation, mount/unmount, framework cleanup, styling, and shared context.
+- Explain that a standard element interface does not by itself guarantee CSS isolation, security isolation, accessibility, or independent deployment.
 
-- **Q7.16.1:** What factors would drive the choice?
-- **Q7.16.2:** What would you recommend?
+### Q7.7 [L] (Scenario) — Choosing the Client Integration Model
 
-**Q7.17 [A] (Scenario)** You are governing client-side and build-time composition across an enterprise.
+**Scenario:** A platform has several teams, a common shell, some stable shared UI, and a few domains that need independent runtime releases. The current proposal uses runtime composition for every component.
 
-- **Q7.17.1:** What governance would you put in place?
-- **Q7.17.2:** How would you measure effectiveness?
+**Question:** Design the smallest composition model that satisfies the actual autonomy requirements.
+
+- Identify which parts should be packages, route-level remotes, component-level integrations, or ordinary local components.
+- Explain how local development, version compatibility, ownership, and failure containment would work.
 
 ---
 
 ## 8. Server-Side, Edge & Iframe Composition
 
-**Q8.1 [S]** What is a server-rendered fragment, and how does it work?
+### Q8.1 [S] — Server and Edge Composition
 
-**Q8.2 [S]** What is edge-side assembly, and when would you use it?
+**How do server-side fragment composition and edge-side assembly work, and which latency, availability, caching, and deployment trade-offs do they introduce?**
 
-**Q8.3 [S]** What is fragment caching, and how does it work?
+- Explain the difference between assembling HTML/fragments and loading remote JavaScript in the browser.
+- Consider the number of origin calls, parallelism, fragment deadlines, cacheability, personalized responses, and fallback behavior.
 
-**Q8.4 [S]** What is initial-render performance, and how does it compare to client-side?
+### Q8.2 [S] — Streaming and Hydration
 
-**Q8.5 [S]** What is failure handling, and what is timeout handling?
+**In a server-rendered microfrontend architecture, what problems can arise from streaming, hydration, fragment ordering, and server/client version skew?**
 
-**Q8.6 [S]** What is hydration coordination, and why is it important?
+- Discuss the requirements of the specific rendering framework; do not assume that all frameworks support the same hydration or selective-hydration model.
+- Explain how mismatches are diagnosed and how a fragment can fail without corrupting unrelated page content.
 
-**Q8.7 [S] (Scenario)** One optional widget is slow and delays the entire server-rendered page.
+### Q8.3 [S] (Scenario) — One Slow Optional Fragment
 
-- **Q8.7.1:** How would fragment deadlines and streaming change composition?
-- **Q8.7.2:** What would you change?
+**Scenario:** A server-composed page waits for an optional recommendation fragment. When that service slows down, time to first response and the entire page's usability regress.
 
-**Q8.8 [S] (Scenario)** Server-side composition improves first render but increases origin latency and operational complexity.
+**Question:** How would you redesign the fragment deadline and rendering strategy?
 
-- **Q8.8.1:** When is the trade-off justified?
-- **Q8.8.2:** What would you recommend?
+- Consider parallel fragment retrieval, independent timeouts, streaming or deferred client loading, caching, and a product-appropriate fallback.
+- Explain the effects on first render, layout stability, SEO, and observability.
 
-**Q8.9 [S]** What is runtime isolation, and what is CSS isolation?
+### Q8.4 [S] — Iframe Isolation and Costs
 
-**Q8.10 [S]** What is security sandboxing, and how does it work?
+**When is iframe composition useful, and which isolation, accessibility, navigation, responsive-layout, and communication trade-offs must be addressed?**
 
-**Q8.11 [S]** What are accessibility challenges, and what are responsive-layout challenges with iframes?
+- Explain origin separation and the role and limits of the iframe `sandbox` attribute.
+- Discuss `postMessage` origin/source validation, focus management, resizing, navigation control, and restrictions on storage or popups.
 
-**Q8.12 [S]** What is navigation complexity, and what is communication complexity?
+### Q8.5 [S] (Scenario) — Embedding an Untrusted Partner UI
 
-**Q8.13 [S]** When would you use an iframe for untrusted or legacy applications?
+**Scenario:** A product needs to embed a third-party UI that should not receive unrestricted access to the host DOM, session, or origin capabilities.
 
-**Q8.14 [S] (Scenario)** An untrusted partner UI must appear inside the product.
+**Question:** Design a suitable isolation and communication model, and explain the limits of the protection.
 
-- **Q8.14.1:** Would an iframe sandbox provide an appropriate isolation boundary?
-- **Q8.14.2:** What would you recommend?
+- Evaluate a sandboxed iframe, a dedicated origin, the minimum required permissions, and a narrow message protocol.
+- Explain why loading untrusted JavaScript directly into the host page does not provide a comparable security boundary.
 
-**Q8.15 [S]** What is server-side fragment composition, streaming rendering, selective hydration, progressive hydration, hydration-order dependency, server and client version alignment, and hydration mismatch recovery?
+### Q8.6 [S] — SEO and Metadata Ownership
 
-**Q8.16 [S]** Who owns SEO, and who owns social metadata in a server-rendered microfrontend architecture?
+**In a server-rendered microfrontend system, who owns page title, canonical URL, social metadata, structured data, and indexability?**
 
-**Q8.17 [L] (Scenario)** You are designing server-side composition for a platform.
+- Discuss the shell's responsibility for page-level metadata and the remote's responsibility for domain-specific content or metadata inputs.
+- Explain how duplicate or conflicting metadata and client-only content can affect crawlers and link previews.
 
-- **Q8.17.1:** How would you handle failure, timeouts, and hydration?
-- **Q8.17.2:** How would you measure performance?
+### Q8.7 [L] (Scenario) — Hybrid Rendering Strategy
 
-**Q8.18 [L] (Scenario)** You are designing an iframe integration for a legacy or untrusted application.
+**Scenario:** A global product needs fast initial content, some SEO-sensitive routes, interactive authenticated pages, and optional widgets that can degrade independently.
 
-- **Q8.18.1:** How would you isolate, sandbox, and communicate?
-- **Q8.18.2:** What trade-offs would you accept?
+**Question:** Design a hybrid composition strategy and explain which routes or fragments should use each rendering mode.
 
-**Q8.19 [A] (Scenario)** You are governing server-side composition and iframe usage across an enterprise.
-
-- **Q8.19.1:** What governance would you put in place?
-- **Q8.19.2:** How would you handle teams that want to use them inconsistently?
-
-**Q8.20 [A] (Scenario)** You are governing SSR across an enterprise.
-
-- **Q8.20.1:** What standards would you set?
-- **Q8.20.2:** How would you measure effectiveness?
+- Compare server-side, edge, and client-side composition using measured user and operational requirements.
+- Define timeouts, caching boundaries, version compatibility, hydration behavior, and fallback policies.
 
 ---
 
 ## 9. Shared Dependencies & Module Federation
 
-**Q9.1 [S]** What is framework sharing, and what is runtime sharing?
+### Q9.1 [S] — Sharing Versus Duplicating Dependencies
 
-**Q9.2 [S]** What is a singleton dependency, and why can it cause problems?
+**How would you decide which dependencies to share at runtime and which to bundle independently?**
 
-**Q9.3 [S]** What is version compatibility, and how would you manage it?
+- Consider package size, initialization cost, shared global state, framework constraints, compatibility, deployment cadence, and cache reuse.
+- Explain why sharing every dependency can increase coupling and why duplicating every dependency can increase download and execution cost.
 
-**Q9.4 [S]** What is duplicate dependency cost, and how would you measure it?
+### Q9.2 [S] — Singleton and Version Negotiation
 
-**Q9.5 [S]** What is shared-library coupling, and how would you avoid it?
+**How do singleton dependencies, required-version ranges, and runtime version negotiation work in a Module Federation setup, and what can still go wrong?**
 
-**Q9.6 [S]** What is independent upgrade, and why is it important?
+- Discuss the role of the shared scope, fallback providers, incompatible versions, initialization order, and the cost of loading multiple versions.
+- Distinguish configuration behavior from a guarantee that two libraries or frameworks are semantically compatible.
 
-**Q9.7 [S] (Scenario)** The host and remote require incompatible singleton framework versions.
+### Q9.3 [S] (Scenario) — Incompatible Framework Versions
 
-- **Q9.7.1:** How would you diagnose and resolve version negotiation?
-- **Q9.7.2:** What would you change?
+**Scenario:** A host and remote require incompatible versions of a framework. Making the framework a singleton causes initialization failures, while allowing multiple versions increases bundle size and may duplicate global behavior.
 
-**Q9.8 [S] (Scenario)** Sharing every dependency improves bundle size but remote deployments begin breaking each other.
+**Question:** How would you diagnose the exact conflict and choose among alignment, separate runtimes, a different integration boundary, or a staged upgrade?
 
-- **Q9.8.1:** Where should the sharing boundary move?
-- **Q9.8.2:** What would you change?
+- Inspect the dependency graph, shared-scope configuration, required ranges, actual runtime versions, and framework assumptions.
+- Explain how the selected solution affects independent upgrades, bundle cost, supportability, and rollback.
 
-**Q9.9 [S]** What is share-nothing, share stable platform libraries, share framework runtime selectively, and multiple framework versions?
+### Q9.4 [S] — Stable Shared Libraries
 
-**Q9.10 [S]** What is a required version range, and what is a singleton conflict?
+**What makes a library a suitable shared platform dependency rather than a hidden channel for cross-domain coupling?**
 
-**Q9.11 [S]** What is a dependency budget, and how would you enforce it?
+- Consider API stability, ownership, semantic versioning, dependency direction, domain concepts, release frequency, and test coverage.
+- Discuss when an independent package is better than a runtime-shared module.
 
-**Q9.12 [S]** What is upgrade sequencing, and how would you manage it?
+### Q9.5 [S] — Dependency Budgets and Upgrade Policy
 
-**Q9.13 [S]** What is a host container, a remote container, an exposed module, a remote entry, a manifest, and a shared dependency scope?
+**How would you manage dependency budgets, framework upgrades, and compatibility across independently deployed remotes?**
 
-**Q9.14 [S]** What is version negotiation, singleton initialization, dynamic remote resolution, eager loading, and lazy loading in Module Federation?
+- Explain how bundle analysis and dependency inventory differ from setting an arbitrary limit on dependency count.
+- Describe compatibility matrices, staged upgrades, deprecation windows, and test coverage for supported host/remote combinations.
 
-**Q9.15 [L] (Scenario)** You are designing a shared dependency strategy across a platform.
+### Q9.6 [S] — Dynamic Remote Resolution
 
-- **Q9.15.1:** What would you share, and what would you keep independent?
-- **Q9.15.2:** How would you enforce the strategy?
+**How should remote entry points be resolved and secured at runtime, and how do eager and lazy loading affect startup behavior?**
 
-**Q9.16 [L] (Scenario)** You are designing Module Federation for a platform.
+- Discuss trusted manifests, allowed origins, immutable versioned artifacts, cache behavior, fallback versions, and startup dependency ordering.
+- Explain the operational and security implications of a mutable `latest` URL.
 
-- **Q9.16.1:** How would you configure version negotiation and singleton initialization?
-- **Q9.16.2:** How would you handle independent upgrades?
+### Q9.7 [L] (Scenario) — Enterprise Sharing Strategy
 
-**Q9.17 [A] (Scenario)** You are governing dependencies and Module Federation across an enterprise.
+**Scenario:** Teams have independently configured shared dependencies. Some share framework internals unnecessarily; others load duplicate runtimes and inconsistent design-system versions.
 
-- **Q9.17.1:** What standards would you set?
-- **Q9.17.2:** How would you handle teams that resist?
+**Question:** Propose a dependency-sharing policy that improves performance without forcing all teams into lockstep releases.
+
+- Define what should be centrally recommended, measured, and tested.
+- Explain how exceptions, upgrades, rollback, and support ownership would work.
 
 ---
 
 ## 10. Integration Contracts & Runtime Lifecycle
 
-**Q10.1 [S]** What is a bootstrap lifecycle, mount, update, and unmount?
+### Q10.1 [S] — Remote Lifecycle
 
-**Q10.2 [S]** What is an input contract, and what is an output contract?
+**What lifecycle contract should a runtime-integrated microfrontend expose, and what must happen during mount, update, and unmount?**
 
-**Q10.3 [S]** What is a route-registration contract?
+- Discuss initialization, input handling, DOM ownership, asynchronous work, event listeners, timers, observers, and cleanup.
+- Explain how lifecycle requirements vary between a framework-managed remote, a custom element, and an orchestration framework.
 
-**Q10.4 [S]** What is capability discovery?
+### Q10.2 [S] — Inputs, Outputs, and Capabilities
 
-**Q10.5 [S]** What is contract versioning, runtime compatibility checking, and graceful rejection of incompatible remotes?
+**How should a host and remote define stable inputs, outputs, route registration, capabilities, and error behavior?**
 
-**Q10.6 [S] (Scenario)** A cached shell loads a newly deployed remote with an incompatible contract.
+- Prefer explicit contracts over undocumented imports of another remote's internal modules.
+- Discuss schemas, type generation, defaults, validation, ownership, and what should happen when an optional capability is absent.
 
-- **Q10.6.1:** How would contract versioning handle version skew?
-- **Q10.6.2:** What would you implement?
+### Q10.3 [S] — Compatibility and Version Skew
 
-**Q10.7 [S] (Scenario)** A remote partially mounts and leaks listeners when navigation occurs.
+**How would you preserve compatibility when cached shells, independently deployed remotes, and runtime manifests can be at different versions?**
 
-- **Q10.7.1:** Which lifecycle contract and cleanup tests are missing?
-- **Q10.7.2:** What would you fix?
+- Explain supported version ranges, additive changes, deprecation windows, compatibility checks, and graceful rejection of incompatible remotes.
+- Discuss why a version string alone is insufficient without defined compatibility semantics.
 
-**Q10.8 [S]** What is a consumer-driven contract, and how does it work?
+### Q10.4 [S] (Scenario) — Partial Mount and Leaked Resources
 
-**Q10.9 [S]** What is schema compatibility, type compatibility, and additive evolution?
+**Scenario:** A remote fails halfway through initialization. A user navigates away and returns, producing duplicate event handlers and repeated network calls.
 
-**Q10.10 [S]** What is a deprecation window, a compatibility matrix, contract telemetry, and an ownership and support policy?
+**Question:** How would you locate the lifecycle defect and redesign cleanup and recovery?
 
-**Q10.11 [S] (Scenario)** All microfrontends pass their own tests, but the integrated application fails after one contract change.
+- Inspect partially completed initialization, rejected promises, event subscriptions, timers, observers, and component-framework teardown.
+- Explain how mount/unmount idempotency and failure-path tests would verify the fix.
 
-- **Q10.11.1:** Which compatibility test was missing?
-- **Q10.11.2:** What would you change?
+### Q10.5 [S] — Contract Testing
 
-**Q10.12 [L] (Scenario)** You are designing runtime integration contracts for a platform.
+**What is consumer-driven contract testing, and how would you use it for shell/remote and remote/service integrations?**
 
-- **Q10.12.1:** What would you standardize across remotes?
-- **Q10.12.2:** How would you handle version skew?
+- Discuss what the consumer needs, how providers verify compatibility, and where contract tests do not replace end-to-end or browser integration tests.
+- Explain how schema and behavioral compatibility differ.
 
-**Q10.13 [L] (Scenario)** You are governing contracts across an enterprise.
+### Q10.6 [S] (Scenario) — Individually Green, Integrated Red
 
-- **Q10.13.1:** What governance would you put in place?
-- **Q10.13.2:** How would you detect drift?
+**Scenario:** Every remote passes its own pipeline, but the composed application breaks when a remote changes a required input or output.
 
-**Q10.14 [A] (Scenario)** You are building a contract governance model.
+**Question:** Which integration and compatibility checks are missing, and where should they run in the delivery process?
 
-- **Q10.14.1:** What would you standardize, and what would you leave to teams?
-- **Q10.14.2:** How would you handle teams that resist?
+- Consider contract tests, a small integrated test suite, supported version-skew combinations, and post-deployment smoke tests.
+- Balance early feedback against the cost of testing every possible remote combination.
+
+### Q10.7 [L] (Scenario) — Contract Governance
+
+**Scenario:** A platform has several remote technologies and many teams. Unannounced contract changes frequently break consumers, while central approvals slow down routine releases.
+
+**Question:** Design a contract governance approach that is enforceable but does not require manual approval for every change.
+
+- Define machine-checkable compatibility rules, ownership metadata, telemetry, deprecation windows, and emergency-change procedures.
+- Explain which changes need review and which can be validated automatically.
 
 ---
 
 ## 11. Authentication, Security & Isolation
 
-**Q11.1 [S]** What is shared sign-in experience, and how would you implement it?
+### Q11.1 [S] — Authentication and Authorization Boundaries
 
-**Q11.2 [S]** What is shell session bootstrap, and how does it work?
+**How should a microfrontend platform separate sign-in experience, session management, route visibility, and authorization enforcement?**
 
-**Q11.3 [S]** What is a Backend for Frontend session pattern?
+- Discuss the shell's responsibility for consistent session context and the API's responsibility to authorize each protected operation.
+- Explain how session expiry, refresh, logout, and step-up authentication should behave across remotes.
 
-**Q11.4 [S]** What is route visibility versus server-side authorization?
+### Q11.2 [S] — Token Storage and BFF
 
-**Q11.5 [S]** Why avoid token broadcast between microfrontends?
+**What are the security trade-offs of storing access tokens in browser storage versus using a Backend for Frontend with a server-managed session?**
 
-**Q11.6 [S]** What is consistent session-expiration behavior?
+- Consider XSS exposure, cookie scope, `HttpOnly`, `SameSite`, CSRF defenses, token lifetime, cross-site deployment, and operational complexity.
+- Avoid treating any one storage choice as a complete security solution; explain the threat model and controls around it.
 
-**Q11.7 [S] (Scenario)** Each microfrontend stores a copy of the access token in browser storage.
+### Q11.3 [S] (Scenario) — Compromised Remote
 
-- **Q11.7.1:** How would a Backend for Frontend reduce exposure?
-- **Q11.7.2:** What would you change?
+**Scenario:** A remote runs as JavaScript in the same page origin and is compromised. It may be able to read host DOM data and browser-accessible tokens, regardless of the business domain it represents.
 
-**Q11.8 [S] (Scenario)** Several microfrontends independently refresh the same session and create a request storm.
+**Question:** How would you contain the blast radius and revise the trust model?
 
-- **Q11.8.1:** Which layer should own session renewal?
-- **Q11.8.2:** What would you change?
+- Distinguish code ownership or repository separation from runtime security isolation.
+- Evaluate a separate origin and sandboxed iframe for lower-trust content, narrow message contracts, token containment, artifact provenance, emergency disablement, and incident response.
+- Explain which controls reduce likelihood and which reduce impact; do not claim CSP or CSS scoping can fully isolate same-page JavaScript.
 
-**Q11.9 [S] (Scenario)** The shell hides an admin route, but the API accepts requests from ordinary users.
+### Q11.4 [S] — CSP, SRI, and Dynamic Code
 
-- **Q11.9.1:** Where must authorization be enforced?
-- **Q11.9.2:** What would you fix?
+**How do Content Security Policy (CSP), Subresource Integrity (SRI), trusted manifests, and origin allowlists contribute to runtime-loading security, and what are their limitations?**
 
-**Q11.10 [S] (Scenario)** Logout clears the shell state but leaves a Backend for Frontend session active.
+- Discuss strict allowlists, nonces or hashes where suitable, artifact integrity, trusted deployment paths, and reporting.
+- Explain why SRI for a single entry script does not automatically establish integrity for every dynamically fetched chunk or module in a remote graph.
 
-- **Q11.10.1:** Which browser and server sessions must be terminated?
-- **Q11.10.2:** What would you fix?
+### Q11.5 [S] — Supply-Chain Security
 
-**Q11.11 [S]** What is runtime-loaded code as a trust boundary?
+**How would you secure the build-to-browser supply chain for independently deployed remotes?**
 
-**Q11.12 [S]** What is Content Security Policy, and how does it apply to microfrontends?
+- Consider dependency scanning, SBOMs, provenance, artifact signing or verification, immutable storage, access control, secret handling, vulnerability ownership, and emergency revocation.
+- Explain how a remote can be disabled quickly without depending on a full shell release.
 
-**Q11.13 [S]** What is Subresource Integrity, and what are its limitations with dynamic modules?
+### Q11.6 [S] — Browser and Iframe Boundaries
 
-**Q11.14 [S]** What is a trusted artifact registry, a manifest, and a remote origin allowlist?
+**What do same-origin policy, iframe sandboxing, cross-origin messaging, and browser permission controls provide, and what do they not provide?**
 
-**Q11.15 [S]** What is supply-chain security, cross-origin isolation, iframe sandbox, and Permission Policy?
+- Discuss the minimum required sandbox permissions and strict validation of `postMessage` origin, source, and payload.
+- Explain why an iframe's origin and configuration matter, and why allowing scripts and same-origin behavior together can undermine intended isolation in some designs.
 
-**Q11.16 [S]** What is DOM-based XSS across integration boundaries?
+### Q11.7 [S] (Scenario) — Session Refresh Storm
 
-**Q11.17 [S] (Scenario)** A compromised remote artifact can read tokens and DOM data from every other domain.
+**Scenario:** Several remotes independently refresh the same session and create a burst of concurrent requests. Logout clears shell state but leaves the server-side BFF session active.
 
-- **Q11.17.1:** How would trust boundaries and token containment change?
-- **Q11.17.2:** What would you change?
+**Question:** How would you establish a single, reliable session lifecycle?
 
-**Q11.18 [S] (Scenario)** A remote hosted on a new CDN origin is blocked by Content Security Policy.
+- Decide which layer owns refresh coordination, concurrent-request handling, expiry state, and logout propagation.
+- Consider cross-tab behavior, race conditions, server-side session invalidation, redirects, and recovery from refresh failure.
 
-- **Q11.18.1:** How would you update trust without allowing arbitrary remote code?
-- **Q11.18.2:** What would you change?
+### Q11.8 [S] (Scenario) — CSP Blocks a New Remote
 
-**Q11.19 [S] (Scenario)** A remote includes a vulnerable transitive package.
+**Scenario:** A newly deployed remote is blocked by CSP. A proposed quick fix is to allow scripts from any origin.
 
-- **Q11.19.1:** How should SBOM, ownership, deployment blocking, and emergency disablement work?
-- **Q11.19.2:** What would you change?
+**Question:** How would you add the remote while preserving a defensible trust boundary?
 
-**Q11.20 [S]** What are OAuth 2.0, OpenID Connect, Backend for Frontend token containment, cookie scope, SameSite behavior, CSRF protection, session renewal coordination, logout propagation, and step-up authentication in a microfrontend context?
+- Inspect the actual violation and identify the exact resource types and origins that must be permitted.
+- Consider a controlled manifest, reviewed origin allowlist, nonce/hash strategy where practical, environment-specific policy, reporting, and rollout verification.
 
-**Q11.21 [S]** Who enforces authorization, and why must APIs enforce it?
+### Q11.9 [L] (Scenario) — Security Governance
 
-**Q11.22 [L] (Scenario)** You are designing authentication and security architecture for a microfrontend platform.
+**Scenario:** First-party, legacy, and third-party microfrontends have different trust levels but share product navigation and some user workflows.
 
-- **Q11.22.1:** How would you handle tokens, sessions, and authorization across the shell and remotes?
-- **Q11.22.2:** How would you contain the blast radius of a compromised remote?
+**Question:** Design a tiered security model and explain which integration patterns are allowed for each trust level.
 
-**Q11.23 [L] (Scenario)** You are designing security architecture across a platform.
-
-- **Q11.23.1:** What trust levels would you define for first-party and third-party remotes?
-- **Q11.23.2:** How would you handle signed artifacts and manifests?
-
-**Q11.24 [A] (Scenario)** You are governing authentication and security across an enterprise.
-
-- **Q11.24.1:** What governance would you put in place?
-- **Q11.24.2:** How would you measure effectiveness?
-
-**Q11.25 [A] (Scenario)** You are building a security governance model for microfrontends.
-
-- **Q11.25.1:** What would you standardize, and what would you leave to teams?
-- **Q11.25.2:** How would you handle exceptions?
+- Define identity/session boundaries, artifact requirements, isolation expectations, API authorization, vulnerability response, and exception handling.
+- Explain how to measure control effectiveness through evidence rather than policy documents alone.
 
 ---
 
 ## 12. CSS Isolation & Accessibility
 
-**Q12.1 [S]** What are naming conventions, and how do they help?
+### Q12.1 [S] — CSS Isolation Options
 
-**Q12.2 [S]** What are CSS Modules, and how do they work?
+**How do naming conventions, CSS Modules, scoped styling, cascade layers, and Shadow DOM differ in their isolation properties?**
 
-**Q12.3 [S]** What is scoped styling, and how does it work?
+- Explain which techniques reduce selector collisions and which also change DOM/style encapsulation.
+- Discuss global resets, inherited styles, design tokens, third-party styles, and the limits of each technique.
 
-**Q12.4 [S]** What is Shadow DOM, and when would you use it?
+### Q12.2 [S] (Scenario) — Global CSS Leakage
 
-**Q12.5 [S]** What are cascade layers?
+**Scenario:** A remote introduces a broad `button` selector and changes button styling in other domains.
 
-**Q12.6 [S]** Who owns the global reset, and why does it matter?
+**Question:** How would you diagnose the source and prevent recurrence without making shared styling impossible?
 
-**Q12.7 [S]** What are z-index conventions, and what are overlay conventions?
+- Consider generated selectors, CSS ownership, cascade layers, scoped roots, visual regression tests, and approved global styles.
+- Explain the respective roles of isolated styles and centrally maintained design-system primitives.
 
-**Q12.8 [S] (Scenario)** A remote's global CSS changes buttons in every other domain.
+### Q12.3 [S] — Shared Overlays and Focus
 
-- **Q12.8.1:** Which isolation and design-system strategies would you apply?
-- **Q12.8.2:** What would you change?
+**Who should own dialogs, menus, overlays, z-index conventions, focus trapping, and focus restoration when multiple microfrontends share a page?**
 
-**Q12.9 [S] (Scenario)** A Shadow DOM component ignores the product theme and accessibility tooling.
+- Discuss a common accessible primitive versus domain ownership of dialog content and behavior.
+- Explain stacking contexts, portals, keyboard behavior, route changes, and cleanup after unmount.
 
-- **Q12.9.1:** How would you balance isolation with shared tokens and semantics?
-- **Q12.9.2:** What would you change?
+### Q12.4 [S] — Accessibility Across Boundaries
 
-**Q12.10 [S]** What is focus management after composition, and why does it matter?
+**How would you preserve keyboard navigation, screen-reader announcements, landmarks, headings, focus behavior, and error reporting across dynamically mounted remotes?**
 
-**Q12.11 [S]** What is route announcement, keyboard navigation across boundaries, and consistent landmarks and headings?
+- Distinguish shell-wide responsibilities from remote responsibilities and define a practical conformance process.
+- Discuss route announcements, focus movement on navigation, loading states, and testing with both automated tools and assistive technology.
 
-**Q12.12 [S]** Who owns modals and overlays?
+### Q12.5 [S] — Localization and Theme Contracts
 
-**Q12.13 [S]** What is localization, and what is right-to-left layout?
+**How should locale, time zone, text direction, design tokens, and theme context be shared across microfrontends?**
 
-**Q12.14 [S]** What are error and loading-state consistency?
+- Discuss explicit context contracts, formatting consistency, runtime language changes, right-to-left layouts, and how independent framework libraries may cause differences.
+- Explain how components remain usable when a context value is absent or changes during the session.
 
-**Q12.15 [S] (Scenario)** Screen-reader focus is lost when a remote is dynamically mounted.
+### Q12.6 [S] (Scenario) — Shadow DOM and Product Integration
 
-- **Q12.15.1:** Which shell and lifecycle responsibilities apply?
-- **Q12.15.2:** What would you fix?
+**Scenario:** A component uses Shadow DOM to limit style leakage but no longer responds to product theme changes, and an accessibility test cannot find expected behavior.
 
-**Q12.16 [S] (Scenario)** Each team implements modals independently, producing z-index and focus-management failures.
+**Question:** How would you distinguish styling encapsulation from semantic or accessibility defects and correct the integration?
 
-- **Q12.16.1:** What belongs in shared platform primitives?
-- **Q12.16.2:** What would you change?
+- Consider CSS custom properties, documented component APIs, focus delegation, accessible names, slot semantics, and test-tool limitations.
+- Explain when Shadow DOM is beneficial and when scoped styles would be simpler.
 
-**Q12.17 [S] (Scenario)** One microfrontend uses a different localization library and formats dates inconsistently.
+### Q12.7 [L] (Scenario) — Accessibility Ownership Model
 
-- **Q12.17.1:** Which contract should standardize locale context?
-- **Q12.17.2:** What would you change?
+**Scenario:** A composed page meets accessibility checks when each remote is tested separately but fails in the integrated application because of focus order, overlays, headings, and route announcements.
 
-**Q12.18 [S] (Scenario)** A fallback UI is technically functional but makes the page look broken.
+**Question:** Design an accessibility ownership and verification model for the full product.
 
-- **Q12.18.1:** How would product-wide loading and error patterns help?
-- **Q12.18.2:** What would you change?
-
-**Q12.19 [L] (Scenario)** You are designing CSS isolation and accessibility across a platform.
-
-- **Q12.19.1:** What would you standardize?
-- **Q12.19.2:** How would you balance isolation against shared semantics?
-
-**Q12.20 [L] (Scenario)** You are designing accessibility across a microfrontend platform.
-
-- **Q12.20.1:** What responsibilities belong to the shell, and what to remotes?
-- **Q12.20.2:** How would you test across boundaries?
-
-**Q12.21 [A] (Scenario)** You are governing styling and accessibility across an enterprise.
-
-- **Q12.21.1:** What governance would you put in place?
-- **Q12.21.2:** How would you measure compliance?
+- Set minimum standards and define who owns shell behavior, remote content, shared primitives, and cross-boundary regression tests.
+- Explain how compliance gaps are prioritized, tracked, and verified after changes.
 
 ---
 
 ## 13. Deployment, Observability & Resilience
 
-**Q13.1 [S]** What is an independent pipeline, and how does it work?
+### Q13.1 [S] — Independent Deployment
 
-**Q13.2 [S]** What is a versioned immutable artifact, and why is it important?
+**What must be true for a microfrontend to be independently built, deployed, rolled back, and supported in production?**
 
-**Q13.3 [S]** What is CDN hosting, and how does it work?
+- Discuss immutable artifacts, pipeline ownership, configuration, runtime discovery, contract compatibility, production access, and on-call responsibility.
+- Explain why a separate pipeline is not meaningful independence if every release still requires coordinated shell or remote changes.
 
-**Q13.4 [S]** What is a runtime manifest, and how does it enable independent deployment?
+### Q13.2 [S] — Immutable Artifacts, Manifests, and Caches
 
-**Q13.5 [S]** What is canary rollout, and what is staged rollout?
+**How should immutable remote artifacts, mutable manifests, HTML, and CDN caches be managed during rollout and rollback?**
 
-**Q13.6 [S]** What is rollback by manifest, and what is rollback by version?
+- Explain cache lifetimes for immutable versioned assets versus mutable discovery/configuration resources.
+- Discuss propagation delays, stale shell HTML, last-known-good configuration, cache invalidation, and the risk of deleting artifacts still referenced by clients.
 
-**Q13.7 [S]** What is cache invalidation, and how would you handle it?
+### Q13.3 [S] — Canary and Rollback
 
-**Q13.8 [S] (Scenario)** A bad remote release breaks only one route.
+**How would you roll out a remote safely and determine when to roll it back?**
 
-- **Q13.8.1:** How would immutable artifacts, manifests, canaries, and rollback limit impact?
-- **Q13.8.2:** What would you change?
+- Consider canary cohorts, error and performance signals, deployment markers, feature flags, manifest switching, and rollback verification.
+- Explain how to avoid a rollback that restores JavaScript but leaves stale HTML, manifests, or cached references pointing to the failed release.
 
-**Q13.9 [S] (Scenario)** A rollback restores JavaScript but stale HTML still references the failed artifact.
+### Q13.4 [S] — Failure Containment
 
-- **Q13.9.1:** How would cache strategy and immutable versioning prevent this?
-- **Q13.9.2:** What would you fix?
+**How should a shell distinguish critical remotes from optional remotes and respond to timeouts, unavailable artifacts, or initialization failures?**
 
-**Q13.10 [S]** What is per-microfrontend error boundary, loading timeout, retry with bounded backoff, cached last-known-good version, and feature-level fallback?
+- Discuss bounded retries, timeouts, fallbacks, circuit breaking where applicable, and whether a last-known-good version is safe to use.
+- Explain how the required response differs for authentication or checkout versus recommendations or decorative widgets.
 
-**Q13.11 [S]** What is an optional remote, a critical remote, circuit breaking in server composition, and partial-page degradation?
+### Q13.5 [S] (Scenario) — Manifest Unavailable
 
-**Q13.12 [S] (Scenario)** A remote deployment is unavailable and leaves the whole application blank.
+**Scenario:** A runtime manifest service is unavailable while users are opening the application. Some remotes are critical, and tenant-specific features must not be mixed across configurations.
 
-- **Q13.12.1:** How would you isolate loading, timeout, and fallback behavior?
-- **Q13.12.2:** What would you implement?
+**Question:** Define the safe fallback strategy.
 
-**Q13.13 [S] (Scenario)** A runtime manifest is unavailable during page load.
+- Evaluate cached manifests, last-known-good configuration, manifest versioning, tenant and environment scoping, and fail-closed behavior for security-sensitive decisions.
+- Explain how to ensure a fallback cannot silently load an untrusted or incompatible artifact.
 
-- **Q13.13.1:** Should the application use a cached manifest, last-known-good remote, or fail closed?
-- **Q13.13.2:** What would you recommend?
+### Q13.6 [S] — Observability and Error Attribution
 
-**Q13.14 [S]** What is microfrontend identification, version identification, correlation across shell and remotes, client-side error attribution, RUM, Core Web Vitals by domain, remote load success, remote load latency, a deployment marker, source-map security, and source-map availability?
+**What telemetry is required to attribute production behavior to the correct shell, remote, artifact version, route, and deployment?**
 
-**Q13.15 [S] (Scenario)** A production error has a minified stack trace but no remote version.
+- Discuss structured errors, correlation or trace context, remote-load status and latency, source-map access controls, deployment markers, real-user monitoring, and privacy-aware telemetry.
+- Explain how to correlate browser failures with CDN, API, and release events without collecting unnecessary personal data.
 
-- **Q13.15.1:** Which telemetry and source-map metadata should be present?
-- **Q13.15.2:** What would you change?
+### Q13.7 [S] (Scenario) — Regional Production Failure
 
-**Q13.16 [S] (Scenario)** Synthetic monitoring reports success while real users see remote-load failures in one region.
+**Scenario:** Synthetic monitoring passes, but real users in one region report remote-load failures. Client errors lack the remote version and are difficult to reproduce.
 
-- **Q13.16.1:** Which real-user and CDN signals would you compare?
-- **Q13.16.2:** What would you change?
+**Question:** How would you investigate and improve detection?
 
-**Q13.17 [L] (Scenario)** You are designing deployment across a microfrontend platform.
+- Compare CDN response codes, DNS/TLS, cache hit and age, asset versions, browser/device cohorts, RUM, and deployment timelines.
+- Identify the telemetry and source-map metadata needed to reproduce the failure safely.
 
-- **Q13.17.1:** What deployment patterns would you standardize?
-- **Q13.17.2:** How would you ensure independent rollback?
+### Q13.8 [L] (Scenario) — Platform Resilience Standards
 
-**Q13.18 [L] (Scenario)** You are designing resilience across a platform.
+**Scenario:** Different teams have implemented retries, timeouts, fallbacks, and alerting inconsistently. One remote outage often causes a blank page.
 
-- **Q13.18.1:** How would you classify critical versus optional remotes?
-- **Q13.18.2:** How would you test failure paths?
+**Question:** Define common resilience standards while allowing product-specific behavior.
 
-**Q13.19 [L] (Scenario)** You are designing observability across a platform.
-
-- **Q13.19.1:** What would you standardize?
-- **Q13.19.2:** How would you correlate errors across the shell and remotes?
-
-**Q13.20 [L] (Scenario)** You are governing releases across a platform.
-
-- **Q13.20.1:** What governance would you put in place?
-- **Q13.20.2:** How would you balance independent releases against compatibility?
-
-**Q13.21 [A] (Scenario)** You are governing deployment, observability, and resilience across an enterprise.
-
-- **Q13.21.1:** What standards would you set?
-- **Q13.21.2:** How would you measure effectiveness?
-
-**Q13.22 [A] (Scenario)** You are building a release governance model.
-
-- **Q13.22.1:** What would you standardize, and what would you leave to teams?
-- **Q13.22.2:** How would you handle teams that resist?
+- Classify criticality, define minimum timeout and telemetry contracts, and test remote failure in integrated environments.
+- Explain how to measure blast-radius reduction, successful recovery, and user impact instead of simply counting retries.
 
 ---
 
 ## 14. Performance Architecture
 
-**Q14.1 [S]** What is duplicate framework cost, and how would you measure it?
+### Q14.1 [S] — Performance Budgets
 
-**Q14.2 [S]** What is JavaScript execution budget?
+**How would you set performance budgets for individual remotes and the composed application?**
 
-**Q14.3 [S]** What is a network request waterfall, and how would you reduce it?
+- Consider JavaScript transfer and execution cost, request count, main-thread blocking, layout stability, route-specific code, and low-end devices.
+- Explain why local bundle budgets can all pass while the overall product still regresses.
 
-**Q14.4 [S]** What is preload, and what is prefetch?
+### Q14.2 [S] — Runtime Duplication and Sharing
 
-**Q14.5 [S]** What is CDN caching, and what is immutable caching?
+**How would you measure duplicated frameworks and libraries, and decide whether sharing them is worth the compatibility and deployment coupling?**
 
-**Q14.6 [S]** What is route-level code splitting?
+- Measure network transfer, parse/compile/execute cost, cache reuse, and runtime behavior rather than using bundle size alone.
+- Consider whether removing a duplicate introduces singleton or version-skew risks.
 
-**Q14.7 [S]** What is shared-chunk cache behavior?
+### Q14.3 [S] — Waterfalls and Loading Priority
 
-**Q14.8 [S]** What are Core Web Vitals, and who owns them?
+**How would you diagnose and reduce a network request waterfall caused by runtime discovery, remote entry loading, chunks, and API calls?**
 
-**Q14.9 [S]** What is a performance budget per microfrontend?
+- Discuss route-level code splitting, parallel loading, preload versus prefetch, caching, asset placement, and avoiding speculative downloads that compete with critical resources.
+- Explain how the proposed change should affect real-user performance metrics.
 
-**Q14.10 [S] (Scenario)** The page downloads three framework runtimes and duplicate utility libraries.
+### Q14.4 [S] — User-Centric Metrics
 
-- **Q14.10.1:** How would you identify what to share without creating lockstep upgrades?
-- **Q14.10.2:** What would you change?
+**Which user-centric performance metrics would you use for a microfrontend platform, and how would you attribute them to responsible teams?**
 
-**Q14.11 [S] (Scenario)** Runtime composition creates a network waterfall that harms Largest Contentful Paint.
+- Discuss Core Web Vitals, navigation timing, remote-load latency, JavaScript errors, device/network segmentation, and route-level measurements.
+- Explain why attribution is difficult when several remotes affect one interaction, and how to avoid optimizing a team's metric at the expense of the full journey.
 
-- **Q14.11.1:** Which loading, prefetch, CDN, and boundary changes would you evaluate?
-- **Q14.11.2:** What would you change?
+### Q14.5 [S] (Scenario) — Slow on Low-End Devices
 
-**Q14.12 [S] (Scenario)** Every team meets its local bundle budget, but the composed page exceeds the global budget.
+**Scenario:** Real-user monitoring shows that a remote is acceptable on modern desktops but causes long main-thread tasks on lower-end mobile devices.
 
-- **Q14.12.1:** Who owns aggregate performance?
-- **Q14.12.2:** What would you change?
+**Question:** How would you identify the bottleneck and verify the optimization?
 
-**Q14.13 [S] (Scenario)** A rarely used remote is loaded on every page by the shell.
+- Inspect scripting, rendering, hydration where applicable, long tasks, memory pressure, data volume, and third-party work.
+- Consider reducing work, deferring non-critical features, simplifying rendering, and changing composition only when measurements support it.
 
-- **Q14.13.1:** How would route-level lazy loading change the design?
-- **Q14.13.2:** What would you change?
+### Q14.6 [S] — SSR and Edge Trade-offs
 
-**Q14.14 [S] (Scenario)** Real User Monitoring shows one remote is slow only on low-end mobile devices.
+**When would server-side rendering or edge composition improve user-perceived performance, and what new costs or bottlenecks could it introduce?**
 
-- **Q14.14.1:** Which execution and rendering metrics would you inspect?
-- **Q14.14.2:** What would you change?
+- Weigh initial content, personalization, origin calls, caching, hydration, operational complexity, and route-specific SEO needs.
+- Explain how you would compare options with representative real-user measurements instead of assuming SSR is always faster.
 
-**Q14.15 [S]** What is an initial-load budget, runtime sharing, edge strategy, SSR, hydration, request budget, execution budget, and user-centric performance SLO?
+### Q14.7 [L] (Scenario) — Aggregate Performance Governance
 
-**Q14.16 [S]** How would you govern against aggregate regression?
+**Scenario:** Every team meets its local budget, but the composed product breaches its performance SLO on important journeys.
 
-**Q14.17 [L] (Scenario)** You are designing performance architecture for a microfrontend platform.
+**Question:** Design a shared performance model that assigns accountability for both local and aggregate outcomes.
 
-- **Q14.17.1:** How would you budget performance across teams and the composed page?
-- **Q14.17.2:** How would you measure aggregate impact?
-
-**Q14.18 [L] (Scenario)** You are governing performance across a platform.
-
-- **Q14.18.1:** What would you standardize?
-- **Q14.18.2:** How would you handle teams that miss their budget?
-
-**Q14.19 [A] (Scenario)** You are governing performance across an enterprise.
-
-- **Q14.19.1:** What governance would you put in place?
-- **Q14.19.2:** How would you measure effectiveness?
-
-**Q14.20 [A] (Scenario)** You are building a performance governance model.
-
-- **Q14.20.1:** What would you standardize, and what would you leave to teams?
-- **Q14.20.2:** How would you handle teams that resist?
+- Define measurement environments, representative journeys, device/network cohorts, ownership of shared overhead, and budget exceptions.
+- Explain how regressions become visible in pull requests and rollouts and what happens when teams repeatedly miss targets.
 
 ---
 
 ## 15. Testing Strategy
 
-**Q15.1 [S]** What is a unit test, and what is a component test?
+### Q15.1 [S] — Test-Level Responsibilities
 
-**Q15.2 [S]** What is a contract test, and how does it work?
+**How would you divide responsibility among unit, component, contract, shell integration, end-to-end, visual regression, accessibility, and production smoke tests?**
 
-**Q15.3 [S]** What is a shell integration test?
+- Explain what each layer detects efficiently and what it cannot prove.
+- Avoid using full end-to-end tests for every behavior or assuming unit tests prove integration compatibility.
 
-**Q15.4 [S]** What is a critical-journey E2E test?
+### Q15.2 [S] — Consumer and Provider Contracts
 
-**Q15.5 [S]** What is a visual regression test?
+**How would you design contract tests for shell/remote inputs and outputs, runtime manifests, events, and backend APIs?**
 
-**Q15.6 [S]** What is an accessibility test?
+- Discuss provider verification, schema and semantic compatibility, fixtures, version policies, and compatibility with older consumers.
+- Explain how contracts complement rather than replace browser integration tests.
 
-**Q15.7 [S]** What is a production smoke test?
+### Q15.3 [S] (Scenario) — Flaky Whole-Estate E2E Suite
 
-**Q15.8 [S] (Scenario)** All microfrontends pass their own tests, but the integrated application fails after one contract change.
+**Scenario:** Every end-to-end test deploys the full remote estate, making the suite slow and flaky. Teams cannot tell whether failures stem from their change or another team's deployment.
 
-- **Q15.8.1:** Which compatibility test was missing?
-- **Q15.8.2:** What would you change?
+**Question:** How would you redesign the testing pyramid and test environments?
 
-**Q15.9 [S] (Scenario)** End-to-end tests are slow and flaky because every test deploys the entire estate.
+- Consider isolated component tests, contract verification, stable integration environments, ephemeral environments where useful, and a small set of critical user journeys.
+- Explain test data management, deterministic dependencies, parallel execution, and how failures are assigned to owners.
 
-- **Q15.9.1:** How would you rebalance component, contract, integration, and journey tests?
-- **Q15.9.2:** What would you change?
+### Q15.4 [S] — Version-Skew and Failure Testing
 
-**Q15.10 [S]** What is a contract fixture, a compatibility suite, an ephemeral integration environment, version-skew testing, remote outage injection, latency injection, a browser matrix, a device matrix, synthetic critical-journey monitoring, and production canary verification?
+**How would you test old shells with new remotes, new shells with old remotes, unavailable manifests, CDN errors, latency, and partial mount failures?**
 
-**Q15.11 [S] (Scenario)** A canary remote causes errors only when paired with an older cached shell.
+- Define the supported compatibility matrix rather than testing arbitrary combinations without a policy.
+- Discuss fault injection, canary validation, fallback assertions, and verifying that recovery does not leak resources or corrupt navigation.
 
-- **Q15.11.1:** How would you test and observe version combinations?
-- **Q15.11.2:** What would you change?
+### Q15.5 [S] — Browser, Device, and Accessibility Coverage
 
-**Q15.12 [L] (Scenario)** You are designing a testing strategy for a microfrontend platform.
+**How would you choose browser/device coverage and validate visual and accessibility behavior across composed boundaries?**
 
-- **Q15.12.1:** How would you balance component, contract, integration, and journey tests?
-- **Q15.12.2:** How would you keep the suite fast and stable?
+- Consider risk-based coverage, critical journeys, viewport and input variations, localization, assistive technology, and baseline ownership.
+- Explain how to control noisy visual diffs and avoid treating automated accessibility checks as complete proof of accessibility.
 
-**Q15.13 [L] (Scenario)** You are designing advanced testing across a platform.
+### Q15.6 [L] (Scenario) — Canary Fails Only with Cached Shell
 
-- **Q15.13.1:** How would you test version skew and cross-version compatibility?
-- **Q15.13.2:** How would you test failure paths?
+**Scenario:** A canary remote passes isolated tests but fails only when paired with an older shell that some users still have cached.
 
-**Q15.14 [A] (Scenario)** You are governing testing across an enterprise.
+**Question:** How would you reproduce the issue, expand compatibility testing, and prevent recurrence?
 
-- **Q15.14.1:** What would you require, and what would you recommend?
-- **Q15.14.2:** How would you measure quality outcomes?
+- Identify the contract or dependency assumptions that differ between versions.
+- Describe how to test supported version skew and attach release/version metadata to integration failures.
+
+### Q15.7 [A] (Scenario) — Enterprise Testing Governance
+
+**Scenario:** Teams have different release risks and test maturity. Leadership wants minimum assurance without requiring every team to run an identical, expensive suite.
+
+**Question:** Define mandatory release gates, recommended tests, risk-based exceptions, and quality outcome measures.
+
+- Explain how criticality, data sensitivity, change impact, and incident history affect required evidence.
+- Measure escaped defects, rollback frequency, detection time, journey reliability, and feedback speed rather than test count alone.
 
 ---
 
 ## 16. Migration & Modernization
 
-**Q16.1 [S]** What is Strangler Fig at route boundaries, and how does it work?
+### Q16.1 [S] — Strangler Migration
 
-**Q16.2 [S]** What is monolith shell with extracted domains?
+**How would you use route-level strangler migration to extract a large single-page application incrementally while keeping it releasable?**
 
-**Q16.3 [S]** What is new shell around legacy routes?
+- Discuss route selection, routing cutover, parallel operation, rollback, ownership, and the cost of maintaining two integration paths.
+- Explain why the most isolated, valuable, and well-understood capability may be a better first extraction than the largest or most visible one.
 
-**Q16.4 [S]** When would you use an iframe as temporary isolation?
+### Q16.2 [S] — Legacy Integration Options
 
-**Q16.5 [S]** What is an Anti-Corruption Layer?
+**How would you choose among route isolation, a shell around legacy routes, a Web Component, Module Federation, and an iframe when old and new frameworks must coexist?**
 
-**Q16.6 [S]** What is shared session during coexistence?
+- Consider how much the legacy application can be changed, routing and session constraints, runtime compatibility, styles, and required isolation.
+- Define the intended steady state and avoid letting a temporary bridge become an unsupported permanent architecture.
 
-**Q16.7 [S]** What is data and API disentanglement?
+### Q16.3 [S] — Data and API Disentanglement
 
-**Q16.8 [S]** What is removing temporary compatibility layers?
+**What frontend and backend coupling must be addressed when a legacy UI is extracted into a microfrontend?**
 
-**Q16.9 [S] (Scenario)** A large SPA must be modernized while features continue shipping.
+- Discuss shared sessions, API contracts, direct database or endpoint assumptions, global state, domain ownership, and duplicated business rules.
+- Explain why a frontend split alone does not create independent data ownership or remove backend coordination.
 
-- **Q16.9.1:** Which route should be extracted first, and how would Strangler migration work?
-- **Q16.9.2:** What would you do first?
+### Q16.4 [S] — Anti-Corruption and Compatibility Layers
 
-**Q16.10 [S] (Scenario)** A legacy Angular application and a new framework must coexist.
+**When is an anti-corruption or compatibility layer useful during migration, and how would you prevent it from becoming permanent accidental architecture?**
 
-- **Q16.10.1:** Would route isolation, Web Components, Module Federation, or iframes fit best?
-- **Q16.10.2:** What would you recommend?
+- Discuss translation of legacy models and behavior, explicit ownership, observability, and documented limitations.
+- Define removal criteria, deadlines or review triggers, and migration evidence.
 
-**Q16.11 [S]** What is capability-based extraction order, Strangler routing, shared platform introduced incrementally, session continuity, navigation continuity, parallel operation, rollback, and exit criteria for legacy integration?
+### Q16.5 [S] (Scenario) — Continuous Feature Delivery
 
-**Q16.12 [L] (Scenario)** You are designing a migration for a large SPA.
+**Scenario:** A large SPA must be modernized while product features continue shipping. Teams cannot freeze development for a complete rewrite.
 
-- **Q16.12.1:** How would you sequence the extraction?
-- **Q16.12.2:** How would you keep the system shippable throughout?
+**Question:** Propose an extraction sequence that reduces risk and keeps the product releasable throughout the migration.
 
-**Q16.13 [L] (Scenario)** You are designing migration architecture across a platform.
+- Identify boundaries using ownership, change coupling, and product value.
+- Explain routing cutover, test coverage, session/navigation continuity, staged rollout, rollback, and how to prevent new features from increasing legacy coupling.
 
-- **Q16.13.1:** How would you handle data and API disentanglement?
-- **Q16.13.2:** How would you define exit criteria?
+### Q16.6 [L] (Scenario) — Uneven Migration Readiness
 
-**Q16.14 [A] (Scenario)** You are governing modernization across an enterprise.
+**Scenario:** Some teams can extract their domains, but others depend on legacy state, shared APIs, and old release infrastructure. A fixed enterprise deadline is creating pressure to migrate everything at once.
 
-- **Q16.14.1:** What governance would you put in place?
-- **Q16.14.2:** How would you handle teams that cannot move at the same pace?
+**Question:** How would you sequence migration while preserving measurable progress and a safe fallback path?
+
+- Define prerequisites, migration waves, temporary coexistence patterns, ownership, and exit criteria.
+- Explain how to handle teams that cannot meet the same timeline without either blocking the whole program or accepting unmanaged exceptions.
+
+### Q16.7 [A] (Scenario) — Modernization Governance
+
+**Scenario:** An enterprise has legacy applications with different risk levels, regulatory requirements, and technical constraints.
+
+**Question:** Establish a modernization governance model that enables local sequencing while keeping enterprise risk and architecture debt visible.
+
+- Define required evidence, approved temporary integration patterns, risk acceptance, exception review, and retirement criteria.
+- Explain how to measure business outcomes and reduced coupling—not simply the number of routes extracted.
 
 ---
 
 ## 17. Framework Integration (Angular & .NET)
 
-**Q17.1 [S]** What is a route-level Angular application, and how does it work?
+### Q17.1 [S] — Angular Integration Choices
 
-**Q17.2 [S]** What is Module Federation host and remote?
+**How can Angular applications participate in a microfrontend architecture, and how do route-level applications, Module Federation, and Angular Elements differ?**
 
-**Q17.3 [S]** What is Angular Elements, and when would you use it?
+- Compare deployment boundaries, framework runtime sharing, lifecycle integration, public component contracts, and operational complexity.
+- Explain that Angular Elements exposes an Angular component through the browser's custom-element APIs; it does not by itself guarantee independent framework runtime isolation or security isolation.
 
-**Q17.4 [S]** What are shared Angular runtime trade-offs?
+### Q17.2 [S] — Angular Runtime and Dependency Injection
 
-**Q17.5 [S]** What is a dependency-injection boundary, and how does it affect microfrontends?
+**What compatibility concerns arise when Angular remotes share framework dependencies, injectors, zone/change-detection assumptions, or framework-level providers?**
 
-**Q17.6 [S]** What is Zone and change-detection compatibility, and how would you handle it?
+- Discuss framework/version alignment, duplicate runtime consequences, global registrations, styles, and DI boundaries.
+- Explain how you would reproduce and diagnose initialization failures instead of assuming every failure is caused by the Angular version alone.
 
-**Q17.7 [S] (Scenario)** A remote Angular microfrontend fails to initialize when the host already loaded a different Angular version.
+### Q17.3 [S] — Angular Elements Versus Module Federation
 
-- **Q17.7.1:** How would you diagnose and resolve it?
-- **Q17.7.2:** What would you change?
+**When would Angular Elements be preferable to Module Federation, and when would it add unnecessary complexity?**
 
-**Q17.8 [S]** How can Angular applications participate in a microfrontend architecture?
+- Consider whether the integration needs a stable DOM-level contract or direct access to framework modules, as well as data/event contracts and lifecycle behavior.
+- Discuss custom-element naming, input/output mapping, styling, accessibility, and bundle/runtime cost.
 
-**Q17.9 [S]** What are the trade-offs of sharing Angular as a singleton dependency?
+### Q17.4 [S] — ASP.NET Core BFF
 
-**Q17.10 [S]** When would Angular Elements be preferable to Module Federation?
+**How would you design an ASP.NET Core Backend for Frontend for a microfrontend product?**
 
-**Q17.11 [S]** What is an ASP.NET Core Backend for Frontend, and how would you implement one?
+- Cover server-managed sessions or token handling, API aggregation where useful, authorization, timeouts, resilience, CSRF protection for cookie-authenticated requests, and telemetry.
+- Explain what remains in domain APIs and how the BFF avoids becoming a universal business-logic or data-access monolith.
 
-**Q17.12 [S]** What is YARP, and when would you use it?
+### Q17.5 [S] — YARP, Gateway, and Aggregation
 
-**Q17.13 [S]** What is cookie authentication, and what is antiforgery protection?
+**When would you use YARP as a reverse proxy, an API gateway, or part of a BFF, and where should API aggregation occur?**
 
-**Q17.14 [S]** What is per-domain API aggregation?
+- Compare browser, BFF, gateway, and domain-service aggregation against latency, orchestration, security, ownership, and reuse requirements.
+- Explain why a reverse proxy does not automatically supply application-level authorization, session design, or domain orchestration.
 
-**Q17.15 [S]** What is static asset hosting, and what is CDN hosting?
+### Q17.6 [S] — Cookie Authentication and Antiforgery
 
-**Q17.16 [S]** How can an ASP.NET Core Backend for Frontend support a microfrontend?
+**How should cookie-based authentication and CSRF protection be designed for a browser application using an ASP.NET Core BFF?**
 
-**Q17.17 [S]** When would YARP be useful in a microfrontend platform?
+- Discuss `HttpOnly`, `Secure`, `SameSite`, cookie domain/path scope, antiforgery token delivery and validation, CORS, and deployment topology.
+- Explain why `SameSite` is useful but should not be treated as the only CSRF defense in every architecture.
 
-**Q17.18 [S]** How should cookie authentication and antiforgery work with a Backend for Frontend?
+### Q17.7 [S] — Static Asset and CDN Hosting
 
-**Q17.19 [S]** Should API aggregation occur in the browser, shell, gateway, or Backend for Frontend?
+**How would you host Angular remotes and static assets behind a CDN while keeping routing, public paths, caching, and environment configuration correct?**
 
-**Q17.20 [L] (Scenario)** You are integrating Angular microfrontends and .NET backends across a platform.
+- Discuss immutable versioned assets, HTML/manifest freshness, base paths, security headers, source-map controls, and rollout/rollback.
+- Explain how to diagnose failures that occur only after CDN deployment.
 
-- **Q17.20.1:** What would you standardize across Angular and .NET?
-- **Q17.20.2:** How would you handle teams with different technology choices?
+### Q17.8 [L] (Scenario) — Angular and .NET Platform Design
 
-**Q17.21 [L] (Scenario)** You are integrating .NET with microfrontends.
+**Scenario:** Several teams use Angular remotes and .NET APIs. They need independent UI releases, a shared sign-in experience, API aggregation for some views, and domain ownership for backend behavior.
 
-- **Q17.21.1:** How would you design the BFF, aggregation, and authentication?
-- **Q17.21.2:** What would you standardize?
+**Question:** Design the integration boundaries across the shell, Angular remotes, BFF/gateway, and domain APIs.
 
-**Q17.22 [A] (Scenario)** You are governing Angular and .NET microfrontends across an enterprise.
-
-- **Q17.22.1:** What governance would you put in place?
-- **Q17.22.2:** How would you measure effectiveness?
+- State where authentication/session handling, authorization, aggregation, route ownership, telemetry, and shared UI contracts belong.
+- Explain how framework upgrades, API versioning, local development, and compatibility testing would be managed.
 
 ---
 
 ## 18. Architecture Fitness, Evolution & Simplification
 
-**Q18.1 [S]** What is team autonomy gained, and how would you measure it?
+### Q18.1 [S] — Measuring Architectural Value
 
-**Q18.2 [S]** What is independent deployment achieved, and how would you verify it?
+**How would you prove that microfrontends improved team autonomy, lead time, deployment independence, and failure isolation enough to justify their cost?**
 
-**Q18.3 [S]** What is change coupling reduced?
+- Establish a baseline and compare change lead time, deployment frequency, coordination effort, change-failure rate, recovery time, runtime performance, and platform cost.
+- Explain how you would avoid attributing improvements to architecture when team structure, staffing, or delivery processes also changed.
 
-**Q18.4 [S]** What is user-experience consistency?
+### Q18.2 [S] — Detecting Over- or Under-Decomposition
 
-**Q18.5 [S]** What is runtime reliability, and how would you measure it?
+**Which signals suggest microfrontends are too fine-grained, too coarse-grained, or bounded around the wrong responsibilities?**
 
-**Q18.6 [S]** What is performance cost, platform overhead, and cognitive overhead?
+- Consider change coupling, shared release trains, cross-remote imports, duplicated code, unclear ownership, incident blast radius, and user-journey coordination.
+- Explain why no single metric or route count is enough to make the decision.
 
-**Q18.7 [S]** How would you prove that microfrontends improved lead time and failure isolation enough to justify their runtime cost?
+### Q18.3 [S] (Scenario) — Fifty Remotes, Little Autonomy
 
-**Q18.8 [S]** What is change-frequency analysis, and how would you use it?
+**Scenario:** An organization has fifty microfrontends, high platform overhead, duplicated runtimes, and little actual release autonomy because teams still coordinate most changes.
 
-**Q18.9 [S]** What is team ownership, domain language, and shared user journeys?
+**Question:** How would you assess the architecture and decide what to consolidate, retain, or redesign?
 
-**Q18.10 [S]** When would you merge or split boundaries, and what signals would you use?
+- Combine change-history evidence, ownership, dependency maps, release data, production incidents, and user-experience impact.
+- Define a staged simplification plan and success metrics that include both reduced cost and preserved delivery capability.
 
-**Q18.11 [S]** How would you avoid permanent accidental boundaries?
+### Q18.4 [S] — When to Recombine
 
-**Q18.12 [S] (Scenario)** An organization has fifty microfrontends and high platform cost but little release autonomy.
+**When should a team merge microfrontends, move code into a package, standardize a framework, retire an integration mechanism, or return to a modular single frontend?**
 
-- **Q18.12.1:** Which boundaries or services would you consolidate?
-- **Q18.12.2:** What would you do?
+- Discuss the difference between healthy reuse and a shared package that carries unstable domain behavior.
+- Consider the migration cost, supported consumers, and whether the proposed change genuinely reduces coordination.
 
-**Q18.13 [S]** When would you recombine tightly coupled microfrontends, move stable code to shared packages, retire unused integration mechanisms, standardize frameworks, or choose a modular frontend instead?
+### Q18.5 [L] (Scenario) — Architecture Fitness Review
 
-**Q18.14 [S] (Scenario)** A team proposes microfrontends primarily to use different frameworks.
+**Scenario:** Leadership wants an annual architecture review, but teams are concerned that governance will become a subjective compliance exercise.
 
-- **Q18.14.1:** How would you evaluate the proposal?
-- **Q18.14.2:** What would you recommend?
+**Question:** Design a lightweight architecture-fitness review focused on evidence and improvement.
 
-**Q18.15 [L] (Scenario)** You are assessing architecture fitness for a microfrontend architecture.
+- Identify a small set of outcome, runtime, operational, security, and dependency indicators.
+- Explain how teams can propose boundary changes or exceptions and how decisions are revisited.
 
-- **Q18.15.1:** How would you measure whether the architecture is delivering value?
-- **Q18.15.2:** What would you do if it is not?
+### Q18.6 [A] (Scenario) — Enterprise Simplification
 
-**Q18.16 [L] (Scenario)** You are evolving boundaries across a platform.
+**Scenario:** Several microfrontend patterns have emerged organically. Some are successful, some are redundant, and some are expensive to support, but teams have local investments in each.
 
-- **Q18.16.1:** What signals would you use to trigger a boundary change?
-- **Q18.16.2:** How would you sequence the change?
+**Question:** How would you govern simplification while protecting productive autonomy and minimizing migration risk?
 
-**Q18.17 [L] (Scenario)** You are simplifying a microfrontend architecture.
-
-- **Q18.17.1:** What would you consolidate?
-- **Q18.17.2:** How would you measure success?
-
-**Q18.18 [A] (Scenario)** You are governing architecture fitness and evolution across an enterprise.
-
-- **Q18.18.1:** What governance would you put in place?
-- **Q18.18.2:** How would you handle teams that resist simplification?
-
-**Q18.19 [A] (Scenario)** You are governing simplification across an enterprise.
-
-- **Q18.19.1:** What would you standardize?
-- **Q18.19.2:** How would you measure effectiveness?
+- Define evidence thresholds, a migration portfolio, sunset policy, exception criteria, and communication with impacted teams.
+- Explain how to measure reduced complexity and coordination alongside business delivery outcomes.
 
 ---
 
 ## 19. Organizational Design & Platform Engineering
 
-**Q19.1 [S]** What is a stream-aligned team, and how does it own a microfrontend?
+### Q19.1 [S] — Team Ownership Model
 
-**Q19.2 [S]** What is a frontend platform team, an enabling team, and a community of practice?
+**How should stream-aligned product teams, a frontend platform team, enabling teams, and a community of practice divide responsibilities?**
 
-**Q19.3 [S]** What are team APIs and contracts?
+- Discuss end-to-end ownership, production support, golden paths, specialist assistance, and platform-product thinking.
+- Explain how the team model should reflect actual decision and change boundaries rather than merely mirror technology layers.
 
-**Q19.4 [S]** How would you avoid central approval bottlenecks?
+### Q19.2 [S] — Platform Golden Path
 
-**Q19.5 [S] (Scenario)** Leadership wants teams to choose any frontend framework.
+**What should a self-service microfrontend platform provide, and which guardrails should be mandatory?**
 
-- **Q19.5.1:** Which interoperability, hiring, performance, and support costs would you make explicit?
-- **Q19.5.2:** What would you recommend?
+- Consider templates, local orchestration, build/deploy workflows, artifact and manifest management, observability defaults, security controls, accessibility checks, and performance budgets.
+- Distinguish supported defaults from escape hatches and explain how the platform team supports alternatives.
 
-**Q19.6 [S]** What is a microfrontend template, and why is it useful?
+### Q19.3 [S] — Avoiding Central Bottlenecks
 
-**Q19.7 [S]** What is a local development environment, and how would you set it up?
+**How can an organization govern remote registration, manifests, contracts, dependencies, and security without requiring a central team to approve every release?**
 
-**Q19.8 [S]** What is a runtime manifest service, and how does it work?
+- Discuss policy-as-code, automated compatibility checks, ownership metadata, delegated permissions, and risk-based manual review.
+- Explain which changes legitimately require central review and how emergency changes are handled.
 
-**Q19.9 [S]** What is a standard shell contract?
+### Q19.4 [S] (Scenario) — Framework Freedom
 
-**Q19.10 [S]** What are observability defaults, security guardrails, and performance guardrails?
+**Scenario:** Leadership proposes that every team may choose any frontend framework to maximize autonomy, but hiring, support, runtime performance, accessibility, and integration costs are not yet understood.
 
-**Q19.11 [S]** What is self-service deployment?
+**Question:** Recommend a framework-diversity policy and the evidence needed to grant exceptions.
 
-**Q19.12 [S] (Scenario)** A central platform team controls every remote registration and release.
+- Compare a standard framework, a limited supported set, and unrestricted choice.
+- Define lifecycle, compatibility, security, hiring, and support obligations for teams choosing a non-standard stack.
 
-- **Q19.12.1:** How would you preserve governance without recreating a bottleneck?
-- **Q19.12.2:** What would you change?
+### Q19.5 [S] — Platform Value and Developer Experience
 
-**Q19.13 [S]** What is a build template, deployment template, CDN and artifact lifecycle, local orchestration, environment configuration, identity and session integration, telemetry, source maps, a golden path, and escape hatches?
+**How would you evaluate whether a frontend platform makes teams faster rather than merely adding tools and standards?**
 
-**Q19.14 [S]** What are approved composition strategies, route ownership, namespace ownership, remote registration, contract governance, and manifest governance?
+- Measure time to create and deploy a remote, time to integrate locally, release lead time, time to diagnose failures, adoption, support burden, and escape-hatch frequency.
+- Explain how to distinguish platform friction from product-code or organizational constraints.
 
-**Q19.15 [S]** How would you isolate legacy and third-party components?
+### Q19.6 [L] (Scenario) — Self-Service Release Model
 
-**Q19.16 [S]** What are failure-containment standards?
+**Scenario:** A central platform team owns every remote registration and deployment. Releases are safe but slow, and teams cannot troubleshoot their own integration issues.
 
-**Q19.17 [L] (Scenario)** You are designing organizational structure for a microfrontend platform.
+**Question:** Redesign the operating model to preserve essential governance while increasing self-service.
 
-- **Q19.17.1:** How would you align teams to boundaries?
-- **Q19.17.2:** How would you handle centralization versus autonomy?
+- Identify automation, delegated ownership, standard pipelines, approval thresholds, and production accountability.
+- Explain how to prove the change improved release lead time without increasing incidents or policy violations.
 
-**Q19.18 [L] (Scenario)** You are building a frontend platform for microfrontend teams.
+### Q19.7 [A] (Scenario) — Enterprise Operating Model
 
-- **Q19.18.1:** What would the platform provide, and what would it require?
-- **Q19.18.2:** How would you balance standardization against team autonomy?
+**Scenario:** An enterprise has many product teams, legacy systems, regulated applications, and a shared frontend platform. It needs standards without forcing every product to share the same architecture.
 
-**Q19.19 [L] (Scenario)** You are designing an enterprise composition model.
+**Question:** Define the enterprise operating model: what is mandatory, what is recommended, who owns exceptions, and how are standards evolved?
 
-- **Q19.19.1:** What composition strategies would you approve?
-- **Q19.19.2:** How would you govern exceptions?
-
-**Q19.20 [L] (Scenario)** You are designing a frontend platform architecture.
-
-- **Q19.20.1:** What would you provide across build, deployment, and observability?
-- **Q19.20.2:** How would you measure the platform's value?
-
-**Q19.21 [A] (Scenario)** You are governing organizational design across an enterprise.
-
-- **Q19.21.1:** What governance would you put in place?
-- **Q19.21.2:** How would you handle teams that resist?
-
-**Q19.22 [A] (Scenario)** You are governing platform engineering across an enterprise.
-
-- **Q19.22.1:** What would you standardize, and what would you leave to teams?
-- **Q19.22.2:** How would you measure effectiveness?
-
-**Q19.23 [A] (Scenario)** You are governing composition and platform across an enterprise.
-
-- **Q19.23.1:** What would you standardize?
-- **Q19.23.2:** How would you handle teams with different needs?
-
-**Q19.24 [A] (Scenario)** You are governing frontend platform architecture across an enterprise.
-
-- **Q19.24.1:** What would you standardize?
-- **Q19.24.2:** How would you measure effectiveness?
+- Cover decision rights, risk-based controls, support boundaries, architectural review, developer feedback, and measures of platform effectiveness.
+- Explain how the model avoids both unmanaged divergence and a centralized approval bottleneck.
 
 ---
 
 ## 20. Code Reading & Debugging
 
-For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+For each snippet, ask the candidate to explain what it does, identify the actual defect or risk (if any), and propose a proportionate correction. Avoid assuming that every simplified snippet is always wrong; ask which missing context would change the recommendation.
 
-**Q20.1 [S] (Code)** What is wrong with this remote loading?
+### Q20.1 [S] (Code) — Remote Loading and Failure Handling
+
+**What behavior does this code have when the remote cannot be loaded, and how should the caller handle the failure?**
 
 ```javascript
 const remote = await import("remote/Module");
-// Remote fails silently when CDN is down
+renderRemote(remote);
 ```
 
-- **Q20.1.1:** What resilience patterns are missing?
+- Discuss rejected promises, loading state, timeout/retry boundaries, error reporting, and fallback behavior.
+- Explain why dynamic import does not necessarily provide the application-level recovery behavior the user needs.
 
-**Q20.2 [S] (Code)** What is wrong with this CSS?
+### Q20.2 [S] (Code) — Global CSS Leakage
+
+**What integration risk does this stylesheet create, and which correction would be appropriate for the architecture?**
 
 ```css
-/* In a microfrontend */
+/* Styles shipped by one microfrontend */
 button {
-    background: red;
-    padding: 20px;
+  background: red;
+  padding: 20px;
 }
 ```
 
-- **Q20.2.1:** What isolation strategy should be used?
+- Compare scoped selectors, CSS Modules, cascade layers, and shared design-system components.
+- Discuss whether any global styles are intentionally owned by the shell.
 
-**Q20.3 [S] (Code)** What is wrong with this shared store?
+### Q20.3 [S] (Code) — Unclear Shared-State Ownership
+
+**What coupling risks are present in this shared object, and how would you decide which values should cross a microfrontend boundary?**
 
 ```javascript
-// Shared store across microfrontends
-export const store = {
-    user: null,
-    cart: [],
-    theme: "light"
+export const appState = {
+  user: null,
+  cart: [],
+  theme: "light"
 };
 ```
 
-- **Q20.3.1:** Which state is truly global?
+- Distinguish session context, presentation preferences, domain-owned state, and server-authoritative data.
+- Discuss mutation, validation, compatibility, and lifecycle concerns before recommending a shared store or alternative.
 
-**Q20.4 [S] (Code)** What is wrong with this event bus?
+### Q20.4 [S] (Code) — Unversioned Event Contract
+
+**What assumptions does this event-based communication make, and how could its contract be made safer?**
 
 ```javascript
 // Microfrontend A
-window.dispatchEvent(new CustomEvent("data-updated", { detail: data }));
+window.dispatchEvent(
+  new CustomEvent("data-updated", { detail: data })
+);
 
 // Microfrontend B
-window.addEventListener("data-updated", (e) => {
-    updateUI(e.detail); // No schema validation
+window.addEventListener("data-updated", (event) => {
+  updateUI(event.detail);
 });
 ```
 
-- **Q20.4.1:** What contract is missing?
+- Discuss event naming, payload schema validation, ownership, duplicate delivery, ordering assumptions, and listener cleanup.
+- Explain how the code would change if the data were sensitive or the consumer needed a guaranteed response.
 
-**Q20.5 [S] (Code)** What is wrong with this import?
+### Q20.5 [S] (Code) — Importing Another Remote's Internals
+
+**What boundary assumption does this import make, and under what circumstances would it be acceptable or problematic?**
 
 ```javascript
-// Microfrontend A imports from Microfrontend B
 import { formatDate } from "../microfrontend-b/utils";
 ```
 
-- **Q20.5.1:** What boundary is being violated?
+- Distinguish a deliberate monorepo package dependency from importing private files across independently deployed application boundaries.
+- Propose a stable shared package or explicit public contract when independent deployment is required.
 
-**Q20.6 [S] (Code)** What is wrong with this dependency setup?
+### Q20.6 [S] (Code) — React Lazy Loading
 
-```javascript
-// Shell loads Angular 20
-// Remote loads Angular 18
-```
-
-- **Q20.6.1:** What failure mode does this cause?
-
-**Q20.7 [S] (Code)** What is wrong with this component loading?
+**What additional behavior is required around this lazy component to give users a reliable loading and failure experience?**
 
 ```javascript
 const RemoteComponent = React.lazy(() => import("remote/Component"));
-// No Suspense or error boundary
 ```
 
-- **Q20.7.1:** What happens when the remote fails?
+- Discuss the required `Suspense` loading fallback and an appropriate error boundary for rendering/import failures.
+- Explain why a fallback is not the same as retry policy, and how a remote-specific boundary can prevent unrelated UI from disappearing.
 
-**Q20.8 [S] (Code)** What is wrong with this routing configuration?
+### Q20.7 [S] (Code) — Shell-Owned Routes
+
+**Does this route list necessarily violate microfrontend independence? What architectural details would determine the answer?**
 
 ```javascript
-// Shell hardcodes every route
 const routes = [
-    { path: "/catalog", component: Catalog },
-    { path: "/cart", component: Cart },
-    { path: "/checkout", component: Checkout }
+  { path: "/catalog", component: Catalog },
+  { path: "/cart", component: Cart },
+  { path: "/checkout", component: Checkout }
 ];
 ```
 
-- **Q20.8.1:** How does this affect independence?
+- Consider whether the shell intentionally owns stable top-level routes or must change for every remote deployment.
+- Discuss runtime registration/discovery, route contracts, nested routing, and the trade-offs of static versus dynamic configuration.
 
-**Q20.9 [S] (Code)** What is wrong with this remote routing?
+### Q20.8 [S] (Code) — Root-Path Conflict
+
+**What routing conflict might arise from this remote configuration, and how would you establish route ownership?**
 
 ```javascript
-// Remote tries to control root path
 const routes = [{ path: "/", component: RemoteRoot }];
 ```
 
-- **Q20.9.1:** What conflict does this create?
+- Consider whether the remote is mounted at the application root or under a shell-owned base path.
+- Discuss direct links, history ownership, base href/public path, and router integration.
 
-**Q20.10 [S] (Code)** What is wrong with this session handling?
+### Q20.9 [S] (Code) — Repeated Session Refresh
+
+**What failure modes can this refresh loop create, and how should session renewal be coordinated?**
 
 ```javascript
-// Each microfrontend refreshes token independently
-setInterval(() => refreshToken(), 60000);
+setInterval(() => refreshToken(), 60_000);
 ```
 
-- **Q20.10.1:** What failure mode does this create?
+- Discuss multiple remote instances, overlapping requests, expired sessions, tab coordination, cleanup, and refresh-token rotation where relevant.
+- Explain why refresh timing should be based on session semantics and server responses rather than an unconditional interval alone.
 
-**Q20.11 [S] (Code)** What is wrong with this token storage?
+### Q20.10 [S] (Code) — Browser Token Storage
+
+**What threat model should be considered before using this storage approach, and what alternatives could be appropriate?**
 
 ```javascript
 localStorage.setItem("access_token", token);
 ```
 
-- **Q20.11.1:** What alternatives would you consider?
+- Discuss JavaScript accessibility, XSS, token lifetime, BFF-managed sessions, cookies, CSRF, and the application's origin/deployment model.
+- Avoid presenting a storage change as sufficient without considering surrounding controls.
 
-**Q20.12 [S] (Code)** What is wrong with this CSP?
+### Q20.11 [S] (Code) — Dynamic Remote Manifest
 
-```html
-<meta http-equiv="Content-Security-Policy"
-      content="script-src 'self'">
-<!-- Remote loaded from cdn.example.com blocked -->
-```
-
-- **Q20.12.1:** How would you fix it without allowing arbitrary code?
-
-**Q20.13 [S] (Code)** What is wrong with this manifest?
+**What operational and security risks arise from this manifest entry, and how would you manage version selection?**
 
 ```json
 {
-    "remotes": {
-        "catalog": "https://cdn.example.com/catalog/latest/remoteEntry.js"
-    }
+  "remotes": {
+    "catalog": "https://cdn.example.com/catalog/latest/remoteEntry.js"
+  }
 }
 ```
 
-- **Q20.13.1:** What version management is missing?
+- Discuss mutable URLs, immutable release identifiers, manifest validation, origin policy, rollback, cache behavior, and artifact trust.
+- Explain how the platform would prevent a stale shell or a compromised configuration source from silently selecting an unsafe remote.
 
-**Q20.14 [S] (Code)** What is wrong with this remote URL?
+### Q20.12 [S] (Code) — Lifecycle Cleanup
 
-```javascript
-// Immutable artifact not used
-const remoteUrl = "https://cdn.example.com/catalog/remoteEntry.js";
-```
-
-- **Q20.14.1:** What cache problem does this cause?
-
-**Q20.15 [S] (Code)** What is wrong with this lifecycle?
+**What resources could leak through this lifecycle, and how should the public integration contract handle partial initialization and unmounting?**
 
 ```javascript
 export function mount(element) {
-    element.innerHTML = template;
-    element.addEventListener("click", handleClick);
-}
-// No unmount function
-```
-
-- **Q20.15.1:** What leaks and why?
-
-**Q20.16 [S] (Code)** What is wrong with this dependency config?
-
-```json
-{
-    "shared": {
-        "react": { "singleton": true, "requiredVersion": "18.0.0" }
-    }
+  element.innerHTML = template;
+  element.addEventListener("click", handleClick);
 }
 ```
 
-- **Q20.16.1:** What version-skew problem does this create?
+- Discuss event listener cleanup, DOM ownership, duplicate mounts, pending requests, timers, subscriptions, and failure after partial setup.
+- Propose an idempotent lifecycle API or framework-specific cleanup strategy.
 
-**Q20.17 [S] (Code)** What is wrong with this shell logic?
+### Q20.13 [S] (Code) — Module Federation Shared Version
+
+**What does this configuration request, and what additional information is needed before concluding that it will or will not work?**
 
 ```javascript
-// Shell contains business rules
-if (user.role === "admin" && cart.total > 1000) {
-    applyDiscount();
+shared: {
+  react: {
+    singleton: true,
+    requiredVersion: "18.0.0"
+  }
 }
 ```
 
-- **Q20.17.1:** Where should this logic live?
+- Discuss semver range intent, fallback providers, shared-scope initialization, the versions actually available, and compatibility with the consuming framework packages.
+- Explain why a singleton can prevent multiple instances but cannot guarantee semantic compatibility.
 
-**Q20.18 [S] (Code)** What is wrong with this loading?
+### Q20.14 [S] (Code) — Mutable Remote Entry URL
+
+**What cache and rollout risks does this URL create, and how could the system support controlled upgrades and rollback?**
 
 ```javascript
-const Remote = React.lazy(() => import("remote/App"));
-// No Suspense fallback
+const remoteUrl = "https://cdn.example.com/catalog/remoteEntry.js";
 ```
 
-- **Q20.18.1:** What user experience results?
+- Compare immutable versioned artifact URLs with a mutable manifest or pointer.
+- Discuss CDN cache policy, retention of older assets, and compatibility with clients running cached shell code.
 
-**Q20.19 [S] (Code)** What is wrong with this logging?
+### Q20.15 [S] (Code) — Correlation Missing from Error Logs
+
+**What context would you add to make this error actionable in production?**
 
 ```javascript
-// Remote error logged without correlation
 console.error("Remote failed");
 ```
 
-- **Q20.19.1:** What observability context is missing?
+- Consider remote name, artifact/version, route, lifecycle stage, correlation or trace identifier, error cause, browser/device context, and deployment marker.
+- Discuss safe redaction and how client errors can be correlated with CDN or API telemetry.
 
-**Q20.20 [S] (Code)** What is wrong with this design-system dependency?
+### Q20.16 [S] (Code) — Shared Design-System Upgrade
+
+**What release-coupling risk is suggested by this dependency declaration, and what additional facts would you inspect before changing the version policy?**
 
 ```json
 {
-    "dependencies": {
-        "@company/design-system": "5.0.0"
-    }
+  "dependencies": {
+    "@company/design-system": "5.0.0"
+  }
 }
-// All teams must upgrade simultaneously
 ```
 
-- **Q20.20.1:** What versioning strategy should replace this?
+- Distinguish an exact direct dependency from a policy that forces every consumer to release simultaneously.
+- Discuss semantic versioning, compatibility tests, consumer support, deprecation, and when a coordinated breaking release is justified.
 
 ---
 
 ## 21. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+These longer scenarios are designed for a 20–40 minute discussion. Ask the candidate to structure the investigation, state assumptions, compare options, and identify measurable evidence. Do not expect one prescribed technology choice where the answer depends on constraints.
 
-**Q21.1 [S] (Scenario)** A remote deployment failure leaves the entire application blank for every user.
+### Q21.1 [S] (Scenario) — Remote Failure Blanks the Product
 
-*Short alternative (optional):* "Tell me how you've handled a remote deployment that broke the whole page."
+**Scenario:** A new remote release causes the entire application to render blank for some users. Others remain unaffected because they are using cached shell assets or a different CDN region.
 
-- **Q21.1.1:** How would you investigate?
-- **Q21.1.2:** What would you fix?
-- **Q21.1.3:** How would you prevent recurrence?
+**Question:** Lead the incident investigation and propose a resilient deployment and recovery design.
 
-**Q21.2 [S] (Scenario)** Three framework runtimes and duplicate utility libraries are downloaded on every page.
+- Which browser, CDN, manifest, artifact-version, and runtime signals would you inspect first?
+- How would you restore service and determine whether a manifest switch, artifact rollback, or shell rollback is safest?
+- What changes would prevent a single remote failure from blanking unrelated product areas?
+- How would you verify the fix across cached clients and regional delivery paths?
 
-- **Q21.2.1:** How would you diagnose the duplication?
-- **Q21.2.2:** What would you change?
-- **Q21.2.3:** How would you prevent recurrence?
+### Q21.2 [S] (Scenario) — Autonomy Versus Runtime Cost
 
-**Q21.3 [S] (Scenario)** A shared store causes coordinated releases and blocks team autonomy.
+**Scenario:** Several remotes are independently deployed, but every page downloads multiple framework runtimes and duplicate libraries. Sharing them reduces transfer size but introduces singleton conflicts and synchronized upgrades.
 
-- **Q21.3.1:** How would you diagnose?
-- **Q21.3.2:** What would you change?
-- **Q21.3.3:** How would you migrate?
+**Question:** Recommend a dependency and composition strategy that balances performance with genuine release independence.
 
-**Q21.4 [S] (Scenario)** One microfrontend's global CSS breaks the styling of every other domain.
+- What measurements would you collect beyond compressed bundle size?
+- Which dependencies, if any, should be shared, duplicated, or moved behind a stable component/package boundary?
+- How would you test framework compatibility and avoid making upgrades dependent on a single coordinated release?
 
-- **Q21.4.1:** How would you investigate?
-- **Q21.4.2:** What would you fix?
-- **Q21.4.3:** How would you prevent recurrence?
+### Q21.3 [S] (Scenario) — Contracts and Hidden Coupling
 
-**Q21.5 [S] (Scenario)** A remote contract change breaks the shell in production.
+**Scenario:** An event bus, global store, and cross-remote imports have evolved without ownership. Small domain changes routinely require releases from several teams.
 
-- **Q21.5.1:** How would you detect the break?
-- **Q21.5.2:** What would you fix?
-- **Q21.5.3:** How would you prevent recurrence?
+**Question:** Map the coupling and design a staged path to explicit contracts and clearer state ownership.
 
-**Q21.6 [S] (Scenario)** Access tokens are stored insecurely across several microfrontends.
+- How would you identify producers, consumers, implicit ordering assumptions, and the real source of truth for each piece of state?
+- Which dependencies should become APIs, events, packages, or a single consolidated boundary?
+- How would you migrate without a big-bang rewrite and verify that coordination has decreased?
 
-- **Q21.6.1:** How would you migrate?
-- **Q21.6.2:** What would you change?
-- **Q21.6.3:** How would you verify?
+### Q21.4 [S] (Scenario) — Secure Third-Party Integration
 
-**Q21.7 [S] (Scenario)** One remote slows down the entire composed page significantly.
+**Scenario:** A partner UI must be embedded into a product that handles sensitive account information. Product stakeholders want visual integration, while security requires the partner to have minimal access to host data and credentials.
 
-- **Q21.7.1:** How would you diagnose?
-- **Q21.7.2:** What would you change?
-- **Q21.7.3:** How would you prevent recurrence?
+**Question:** Design the integration boundary, communication protocol, and incident response model.
 
-**Q21.8 [S] (Scenario)** A cached shell loads an incompatible remote after the remote has been deployed.
+- Compare direct script integration with a separate-origin sandboxed iframe.
+- Define permitted navigation, messages, identity handoff, permissions, artifact trust, and revocation behavior.
+- Explain how you would test isolation and what risks remain even after applying the controls.
 
-- **Q21.8.1:** How would you detect the problem?
-- **Q21.8.2:** What would you fix?
-- **Q21.8.3:** How would you prevent recurrence?
+### Q21.5 [S] (Scenario) — Aggregate Performance Regression
 
-**Q21.9 [S] (Scenario)** Browser history is corrupted because the shell and a remote both control navigation.
+**Scenario:** Each team meets its individual performance budget, but the composed application misses its user-centric performance target, especially on lower-end mobile devices.
 
-- **Q21.9.1:** How would you investigate?
-- **Q21.9.2:** What would you fix?
-- **Q21.9.3:** How would you prevent recurrence?
+**Question:** Establish the likely causes, optimization sequence, and governance model.
 
-**Q21.10 [S] (Scenario)** Dozens of undocumented events create hidden coupling between microfrontends.
+- Which route-level and real-user metrics would help distinguish network, JavaScript execution, rendering, hydration, and API bottlenecks?
+- How would you decide between dependency changes, boundary changes, lazy loading, SSR/edge composition, and reducing functionality on critical paths?
+- How would you assign accountability for shared overhead and prevent regressions from returning?
 
-- **Q21.10.1:** How would you map the events?
-- **Q21.10.2:** What would you change?
-- **Q21.10.3:** How would you prevent recurrence?
+### Q21.6 [L] (Scenario) — Modernization with Legacy Coexistence
 
-**Q21.11 [S] (Scenario)** Every design-system change requires coordinated releases across all teams.
+**Scenario:** A large SPA must keep shipping while selected routes move to a new framework. The legacy application has shared session state, complex routing, and global CSS; a complete rewrite is not feasible.
 
-- **Q21.11.1:** How would you diagnose?
-- **Q21.11.2:** What would you change?
-- **Q21.11.3:** How would you prevent recurrence?
+**Question:** Design an incremental modernization plan with explicit boundaries, coexistence, cutover, and exit criteria.
 
-**Q21.12 [S] (Scenario)** A remote artifact is compromised and can read tokens from every other domain.
+- Which route or capability would you extract first, and what evidence supports that choice?
+- Compare route isolation, Web Components, Module Federation, and iframes for the actual legacy constraints.
+- How would you preserve session continuity, deep links, accessibility, rollback, and API ownership during coexistence?
+- What temporary compatibility layers would be created, who owns them, and how would they be retired?
 
-- **Q21.12.1:** How would you contain the incident?
-- **Q21.12.2:** What would you investigate?
-- **Q21.12.3:** How would you prevent recurrence?
+### Q21.7 [L] (Scenario) — Regional and Tenant-Specific Delivery
 
-**Q21.13 [S] (Scenario)** A monolith SPA must be modernized incrementally while features continue shipping.
+**Scenario:** A global product serves multiple regions and tenants. Some features vary by tenant, remote assets are delivered through regional CDNs, and releases do not propagate everywhere at the same time.
 
-- **Q21.13.1:** How would you identify boundaries?
-- **Q21.13.2:** What would you migrate first?
-- **Q21.13.3:** How would you validate?
+**Question:** Design runtime configuration, manifest selection, caching, rollout, and verification for regional and tenant variation.
 
-**Q21.14 [S] (Scenario)** A central platform team controls every remote registration and release, becoming a bottleneck.
+- How would you partition configuration by environment, region, and tenant without exposing secrets or mixing tenant-specific capabilities?
+- What are the cache, compatibility, and rollback implications of configuration propagation delays?
+- How would you test the supported combinations and detect a misconfiguration before it affects a large user cohort?
 
-- **Q21.14.1:** How would you diagnose?
-- **Q21.14.2:** What would you change?
-- **Q21.14.3:** How would you measure progress?
+### Q21.8 [L] (Scenario) — Proving Architecture Value
 
-**Q21.15 [S] (Scenario)** The composed page exceeds its performance budget even though every team meets its local budget.
+**Scenario:** Leadership funded a microfrontend program to improve delivery autonomy, but releases still require coordination and the platform has become expensive to maintain.
 
-- **Q21.15.1:** How would you identify the cause?
-- **Q21.15.2:** What would you optimize?
-- **Q21.15.3:** How would you prevent recurrence?
+**Question:** Build an evidence-based recommendation to continue, reshape, or simplify the architecture.
 
-**Q21.16 [S] (Scenario)** Production errors cannot be attributed to a specific microfrontend or version.
+- What baseline and outcome measures would you compare, including lead time, deployment frequency, change-failure rate, recovery, coordination effort, runtime performance, and platform cost?
+- How would you separate architectural effects from changes in staffing, team ownership, and delivery practices?
+- Which boundaries or patterns would you consolidate first, and how would you manage migration risk?
+- How would you communicate the decision and define a review point?
 
-- **Q21.16.1:** What telemetry would you add?
-- **Q21.16.2:** How would you propagate context?
-- **Q21.16.3:** How would you visualize it?
+### Q21.9 [A] (Scenario) — Enterprise Governance and Exceptions
 
-**Q21.17 [S] (Scenario)** Fifty microfrontends create high platform cost but little release autonomy.
+**Scenario:** An enterprise has many teams, legacy applications, third-party integrations, and regulated product areas. Teams need autonomy, but some runtime, identity, security, accessibility, and reliability requirements must be consistent.
 
-- **Q21.17.1:** How would you assess the situation?
-- **Q21.17.2:** What would you consolidate?
-- **Q21.17.3:** How would you govern simplification?
+**Question:** Propose an enterprise governance model that specifies mandatory controls, recommended practices, ownership, exceptions, and continuous evolution.
 
-**Q21.18 [L] (Scenario)** A large SPA must be modernized while features continue shipping, and a legacy Angular application must coexist with a new framework.
-
-- **Q21.18.1:** Which route should be extracted first, and how would Strangler migration work?
-- **Q21.18.2:** Would route isolation, Web Components, Module Federation, or iframes fit best?
-- **Q21.18.3:** How would you sequence the work?
-
-**Q21.19 [L] (Scenario)** Extracted microfrontends still share one backend database, global state, and release train.
-
-- **Q21.19.1:** Has meaningful independence been achieved?
-- **Q21.19.2:** What would you change?
-- **Q21.19.3:** How would you measure progress?
-
-**Q21.20 [L] (Scenario)** Leadership wants teams to choose any frontend framework.
-
-- **Q21.20.1:** Which interoperability, hiring, performance, and support costs would you make explicit?
-- **Q21.20.2:** What would you recommend?
-- **Q21.20.3:** How would you govern exceptions if you allow diversity?
-
-**Q21.21 [L] (Scenario)** A global product requires regional CDN delivery and tenant-specific capabilities.
-
-- **Q21.21.1:** How would manifests, caching, and feature policy work?
-- **Q21.21.2:** What would you design?
-- **Q21.21.3:** How would you test it?
-
-**Q21.22 [L] (Scenario)** How would you prove that microfrontends improved lead time and failure isolation enough to justify their runtime cost?
-
-- **Q21.22.1:** What metrics would you use?
-- **Q21.22.2:** What would you measure before and after?
-- **Q21.22.3:** How would you communicate the trade-off to leadership?
-
-**Q21.23 [A] (Scenario)** You are governing microfrontends across an enterprise with many teams, legacy systems, and regulatory obligations.
-
-- **Q21.23.1:** What would you standardize, and what would you leave to teams?
-- **Q21.23.2:** How would you handle regulated applications?
-- **Q21.23.3:** How would you measure whether the architecture is succeeding?
-- **Q21.23.4:** How would you evolve the standards over time without breaking teams?
-
-**Q21.24 [A] (Scenario)** You are deciding whether microfrontends are the right architecture for a new platform.
-
-- **Q21.24.1:** What evidence would you require?
-- **Q21.24.2:** What alternatives would you evaluate?
-- **Q21.24.3:** How would you sequence adoption if microfrontends are chosen?
-- **Q21.24.4:** How would you measure whether the choice was right?
-
----
-
-*End of question bank.*
+- Which standards should be policy-as-code or release gates, and which should remain design guidance?
+- How would risk classification influence composition, artifact trust, session boundaries, testing evidence, and operational support?
+- How would you handle exceptions, teams moving at different speeds, and patterns that no longer deliver value?
+- Which measures would demonstrate that governance improves delivery and risk outcomes rather than merely increasing compliance activity?

@@ -1,8 +1,10 @@
 # Microservices Design & Architectural Patterns — Interview Question Bank
 
-**Purpose:** A curated, interview-ready question bank covering microservices design patterns, architectural patterns, and the practical engineering decisions required to apply, combine, and remove them in real systems for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+**Purpose:** A curated interview question bank covering microservices design patterns, architectural patterns, and the engineering decisions involved in applying, combining, and retiring them. It progresses from foundational concepts to senior, lead, and architect-level reasoning through conceptual questions, production scenarios, code reviews, and architecture decisions.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on microservices design patterns and their composition; general microservices concepts, DDD, messaging platforms, and .NET/ASP.NET Core topics have separate banks, though cross-references are noted where useful.
+**How to use:** Difficulty markers indicate expected reasoning depth: [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Scenario questions assess diagnosis, design, trade-offs, and operational judgment. Code questions assess implementation risks and corrective reasoning. Related topics such as DDD fundamentals, general microservices concepts, messaging platforms, and .NET internals may be covered in separate question banks.
+
+The bank has been consolidated to reduce repeated definitions, near-identical scenarios, and generic governance questions. Cross-cutting topics remain in separate sections when they assess meaningfully different skills—for example, Saga design versus transactional delivery, or data ownership versus cross-service querying.
 
 ---
 
@@ -35,1299 +37,2030 @@
 
 ## 1. Pattern Fundamentals & Selection
 
-**Q1.1 [J]** What is a design pattern, and what is an architectural pattern?
+### Q1.1 [J] — Design and Architectural Patterns
 
-**Q1.2 [J]** What is the intent of a pattern, and what are its context and forces?
+**What is the difference between a design pattern and an architectural pattern?**
 
-**Q1.3 [M]** What are the consequences of a pattern, and why do they matter?
+- What level of a system does each typically address?
+- Give an example of each and explain how they can work together.
 
-**Q1.4 [M]** How does a pattern differ from an implementation technology? Give an example.
+### Q1.2 [J] — Pattern Context and Intent
 
-**Q1.5 [M]** How does a pattern differ from an architecture style, and how do they relate?
+**What problem does a pattern solve, and why must its context be understood before applying it?**
 
-**Q1.6 [S]** Why are patterns trade-offs rather than mandatory templates, and how would you evaluate one?
+- How do context, constraints, and competing forces influence the choice?
+- Why can the same pattern be useful in one system and harmful in another?
 
-**Q1.7 [S]** What is the difference between a pattern and an anti-pattern? Give an example of each.
+### Q1.3 [M] — Patterns, Technologies, and Architecture Styles
 
-**Q1.8 [L] (Scenario)** A team wants to apply a pattern they read about to a service that may not need it.
+**How do patterns differ from implementation technologies and architecture styles?**
 
-- **Q1.8.1:** How would you decide whether to apply the pattern?
-- **Q1.8.2:** What evidence would you require before approving adoption?
+- Distinguish the intent of a pattern from the technology used to implement it.
+- Explain how a pattern can be implemented using different technologies and how an architecture style can employ multiple patterns.
 
-**Q1.9 [A] (Scenario)** You are governing pattern adoption across an enterprise.
+### Q1.4 [M] — Pattern Consequences
 
-- **Q1.9.1:** What governance would you put in place without blocking teams?
-- **Q1.9.2:** How would you handle teams that use patterns inconsistently?
+**How would you evaluate the benefits, costs, and consequences of introducing a pattern?**
+
+- Consider complexity, latency, reliability, security, operational burden, and team ownership.
+- What evidence would justify adoption, and what signals would indicate that the pattern should be simplified or removed?
+
+### Q1.5 [S] — Patterns and Anti-Patterns
+
+**When does a legitimate pattern become an anti-pattern in a particular context?**
+
+- Distinguish a poor implementation from a pattern that is inappropriate for the problem.
+- Explain how to identify negative consequences without judging a design solely by its name or popularity.
+
+### Q1.6 [L] (Scenario) — Evaluating Pattern Adoption
+
+**Scenario:** A team proposes introducing Event Sourcing, CQRS, and a workflow framework into an existing application to make it more scalable and maintainable.
+
+**Question:** How would you evaluate the proposal and decide which, if any, of these patterns are justified?
+
+- What business and technical problems must the proposal solve?
+- What simpler alternatives and operational costs would you compare?
+- How would you validate the decision through a limited rollout or measurable experiment?
+
+### Q1.7 [A] (Scenario) — Enterprise Pattern Governance
+
+**Scenario:** Multiple teams implement the same architectural capability differently, creating inconsistent reliability, security, and operational practices.
+
+**Question:** How would you establish pattern guidance without forcing every service into an identical architecture?
+
+- Which capabilities warrant mandatory standards, reusable implementations, or automated guardrails?
+- How would you accommodate justified exceptions, legacy constraints, and different workload requirements?
+- How would you assess whether governance improves outcomes rather than merely increasing compliance?
 
 ---
 
 ## 2. Service Decomposition Patterns
 
-**Q2.1 [J]** What is decomposition by business capability, and how would you identify one?
+### Q2.1 [J] — Business Capability Decomposition
 
-**Q2.2 [J]** What is decomposition by subdomain, and what is a bounded context?
+**What is decomposition by business capability, and how would you identify a suitable service boundary?**
 
-**Q2.3 [M]** Why should a service be owned by one team, and what problems does shared ownership cause?
+- How do business responsibilities, business processes, and ownership help identify capabilities?
+- Why is a business capability not necessarily equivalent to a single entity, table, or CRUD endpoint?
 
-**Q2.4 [M]** How do you avoid service-per-table designs, and what problems do they cause?
+### Q2.2 [J] — Subdomains and Bounded Contexts
 
-**Q2.5 [S]** How do you avoid service-per-entity designs, and what would you do instead?
+**How do domain subdomains and bounded contexts help identify service boundaries?**
 
-**Q2.6 [S]** What is a distributed monolith, and how would you recognize one?
+- Explain the distinction between a business-domain subdivision and an explicit boundary within which a domain model and its language have consistent meanings.
+- Why should a bounded context not automatically be treated as a deployment unit without considering operational and team constraints?
 
-**Q2.7 [S]** What are signs that services should merge, and what are signs they should split?
+### Q2.3 [M] — Service and Team Ownership
 
-**Q2.8 [S] (Scenario)** Two proposed services always change together, share one transaction, and call each other frequently.
+**How does clear team ownership influence service design and independent delivery?**
 
-- **Q2.8.1:** Should they be merged?
-- **Q2.8.2:** What would you recommend, and what evidence would you collect first?
+- Consider code ownership, data ownership, on-call responsibility, and deployment authority.
+- How can shared ownership create coordination costs or obscure accountability?
 
-**Q2.9 [L] (Scenario)** You are leading service decomposition for a complex system.
+### Q2.4 [M] — Avoiding Fine-Grained Decomposition
 
-- **Q2.9.1:** What techniques would you use?
-- **Q2.9.2:** How would you validate the boundaries before committing?
+**Why can service-per-table and service-per-entity decomposition produce poor architectures?**
 
-**Q2.10 [A] (Scenario)** You are governing decomposition across an enterprise.
+- How can excessive service boundaries increase network calls, transaction complexity, and change coordination?
+- What evidence would help determine whether related responsibilities belong in one service?
 
-- **Q2.10.1:** What standards would you set?
-- **Q2.10.2:** How would you detect decomposition that has gone too far?
+### Q2.5 [S] — Recognizing and Correcting a Distributed Monolith
+
+**What characteristics distinguish independently deployable microservices from a distributed monolith?**
+
+- Consider coordinated releases, synchronous dependency chains, shared transactions, schema coupling, and synchronized version changes.
+- How would you distinguish necessary coordination from accidental architectural coupling?
+
+### Q2.6 [S] — When to Merge or Split Services
+
+**What evidence would lead you to merge two existing services or split one service into smaller units?**
+
+- Consider change coupling, business cohesion, scaling profiles, data invariants, team ownership, and operational cost.
+- Why are service size, codebase size, and the number of endpoints insufficient decision criteria by themselves?
+
+### Q2.7 [S] (Scenario) — Services That Change Together
+
+**Scenario:** Two services frequently change in the same pull requests, exchange multiple synchronous calls per business operation, and require coordinated updates to maintain a business invariant.
+
+**Question:** How would you determine whether they should be merged, redesigned around a clearer boundary, or remain separate?
+
+- What evidence would you collect from change history, traces, transaction flows, and team responsibilities?
+- Which coupling is inherent in the business process, and which is caused by the current design?
+- How would you validate a proposed boundary change before committing to a migration?
+
+### Q2.8 [L] (Scenario) — Decomposition of a Complex Domain
+
+**Scenario:** A legacy application contains many business capabilities, shared database tables, and responsibilities spread across several teams. Leadership wants independently releasable services without disrupting ongoing delivery.
+
+**Question:** How would you discover, validate, and sequence service boundaries?
+
+- How would domain analysis, dependency mapping, event-storming-style workshops, and change-history analysis contribute?
+- Which capabilities would you extract first, and why?
+- How would you account for transaction boundaries, data migration, organizational ownership, and rollback?
 
 ---
 
 ## 3. Database-per-Service & Data Ownership
 
-**Q3.1 [J]** What is the Database-per-Service pattern, and why does it matter?
+### Q3.1 [J] — Database-per-Service
 
-**Q3.2 [M]** What is independent data ownership, and what problems does shared data cause?
+**What is the Database-per-Service pattern, and what does it mean for service autonomy?**
 
-**Q3.3 [M]** What is a local transaction boundary, and why is it important?
+- Does every service require a physically separate database server, or can logical isolation be sufficient?
+- What matters about exclusive ownership, access controls, schema management, and independent evolution?
 
-**Q3.4 [S]** Why should services not directly access another service's tables, and what would you do instead?
+### Q3.2 [M] — Data and Transaction Ownership
 
-**Q3.5 [S]** When is data duplication appropriate, and how would you manage it?
+**What is the relationship between data ownership, business invariants, and transaction boundaries?**
 
-**Q3.6 [S] (Scenario)** Two services share a database and require coordinated deployments.
+- Why should the service responsible for an invariant normally own the writes that enforce it?
+- How can unclear ownership lead to distributed coordination and inconsistent updates?
 
-- **Q3.6.1:** How would you separate ownership incrementally?
-- **Q3.6.2:** What would you do first?
+### Q3.3 [M] — Shared Database Risks
 
-**Q3.7 [S] (Scenario)** A shared database prevents independent deployments.
+**When does a shared database become an architectural coupling problem, and when can it be a reasonable transitional or deliberate choice?**
 
-- **Q3.7.1:** How would you separate ownership without a high-risk big-bang migration?
-- **Q3.7.2:** How would you sequence the migration?
+- Distinguish sharing database infrastructure from sharing tables, schemas, write authority, or transaction ownership.
+- How can schema changes and direct cross-service queries constrain independent deployment?
 
-**Q3.8 [L] (Scenario)** You are designing data ownership across a platform.
+### Q3.4 [S] — Cross-Service Data Access
 
-- **Q3.8.1:** What would you standardize?
-- **Q3.8.2:** How would you handle cross-service reads and reporting?
+**How should a service obtain data that another service owns without directly accessing that service's private tables?**
 
-**Q3.9 [A] (Scenario)** You are governing data across an enterprise.
+- Compare synchronous APIs, published events, local projections, and analytical data stores.
+- How would latency, freshness, consistency, failure handling, and data minimization influence the choice?
 
-- **Q3.9.1:** What governance would you put in place?
-- **Q3.9.2:** How would you handle teams that share data in ways that violate the standards?
+### Q3.5 [S] — Data Duplication and Replication
+
+**When is duplicating data across services justified, and how would you keep the copies useful and trustworthy?**
+
+- Distinguish authoritative data from replicated state and derived projections.
+- How would you address event loss, stale data, schema changes, replay, and deletion requirements?
+- When would duplication cost more than querying the source service?
+
+### Q3.6 [S] (Scenario) — Incremental Data Ownership Migration
+
+**Scenario:** Two services use the same database. Both write shared tables, and schema changes require coordination between their teams.
+
+**Question:** How would you move toward clear data ownership without a high-risk big-bang migration?
+
+- How would you identify the authoritative writer and prevent new cross-service dependencies?
+- How would you sequence API or event contracts, data migration, dual-running, and cutover?
+- How would you detect inconsistent writes and make rollback safe during coexistence?
+
+### Q3.7 [L] (Scenario) — Cross-Service Reporting and Data Governance
+
+**Scenario:** A platform must preserve service-level data ownership while supporting operational dashboards, enterprise reporting, retention rules, and regulatory deletion.
+
+**Question:** How would you design the data architecture and its governance?
+
+- Which data belongs in operational services, projections, and analytical stores?
+- How would you define ownership of replicated data, lineage, access, retention, and deletion?
+- Which controls should be enforced centrally, and which responsibilities should remain with domain teams?
 
 ---
 
 ## 4. Synchronous Communication & Edge Patterns
 
-**Q4.1 [J]** What is request-response, and when would you use it?
+### Q4.1 [J] — Request-Response Communication
 
-**Q4.2 [J]** What is an API Gateway, and what responsibilities does it have?
+**What is synchronous request-response communication, and when is it appropriate between services?**
 
-**Q4.3 [M]** What is a Backend for Frontend, and when would you use one?
+- Consider immediate results, caller deadlines, dependency availability, and latency.
+- What changes when a request requires several downstream services to respond?
 
-**Q4.4 [M]** What is service discovery, and how does it work?
+### Q4.2 [J] — API Gateway
 
-**Q4.5 [S]** What is Gateway Aggregation, and when is it useful versus harmful?
+**What is an API Gateway, and which responsibilities belong at the system edge?**
 
-**Q4.6 [S]** What is Gateway Routing, and what is Gateway Offloading?
+- Consider routing, authentication, rate limiting, TLS termination, request transformation, and observability.
+- Which responsibilities should remain within domain services to avoid turning the gateway into a business-logic layer?
 
-**Q4.7 [S]** How does an API Gateway differ from a reverse proxy, and what about a load balancer?
+### Q4.3 [M] — Backend for Frontend
 
-**Q4.8 [S] (Scenario)** One request synchronously calls eight services, and availability declines.
+**What is the Backend for Frontend (BFF) pattern, and when is it preferable to a shared gateway endpoint?**
 
-- **Q4.8.1:** How would aggregation, data replication, asynchronous work, or boundary changes help?
-- **Q4.8.2:** What would you change?
+- How can different clients benefit from tailored response contracts and aggregation?
+- What costs arise from duplicating client-specific logic or maintaining several BFFs?
 
-**Q4.9 [S] (Scenario)** A Gateway Aggregation endpoint waits for one slow optional service.
+### Q4.4 [M] — Service Discovery and Routing
 
-- **Q4.9.1:** How would deadlines, partial responses, and fallbacks work?
-- **Q4.9.2:** What would you design?
+**How do service discovery and request routing work, and how do their responsibilities differ?**
 
-**Q4.10 [L] (Scenario)** You are designing the edge layer for a platform.
+- Distinguish discovering available service instances from choosing a destination for a particular request.
+- What changes when discovery is provided by a platform, DNS, a registry, or a service mesh?
 
-- **Q4.10.1:** What would you centralize at the edge, and what would you leave in services?
-- **Q4.10.2:** How would you keep the edge from becoming a bottleneck?
+### Q4.5 [S] — Gateway Routing, Aggregation, and Offloading
 
-**Q4.11 [A] (Scenario)** You are governing edge patterns across an enterprise.
+**How do Gateway Routing, Gateway Aggregation, and Gateway Offloading differ, and when can each become harmful?**
 
-- **Q4.11.1:** What would you standardize, and what would you leave to teams?
-- **Q4.11.2:** How would you handle teams that want different edge patterns?
+- How can aggregation reduce client round trips while increasing backend fan-out and tail latency?
+- What should be centralized at the edge, and what would create undesirable coupling or a shared failure domain?
+
+### Q4.6 [S] — Gateway, Reverse Proxy, and Load Balancer
+
+**How do an API Gateway, a reverse proxy, and a load balancer differ, and why can their capabilities overlap?**
+
+- Explain the responsibilities each component commonly performs without assuming the terms describe mutually exclusive products.
+- How would you decide whether to combine or separate these responsibilities?
+
+### Q4.7 [S] (Scenario) — Excessive Synchronous Fan-Out
+
+**Scenario:** A user request synchronously calls eight downstream services. Latency and failure rates rise during peak traffic, and a single slow dependency sometimes causes the entire request to fail.
+
+**Question:** How would you determine which calls to retain and which interactions to redesign?
+
+- How would traces and latency distributions help identify critical dependencies and tail-latency amplification?
+- When would parallel aggregation, replication, caching, asynchronous processing, or a boundary change be appropriate?
+- Which responses could safely be partial, and how would deadlines and degradation affect the API contract?
+
+### Q4.8 [L] (Scenario) — Edge Architecture for a Platform
+
+**Scenario:** A platform serves browser applications, mobile clients, partners, and internal services across several regions. Its gateway is becoming a bottleneck and a shared failure domain.
+
+**Question:** How would you design the edge topology and allocate responsibilities?
+
+- How would you decide between a common gateway, client-specific BFFs, regional entry points, and direct internal routing?
+- How would you handle capacity, high availability, identity, policy enforcement, and deployment independence?
+- What measurements would demonstrate that the chosen topology meets its objectives?
 
 ---
 
 ## 5. Asynchronous Communication & Messaging Patterns
 
-**Q5.1 [J]** What is queue-based messaging, and what is publish-subscribe?
+### Q5.1 [J] — Queue-Based Messaging and Publish-Subscribe
 
-**Q5.2 [J]** What is a domain event, and what is an integration event?
+**How do queue-based messaging and publish-subscribe differ, and what workload characteristics suit each?**
 
-**Q5.3 [M]** What is a Competing Consumer, and when would you use one?
+- Explain competing consumers, multiple subscribers, message acknowledgement, and delivery expectations.
+- How do queue semantics differ from a retained event stream with replay capability?
 
-**Q5.4 [M]** What is asynchronous Request-Reply, and how does it work?
+### Q5.2 [J] — Domain Events and Integration Events
 
-**Q5.5 [S]** What is request aggregation, and when would you use it?
+**How do domain events differ from integration events, and how should a service turn internal state changes into external contracts?**
 
-**Q5.6 [S]** What is choreography, what is orchestration, and how do they differ?
+- Consider internal model coupling, transaction boundaries, published business facts, and contract stability.
+- Why should internal domain objects not automatically become public integration-event payloads?
 
-**Q5.7 [S] (Scenario)** A choreography-based workflow forms an event cycle that no team understands.
+### Q5.3 [M] — Competing Consumers
 
-- **Q5.7.1:** When would you introduce an orchestrator?
-- **Q5.7.2:** What would you change?
+**What is the Competing Consumers pattern, and how does it improve throughput?**
 
-**Q5.8 [S] (Scenario)** A central orchestrator has become a business-logic god service.
+- How do consumer concurrency, partitioning, ordering, and idempotency constrain parallel processing?
+- What happens when processing capacity falls behind incoming traffic?
 
-- **Q5.8.1:** Which decisions should move back to participating services?
-- **Q5.8.2:** How would you rebalance responsibilities?
+### Q5.4 [M] — Asynchronous Request-Reply
 
-**Q5.9 [L] (Scenario)** You are designing asynchronous communication for a system.
+**How does asynchronous Request-Reply work, and when is it more appropriate than a synchronous API?**
 
-- **Q5.9.1:** What standards would you set?
-- **Q5.9.2:** How would you handle ordering, delivery, and schema evolution?
+- How can a caller obtain a result using a correlation identifier, status resource, callback, or reply channel?
+- How would deadlines, cancellation, duplicate requests, and abandoned operations be handled?
 
-**Q5.10 [A] (Scenario)** You are governing messaging patterns across an enterprise.
+### Q5.5 [S] — Asynchronous Aggregation
 
-- **Q5.10.1:** What governance would you put in place?
-- **Q5.10.2:** How would you measure compliance?
+**How would you design aggregation when results arrive asynchronously from multiple services?**
+
+- How would the system represent pending, partial, failed, and completed results?
+- What are the trade-offs between a durable aggregation workflow, a temporary in-memory coordinator, and a materialized read model?
+
+### Q5.6 [S] — Choreography and Orchestration
+
+**How do choreography and orchestration differ when coordinating work across services?**
+
+- Compare coupling, workflow visibility, decision ownership, recovery, and testability.
+- When might a workflow move from event choreography to explicit orchestration, or vice versa?
+
+### Q5.7 [S] (Scenario) — Difficult-to-Understand Event Chains
+
+**Scenario:** A workflow is implemented as a long chain of event handlers. Events trigger other events, cycles have emerged, and no team can easily determine why a business process is stuck.
+
+**Question:** How would you make the workflow understandable and recoverable?
+
+- Which causal links, workflow state, business decisions, and failure transitions need to become explicit?
+- When would an orchestrator or Process Manager improve the design?
+- How would you prevent the orchestrator from becoming a centralized business-logic god service?
+
+### Q5.8 [L] (Scenario) — Asynchronous Integration Standards
+
+**Scenario:** Many teams publish messages using different naming conventions, retry policies, payload formats, and delivery assumptions.
+
+**Question:** How would you establish a reusable asynchronous integration model without forcing every domain into the same workflow implementation?
+
+- Which contract, identity, tracing, versioning, delivery, and security conventions should be shared?
+- How would you support ordering requirements, poison-message handling, and consumer recovery?
+- Which automated checks and operational metrics would reveal whether the standards work?
 
 ---
 
 ## 6. Resilience Patterns
 
-**Q6.1 [J]** What is a timeout, and why is it important?
+### Q6.1 [J] — Timeouts, Retries, Backoff, and Jitter
 
-**Q6.2 [J]** What is a retry, what is backoff, and what is jitter?
+**What are timeouts, retries, exponential backoff, and jitter, and how do they contribute to resilience?**
 
-**Q6.3 [M]** What is a Circuit Breaker, and how does it work?
+- Why should a retry policy distinguish transient failures from permanent failures?
+- How can synchronized retries amplify an outage?
 
-**Q6.4 [M]** What is a Bulkhead, and when would you use one?
+### Q6.2 [M] — Circuit Breaker
 
-**Q6.5 [S]** What is fallback, and what is graceful degradation?
+**How does the Circuit Breaker pattern work, and how does it differ from a timeout?**
 
-**Q6.6 [S]** How do Timeout, Retry, Circuit Breaker, and Bulkhead differ, and when would you use each?
+- Explain closed, open, and half-open behavior, including the conditions for testing recovery.
+- Which failures should count toward opening the breaker, and how would you avoid treating every business error as dependency failure?
 
-**Q6.7 [S]** Why can retries make an outage worse, and what would you do about it?
+### Q6.3 [M] — Bulkhead Isolation
 
-**Q6.8 [S] (Scenario)** Retries exist in the client, gateway, service mesh, and service code, causing a traffic storm.
+**What is the Bulkhead pattern, and how can it prevent one dependency or workload from exhausting shared resources?**
 
-- **Q6.8.1:** Where should retry ownership live?
-- **Q6.8.2:** How would you fix the amplification?
+- Compare isolating connection pools, concurrency limits, worker pools, and deployment resources.
+- How would you size and monitor bulkheads to avoid both resource starvation and excessive idle capacity?
 
-**Q6.9 [S] (Scenario)** A Circuit Breaker opens because of caller timeouts even though the dependency still completes work.
+### Q6.4 [S] — Fallback and Graceful Degradation
 
-- **Q6.9.1:** How would timeout and cancellation semantics change?
-- **Q6.9.2:** What would you fix?
+**How do fallback behavior and graceful degradation differ, and when is each appropriate?**
 
-**Q6.10 [S]** What is an end-to-end timeout budget, and how would you set one?
+- How would you distinguish safe cached or partial results from misleading or unsafe responses?
+- Which business functions must remain available when optional capabilities fail?
+- How would you prevent a fallback from hiding a persistent defect or stale data?
 
-**Q6.11 [S]** What is retry amplification, and how would you prevent it?
+### Q6.5 [S] — Composing Resilience Policies
 
-**Q6.12 [S]** What is Circuit Breaker placement, and where should it be?
+**How would you compose timeouts, retries, circuit breakers, and bulkheads without making failure behavior unpredictable?**
 
-**Q6.13 [S]** What is Bulkhead capacity, and how would you size it?
+- How do policy placement, ordering, exception classification, and shared resource limits affect the result?
+- Which responsibilities belong in application code, a gateway, a service mesh, or a messaging client?
 
-**Q6.14 [S]** What is Queue-Based Load Leveling, and when would you use it?
+### Q6.6 [S] — End-to-End Timeout Budgets
 
-**Q6.15 [S]** What are adaptive concurrency limits?
+**How would you design an end-to-end timeout budget for a request that traverses multiple services?**
 
-**Q6.16 [S]** What is graceful degradation by feature priority, and how would you implement it?
+- How should the total caller deadline constrain downstream deadlines, queue waits, and retries?
+- How do cancellation and deadline propagation prevent abandoned work from consuming resources?
+- How would you test that the budget is respected under load and partial failure?
 
-**Q6.17 [S]** What is backpressure, and how would you implement it?
+### Q6.7 [S] (Scenario) — Retry Amplification
 
-**Q6.18 [S]** What is rate limiting, and what is load shedding?
+**Scenario:** A client, gateway, service mesh, and application each retry failed requests. During a dependency outage, traffic multiplies and the dependency recovers slowly.
 
-**Q6.19 [S] (Scenario)** Queue producers overwhelm consumers until storage and processing lag become unsafe.
+**Question:** How would you identify the sources of retry amplification and redesign the policy?
 
-- **Q6.19.1:** How would backpressure and load shedding apply?
-- **Q6.19.2:** What would you change?
+- How would you calculate the effective maximum attempts across layers?
+- Where should retry ownership live for HTTP calls, message processing, and non-idempotent business operations?
+- How would backoff, jitter, attempt limits, deadlines, and load shedding interact?
 
-**Q6.20 [S] (Scenario)** A Service Mesh retry duplicates non-idempotent operations.
+### Q6.8 [S] (Scenario) — Caller Timeout but Continued Downstream Work
 
-- **Q6.20.1:** Which policy belongs in application-aware code instead?
-- **Q6.20.2:** What would you change?
+**Scenario:** A caller times out and opens its Circuit Breaker, but the downstream service continues processing the original operation. New requests are rejected even though the dependency is completing work.
 
-**Q6.21 [S] (Scenario)** A noncritical recommendation service outage prevents checkout.
+**Question:** How would you diagnose the behavior and reduce unnecessary work?
 
-- **Q6.21.1:** How would Bulkhead and graceful-degradation patterns isolate it?
-- **Q6.21.2:** What would you change?
+- How would you investigate server-side latency, cancellation propagation, queueing, and resource saturation?
+- Which operations can safely stop after cancellation, and which may already have committed irreversible effects?
+- How would you distinguish genuine dependency failure from an overly aggressive timeout policy?
 
-**Q6.22 [L] (Scenario)** You are composing resilience patterns across a system.
+### Q6.9 [S] — Queue-Based Load Leveling and Backpressure
 
-- **Q6.22.1:** How would you decide which patterns live where?
-- **Q6.22.2:** How would you test the composition?
+**What are Queue-Based Load Leveling and backpressure, and how do they address overload differently?**
 
-**Q6.23 [A] (Scenario)** You are governing resilience across an enterprise.
+- When does buffering absorb temporary bursts, and when does it merely defer overload?
+- How would producer throttling, bounded queues, consumer scaling, and admission control work together?
+- How would you prevent queue age and backlog from exceeding the business deadline?
 
-- **Q6.23.1:** What would you enforce, and what would you recommend?
-- **Q6.23.2:** How would you measure effectiveness?
+### Q6.10 [S] — Rate Limiting and Load Shedding
+
+**How do rate limiting, concurrency limiting, admission control, and load shedding differ?**
+
+- Which limits should apply per user, tenant, service, dependency, or system?
+- How would you preserve critical operations when capacity is insufficient?
+- How would you distinguish intentional rejection from reliability failures in monitoring?
+
+### Q6.11 [S] — Adaptive Concurrency and Capacity Limits
+
+**How can adaptive concurrency limits help a service remain stable under changing load, and what makes them difficult to operate?**
+
+- Which latency, queueing, saturation, and error signals can guide concurrency control?
+- How can an incorrect controller oscillate or reduce throughput unnecessarily?
+- When is a static limit safer and simpler than an adaptive mechanism?
+
+### Q6.12 [S] (Scenario) — Resilience of an Optional Dependency
+
+**Scenario:** A recommendation service becomes unavailable, causing checkout requests to fail even though recommendations are not required to complete a purchase.
+
+**Question:** How would you preserve checkout availability without compromising essential business invariants?
+
+- Which calls need isolation, bounded deadlines, fallback behavior, or asynchronous execution?
+- What should happen if a recommendation result is cached, stale, absent, or inconsistent?
+- How would you test degradation and verify that optional failures cannot exhaust checkout capacity?
+
+### Q6.13 [L] (Scenario) — Platform-Wide Resilience Design
+
+**Scenario:** A platform has heterogeneous services, shared dependencies, asynchronous workloads, and several entry points. Teams configure resilience policies independently, resulting in inconsistent failure behavior.
+
+**Question:** How would you design and govern resilience across the platform?
+
+- Which defaults should be standardized, and which policies must remain specific to business semantics?
+- How would load tests, failure injection, service-level objectives, and incident data validate the composition?
+- How would you measure whether resilience reduces user impact rather than merely increasing retries or masking errors?
 
 ---
 
 ## 7. Consistency, Saga & Workflow Patterns
 
-**Q7.1 [J]** What is a local ACID transaction, and what can it cover?
+### Q7.1 [J] — Local ACID Transactions
 
-**Q7.2 [J]** What is eventual consistency, and when is it acceptable?
+**What does a local ACID transaction guarantee, and where does its consistency boundary end in a microservices architecture?**
 
-**Q7.3 [M]** What is an idempotent operation, and why is it important?
+- Why can a local database transaction protect several related changes without guaranteeing atomic updates across other services?
+- When should a business invariant be enforced within one transactional boundary instead of distributed across several services?
 
-**Q7.4 [S]** What is the difference between strong and eventual consistency, and how would you choose?
+### Q7.2 [J] — Eventual Consistency
 
-**Q7.5 [S] (Scenario)** An order is committed to the database, but the event announcing it is never published.
+**What is eventual consistency, and how would you determine whether it is acceptable for a business operation?**
 
-- **Q7.5.1:** Which pattern closes this failure window?
-- **Q7.5.2:** How would you implement it?
+- Which invariants must be enforced immediately, and which results can become visible later?
+- How would the user experience handle stale reads, pending operations, or temporarily conflicting views?
 
-**Q7.6 [S]** What is a Saga, and how does it work?
+### Q7.3 [M] — Idempotent Business Operations
 
-**Q7.7 [S]** What is Saga choreography, and what is Saga orchestration?
+**What makes an operation idempotent, and how does idempotency differ from deduplicating a message?**
 
-**Q7.8 [S]** What is a Compensating Transaction, and when would you use one?
+- How would you handle repeated commands, duplicate delivery, concurrent requests, and repeated external side effects?
+- Why must idempotency be enforced at the boundary where the relevant business effect occurs?
 
-**Q7.9 [S]** What is the Transactional Outbox, and how would you implement it?
+### Q7.4 [S] — Saga Pattern
 
-**Q7.10 [S]** What is an Inbox, and what is deduplication?
+**What is the Saga pattern, and how does it coordinate a business transaction across services that each commit local transactions?**
 
-**Q7.11 [S]** What is an Idempotent Consumer, and how would you implement one?
+- Explain how each step progresses independently and how failures trigger forward recovery, compensation, or manual intervention.
+- Why does a Saga not provide the same atomicity and isolation as one ACID transaction?
+- Which business invariants must be preserved while the workflow is in progress?
 
-**Q7.12 [S] (Scenario)** Checkout spans order, inventory, payment, and shipping services.
+### Q7.5 [S] — Saga Choreography and Orchestration
 
-- **Q7.12.1:** Would you use Saga choreography or orchestration, and what owns workflow state?
-- **Q7.12.2:** What would you choose, and why?
+**When would you choose Saga choreography instead of Saga orchestration, or the reverse?**
 
-**Q7.13 [S] (Scenario)** Payment succeeds, but inventory reservation fails.
+- Compare workflow visibility, coupling, testing, decision ownership, and recovery.
+- How would the choice change for a short workflow with few participants versus a long-running workflow with many branches?
 
-- **Q7.13.1:** What compensation is valid?
-- **Q7.13.2:** Which actions may require manual recovery?
+### Q7.6 [S] — Compensating Transactions
 
-**Q7.14 [S] (Scenario)** A Saga times out while one participant is still processing.
+**What is a compensating transaction, and how does it differ from rolling back a database transaction?**
 
-- **Q7.14.1:** How would you handle late responses and duplicate compensation?
-- **Q7.14.2:** What would you change?
+- Which business effects can be reversed, which require a new corrective action, and which cannot be undone?
+- How should compensation behave when it is retried, duplicated, delayed, or unsuccessful?
+- When should a workflow move to manual reconciliation instead of retrying compensation indefinitely?
 
-**Q7.15 [S] (Scenario)** The business asks for an immediate rollback across five services.
+### Q7.7 [S] — Workflow State Ownership
 
-- **Q7.15.1:** How would you distinguish technical rollback from compensating business actions?
-- **Q7.15.2:** What would you recommend?
+**Who should own Saga or Process Manager state, and what information must be persisted to resume a workflow safely?**
 
-**Q7.16 [S] (Scenario)** A long-running onboarding process takes days and includes human approval.
+- How would state transitions, timeouts, outstanding actions, correlation, and recovery decisions be represented?
+- How would the workflow prevent concurrent workers from advancing the same instance inconsistently?
+- What distinguishes workflow state from the authoritative domain state owned by participating services?
 
-- **Q7.16.1:** How would a Process Manager persist state and resume safely?
-- **Q7.16.2:** What would you design?
+### Q7.8 [S] (Scenario) — Checkout Across Multiple Services
 
-**Q7.17 [S]** What is workflow state ownership, and why does it matter?
+**Scenario:** Checkout spans order, inventory, payment, and shipping services. Each owns its database, and failures can occur after any participant has committed its local transaction.
 
-**Q7.18 [S]** What are forward actions, and what are compensations?
+**Question:** Design a workflow that preserves the business invariants and supports reliable recovery.
 
-**Q7.19 [S]** What is business failure, and what is technical failure, and how would you handle each?
+- Which steps are reversible, and which require special handling or manual reconciliation?
+- Would orchestration or choreography be more suitable, and where would workflow state live?
+- How would the design handle duplicate requests, late responses, participant outages, and compensation failure?
 
-**Q7.20 [S]** How would you handle timeouts and stuck workflows?
+### Q7.9 [S] (Scenario) — Payment Succeeds but Inventory Reservation Fails
 
-**Q7.21 [S]** How would you handle concurrent and duplicate responses?
+**Scenario:** A payment provider confirms a charge, but the inventory service rejects the reservation. The payment response may be delayed, and the client may retry checkout.
 
-**Q7.22 [S]** What are manual recovery paths, and when are they needed?
+**Question:** How would you ensure the order reaches a valid business state without charging the customer twice?
 
-**Q7.23 [S]** What is Saga observability, and what would you monitor?
+- How would you reconcile payment state with order and inventory state?
+- When would you issue a refund or void rather than attempt a technical rollback?
+- How would you protect against delayed confirmations, duplicate compensation, and uncertainty about the provider's outcome?
 
-**Q7.24 [L] (Scenario)** You are designing a Saga for a complex workflow.
+### Q7.10 [S] (Scenario) — Stuck or Concurrent Workflow
 
-- **Q7.24.1:** How would you choose choreography versus orchestration?
-- **Q7.24.2:** How would you design compensation and recovery?
+**Scenario:** A long-running workflow times out while a participant is still processing. The original response arrives after a compensation has started, and a duplicate event is delivered.
 
-**Q7.25 [A] (Scenario)** You are governing Saga patterns across an enterprise.
+**Question:** How would you prevent conflicting workflow transitions and recover safely?
 
-- **Q7.25.1:** What conventions would you standardize?
-- **Q7.25.2:** How would you measure operational health?
+- How would you use durable state, expected-state checks, versioning or concurrency control, and idempotent actions?
+- How would you handle late responses and determine which transitions are still valid?
+- What monitoring, escalation, replay, and operator controls are needed for stuck workflows?
+
+### Q7.11 [S] — Business Failures and Technical Failures
+
+**How should a workflow distinguish business rejection from technical failure?**
+
+- Compare a payment decline, insufficient inventory, an expired business deadline, a timeout, and an unavailable dependency.
+- Which outcomes require compensation, which permit retry, and which should terminate with a business result?
+- How would you prevent technical retries from repeating an operation that the business has already rejected?
+
+### Q7.12 [S] — Workflow Recovery and Observability
+
+**What observability and recovery mechanisms are needed for a production Saga or long-running workflow?**
+
+- Which metrics and records help identify stuck steps, compensation failures, excessive retries, and manual interventions?
+- How should operators safely inspect, retry, resume, cancel, or repair an instance?
+- How would you preserve auditability without logging sensitive business data unnecessarily?
+
+### Q7.13 [L] (Scenario) — Enterprise Workflow Architecture
+
+**Scenario:** An enterprise has short transactional workflows, multi-day onboarding processes, human approvals, external payment providers, and legacy systems with inconsistent recovery capabilities.
+
+**Question:** How would you choose workflow patterns and define a consistent recovery model across these processes?
+
+- Which workloads need a Saga, a durable Process Manager, a workflow platform, or simple synchronous coordination?
+- What conventions should cover state ownership, deadlines, compensation, retries, idempotency, audit, and manual recovery?
+- How would you measure workflow completion, recovery success, stuck-instance age, and business impact?
 
 ---
 
 ## 8. Transactional Messaging & Delivery Semantics
 
-**Q8.1 [S]** What is the dual-write failure window, and how would you close it?
+### Q8.1 [S] — The Dual-Write Problem
 
-**Q8.2 [S]** What is Outbox storage, and what is an Outbox relay?
+**What is the dual-write problem, and why can a database update followed by a message publication lose an integration event?**
 
-**Q8.3 [S]** What is a Polling Publisher, and what is transaction-log tailing?
+- Analyze the failure windows before and after the database commit and broker publication.
+- Why is simply reversing the order of the two writes insufficient?
+- How does a transactional Outbox reduce the risk without requiring a distributed transaction between the database and broker?
 
-**Q8.4 [S]** What is an Inbox processing transaction?
+### Q8.2 [S] — Outbox Storage and Publishing
 
-**Q8.5 [S]** What are retention and cleanup, and how would you manage them?
+**How do Outbox storage and an Outbox relay work together to publish messages reliably?**
 
-**Q8.6 [S]** What is publication ordering, and when does it matter?
+- Compare polling publishers and transaction-log tailing.
+- How would you handle concurrent publishers, claiming or leasing records, batching, retries, and duplicate publication?
+- Which database and broker guarantees does the implementation rely on?
 
-**Q8.7 [S] (Scenario)** An Outbox publisher crashes after sending a message but before marking it published.
+### Q8.3 [S] — Inbox and Idempotent Consumer
 
-- **Q8.7.1:** What duplicate behavior must the consumer handle?
-- **Q8.7.2:** What would you change?
+**How does an Inbox pattern prevent a consumer from applying the same message effect repeatedly?**
 
-**Q8.8 [S] (Scenario)** The message broker is unavailable after a local transaction commits.
+- Why should recording message processing and committing its database effect share an appropriate transaction boundary?
+- What changes when the consumer performs an external side effect that cannot participate in that transaction?
+- How would deduplication keys and retention periods be chosen?
 
-- **Q8.8.1:** How should the service continue and recover?
-- **Q8.8.2:** What would you implement?
+### Q8.4 [S] — Delivery Guarantees
 
-**Q8.9 [S] (Scenario)** An Outbox table grows continuously and publishing falls behind.
+**What do at-most-once and at-least-once delivery mean, and what guarantees can an application reasonably make about business effects?**
 
-- **Q8.9.1:** How would you address indexing, polling, batching, retention, and ordering?
-- **Q8.9.2:** What would you change?
+- Why does successful broker publication not necessarily mean successful business processing?
+- Under what conditions can an end-to-end exactly-once claim be valid, and what limitations remain across databases, brokers, and external providers?
+- How do idempotency, transactions, and deduplication contribute to effectively-once outcomes?
 
-**Q8.10 [S]** What is at-most-once delivery, and what is at-least-once delivery?
+### Q8.5 [S] — Ordering and Partitioning
 
-**Q8.11 [S]** What are the practical limits of exactly-once claims?
+**How do partitioning, message keys, and consumer concurrency affect message ordering?**
 
-**Q8.12 [S]** What is deduplication scope, and what is deduplication retention?
+- When is per-key ordering required, and when is global ordering unnecessary or too expensive?
+- How would sequence numbers, expected versions, and business rules detect or handle out-of-order events?
+- What happens to ordering when consumers retry, rebalance, or send messages to a retry queue?
 
-**Q8.13 [S]** What is an idempotent side effect, and how would you implement one?
+### Q8.6 [S] — Deduplication and Idempotency Keys
 
-**Q8.14 [S]** What is message ordering by partition key, and when would you use it?
+**How would you design idempotency keys and deduplication for a business operation that may be submitted or delivered repeatedly?**
 
-**Q8.15 [S] (Scenario)** Messages for the same account arrive out of order.
+- How should key scope, expiration, concurrent requests, and conflicting payloads be handled?
+- Why should a repeated key with a different request body not automatically be treated as the original request?
+- What protection is needed when the effect is performed by a payment provider or another external system?
 
-- **Q8.15.1:** How would partitioning, sequence numbers, and business rules shape the solution?
-- **Q8.15.2:** What would you change?
+### Q8.7 [S] — Retry Queues, Dead-Letter Queues, and Poison Messages
 
-**Q8.16 [S] (Scenario)** A broker redelivers a payment event, and a customer is charged twice.
+**How do retry queues, Dead-Letter Queues (DLQs), and poison-message handling differ, and how should they be combined?**
 
-- **Q8.16.1:** How would Inbox, idempotency keys, and business constraints protect the operation?
-- **Q8.16.2:** What would you change?
+- How would you classify transient failures, permanent failures, and messages that repeatedly fail because of bad data?
+- How would you prevent a poison message from blocking unrelated messages that share a partition or processing lane?
+- What operator permissions, replay validation, retention, alerting, and audit controls are needed?
 
-**Q8.17 [L] (Scenario)** You are designing transactional messaging across a system.
+### Q8.8 [S] (Scenario) — Publisher Crashes After Sending
 
-- **Q8.17.1:** How would you handle publication, ordering, and failure?
-- **Q8.17.2:** What would you standardize?
+**Scenario:** An Outbox relay publishes a message successfully but crashes before recording that publication completed. The next relay instance selects the same Outbox record.
 
-**Q8.18 [A] (Scenario)** You are governing transactional messaging across an enterprise.
+**Question:** How would you ensure reliable recovery without assuming that duplicate publication can be eliminated?
 
-- **Q8.18.1:** What standards would you set?
-- **Q8.18.2:** How would you audit adherence?
+- What delivery behavior should the consumer expect?
+- How would stable message identifiers, idempotent consumers, and concurrency-safe relay logic work together?
+- What evidence would demonstrate that recovery neither loses the event nor duplicates its business effect?
 
-**Q8.19 [S]** What is a retry queue, and what is a Dead-Letter Queue?
+### Q8.9 [S] (Scenario) — Outbox Backlog and Storage Growth
 
-**Q8.20 [S]** What is poison-message handling, and how would you implement it?
+**Scenario:** The Outbox table grows continuously, publish lag increases, and polling queries become slower as traffic rises.
 
-**Q8.21 [S]** What is message expiration?
+**Question:** How would you diagnose the bottleneck and make the publishing pipeline sustainable?
 
-**Q8.22 [S]** What is an idempotency key, and how would you use one?
+- How would indexing, batching, query plans, locking, partitioning, and relay concurrency affect throughput?
+- What ordering requirements constrain parallel publication?
+- How would you establish safe cleanup and retention without deleting records needed for recovery or audit?
 
-**Q8.23 [S]** What is a correlation ID, and what is a causation ID?
+### Q8.10 [S] (Scenario) — Poison Message with Sensitive Data
 
-**Q8.24 [S] (Scenario)** A poison message fails every retry and blocks its partition.
+**Scenario:** A DLQ contains sensitive customer information. A message repeatedly fails processing, the queue grows, and many operators have direct access to its payloads.
 
-- **Q8.24.1:** How would retry queues, dead-letter handling, and operator workflows work?
-- **Q8.24.2:** What would you implement?
+**Question:** How would you design secure, auditable failure handling and redrive?
 
-**Q8.25 [S] (Scenario)** A Dead-Letter Queue contains sensitive payloads and broad operator access.
+- How would encryption, authorization, payload minimization, redaction, and retention apply?
+- What evidence is needed to diagnose the failure without exposing unnecessary sensitive data?
+- How would you validate a replay so that correcting the poison message does not repeat an unsafe business effect?
 
-- **Q8.25.1:** How would retention, encryption, redaction, and authorization apply?
-- **Q8.25.2:** What would you change?
+### Q8.11 [S] — Message Metadata and Contract Lifecycle
 
-**Q8.26 [L] (Scenario)** You are designing messaging reliability across a platform.
+**How should message metadata support causality, troubleshooting, compatibility, and safe processing?**
 
-- **Q8.26.1:** What patterns would you standardize?
-- **Q8.26.2:** How would you measure effectiveness?
+- Distinguish message ID, correlation ID, causation ID, trace context, schema version, and business identifier.
+- Which metadata belongs in the contract, transport headers, or observability context?
+- How would schema evolution and consumer compatibility be verified before deployment?
 
-**Q8.27 [A] (Scenario)** You are governing messaging across an enterprise.
+### Q8.12 [L] (Scenario) — Transactional Messaging Standards
 
-- **Q8.27.1:** What would you enforce, and what would you recommend?
-- **Q8.27.2:** How would you handle teams that resist?
+**Scenario:** Multiple teams use different Outbox implementations, retention policies, deduplication mechanisms, and delivery assumptions. Incidents are difficult to diagnose across service boundaries.
+
+**Question:** Which parts of transactional messaging should become shared standards or reusable platform capabilities?
+
+- How would you define minimum requirements for atomic writes, retries, ordering, deduplication, failure handling, and replay?
+- Which workload-specific guarantees should remain the responsibility of domain teams?
+- How would you measure delivery failures, message age, duplicate effects, recovery time, and operational cost?
 
 ---
-
 ## 9. Event-Driven Architecture, Event Sourcing & CQRS
 
-**Q9.1 [S]** What is Event Notification, and what is Event-Carried State Transfer, and how do they differ?
+### Q9.1 [S] — Event Notification and Event-Carried State Transfer
 
-**Q9.2 [S]** What is an eventual-consistency read model, and how would you build one?
+**How do Event Notification and Event-Carried State Transfer differ, and how does each affect coupling between producers and consumers?**
 
-**Q9.3 [S]** What is event schema evolution, and how would you manage it?
+- Compare small notifications that prompt consumers to retrieve state with events carrying enough data to update local copies.
+- How would payload size, producer availability, consumer autonomy, privacy, and contract stability influence the decision?
 
-**Q9.4 [S]** What is event replay, and when would you use it?
+### Q9.2 [S] — Event Schema Evolution
 
-**Q9.5 [S]** How would you avoid event chains becoming hidden orchestration?
+**How would you evolve an integration-event schema without unexpectedly breaking existing consumers?**
 
-**Q9.6 [S] (Scenario)** Event-Carried State Transfer produces large payloads and high broker cost.
+- Explain additive changes, incompatible changes, versioning strategies, consumer compatibility testing, and deployment order.
+- How would you handle old events that remain in a retained log or need to be replayed months after publication?
 
-- **Q9.6.1:** How would you choose the minimum stable contract?
-- **Q9.6.2:** What would you change?
+### Q9.3 [S] — Event Replay and Recovery
 
-**Q9.7 [S] (Scenario)** A materialized view misses one event and remains silently incorrect.
+**What does replaying events mean, and how does replaying an event stream differ from redelivering an individual message?**
 
-- **Q9.7.1:** How would you detect, replay, or rebuild it?
-- **Q9.7.2:** What would you change?
+- What safeguards are needed before replaying messages that may cause external or irreversible side effects?
+- How would offsets, checkpoints, idempotency, consumer versions, and replay boundaries affect recovery?
 
-**Q9.8 [S]** What is Event Sourcing, and how does it differ from state storage?
+### Q9.4 [S] — Avoiding Hidden Orchestration
 
-**Q9.9 [S]** What is aggregate rehydration, and what is a snapshot?
+**How can an event-driven system avoid turning an apparently decentralized event chain into an unobservable workflow?**
 
-**Q9.10 [S]** What is event upcasting, and what is versioning?
+- Which dependencies and business decisions need explicit ownership?
+- When should choreography remain decentralized, and when would a Process Manager or Saga make the workflow clearer?
 
-**Q9.11 [S]** What is projection rebuilding, and when would you use it?
+### Q9.5 [S] — Event-Carried State and Data Contracts
 
-**Q9.12 [S]** What is the audit benefit of Event Sourcing, and what is temporal query?
+**Scenario:** Event-Carried State Transfer reduces consumer calls but produces large payloads, high broker costs, and frequent changes to published data.
 
-**Q9.13 [S]** What are the operational and modeling costs of Event Sourcing?
+**Question:** How would you redesign the event contract without reintroducing excessive producer coupling or consumer dependence on live queries?
 
-**Q9.14 [S]** What is the difference between Event Sourcing and Domain Events, and how do they relate?
+- Which fields are necessary for the supported consumer use cases?
+- How would schema stability, payload sensitivity, compatibility, and data ownership affect what is published?
+- How would you validate the new contract against actual consumers?
 
-**Q9.15 [S] (Scenario)** Teams want Event Sourcing mainly for audit history.
+### Q9.6 [S] — Event Sourcing
 
-- **Q9.15.1:** What simpler alternatives should be evaluated first?
-- **Q9.15.2:** What would you recommend?
+**What is Event Sourcing, and how does it differ from storing only the current state of an entity?**
 
-**Q9.16 [S]** What is CQRS, and how does it work?
+- How are events used to reconstruct the authoritative state of an aggregate?
+- What capabilities become possible, and what extra complexity arises in event design, concurrency, schema evolution, and operations?
+- Why does retaining domain or audit events not automatically make a system event-sourced?
 
-**Q9.17 [S]** What is independent read optimization, and how would you implement it?
+### Q9.7 [S] — Aggregate Rehydration and Snapshots
 
-**Q9.18 [S]** What is a stale read model, and how would you handle it?
+**How does aggregate rehydration work in Event Sourcing, and when are snapshots justified?**
 
-**Q9.19 [S]** What is a read-model rebuild, and when would you need it?
+- What are the trade-offs between replaying the full event history and loading a snapshot plus subsequent events?
+- How should snapshot validity, rebuilding, consistency, and schema changes be handled?
+- How would you measure whether snapshotting is necessary?
 
-**Q9.20 [S]** What is CQRS without Event Sourcing, and when would you use it?
+### Q9.8 [S] — Event Upcasting and Versioning
 
-**Q9.21 [S]** When is CRUD simpler, and what factors matter?
+**How would you handle event schema changes in an event-sourced system whose historical events must remain readable?**
 
-**Q9.22 [S] (Scenario)** A CQRS read model is fast but several minutes stale during peak load.
+- Distinguish versioned event contracts from upcasting historical events into a current in-memory representation.
+- How would you manage incompatible historical data, replay, testing, and event-type retirement?
 
-- **Q9.22.1:** How would you balance freshness, throughput, and user expectations?
-- **Q9.22.2:** What would you change?
+### Q9.9 [S] — Event Sourcing and Audit Requirements
 
-**Q9.23 [S] (Scenario)** A bounded context is simple CRUD.
+**When does Event Sourcing provide enough value to justify its costs for auditability and historical reconstruction?**
 
-- **Q9.23.1:** Should it adopt CQRS, Event Sourcing, and a message broker?
-- **Q9.23.2:** What would you recommend?
+- Compare it with audit tables, immutable audit logs, change history, and database Change Data Capture.
+- How would security, retention, privacy obligations, historical correction, and deletion requirements affect the design?
+- What additional query or reporting mechanisms might still be required?
 
-**Q9.24 [L] (Scenario)** You are designing event-driven architecture across a system.
+### Q9.10 [S] — Command Query Responsibility Segregation
 
-- **Q9.24.1:** How would you balance event notification against state transfer?
-- **Q9.24.2:** How would you keep event chains understandable?
+**What is CQRS, and what problem does separating command responsibilities from query responsibilities solve?**
 
-**Q9.25 [L] (Scenario)** You are designing Event Sourcing for a domain.
+- Distinguish separation at the code or model level from separation into different databases or deployment units.
+- How would different validation, read-performance, and consistency requirements influence the design?
+- Why can a CRUD application benefit from command/query separation without adopting Event Sourcing?
 
-- **Q9.25.1:** How would you handle projections, snapshots, and schema evolution?
-- **Q9.25.2:** How would you keep the design operable?
+### Q9.11 [S] — Read Models and Projections
 
-**Q9.26 [L] (Scenario)** You are designing CQRS for a complex domain.
+**How are projections and read models built from source data or events, and how should they be maintained?**
 
-- **Q9.26.1:** How would you separate command and query paths?
-- **Q9.26.2:** How would you handle consistency between the two?
+- How would you handle idempotent projection updates, ordering, version checks, rebuilds, and schema evolution?
+- What controls can detect silent data loss or divergence from authoritative state?
+- How would you choose between event-based updates, periodic reconciliation, and full rebuilds?
 
-**Q9.27 [A] (Scenario)** You are governing Event Sourcing and CQRS adoption.
+### Q9.12 [S] — CQRS Consistency and User Experience
 
-- **Q9.27.1:** Where would you allow them, and where would you discourage them?
-- **Q9.27.2:** How would you measure whether they are helping?
+**How would you handle a command that succeeds while its corresponding query model remains temporarily stale?**
 
-**Q9.28 [A] (Scenario)** You are governing event-driven patterns across an enterprise.
+- How could pending states, version tokens, read-your-writes strategies, or authoritative reads improve the experience?
+- What are the latency and complexity costs of stronger read-after-write guarantees?
+- How would you establish an acceptable freshness objective and measure actual lag?
 
-- **Q9.28.1:** What governance would you put in place?
-- **Q9.28.2:** How would you handle teams that resist?
+### Q9.13 [S] (Scenario) — Stale Materialized View
+
+**Scenario:** A materialized view misses an event and remains incorrect. Normal processing continues, so no obvious error appears, and downstream users trust the displayed data.
+
+**Question:** How would you detect the divergence, restore the view, and prevent silent recurrence?
+
+- Which sequence numbers, checkpoints, reconciliation queries, or domain invariants could reveal missing updates?
+- Would you replay from a known offset, rebuild the projection, or repair selected records?
+- How would you prevent duplicates and verify that the rebuilt view matches its authoritative source?
+
+### Q9.14 [L] (Scenario) — Choosing Event Sourcing and CQRS
+
+**Scenario:** A business-critical domain needs high-volume reads, complex decision history, auditability, and several downstream projections. The team proposes Event Sourcing and CQRS together.
+
+**Question:** How would you decide whether to adopt either pattern independently or use both?
+
+- Which requirements cannot be met adequately with simpler state storage and audit mechanisms?
+- How would you assess aggregate boundaries, projection rebuilding, concurrency, history retention, and operational expertise?
+- What evidence from a bounded proof of concept would justify adoption or rejection?
+
+### Q9.15 [A] (Scenario) — Enterprise Event-Driven Architecture
+
+**Scenario:** An enterprise uses events for integration, projections, audit, and long-running workflows. Different teams have different standards for contracts, retention, replay, and ownership.
+
+**Question:** How would you establish governance that preserves the distinct purposes of these event types?
+
+- How would you distinguish integration contracts, event-store records, domain events, and operational messages?
+- Which standards should cover schema compatibility, data classification, replay safety, ownership, and observability?
+- How would you determine whether event-driven designs are improving decoupling and business outcomes rather than creating hidden dependencies?
 
 ---
 
 ## 10. Cross-Service Query & Data Patterns
 
-**Q10.1 [S]** What is API Composition, and when would you use it?
+### Q10.1 [S] — API Composition
 
-**Q10.2 [S]** What is a CQRS read model, and how does it work?
+**What is API Composition, and when is it preferable to maintaining a separate read model?**
 
-**Q10.3 [S]** What is a Materialized View, and when would you use one?
+- How do live aggregation, fan-out, latency, partial failure, and source-service availability affect the choice?
+- What should happen when only some data sources respond successfully?
 
-**Q10.4 [S]** What is data replication through events?
+### Q10.2 [S] — CQRS Read Model and Materialized View
 
-**Q10.5 [S]** What is Change Data Capture, and how does it work?
+**How do a CQRS read model and a materialized view relate, and what distinguishes them from a simple database query or cache?**
 
-**Q10.6 [S] (Scenario)** A reporting page needs data from twelve services.
+- Consider whether the view is derived, precomputed, independently optimized, or updated asynchronously.
+- How would data freshness, ownership, rebuildability, and query patterns determine the appropriate design?
 
-- **Q10.6.1:** Would you choose API Composition, CQRS projections, CDC, or an analytical store?
-- **Q10.6.2:** What would you choose, and why?
+### Q10.3 [S] — Change Data Capture
 
-**Q10.7 [S] (Scenario)** A materialized view misses one event and remains silently incorrect.
+**What is Change Data Capture (CDC), and when is it appropriate for cross-service data integration or analytical pipelines?**
 
-- **Q10.7.1:** How would you detect, replay, or rebuild it?
-- **Q10.7.2:** What would you change?
+- Compare CDC with publishing domain events from application code.
+- What business meaning may be lost when consuming raw table changes?
+- How would you handle transaction-log offsets, schema changes, deletes, ordering, and reprocessing?
 
-**Q10.8 [S] (Scenario)** A CQRS read model is fast but several minutes stale during peak load.
+### Q10.4 [S] (Scenario) — Reporting Across Many Services
 
-- **Q10.8.1:** How would you balance freshness, throughput, and user expectations?
-- **Q10.8.2:** What would you change?
+**Scenario:** A reporting page requires data from twelve services. Live aggregation is slow and fragile, but the business does not require every displayed field to reflect the latest committed write.
 
-**Q10.9 [L] (Scenario)** You are designing cross-service queries across a system.
+**Question:** How would you choose between API Composition, an operational read model, CDC, and an analytical store?
 
-- **Q10.9.1:** When would you use API composition versus a read model versus CDC?
-- **Q10.9.2:** How would you handle eventual consistency?
+- How would query frequency, data volume, freshness requirements, and reporting complexity influence the choice?
+- Which service or platform would own the derived data and its transformation logic?
+- How would you handle reconciliation, schema changes, and deletion propagation?
 
-**Q10.10 [A] (Scenario)** You are governing query patterns across an enterprise.
+### Q10.5 [S] — Data Freshness and Reconciliation
 
-- **Q10.10.1:** What standards would you set?
-- **Q10.10.2:** How would you measure compliance?
+**How would you define and enforce a freshness objective for a cross-service projection?**
+
+- Which timestamps, checkpoints, offsets, or version markers reveal projection lag or missing updates?
+- How would you distinguish a temporarily stale view from a permanently divergent one?
+- When should the system reconcile incrementally, rebuild fully, or temporarily query authoritative data?
+
+### Q10.6 [L] (Scenario) — Operational and Analytical Data Architecture
+
+**Scenario:** A platform needs low-latency operational views, complex cross-domain reports, audit history, and data available for analytics. Teams disagree about whether all reads should use APIs, CQRS projections, or CDC.
+
+**Question:** Design a data-access architecture that respects service ownership while meeting these distinct needs.
+
+- Which workloads should use live APIs, operational projections, event streams, or an analytical platform?
+- How would you address access control, lineage, freshness, retention, deletion, and ownership of replicated data?
+- How would you prevent duplicated transformation logic and uncontrolled dependencies on internal schemas?
 
 ---
 
 ## 11. Observability Patterns
 
-**Q11.1 [J]** What is centralized logging, and why is it important?
+### Q11.1 [J] — Centralized Logging
 
-**Q11.2 [J]** What is a correlation ID, and how would you use one?
+**What is centralized logging, and why is it important in a distributed system?**
 
-**Q11.3 [M]** What is distributed tracing, and how does it work?
+- What should structured logs contain to support diagnosis without exposing secrets or sensitive payloads?
+- How do retention, access control, sampling, and log volume affect usefulness and cost?
 
-**Q11.4 [M]** What is a health check, and how does it support orchestration?
+### Q11.2 [J] — Correlation and Trace Context
 
-**Q11.5 [S]** How do correlation and causation IDs differ, and when would you use each?
+**How does correlation information help diagnose a request that passes through multiple services?**
 
-**Q11.6 [S] (Scenario)** Distributed traces end at the broker.
+- Distinguish a business or request correlation identifier from distributed trace context.
+- How should context propagate across HTTP requests, asynchronous messages, scheduled jobs, and workflow resumption?
 
-- **Q11.6.1:** How would correlation and causation context cross asynchronous boundaries?
-- **Q11.6.2:** What would you change?
+### Q11.3 [M] — Distributed Tracing
 
-**Q11.7 [S]** What is log aggregation, and why is it important?
+**How does distributed tracing work, and what can it reveal that ordinary logs and metrics may not?**
 
-**Q11.8 [S]** What are application metrics, and what would you measure?
+- Explain spans, parent-child relationships, context propagation, and trace sampling.
+- What can make traces incomplete or misleading when asynchronous processing, retries, or sampling are involved?
 
-**Q11.9 [S]** What is audit logging, and how does it differ from operational logging?
+### Q11.4 [M] — Health Checks
 
-**Q11.10 [S]** What is deployment correlation, and why is it important?
+**How do liveness, readiness, and dependency-health checks differ, and how should deployment platforms use them?**
 
-**Q11.11 [L] (Scenario)** You are designing observability across a system.
+- Why can making liveness depend on every downstream service cause cascading restarts?
+- When should a dependency failure make an instance unready, and when should the service remain available with degraded functionality?
 
-- **Q11.11.1:** What would you standardize across logs, metrics, and traces?
-- **Q11.11.2:** How would you keep the design consistent across services?
+### Q11.5 [S] — Metrics and Service-Level Objectives
 
-**Q11.12 [A] (Scenario)** You are governing observability across an enterprise.
+**Which metrics would you use to assess the reliability and performance of a microservice?**
 
-- **Q11.12.1:** What would you enforce, and what would you recommend?
-- **Q11.12.2:** How would you measure effectiveness?
+- How would latency percentiles, traffic, errors, and saturation support the diagnosis of incidents?
+- How do service-level indicators and objectives differ from infrastructure health metrics?
+- Why can high request volume or CPU utilization alone provide a misleading picture of system health?
+
+### Q11.6 [S] (Scenario) — Broken Tracing Across Messaging
+
+**Scenario:** HTTP traces are complete until a request publishes a message. The consumer processes the message minutes later, but the resulting logs and traces cannot be linked reliably.
+
+**Question:** How would you restore causal visibility across the asynchronous boundary?
+
+- How should trace context, correlation identifiers, and causation identifiers be propagated?
+- How would you represent a long-running workflow without incorrectly treating hours of asynchronous waiting as one continuously executing request?
+- How would you verify instrumentation and avoid exposing sensitive message data?
+
+### Q11.7 [S] — Operational Logging and Audit Trails
+
+**How do operational logs differ from security or business audit records, and why should they not be treated as interchangeable?**
+
+- What integrity, access, retention, and evidentiary requirements may apply to audit records?
+- How would you prevent diagnostic logging from becoming an uncontrolled store of sensitive data?
+
+### Q11.8 [L] (Scenario) — Platform-Wide Observability
+
+**Scenario:** Teams use inconsistent log fields, metric names, trace propagation, and deployment metadata. Cross-service incidents require manual investigation, and high-cardinality telemetry is increasing cost.
+
+**Question:** How would you create a consistent observability model across the platform?
+
+- What common resource attributes, trace conventions, service identifiers, and deployment metadata should be standardized?
+- Which signals should be sampled, aggregated, retained, or treated as audit records?
+- How would you measure diagnostic time, signal quality, coverage, and telemetry cost?
 
 ---
-
 ## 12. Security Patterns
 
-**Q12.1 [S]** What is edge authentication, and where should it happen?
+### Q12.1 [S] — Edge Authentication and Token Relay
 
-**Q12.2 [S]** What is token relay, and when would you use it?
+**How should authentication at the edge interact with downstream service identity and authorization?**
 
-**Q12.3 [S]** What is service-to-service identity, and how would you implement it?
+- Distinguish validating an incoming user token from authorizing access to a particular business resource.
+- When is token relay appropriate, and when should a service obtain a separate token or use its own workload identity?
+- How do audience, scope, delegation, token lifetime, and least privilege constrain forwarding credentials?
 
-**Q12.4 [S]** What is Gateway authorization versus service authorization, and where should each happen?
+### Q12.2 [S] — Service-to-Service Identity
 
-**Q12.5 [S]** What is secret management, and what is certificate management?
+**How would you establish and verify workload identity for service-to-service communication?**
 
-**Q12.6 [S] (Scenario)** A valid user token is blindly forwarded through every service.
+- Compare short-lived credentials, workload identity, mutual TLS, and bearer-token-based access.
+- How would authentication and authorization remain meaningful when a request bypasses the API Gateway?
+- What controls are required for credential rotation, certificate renewal, and compromised-service containment?
 
-- **Q12.6.1:** How would audience, scope, delegation, and service identity be enforced?
-- **Q12.6.2:** What would you change?
+### Q12.3 [S] — Gateway and Domain Authorization
 
-**Q12.7 [S] (Scenario)** An API Gateway authorizes requests, but an internal service can be called directly.
+**Which authorization decisions belong at the gateway, and which must be enforced by domain services?**
 
-- **Q12.7.1:** Where must authorization be enforced?
-- **Q12.7.2:** What would you change?
+- Distinguish coarse-grained access controls from decisions that depend on resource ownership, workflow state, or business rules.
+- How would you enforce policies when services can be called directly or messages are processed without a user request?
+- How would policy enforcement fail safely without making the gateway the sole security boundary?
 
-**Q12.8 [S] (Scenario)** A tenant filter is missing in one consumer and cross-tenant data is updated.
+### Q12.4 [S] — Secret and Certificate Management
 
-- **Q12.8.1:** Which defense-in-depth controls belong in message, application, and database layers?
-- **Q12.8.2:** What would you change?
+**How would you manage secrets, signing keys, and certificates across a microservices platform?**
 
-**Q12.9 [S]** What is zero-trust service identity?
+- How do rotation, expiry, revocation, short-lived credentials, and secret distribution affect availability?
+- How would you limit secret exposure in logs, configuration, build pipelines, and diagnostic tools?
 
-**Q12.10 [S]** What is Backend for Frontend for browser security?
+### Q12.5 [S] — Zero-Trust Service Security
 
-**Q12.11 [S]** What is a Policy Decision Point, and what is a Policy Enforcement Point?
+**What does a zero-trust approach mean for communication between services?**
 
-**Q12.12 [S]** What is tenant isolation?
+- How do explicit identity verification, least privilege, network restrictions, and continuous policy enforcement work together?
+- Why does operating inside a trusted network not establish that a request is authorized?
+- What operational risks arise when identity or policy infrastructure becomes unavailable?
 
-**Q12.13 [S]** What is audit-event design?
+### Q12.6 [S] — Tenant Isolation
 
-**Q12.14 [S] (Scenario)** A Backend for Frontend stores browser tokens insecurely.
+**How should tenant isolation be enforced across APIs, messaging, application code, caches, and databases?**
 
-- **Q12.14.1:** How would secure cookies and server-side token handling change the design?
-- **Q12.14.2:** What would you change?
+- How would you prevent a tenant identifier supplied by an untrusted caller from being treated as proof of authorization?
+- What additional database constraints, row-level controls, namespace boundaries, or separate resources might be justified?
+- How would you test for cross-tenant reads, writes, background processing, and cache leakage?
 
-**Q12.15 [L] (Scenario)** You are designing security architecture patterns across a system.
+### Q12.7 [S] — Policy Decision and Enforcement Points
 
-- **Q12.15.1:** How would you balance central policy against domain-owned authorization?
-- **Q12.15.2:** How would you design incident containment?
+**What are a Policy Decision Point (PDP) and a Policy Enforcement Point (PEP), and how can they be used to separate policy from application enforcement?**
 
-**Q12.16 [A] (Scenario)** You are governing security across an enterprise.
+- What information does the policy decision require, and where should the enforcement point execute the result?
+- How would you handle policy caching, stale decisions, policy-service failure, and conflicting authorization inputs?
+- Which decisions should remain within domain logic because they depend on business invariants?
 
-- **Q12.16.1:** What governance would you put in place?
-- **Q12.16.2:** How would you measure effectiveness?
+### Q12.8 [S] (Scenario) — Blind Token Forwarding
+
+**Scenario:** A user token is forwarded through several services. Some downstream APIs accept it despite having different audiences and permissions, while others depend on an undocumented gateway authorization check.
+
+**Question:** How would you correct the identity and authorization model?
+
+- How would you distinguish user delegation from a service's own authority?
+- Which services should validate which token claims or identities, and how would scopes and audiences be constrained?
+- How would you migrate without unintentionally granting new privileges or interrupting legitimate workflows?
+
+### Q12.9 [S] (Scenario) — Browser Security with a BFF
+
+**Scenario:** A browser application stores sensitive access tokens in a location accessible to JavaScript. The team proposes a BFF to reduce direct token exposure.
+
+**Question:** How would the BFF change the browser authentication and session architecture?
+
+- How would secure, HttpOnly, appropriately scoped cookies and server-side token handling work together?
+- What protections remain necessary for CSRF, XSS, session fixation, cookie theft, and unauthorized state-changing requests?
+- How would session revocation, token renewal, and downstream authorization be handled?
+
+### Q12.10 [L] (Scenario) — Enterprise Security Architecture
+
+**Scenario:** An enterprise platform combines external users, internal workloads, partner integrations, tenant-isolated data, and centrally managed authorization policies.
+
+**Question:** How would you design a layered security model that balances central governance with service-level enforcement?
+
+- Which identity, credential, policy, audit, and incident-response capabilities should be platform services?
+- How would domain teams retain responsibility for authorization based on business meaning and resource ownership?
+- How would you validate tenant isolation, privilege boundaries, policy changes, and incident containment?
 
 ---
 
 ## 13. Deployment, Runtime & Service Mesh Patterns
 
-**Q13.1 [S]** What is Service Instance per Container, and when would you use it?
+### Q13.1 [S] — Service Instance per Container
 
-**Q13.2 [S]** What is a Sidecar, and what is an Ambassador?
+**What does the Service Instance per Container pattern provide, and when is it appropriate?**
 
-**Q13.3 [S]** What is a Service Registry, and how does it work?
+- How does it support independent deployment, resource isolation, scaling, and failure containment?
+- When might a process-per-instance or alternative hosting model be more appropriate?
 
-**Q13.4 [S]** What is a health-check endpoint, and how does it support orchestration?
+### Q13.2 [S] — Sidecar and Ambassador Patterns
 
-**Q13.5 [S]** What is externalized configuration, and why is it important?
+**How do Sidecar and Ambassador patterns differ, and what responsibilities can they move outside application code?**
 
-**Q13.6 [S] (Scenario)** A Service Mesh adds measurable latency to every call.
+- Consider transport security, telemetry, protocol handling, and outbound connectivity.
+- What are the deployment, resource, debugging, and configuration costs of adding auxiliary processes?
 
-- **Q13.6.1:** What security and operational value would justify keeping it?
-- **Q13.6.2:** What would you recommend?
+### Q13.3 [S] — Service Registry and Discovery
 
-**Q13.7 [S] (Scenario)** A proposed Service Mesh duplicates gateway and application resilience behavior.
+**How do service registries and platform-native service discovery work, and what failure modes must be considered?**
 
-- **Q13.7.1:** How would you assign clear responsibilities?
-- **Q13.7.2:** What would you do?
+- How should stale registrations, unhealthy instances, DNS caching, and instance churn be handled?
+- How do registration, discovery, routing, and load balancing differ?
 
-**Q13.8 [S]** What is traffic policy, and what is mutual TLS?
+### Q13.4 [S] — Externalized Configuration
 
-**Q13.9 [S]** What is observability at the transport layer?
+**What is externalized configuration, and how should configuration changes be managed across environments?**
 
-**Q13.10 [S]** What is application resilience, and what is mesh resilience, and how do they differ?
+- How would you distinguish configuration from secrets and versioned application behavior?
+- What happens when configuration is invalid, inconsistent across instances, or changed during a rollout?
+- How would validation, staged rollout, rollback, and ownership be designed?
 
-**Q13.11 [S]** What are the added latency and operational complexity of a Service Mesh?
+### Q13.5 [S] — Service Mesh and API Gateway
 
-**Q13.12 [S]** What is the difference between a Service Mesh and an API Gateway?
+**How does a Service Mesh differ from an API Gateway, and where do their responsibilities overlap?**
 
-**Q13.13 [L] (Scenario)** You are deciding whether to adopt a Service Mesh.
+- Compare north-south traffic management with east-west service communication.
+- Which gateway and mesh responsibilities can be duplicated accidentally?
+- How would you decide where authentication, traffic policy, telemetry, retries, and rate limits belong?
 
-- **Q13.13.1:** What evidence would justify adoption?
-- **Q13.13.2:** What alternatives would you evaluate?
+### Q13.6 [S] — Application and Mesh Resilience
 
-**Q13.14 [L] (Scenario)** You are designing runtime patterns across a platform.
+**Which resilience responsibilities belong in application-aware code, and which can be implemented in a Service Mesh?**
 
-- **Q13.14.1:** What would you standardize across sidecars, service registry, and configuration?
-- **Q13.14.2:** How would you balance runtime capabilities against team autonomy?
+- Why can transport-level retries be unsafe for non-idempotent operations?
+- How do business failure semantics, cancellation, deadlines, and retry budgets constrain mesh policies?
+- How would you prevent inconsistent or multiplicative policies across layers?
 
-**Q13.15 [A] (Scenario)** You are governing deployment and runtime patterns across an enterprise.
+### Q13.7 [S] (Scenario) — Mesh Overhead and Complexity
 
-- **Q13.15.1:** What governance would you put in place?
-- **Q13.15.2:** How would you measure effectiveness?
+**Scenario:** A Service Mesh introduces measurable latency and resource overhead, while several security and resilience policies duplicate application or gateway behavior.
+
+**Question:** How would you determine whether to retain, simplify, or remove the mesh?
+
+- Which measured benefits—such as identity enforcement, traffic control, or operational consistency—justify the cost?
+- How would you establish a baseline and isolate the mesh's contribution to latency and failures?
+- Which simpler alternatives would you evaluate, and how would you migrate without creating inconsistent security or resilience behavior?
+
+### Q13.8 [L] (Scenario) — Runtime Platform Design
+
+**Scenario:** Teams require service discovery, secure communication, standardized telemetry, traffic management, and externalized configuration, but their workloads have different latency and operational requirements.
+
+**Question:** How would you design a runtime platform with useful defaults and controlled flexibility?
+
+- Which capabilities belong in application libraries, sidecars, platform services, gateways, or the orchestration platform?
+- How would you establish secure defaults, versioning, compatibility, rollout, and rollback?
+- How would you measure overhead, platform reliability, operational effort, and adoption value?
 
 ---
 
 ## 14. Cell-Based, Multi-Tenant & Boundary Patterns
 
-**Q14.1 [S]** What is a cell, and what is an isolated workload cell?
+### Q14.1 [S] — Cell-Based Architecture
 
-**Q14.2 [S]** What is blast-radius reduction, and how do cells help?
+**What is cell-based architecture, and how does a cell help limit the impact of failures or overloaded workloads?**
 
-**Q14.3 [S]** What is cell routing, and how would you implement it?
+- What constitutes a cell's deployment, data, capacity, and operational boundary?
+- Which shared dependencies can undermine the isolation that cells are supposed to provide?
 
-**Q14.4 [S]** What is capacity and rebalancing, and how would you handle it?
+### Q14.2 [S] — Cell Routing and Rebalancing
 
-**Q14.5 [S]** What are shared control-plane risks?
+**How would you route tenants or workloads to cells and rebalance them safely?**
 
-**Q14.6 [S] (Scenario)** One noisy tenant exhausts shared service capacity.
+- How would you handle tenant-to-cell mappings, state movement, connection draining, and cell capacity?
+- What happens to in-flight requests and long-running workflows during migration?
+- How would you prevent the routing layer or control plane from becoming a global single point of failure?
 
-- **Q14.6.1:** Would quotas, bulkheads, or cell isolation provide the right boundary?
-- **Q14.6.2:** What would you choose?
+### Q14.3 [S] — Shared, Dedicated, and Cell-Based Tenancy
 
-**Q14.7 [S]** What is a shared service with tenant partitioning?
+**How do shared multi-tenant services, dedicated tenant deployments, and cell-based isolation differ?**
 
-**Q14.8 [S]** What are tenant-isolated services, and what are cells?
+- Compare isolation, cost, customization, operational burden, and noisy-neighbor risk.
+- When should the tenant's workload profile or regulatory requirements justify stronger isolation?
 
-**Q14.9 [S]** What are noisy-neighbor controls?
+### Q14.4 [S] — Noisy-Neighbor Controls
 
-**Q14.10 [S]** What is tenant-aware routing?
+**How would you control noisy neighbors in a multi-tenant microservices system?**
 
-**Q14.11 [S]** What is data-isolation enforcement?
+- Compare quotas, rate limits, concurrency controls, resource reservation, workload partitioning, and dedicated cells.
+- Which signals help distinguish a temporary traffic spike from sustained capacity contention?
+- How would you protect critical tenants or operations without creating unfair resource allocation?
 
-**Q14.12 [S]** What is a Bounded Context, and how does it guide boundaries?
+### Q14.5 [S] — Shared Control-Plane Risks
 
-**Q14.13 [S]** What is an Anti-Corruption Layer, and when would you use one?
+**What risks arise when otherwise isolated cells depend on one shared control plane?**
 
-**Q14.14 [S]** What is a Published Language, and what is an Open Host Service?
+- Consider routing metadata, configuration distribution, identity, deployment orchestration, and management APIs.
+- How would you design for control-plane outages, stale configuration, recovery, and safe cell autonomy?
 
-**Q14.15 [S]** What is a Shared Kernel, and what are the trade-offs?
+### Q14.6 [S] — Bounded Contexts and Anti-Corruption Layers
 
-**Q14.16 [S] (Scenario)** Sales and Support use different meanings of `Customer`.
+**How do Bounded Contexts and Anti-Corruption Layers protect domain models from incompatible concepts or external systems?**
 
-- **Q14.16.1:** How would bounded contexts and an Anti-Corruption Layer prevent one shared model?
-- **Q14.16.2:** What would you design?
+- When should translation occur at an integration boundary rather than inside several domain services?
+- What are the maintenance costs of an Anti-Corruption Layer, and when would a simpler adapter be sufficient?
 
-**Q14.17 [S] (Scenario)** A frequently changing vendor API leaks through several services.
+### Q14.7 [S] — Published Language and Open Host Service
 
-- **Q14.17.1:** Where should translation and compatibility logic live?
-- **Q14.17.2:** What would you change?
+**What are Published Language and Open Host Service patterns, and how do they support integration across independently evolving systems?**
 
-**Q14.18 [L] (Scenario)** You are designing cell-based architecture for a platform.
+- How do explicit stable contracts differ from exposing internal domain models?
+- What role do compatibility rules, documentation, versioning, and consumer testing play?
 
-- **Q14.18.1:** How would you partition cells and route traffic?
-- **Q14.18.2:** How would you handle rebalancing and shared control planes?
+### Q14.8 [S] — Shared Kernel
 
-**Q14.19 [L] (Scenario)** You are designing multi-tenant patterns across a platform.
+**What is a Shared Kernel in domain modeling, and what risks does it introduce when used across independently owned services?**
 
-- **Q14.19.1:** Where would you use shared services versus isolated services versus cells?
-- **Q14.19.2:** How would you enforce tenant isolation?
+- When can sharing a small, jointly governed domain model be justified?
+- How would changes, ownership, release coordination, and backward compatibility be managed?
+- When would explicit translation or duplicated representations offer better autonomy?
 
-**Q14.20 [A] (Scenario)** You are governing boundaries and multi-tenancy across an enterprise.
+### Q14.9 [S] (Scenario) — Different Meanings of Customer
 
-- **Q14.20.1:** What governance would you put in place?
-- **Q14.20.2:** How would you measure effectiveness?
+**Scenario:** Sales defines a customer around purchasing relationships, while Support defines a customer around cases, contacts, and service history. A shared model is producing conflicting business rules.
+
+**Question:** How would you redesign the boundaries and integration contracts?
+
+- How would you establish each model's authoritative data and responsibilities?
+- Where would translation occur, and which facts would cross the boundary?
+- How would the design prevent one team's language and lifecycle rules from being imposed on the other?
+
+### Q14.10 [S] (Scenario) — Unstable Vendor API
+
+**Scenario:** Several internal services directly depend on a vendor API whose schemas, terminology, and behavior change frequently.
+
+**Question:** How would you isolate the vendor dependency and protect internal domain models?
+
+- Which transformations, compatibility rules, retries, and vendor-specific error handling belong in the integration boundary?
+- How would you handle vendor outages, contract changes, and migration to a replacement provider?
+- How would you test that vendor changes do not propagate unexpectedly through the system?
+
+### Q14.11 [L] (Scenario) — Cell-Based Platform Design
+
+**Scenario:** A platform serves many tenants with uneven workload patterns, varying compliance requirements, and a mixture of shared services and stateful workloads.
+
+**Question:** How would you choose cell boundaries, routing, state placement, and isolation levels?
+
+- How would capacity planning, tenant rebalancing, disaster recovery, and cell evacuation work?
+- Which global capabilities must remain shared, and how would their failure affect cell autonomy?
+- How would you measure blast-radius reduction, tenant fairness, capacity utilization, and operating cost?
+
+### Q14.12 [A] (Scenario) — Enterprise Boundaries and Tenancy Governance
+
+**Scenario:** Multiple products share platform capabilities but differ in their domain models, tenant isolation requirements, and operational constraints.
+
+**Question:** How would you govern domain boundaries and tenancy models without forcing all products into the same physical topology?
+
+- Which boundary, isolation, data-ownership, and integration standards should be mandatory?
+- How would exceptions be justified, reviewed, and periodically reassessed?
+- How would you measure isolation effectiveness, change autonomy, platform reuse, and operational cost?
 
 ---
 
 ## 15. Migration & Modernization Patterns
 
-**Q15.1 [J]** What is the Strangler Fig pattern, and how does it work?
+### Q15.1 [J] — Strangler Fig Pattern
 
-**Q15.2 [J]** What is an Anti-Corruption Layer, and why would you use one?
+**What is the Strangler Fig pattern, and how does it support incremental modernization of a legacy system?**
 
-**Q15.3 [M]** What is incremental extraction from a monolith, and how would you sequence it?
+- How can requests be routed gradually to new implementations while existing functionality continues to operate?
+- What determines whether a capability is ready to move behind the new boundary?
 
-**Q15.4 [S]** What is Branch by Abstraction, and when would you use it?
+### Q15.2 [J] — Anti-Corruption Layer in Modernization
 
-**Q15.5 [S] (Scenario)** A legacy monolith must be decomposed while features continue shipping.
+**How can an Anti-Corruption Layer help a new service coexist with a legacy system?**
 
-- **Q15.5.1:** How would Strangler Fig, Anti-Corruption Layer, and data migration work together?
-- **Q15.5.2:** What would you do first?
+- How would it translate legacy concepts, data formats, errors, and transaction assumptions?
+- When does the layer become a permanent dependency that requires deliberate management rather than temporary migration code?
 
-**Q15.6 [S]** What is Strangler routing?
+### Q15.3 [M] — Incremental Capability Extraction
 
-**Q15.7 [S]** What is data synchronization during coexistence?
+**How would you identify and sequence capabilities for extraction from a monolith?**
 
-**Q15.8 [S]** How would you recombine incorrectly split services?
+- Consider business cohesion, independent scaling, change frequency, dependency direction, data ownership, and team capability.
+- Why can extracting the most technically complex or frequently changed component first increase migration risk?
 
-**Q15.9 [S] (Scenario)** A modular monolith needs independent scaling for one capability.
+### Q15.4 [S] — Branch by Abstraction
 
-- **Q15.9.1:** What evidence and migration pattern justify extracting it?
-- **Q15.9.2:** What would you recommend?
+**What is Branch by Abstraction, and how can it support replacing an implementation while production development continues?**
 
-**Q15.10 [L] (Scenario)** You are designing a migration architecture across a system.
+- How would an abstraction enable old and new implementations to coexist during migration?
+- What are the risks of maintaining parallel paths, and how would you test equivalence and remove temporary complexity?
 
-- **Q15.10.1:** How would you sequence the phases?
-- **Q15.10.2:** How would you measure progress and risk?
+### Q15.5 [S] — Strangler Routing and Data Coexistence
 
-**Q15.11 [L] (Scenario)** You are planning an evolutionary modernization across a platform.
+**How should request routing, data ownership, and synchronization be coordinated during a Strangler Fig migration?**
 
-- **Q15.11.1:** How would you sequence boundaries, data movement, contracts, and rollback?
-- **Q15.11.2:** How would you keep the system shippable throughout?
+- What are the differences between one-way replication, dual reads, dual writes, and a single authoritative writer?
+- How would you avoid divergent updates and ambiguous ownership when old and new implementations coexist?
+- What rollback constraints arise once writes have reached the new system?
 
-**Q15.12 [A] (Scenario)** You are governing modernization across an enterprise.
+### Q15.6 [S] (Scenario) — Modernizing While Releasing Features
 
-- **Q15.12.1:** What governance would you put in place?
-- **Q15.12.2:** How would you handle teams that cannot move at the same pace?
+**Scenario:** A legacy monolith must be decomposed while the product continues shipping weekly. Its database contains shared tables, and teams cannot pause feature delivery for a large migration.
+
+**Question:** How would you sequence the migration to reduce coupling and preserve delivery continuity?
+
+- Which seams or capabilities would you extract first, and what evidence would justify that order?
+- How would you manage contracts, data movement, compatibility, shadow traffic or staged cutover, and rollback?
+- How would you define exit criteria for removing the old implementation rather than operating both indefinitely?
+
+### Q15.7 [S] (Scenario) — A Modular Monolith Needs Independent Scaling
+
+**Scenario:** A modular monolith has clear internal boundaries, but one capability has a substantially different scaling profile and release cadence from the rest of the application.
+
+**Question:** How would you decide whether to extract this capability into a service?
+
+- What evidence from load profiles, deployment history, failure isolation, and organizational ownership would justify the added distributed-systems complexity?
+- How would you establish a service contract and data boundary before extraction?
+- Which alternatives, such as process isolation or separate worker scaling, should be considered?
+
+### Q15.8 [L] (Scenario) — Enterprise Modernization Roadmap
+
+**Scenario:** A large platform contains legacy systems, partially migrated services, shared data, and teams with different modernization capacity.
+
+**Question:** How would you develop and govern an evolutionary modernization roadmap?
+
+- How would you sequence capability extraction, data migration, contract changes, operational readiness, and decommissioning?
+- How would you manage parallel operation, compatibility, rollback, and migration risk?
+- Which outcomes—such as reduced change coupling, shorter lead time, improved reliability, or lower operating cost—would demonstrate progress?
 
 ---
-
 ## 16. Anti-Patterns & Boundary Quality
 
-**Q16.1 [J]** What is a distributed monolith, and why is it a problem?
+### Q16.1 [J] — Distributed Monolith
 
-**Q16.2 [M]** What is a long chain of synchronous calls, and why is it dangerous?
+**What is a distributed monolith, and how does it differ from a system of independently deployable services?**
 
-**Q16.3 [M]** What are chatty services, and how would you fix them?
+- What evidence would you seek from release history, runtime dependencies, shared transactions, and code ownership?
+- Why does deploying code in separate processes not necessarily create meaningful service autonomy?
 
-**Q16.4 [S]** What is a shared database as permanent integration, and what problems does it cause?
+### Q16.2 [M] — Chatty Services and Synchronous Chains
 
-**Q16.5 [S]** What is a shared domain-model package, and what coupling does it create?
+**What makes service communication excessively chatty, and how can it be improved without hiding architectural problems?**
 
-**Q16.6 [S]** What is a microservice per technical layer, and why is it an anti-pattern?
+- Compare request aggregation, coarse-grained APIs, local projections, caching, and boundary changes.
+- How would you distinguish unnecessary calls from interactions required to preserve business correctness?
 
-**Q16.7 [S] (Scenario)** A service only forwards requests and owns no data or behavior.
+### Q16.3 [S] — Shared Database and Shared Domain Model
 
-- **Q16.7.1:** What evidence would justify keeping it?
-- **Q16.7.2:** What would you recommend?
+**How can shared databases and shared domain-model libraries couple otherwise separate services?**
 
-**Q16.8 [S] (Scenario)** Several services share the same NuGet package containing domain entities.
+- Distinguish sharing infrastructure from sharing write ownership or schema assumptions.
+- How can a common package containing domain entities force synchronized version changes?
+- Which contracts or narrowly scoped shared components are appropriate, and which models should remain service-owned?
 
-- **Q16.8.1:** What coupling does this create, and what should be shared instead?
-- **Q16.8.2:** What would you change?
+### Q16.4 [S] — Technical-Layer Decomposition
 
-**Q16.9 [S]** What is business capability alignment, and what is language alignment?
+**Why can decomposing a system into services for separate technical layers—such as validation, business logic, and persistence—be harmful?**
 
-**Q16.10 [S]** What is data ownership, and what is transaction ownership?
+- How can this arrangement produce remote calls for ordinary internal operations while failing to align with business responsibilities?
+- When might a separately deployed technical capability still be justified?
 
-**Q16.11 [S]** What is team ownership, and what is deployment ownership?
+### Q16.5 [S] — Pass-Through Services
 
-**Q16.12 [S]** What is change coupling, and how would you measure it?
+**When is a service that primarily forwards requests an unnecessary abstraction, and when is it a legitimate architectural boundary?**
 
-**Q16.13 [S] (Scenario)** Two proposed services always change together, share one transaction, and call each other frequently.
+- Consider policy enforcement, protocol translation, aggregation, ownership, security isolation, and independent scaling.
+- What evidence would justify retaining it rather than merging it with its caller or target?
 
-- **Q16.13.1:** Should they be merged?
-- **Q16.13.2:** What would you recommend?
+### Q16.6 [S] — Boundary Quality and Change Coupling
 
-**Q16.14 [L] (Scenario)** You are evaluating boundary quality across a system.
+**How would you measure whether service boundaries align with business responsibilities and independent change?**
 
-- **Q16.14.1:** What would you look for?
-- **Q16.14.2:** How would you intervene when boundaries are poor?
+- How would change-history analysis, dependency graphs, deployment coordination, incident patterns, and team ownership inform the assessment?
+- Why should coupling be evaluated in context instead of assuming that every cross-service dependency is undesirable?
 
-**Q16.15 [L] (Scenario)** You are identifying and fixing anti-patterns across a codebase.
+### Q16.7 [S] (Scenario) — Shared Domain Package Causes Coordinated Releases
 
-- **Q16.15.1:** How would you prioritize what to fix?
-- **Q16.15.2:** How would you measure improvement?
+**Scenario:** Several services share a NuGet package containing domain entities and business rules. A small model change frequently forces coordinated package upgrades and simultaneous releases.
 
-**Q16.16 [A] (Scenario)** You are preventing anti-patterns across an enterprise.
+**Question:** How would you decide what to share, what to separate, and how to migrate?
 
-- **Q16.16.1:** What governance would you put in place?
-- **Q16.16.2:** How would you handle teams that resist?
+- Which elements are truly shared concepts, and which are different domain representations that only look similar?
+- How would explicit contracts, translation layers, and independent model ownership reduce change coupling?
+- How would you avoid replacing one oversized package with an equally problematic network dependency?
+
+### Q16.8 [L] (Scenario) — Prioritizing Architectural Remediation
+
+**Scenario:** A platform has many architectural weaknesses: chatty services, shared tables, redundant services, coordinated deployments, and excessive infrastructure.
+
+**Question:** How would you prioritize remediation and decide where consolidation is preferable to further decomposition?
+
+- How would you weigh business impact, incident frequency, change coupling, migration risk, and remediation cost?
+- Which improvements should be validated through limited changes before undertaking broader restructuring?
+- How would you measure improvement in delivery autonomy, reliability, and operational effort?
+
+### Q16.9 [A] (Scenario) — Preventing Recurring Anti-Patterns
+
+**Scenario:** Several teams independently introduce similar forms of excessive coupling despite published architecture guidance.
+
+**Question:** How would you address the underlying incentives and engineering conditions rather than relying only on architecture reviews?
+
+- Which reference implementations, automated checks, team-topology changes, or platform capabilities could prevent recurrence?
+- How would you handle exceptions when the apparent anti-pattern is justified by a real constraint?
+- How would you assess whether remediation prevents future problems rather than merely improving diagrams?
 
 ---
 
 ## 17. Performance, Scalability & Cost
 
-**Q17.1 [S]** What are chatty communications, and how would you reduce them?
+### Q17.1 [S] — Fan-Out and Tail Latency
 
-**Q17.2 [S]** What is fan-out, and what is tail latency?
+**How do fan-out and tail latency affect the performance and availability of distributed requests?**
 
-**Q17.3 [S]** What is a hot partition, and how would you handle one?
+- Why can parallel calls reduce average elapsed time while increasing the chance that at least one dependency is slow or unavailable?
+- How would downstream latency percentiles, dependency criticality, and request deadlines influence design?
 
-**Q17.4 [S]** What is queue lag, and how would you reduce it?
+### Q17.2 [S] — Hot Partitions and Skewed Workloads
 
-**Q17.5 [S]** What is cache invalidation?
+**What is a hot partition, and how would you diagnose and address unevenly distributed workload?**
 
-**Q17.6 [S]** What is serialization cost, and what is payload cost?
+- How can key selection, tenant concentration, partitioning, sharding, and workload isolation affect distribution?
+- What trade-offs arise when spreading one logical key across multiple partitions?
+- How would you preserve ordering or business invariants while improving throughput?
 
-**Q17.7 [S]** What are connection-pool limits?
+### Q17.3 [S] — Queue Lag and Consumer Throughput
 
-**Q17.8 [S] (Scenario)** A celebrity user creates a hot partition in an event stream.
+**How would you diagnose growing message lag, and how would you decide whether to scale consumers or redesign the workload?**
 
-- **Q17.8.1:** How would keys, sharding, and workload isolation change?
-- **Q17.8.2:** What would you change?
+- Consider arrival rate, processing time, downstream bottlenecks, partition count, retries, and poison messages.
+- Why may increasing consumer concurrency fail to improve throughput or make the system less stable?
+- Which lag measures reflect business urgency rather than only the number of queued messages?
 
-**Q17.9 [S] (Scenario)** A global Gateway becomes the bottleneck and a single failure domain.
+### Q17.4 [S] — Cache Invalidation and Data Freshness
 
-- **Q17.9.1:** How would you partition and deploy the edge layer?
-- **Q17.9.2:** What would you change?
+**How would you design caching when data is owned by another service and changes asynchronously?**
 
-**Q17.10 [S] (Scenario)** Competing consumers increase throughput but break per-customer ordering.
+- Compare TTL-based expiry, invalidation events, versioned keys, and authoritative reads.
+- What happens when invalidation is lost, delayed, or reordered?
+- How would correctness requirements determine whether caching is acceptable?
 
-- **Q17.10.1:** How would you partition work safely?
-- **Q17.10.2:** What would you change?
+### Q17.5 [S] — Serialization, Payload, and Connection Costs
 
-**Q17.11 [S]** What is infrastructure cost, and what is operational cost?
+**How would serialization, network payloads, connection pools, and repeated remote calls affect service performance?**
 
-**Q17.12 [S]** What is cognitive complexity, and how would you measure it?
+- How would profiling distinguish CPU costs, allocation pressure, network latency, connection exhaustion, and downstream saturation?
+- When are batching or compact payloads worthwhile, and what complexity or coupling might they introduce?
+- Why should connection-pool tuning follow evidence rather than assumptions?
 
-**Q17.13 [S]** What is incident diagnosis cost?
+### Q17.6 [S] (Scenario) — Hot Tenant in an Event Stream
 
-**Q17.14 [S]** What is delivery autonomy gained?
+**Scenario:** One tenant or customer generates a disproportionate share of events for a single partition. Other partitions are underused, and processing lag grows despite additional consumers.
 
-**Q17.15 [S]** What does evidence before standardization mean?
+**Question:** How would you improve throughput while preserving required ordering and tenant fairness?
 
-**Q17.16 [S] (Scenario)** Operational cost is rising faster than product value.
+- How would you diagnose key skew, partition limits, consumer utilization, and actual processing bottlenecks?
+- Would key redesign, subpartitioning, workload isolation, or dedicated processing lanes be appropriate?
+- How would you handle migration, ordering, duplicate processing, and capacity validation?
 
-- **Q17.16.1:** How would you identify patterns and services to simplify or consolidate?
-- **Q17.16.2:** What would you do?
+### Q17.7 [S] — Infrastructure and Cognitive Cost
 
-**Q17.17 [S] (Scenario)** A company has hundreds of services but every release requires coordination.
+**How would you evaluate the total cost of a microservices architecture beyond infrastructure expenditure?**
 
-- **Q17.17.1:** Which boundary, contract, and data patterns would you revisit?
-- **Q17.17.2:** What would you change?
+- Consider platform engineering, on-call load, upgrades, incident diagnosis, security controls, developer cognition, and release coordination.
+- Which costs should be attributed to an individual service, a shared platform, or a system-wide architectural decision?
+- How would you compare these costs with measurable benefits such as delivery autonomy or workload isolation?
 
-**Q17.18 [L] (Scenario)** You are optimizing performance across a platform.
+### Q17.8 [S] (Scenario) — Hundreds of Services, Coordinated Releases
 
-- **Q17.18.1:** How would you identify the biggest bottlenecks?
-- **Q17.18.2:** How would you sequence the optimizations?
+**Scenario:** A company operates hundreds of services, but most business changes still require multiple teams to coordinate releases. Infrastructure and support costs continue rising.
 
-**Q17.19 [L] (Scenario)** You are evaluating pattern cost across a system.
+**Question:** How would you identify the underlying causes and determine whether to refactor boundaries, simplify integration, or consolidate services?
 
-- **Q17.19.1:** How would you weigh the cost of each pattern against its value?
-- **Q17.19.2:** How would you communicate that trade-off?
+- How would change-coupling data, dependency graphs, deployment history, and incident records guide the investigation?
+- Which contract, database, ownership, or platform changes would address the root causes?
+- How would you establish a baseline and measure whether the number of services or deployment topology needs to change?
 
-**Q17.20 [A] (Scenario)** You are governing pattern adoption based on cost across an enterprise.
+### Q17.9 [L] (Scenario) — Platform Performance Optimization
 
-- **Q17.20.1:** What criteria would you use?
-- **Q17.20.2:** How would you handle teams that want to adopt costly patterns?
+**Scenario:** A platform has several possible bottlenecks, including an overloaded gateway, slow database queries, synchronous fan-out, queue backlog, and connection-pool exhaustion.
 
-**Q17.21 [A] (Scenario)** You are governing performance across an enterprise.
+**Question:** How would you diagnose the dominant bottlenecks and prioritize optimization work?
 
-- **Q17.21.1:** What standards would you set?
-- **Q17.21.2:** How would you measure effectiveness?
+- How would distributed traces, profiling, load testing, capacity models, and controlled experiments support the investigation?
+- How would you separate the symptom from the root cause and avoid optimizing a noncritical path?
+- Which latency, throughput, reliability, resource, and cost measures would determine success?
+
+### Q17.10 [A] (Scenario) — Architecture Economics
+
+**Scenario:** Leadership wants to standardize several patterns across an enterprise, but their costs and benefits vary significantly between workloads.
+
+**Question:** How would you evaluate pattern adoption using measurable outcomes rather than popularity or assumed scalability?
+
+- How would you compare operational cost, failure isolation, team autonomy, security, complexity, and migration risk?
+- Which patterns warrant shared platform investment, and which should remain optional?
+- How would you identify patterns that no longer provide enough value and plan their retirement?
 
 ---
 
 ## 18. .NET Implementations
 
-**Q18.1 [S] (Scenario)** How would you implement an API Gateway or BFF with YARP?
+### Q18.1 [S] (Scenario) — API Gateway or BFF with YARP
 
-- **Q18.1.1:** What would you configure?
-- **Q18.1.2:** When would YARP be appropriate versus another gateway?
+**Scenario:** A .NET platform needs a reverse-proxy-based gateway with routing, authentication integration, observability, and selective request transformation.
 
-**Q18.2 [S]** How does `IHttpClientFactory` support resilience handlers?
+**Question:** How would you implement and operate the gateway using YARP, and when would another gateway technology be more appropriate?
 
-**Q18.3 [S] (Scenario)** How would you implement a background service message consumer?
+- Which routing, destination health, configuration, authentication, authorization, rate limiting, and timeout responsibilities need explicit design?
+- Which capabilities should remain in domain services rather than proxy configuration?
+- How would you test routing behavior, resilience, configuration changes, and deployment failure?
 
-- **Q18.3.1:** What would you handle?
-- **Q18.3.2:** How should it create DI scopes?
+### Q18.2 [S] — HTTP Client Resilience in .NET
 
-**Q18.4 [S] (Scenario)** How would you implement an Outbox with EF Core?
+**How can `IHttpClientFactory` and resilience handlers support reliable HTTP communication between .NET services?**
 
-- **Q18.4.1:** What would you ensure about atomicity?
-- **Q18.4.2:** How would you handle publication and cleanup?
+- How would you configure timeouts, retries, circuit breaking, and concurrency limits for different dependency semantics?
+- Why must retry policies account for HTTP method semantics, idempotency, status codes, and end-to-end deadlines?
+- How would handler lifetimes, connection reuse, and DNS changes affect long-running services?
 
-**Q18.5 [S]** How does OpenTelemetry propagate trace context through HTTP and messaging?
+### Q18.3 [S] (Scenario) — Background Message Consumer
 
-**Q18.6 [S]** How do health checks support orchestration?
+**Scenario:** A .NET `BackgroundService` consumes messages and uses scoped repositories and database contexts. Under load, duplicate processing and shutdown-time errors occur.
 
-**Q18.7 [S]** What should `ProblemDetails` standardize?
+**Question:** How would you structure the consumer's lifecycle, dependency scopes, concurrency, and acknowledgement behavior?
 
-**Q18.8 [S]** When should a .NET team use a messaging framework instead of building consumers directly?
+- How should dependency-injection scopes be created and disposed for each unit of work?
+- When should a message be acknowledged, retried, abandoned, or dead-lettered?
+- How would cancellation, graceful shutdown, bounded concurrency, and idempotent processing be implemented?
 
-**Q18.9 [S]** How should cancellation and timeout budgets propagate through .NET services?
+### Q18.4 [S] (Scenario) — Transactional Outbox with EF Core
 
-**Q18.10 [L] (Scenario)** You are standardizing .NET microservice implementation across a platform.
+**Scenario:** A .NET service writes business data using EF Core and publishes integration events. Occasional failures leave committed business changes without corresponding messages.
 
-- **Q18.10.1:** What would you standardize across HTTP clients, health checks, and messaging?
-- **Q18.10.2:** How would you handle teams that need to deviate?
+**Question:** How would you implement the Outbox pattern and operate its relay?
 
-**Q18.11 [A] (Scenario)** You are governing .NET patterns across a platform.
+- How would business-state changes and Outbox records participate in the same database transaction?
+- How would relay ownership, concurrent workers, retries, duplicate publication, ordering, and cleanup be handled?
+- Which parts of the implementation require integration tests against the actual database and broker?
 
-- **Q18.11.1:** What would you enforce, and what would you recommend?
-- **Q18.11.2:** How would you measure effectiveness?
+### Q18.5 [S] — OpenTelemetry Context Propagation
+
+**How should OpenTelemetry tracing be configured to propagate context through HTTP calls and asynchronous messaging in .NET?**
+
+- How do instrumentation, activity context, trace propagation, producer/consumer relationships, and baggage differ?
+- How would you correlate messages processed in a later execution context without relying on in-memory request state?
+- How would sampling, sensitive data, and high-cardinality attributes affect observability design?
+
+### Q18.6 [S] — Health Checks and Orchestration
+
+**How would you implement liveness, readiness, and dependency checks for an ASP.NET Core service?**
+
+- How should the health endpoint reflect startup, shutdown, draining, and temporary dependency failure?
+- Why might including every dependency in a liveness check trigger destructive restart loops?
+- How would you ensure health endpoints do not expose sensitive information?
+
+### Q18.7 [S] — Problem Details and Error Contracts
+
+**How should ASP.NET Core `ProblemDetails` support consistent API error handling across microservices?**
+
+- What should a public error contract reveal about the failure, and what should it avoid exposing?
+- How would error codes, validation details, trace identifiers, and retryability be represented consistently?
+- How should gateways preserve useful error semantics while avoiding leakage of internal exception details?
+
+### Q18.8 [S] — Messaging Frameworks vs. Direct Consumers
+
+**When should a .NET team use a messaging framework instead of implementing consumers and publishers directly?**
+
+- How do framework support for retries, Outbox/Inbox integration, delayed delivery, workflow orchestration, and diagnostics affect the decision?
+- What lock-in, abstraction, upgrade, and debugging costs must be considered?
+- Which guarantees must still be validated rather than assumed because a framework is used?
+
+### Q18.9 [S] — Cancellation and Deadline Propagation
+
+**How should cancellation tokens and timeout budgets propagate through ASP.NET Core endpoints, database operations, HTTP clients, and message handlers?**
+
+- How would you distinguish cancellation by the caller from a timeout or a failure that occurred after an operation committed?
+- Why should cancellation not be treated as proof that a remote side effect did not happen?
+- How would you test that cancelled work releases resources and preserves business consistency?
+
+### Q18.10 [L] (Scenario) — Standardizing .NET Microservices
+
+**Scenario:** A platform has many .NET services with different HTTP client policies, health endpoints, messaging implementations, error contracts, and tracing conventions.
+
+**Question:** How would you define a maintainable baseline for .NET service implementation?
+
+- Which capabilities belong in reusable libraries, templates, platform configuration, or independent services?
+- How would you version and adopt the baseline without tightly coupling every application to one release schedule?
+- How would you measure reliability, usability, upgrade burden, and actual adoption value?
 
 ---
-
 ## 19. Pattern Selection & Architecture-Style Decisions
 
-**Q19.1 [S]** When would you use a local transaction, and when would you use a Saga?
+### Q19.1 [S] — Local Transaction vs. Saga
 
-**Q19.2 [S]** When would you use orchestration, and when would you use choreography?
+**When should a business operation remain within one local transaction, and when does it justify a Saga?**
 
-**Q19.3 [S]** When would you use Event Notification, and when would you use Event-Carried State Transfer?
+- Which invariants could be protected more simply by maintaining one ownership and transaction boundary?
+- How do distributed ownership, long-running processing, compensation, and availability influence the decision?
 
-**Q19.4 [S]** When would you use human reconciliation, and when would you use automatic compensation?
+### Q19.2 [S] — Choreography vs. Orchestration
 
-**Q19.5 [S]** How do simplicity and debuggability affect the choice?
+**What criteria should determine whether a workflow uses choreography, orchestration, or a combination of both?**
 
-**Q19.6 [S] (Scenario)** Checkout spans order, inventory, payment, and shipping services.
+- Compare workflow visibility, coupling, decision ownership, branching, recovery, and operational complexity.
+- Under what conditions would changing the workflow pattern solve a problem that cannot be adequately addressed by better instrumentation alone?
 
-- **Q19.6.1:** Would you use Saga choreography or orchestration, and what owns workflow state?
-- **Q19.6.2:** What would you choose?
+### Q19.3 [S] — Synchronous API vs. Messaging vs. Batch vs. CDC
 
-**Q19.7 [S] (Scenario)** A choreography-based workflow forms an event cycle that no team understands.
+**How would you choose between synchronous request-response, asynchronous messaging, retained event streams, batch transfer, and CDC for a particular interaction?**
 
-- **Q19.7.1:** When would you introduce an orchestrator?
-- **Q19.7.2:** What would you recommend?
+- How do response-time requirements, data volume, ordering, freshness, replay, and consumer independence affect the choice?
+- What security, operational, and data-ownership constraints could disqualify an otherwise attractive option?
 
-**Q19.8 [S]** When would you use a synchronous API versus asynchronous messaging versus an event stream versus batch transfer versus Change Data Capture?
+### Q19.4 [S] — Event Notification vs. Event-Carried State Transfer
 
-**Q19.9 [S]** What are latency, availability, and coupling trade-offs, and how would you evaluate them?
+**How would you choose between publishing a notification and publishing an event containing the state consumers need?**
 
-**Q19.10 [S] (Scenario)** One request synchronously calls eight services, and availability declines.
+- How do payload size, producer availability, query fan-out, privacy, schema stability, and consumer autonomy influence the design?
+- What evidence would show that a more detailed event contract has become unnecessarily broad or tightly coupled to its consumers?
 
-- **Q19.10.1:** How would aggregation, data replication, asynchronous work, or boundary changes help?
-- **Q19.10.2:** What would you change?
+### Q19.5 [S] — API Composition vs. Read Models vs. Analytical Stores
 
-**Q19.11 [S]** When would you use API Composition, a materialized view, CQRS, Event Sourcing, or a shared analytical platform?
+**How would you choose between API Composition, materialized views, CQRS projections, Event Sourcing, and analytical data platforms for different read requirements?**
 
-**Q19.12 [S]** What are freshness and ownership trade-offs?
+- Which requirements concern live operational data, historical reconstruction, low-latency queries, or cross-domain analysis?
+- How do consistency, freshness, data ownership, replay, and rebuildability affect the decision?
+- Why should CQRS and Event Sourcing be considered separately rather than as a mandatory pair?
 
-**Q19.13 [S] (Scenario)** A reporting page needs data from twelve services.
+### Q19.6 [S] — Automatic Compensation vs. Manual Reconciliation
 
-- **Q19.13.1:** Would you choose API Composition, CQRS projections, CDC, or an analytical store?
-- **Q19.13.2:** What would you choose?
+**When should a distributed workflow compensate automatically, retry forward, or require human reconciliation?**
 
-**Q19.14 [S] (Scenario)** Teams want Event Sourcing mainly for audit history.
+- How do reversibility, business impact, uncertainty about external outcomes, and regulatory obligations affect the decision?
+- Which operations cannot be safely repeated or reversed automatically?
+- What evidence and controls should govern manual recovery?
 
-- **Q19.14.1:** What simpler alternatives should be evaluated first?
-- **Q19.14.2:** What would you recommend?
+### Q19.7 [S] — Modular Monolith vs. Microservices
 
-**Q19.15 [S]** When would you choose a modular monolith versus microservices?
+**When would you choose a modular monolith rather than microservices for a new or evolving platform?**
 
-**Q19.16 [S]** When would you choose request-response versus event-driven architecture?
+- Compare independent deployment, scaling, team ownership, fault isolation, distributed coordination, and operational maturity.
+- What evidence would justify extracting a module later?
+- How would you avoid introducing distributed boundaries before business and ownership boundaries are understood?
 
-**Q19.17 [S]** When is CQRS justified, and when is Event Sourcing justified?
+### Q19.8 [S] — Cell-Based Architecture
 
-**Q19.18 [S]** When would you use cell-based architecture?
+**When is cell-based architecture justified instead of scaling a shared deployment or introducing ordinary tenant-level limits?**
 
-**Q19.19 [S] (Scenario)** A modular monolith needs independent scaling for one capability.
+- How do blast-radius requirements, tenant distribution, failure isolation, operational cost, and data partitioning affect the choice?
+- Which shared services could still compromise cell-level independence?
+- How would you determine whether stronger isolation produces enough benefit to justify state movement and routing complexity?
 
-- **Q19.19.1:** What evidence and migration pattern justify extracting it?
-- **Q19.19.2:** What would you recommend?
+### Q19.9 [L] (Scenario) — Architecture Decision Records
 
-**Q19.20 [S] (Scenario)** A company has hundreds of services but every release requires coordination.
+**Scenario:** Senior engineers disagree about a proposed architecture involving synchronous APIs, events, CQRS, and a workflow framework. Each proposal claims better scalability and maintainability.
 
-- **Q19.20.1:** Which boundary, contract, and data patterns would you revisit?
-- **Q19.20.2:** What would you do?
+**Question:** How would you structure a decision process that produces a defensible, revisitable architecture choice?
 
-**Q19.21 [L] (Scenario)** You are making architecture-style decisions for a system.
+- How would you define the problem, constraints, alternatives, assumptions, and measurable success criteria?
+- Which parts could be tested through a representative workload or limited proof of concept?
+- How would an architecture decision record document consequences, rejected alternatives, and conditions that would trigger reassessment?
 
-- **Q19.21.1:** How would you document the decisions and trade-offs?
-- **Q19.21.2:** How would you handle disagreement within the team?
+### Q19.10 [A] (Scenario) — Selecting an Architecture Style
 
-**Q19.22 [A] (Scenario)** You are governing architecture style across an enterprise.
+**Scenario:** An enterprise is deciding whether a new platform should adopt microservices from inception. It has uncertain domain boundaries, a small initial team, substantial regulatory requirements, and anticipated but unproven scaling needs.
 
-- **Q19.22.1:** What governance would you put in place?
-- **Q19.22.2:** How would you handle teams that resist the guidance?
+**Question:** How would you make the architecture-style decision and define an adoption strategy?
+
+- What evidence is needed regarding independent delivery, scaling, fault isolation, operational capabilities, and domain stability?
+- Which simpler alternatives should be evaluated, and what conditions would justify evolving toward microservices?
+- How would you minimize irreversible commitments and measure whether the chosen style delivers the expected outcomes?
 
 ---
 
 ## 20. Enterprise Architecture, Governance & Outcomes
 
-**Q20.1 [S]** What is a business capability, and what is a bounded context?
+### Q20.1 [S] — Business Capabilities, Teams, and Conway's Law
 
-**Q20.2 [S]** What is team ownership, and how does Conway's Law apply?
+**How should business capabilities, domain boundaries, team ownership, and Conway's Law influence enterprise service architecture?**
 
-**Q20.3 [S]** What is data ownership, and what is dependency direction?
+- How can organizational structure reinforce or undermine independently owned services?
+- When should team boundaries change to support a better architecture, and when is changing the architecture more practical?
+- How would you identify and manage dependencies that cross ownership boundaries?
 
-**Q20.4 [S]** What is an external-system Anti-Corruption Layer?
+### Q20.2 [S] — Integration and Contract Governance
 
-**Q20.5 [S] (Scenario)** Sales and Support use different meanings of `Customer`.
+**How would you establish standards for synchronous APIs, asynchronous events, partner integrations, and schema evolution?**
 
-- **Q20.5.1:** How would bounded contexts and an Anti-Corruption Layer prevent one shared model?
-- **Q20.5.2:** What would you design?
+- Which standards should be mandatory for security, compatibility, ownership, and observability?
+- How would you support different integration requirements without prescribing one transport or contract style for every use case?
+- How would compatibility checks, reference implementations, and contract testing support adoption?
 
-**Q20.6 [S]** What is API Gateway topology, and what is BFF topology?
+### Q20.3 [S] — Architecture Decision Records and Reference Implementations
 
-**Q20.7 [S]** What are synchronous standards, and what are asynchronous standards?
+**How should architecture decision records, reference implementations, and reusable platform capabilities support consistent engineering decisions?**
 
-**Q20.8 [S]** What is an event backbone, and what is schema governance?
+- How would you distinguish a documented decision from an executable reference implementation?
+- How would you version, test, maintain, and retire shared implementations?
+- How would you prevent examples and defaults from becoming mandatory frameworks that no longer fit their original context?
 
-**Q20.9 [S]** What is a workflow orchestration platform?
+### Q20.4 [S] — Guardrails and Exception Ownership
 
-**Q20.10 [S]** What is partner integration?
+**How would you distinguish architecture guardrails from recommendations, and who should own exceptions?**
 
-**Q20.11 [S] (Scenario)** A global Gateway becomes the bottleneck and a single failure domain.
+- Which security, regulatory, and reliability controls warrant automated enforcement?
+- Which design choices should remain with domain teams?
+- How should an exception document its rationale, accountable owner, compensating controls, and reassessment date?
 
-- **Q20.11.1:** How would you partition and deploy the edge layer?
-- **Q20.11.2:** What would you change?
+### Q20.5 [S] — Measuring Team Autonomy and Delivery Outcomes
 
-**Q20.12 [S]** What is a contract compatibility policy?
+**How would you measure whether an architecture actually improves team autonomy and delivery effectiveness?**
 
-**Q20.13 [S]** What is a pattern reference implementation?
+- How would you interpret deployment frequency, lead time, change failure rate, recovery time, and dependency coordination together?
+- What evidence shows that teams can deliver valuable changes independently rather than simply deploying more frequently?
+- How would you prevent the metrics from encouraging risky releases or superficial decentralization?
 
-**Q20.14 [S]** What is an architecture decision record?
+### Q20.6 [S] (Scenario) — One Mandatory Workflow Framework
 
-**Q20.15 [S]** What are reliability guardrails, and what are security guardrails?
+**Scenario:** A platform team proposes a single mandatory Saga framework for every business workflow, including simple operations, long-running processes, and workflows that need specialized recovery.
 
-**Q20.16 [S]** What is exception ownership, and what is lifecycle ownership?
+**Question:** How would you decide what the platform should standardize and where exceptions should be permitted?
 
-**Q20.17 [S] (Scenario)** Platform teams want one mandatory Saga framework for all workflows.
+- Which baseline capabilities provide sufficient value across workflows?
+- Which complexity, recovery, compliance, or integration requirements could justify a different implementation?
+- How would you govern exceptions without allowing inconsistent reliability and security practices to proliferate?
 
-- **Q20.17.1:** Which complexity and recovery requirements justify an exception?
-- **Q20.17.2:** What would you recommend?
+### Q20.7 [L] (Scenario) — Enterprise Boundary and Dependency Map
 
-**Q20.18 [S]** What is capability-first extraction?
+**Scenario:** An enterprise contains legacy applications, microservices, shared databases, platform services, and partner integrations. Nobody has a reliable picture of dependencies or ownership.
 
-**Q20.19 [S]** What is Strangler Fig rollout?
+**Question:** How would you build an actionable architecture map and use it to guide investment?
 
-**Q20.20 [S]** What is data ownership transition?
+- How would you map business capabilities, teams, authoritative data, synchronous dependencies, events, and shared failure domains?
+- How would you identify high-risk coupling and prioritize boundary changes?
+- How would you keep the map current through architecture metadata, automated discovery, and team accountability?
 
-**Q20.21 [S]** What is coexistence, and what is rollback?
+### Q20.8 [L] (Scenario) — Cross-Platform Reliability
 
-**Q20.22 [S]** How would you prevent a distributed monolith during migration?
+**Scenario:** Services have inconsistent timeout budgets, retry policies, overload controls, recovery procedures, and incident ownership. A failure in one shared dependency causes multiple business capabilities to degrade.
 
-**Q20.23 [S]** What is team autonomy, and how would you measure it?
+**Question:** How would you create a platform-wide reliability strategy?
 
-**Q20.24 [S]** What is change lead time, and how would you measure it?
+- Which requirements should be standardized, and which must be tuned to business semantics and workload characteristics?
+- How would you design dependency ownership, failure containment, incident response, capacity management, and recovery testing?
+- How would you assess reliability improvements using user impact, recovery time, error budgets, and operational cost?
 
-**Q20.25 [S]** What is reliability, and what is blast radius?
+### Q20.9 [L] (Scenario) — Enterprise Security and Data Governance
 
-**Q20.26 [S]** What is operability, security, and cost in the context of architecture outcomes?
+**Scenario:** Different teams implement identity, authorization, tenant isolation, event access, audit trails, and retention differently across the same enterprise.
 
-**Q20.27 [S]** How do you measure whether a microservices pattern improved the system?
+**Question:** How would you design a governance model that makes secure and compliant behavior the default?
 
-**Q20.28 [S] (Scenario)** Operational cost is rising faster than product value.
+- Which controls belong in the platform, and which must be implemented by services that understand domain-level authorization?
+- How would you manage auditability, data classification, retention, deletion, and regulatory exceptions?
+- How would security testing and evidence collection demonstrate that controls are effective at runtime?
 
-- **Q20.28.1:** How would you identify patterns and services to simplify or consolidate?
-- **Q20.28.2:** What would you do?
+### Q20.10 [L] (Scenario) — Modernization Governance
 
-**Q20.29 [L] (Scenario)** You are designing an enterprise boundary map.
+**Scenario:** Several teams are modernizing legacy systems at different speeds. Some services are fully extracted, some share transitional databases, and others depend on temporary compatibility layers.
 
-- **Q20.29.1:** How would you map domains, teams, data, and dependencies?
-- **Q20.29.2:** How would you sequence adoption?
+**Question:** How would you govern modernization so that transitional architecture does not become permanent accidental complexity?
 
-**Q20.30 [L] (Scenario)** You are designing integration architecture across a platform.
+- How would each migration phase define ownership, rollback constraints, compatibility, and exit criteria?
+- How would you track unresolved transitional dependencies and decide when to retire old paths?
+- Which architecture outcomes would justify continued investment or a change in direction?
 
-- **Q20.30.1:** How would you standardize synchronous and asynchronous integration?
-- **Q20.30.2:** How would you handle teams with different integration needs?
+### Q20.11 [L] — Evidence-Based Pattern Governance
 
-**Q20.31 [L] (Scenario)** You are designing data and consistency architecture across a system.
+**How would you determine whether an enterprise pattern standard remains useful as technologies, workloads, and business requirements evolve?**
 
-- **Q20.31.1:** How would you handle cross-service reporting and consistency?
-- **Q20.31.2:** How would you manage data lifecycle and deletion?
+- What evidence should trigger a review: incidents, implementation cost, exceptions, adoption friction, or declining benefit?
+- How would you retire or replace a standard without forcing unnecessary migrations?
+- How would you communicate the rationale and transition path to affected teams?
 
-**Q20.32 [L] (Scenario)** You are designing reliability architecture across a platform.
+### Q20.12 [A] (Scenario) — Enterprise Architecture Outcomes
 
-- **Q20.32.1:** How would you design timeout budgets, retry ownership, bulkheads, and cells?
-- **Q20.32.2:** How would you handle multi-region failure?
+**Scenario:** Leadership expects the architecture program to improve delivery speed, resilience, security, and cost, but teams report that platform requirements and additional infrastructure are slowing them down.
 
-**Q20.33 [L] (Scenario)** You are designing security architecture across a system.
+**Question:** How would you assess the program and make decisions about the next stage of investment?
 
-- **Q20.33.1:** How would you design edge identity, service identity, and tenant isolation?
-- **Q20.33.2:** How would you balance central policy against local enforcement?
-
-**Q20.34 [L] (Scenario)** You are designing platform architecture across a platform.
-
-- **Q20.34.1:** How would you design service discovery, traffic management, messaging, and observability as platform capabilities?
-- **Q20.34.2:** How would you govern platform adoption?
-
-**Q20.35 [L] (Scenario)** You are governing patterns across an enterprise.
-
-- **Q20.35.1:** What governance would you put in place?
-- **Q20.35.2:** How would you balance consistency against team autonomy?
-
-**Q20.36 [L] (Scenario)** You are designing a migration architecture for a large system.
-
-- **Q20.36.1:** How would you sequence capability extraction and data movement?
-- **Q20.36.2:** How would you prevent a distributed monolith during migration?
-
-**Q20.37 [L] (Scenario)** You are defining architecture outcomes across a platform.
-
-- **Q20.37.1:** What outcomes would you measure?
-- **Q20.37.2:** How would you avoid vanity metrics?
-
-**Q20.38 [A] (Scenario)** You are measuring architecture success across an enterprise.
-
-- **Q20.38.1:** What outcomes would you measure?
-- **Q20.38.2:** How would you handle teams that resist measurement?
-
-**Q20.39 [A] (Scenario)** You are building a governance model across an enterprise.
-
-- **Q20.39.1:** What would you standardize, and what would you leave to teams?
-- **Q20.39.2:** How would you evolve the model over time?
+- How would you establish measurable baselines and distinguish architecture outcomes from unrelated changes in staffing, workload, or business demand?
+- How would you assess team autonomy, reliability, security exposure, operational effort, and total cost together?
+- How would you decide which patterns to expand, simplify, replace, or discontinue?
 
 ---
 
 ## 21. Code Reading & Debugging
 
-For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+For each snippet, ask the candidate to explain the behavior, identify concrete risks, recommend a correction, and describe how they would test the change. Assume that referenced dependencies exist unless a missing dependency or contract is itself part of the problem. Snippets are focused examples rather than complete application files.
 
-**Q21.1 [S] (Code)** What is wrong with this code, and how would you fix it?
+### Q21.1 [S] (Code) — Database and Event Dual Write
+
+**The following handler saves an order and publishes an integration event. What failure window exists, and how would you redesign it?**
 
 ```csharp
-public async Task Handle(PlaceOrderCommand command)
+public async Task Handle(
+    PlaceOrderCommand command,
+    CancellationToken cancellationToken)
 {
     var order = new Order(command.Items);
+
     _dbContext.Orders.Add(order);
-    await _dbContext.SaveChangesAsync();
-    await _eventPublisher.PublishAsync(new OrderPlacedEvent(order.Id));
+
+    await _dbContext.SaveChangesAsync(cancellationToken);
+
+    await _eventPublisher.PublishAsync(
+        new OrderPlacedIntegrationEvent(order.Id),
+        cancellationToken);
 }
 ```
 
-- **Q21.1.1:** Which pattern closes the failure window?
+- What happens if publication fails after the database commit?
+- How would an Outbox make the order change and publication intent atomic?
+- How would the relay and consumers handle a crash after the broker accepts a message?
 
-**Q21.2 [S] (Code)** What is wrong with this consumer?
+### Q21.2 [S] (Code) — Non-Idempotent Consumer
+
+**The following consumer processes a payment notification. What happens when a message is redelivered, and what protections are required?**
 
 ```csharp
-public async Task Handle(PaymentReceivedEvent evt)
+public async Task Handle(
+    PaymentReceivedEvent message,
+    CancellationToken cancellationToken)
 {
-    var order = await _repository.GetByIdAsync(evt.OrderId);
+    var order = await _repository.GetByIdAsync(
+        message.OrderId,
+        cancellationToken);
+
     order.MarkAsPaid();
-    await _repository.SaveAsync(order);
+
+    await _repository.SaveAsync(order, cancellationToken);
 }
 ```
 
-- **Q21.2.1:** What happens if the message is redelivered?
+- Is repeating the state transition always harmful, or does the answer depend on the domain operation?
+- How would an Inbox or durable message-deduplication mechanism protect processing?
+- How would the design avoid applying an unrelated or duplicate payment to the same order?
 
-**Q21.3 [S] (Code)** What is wrong with this Outbox publisher?
+### Q21.3 [S] (Code) — Concurrent Outbox Publishers
+
+**What failure and concurrency problems can arise in this Outbox publisher, and how would you address them?**
 
 ```csharp
-public async Task PublishOutboxAsync()
+public async Task PublishOutboxAsync(
+    CancellationToken cancellationToken)
 {
-    var messages = await _db.Outbox.Where(m => !m.Published).ToListAsync();
+    var messages = await _db.Outbox
+        .Where(message => !message.Published)
+        .ToListAsync(cancellationToken);
+
     foreach (var message in messages)
     {
-        await _broker.PublishAsync(message);
+        await _broker.PublishAsync(
+            message,
+            cancellationToken);
+
         message.Published = true;
-        await _db.SaveChangesAsync();
+
+        await _db.SaveChangesAsync(cancellationToken);
     }
 }
 ```
 
-- **Q21.3.1:** What duplicate behavior must the consumer handle?
+- What happens if the process crashes after publication but before saving the published flag?
+- What happens if two relay instances select the same messages?
+- How would atomic claiming, leasing or locking, batching, stable message IDs, and idempotent consumers improve the design?
 
-**Q21.4 [S] (Code)** What is wrong with this interaction pattern?
+### Q21.4 [S] (Code) — Excessive Synchronous Fan-Out
+
+**The following endpoint calls four services sequentially. What are the latency, availability, and resource implications, and how would you redesign it?**
 
 ```csharp
-var customer = await _customerService.GetAsync(id);
-var orders = await _orderService.GetAsync(id);
-var payments = await _paymentService.GetAsync(id);
-var shipments = await _shipmentService.GetAsync(id);
+var customer = await _customerService.GetAsync(
+    id, cancellationToken);
+
+var orders = await _orderService.GetAsync(
+    id, cancellationToken);
+
+var payments = await _paymentService.GetAsync(
+    id, cancellationToken);
+
+var shipments = await _shipmentService.GetAsync(
+    id, cancellationToken);
 ```
 
-- **Q21.4.1:** What availability coupling does this create?
+- Which calls can safely execute in parallel, and which have data dependencies?
+- How would deadlines, bounded concurrency, partial results, and cancellation affect the design?
+- When would a materialized view or changed service boundary be preferable to more sophisticated live aggregation?
 
-**Q21.5 [S] (Code)** What is wrong with this retry?
+### Q21.5 [S] (Code) — Unbounded Retry Semantics
+
+**What is wrong or incomplete about this retry policy, and how would you make the behavior safe for a production dependency?**
 
 ```csharp
-for (int i = 0; i < 5; i++)
+for (var attempt = 0; attempt < 5; attempt++)
 {
-    try { await _client.GetAsync(url); break; }
-    catch { await Task.Delay(1000); }
+    try
+    {
+        await _client.GetAsync(url, cancellationToken);
+        break;
+    }
+    catch
+    {
+        await Task.Delay(
+            TimeSpan.FromSeconds(1),
+            cancellationToken);
+    }
 }
 ```
 
-- **Q21.5.1:** What amplification risk does this create?
+- Which exception and response types are retryable, and what happens when all attempts fail?
+- How would exponential backoff, jitter, an end-to-end deadline, and cancellation change the implementation?
+- How could caller retries and infrastructure-level retries multiply the total attempt count?
 
-**Q21.6 [S] (Code)** What is missing from this Circuit Breaker?
+### Q21.6 [S] (Code) — Incomplete Circuit Breaker
+
+**Why is this conditional insufficient to implement a robust Circuit Breaker?**
 
 ```csharp
 if (_failureCount > 5)
+{
     throw new CircuitBreakerOpenException();
+}
 ```
 
-- **Q21.6.1:** What state is missing?
+- What state, time window, failure classification, and state-transition logic are missing?
+- How should the implementation control half-open probes and concurrent requests?
+- Which established library or framework capabilities would you prefer over implementing the state machine from scratch, and why?
 
-**Q21.7 [S] (Code)** What is wrong with this aggregation?
+### Q21.7 [S] (Code) — Aggregation Without Resilience
+
+**The following endpoint returns an order with its customer and payment data. What should change if one dependency is slow or unavailable?**
 
 ```csharp
-public async Task<OrderView> GetOrderAsync(Guid id)
+public async Task<OrderView> GetOrderAsync(
+    Guid id,
+    CancellationToken cancellationToken)
 {
-    var order = await _orderService.GetAsync(id);
-    var customer = await _customerService.GetAsync(order.CustomerId);
-    var payments = await _paymentService.GetAsync(id);
+    var order = await _orderService.GetAsync(
+        id, cancellationToken);
+
+    var customer = await _customerService.GetAsync(
+        order.CustomerId, cancellationToken);
+
+    var payments = await _paymentService.GetAsync(
+        id, cancellationToken);
+
     return new OrderView(order, customer, payments);
 }
 ```
 
-- **Q21.7.1:** What resilience patterns are missing?
+- How would you distinguish required data from optional data and avoid holding the request open unnecessarily?
+- Where should independent calls run concurrently, and how should each respect the overall timeout budget?
+- When would partial responses be misleading, and when would a precomputed read model be more appropriate?
 
-**Q21.8 [S] (Code)** What is wrong with this Saga?
+### Q21.8 [S] (Code) — Fragile Distributed Workflow
+
+**What is missing from this sequence of distributed business operations if later steps can fail?**
 
 ```csharp
-public async Task Handle(PlaceOrderCommand command)
+public async Task Handle(
+    PlaceOrderCommand command,
+    CancellationToken cancellationToken)
 {
-    await _orderService.CreateAsync(command);
-    await _inventoryService.ReserveAsync(command);
-    await _paymentService.ChargeAsync(command);
+    await _orderService.CreateAsync(
+        command, cancellationToken);
+
+    await _inventoryService.ReserveAsync(
+        command, cancellationToken);
+
+    await _paymentService.ChargeAsync(
+        command, cancellationToken);
+
+    await _shippingService.CreateAsync(
+        command, cancellationToken);
 }
 ```
 
-- **Q21.8.1:** What compensation is missing?
+- What partial states can remain if any call fails or times out after committing its effect?
+- How would durable workflow state, a Saga, idempotent steps, and compensations improve recovery?
+- How would the design distinguish a failed operation from an operation whose outcome is unknown?
 
-**Q21.9 [S] (Code)** What problem does this choreography create?
+### Q21.9 [S] (Code) — Unstable Integration Event Contract
+
+**What coupling risks does this event contract introduce, and how would you redesign it?**
 
 ```csharp
-public async Task Handle(OrderPlacedEvent evt)
+public sealed class OrderPlacedIntegrationEvent
 {
-    await _inventoryService.ReserveAsync(evt.OrderId);
-    await _eventPublisher.PublishAsync(new InventoryReservedEvent(evt.OrderId));
+    public Order Order { get; set; } = default!;
+
+    public List<OrderLine> Lines { get; set; } = [];
 }
 ```
 
-- **Q21.9.1:** When does this become problematic?
+- Why can publishing domain entities expose internal invariants, navigation properties, and implementation changes?
+- What minimal business facts should the integration contract communicate?
+- How would schema versioning, compatibility testing, and data minimization affect the replacement contract?
 
-**Q21.10 [S] (Code)** What is wrong with this event?
+### Q21.10 [S] (Code) — Cross-Service Database Join
+
+**Assume `Orders` and `Customers` belong to independently owned services. What boundary problem does this query introduce, and what alternatives would you evaluate?**
 
 ```csharp
-public class OrderPlacedIntegrationEvent
+var results = await _dbContext.Orders
+    .Join(
+        _dbContext.Customers,
+        order => order.CustomerId,
+        customer => customer.Id,
+        (order, customer) => new { order, customer })
+    .ToListAsync(cancellationToken);
+```
+
+- Why does direct table access couple data ownership and schema changes?
+- When would API Composition, replicated data, a materialized view, or an analytical store be appropriate?
+- What changes if the two tables are merely modules in one deliberately designed monolith rather than separate service-owned stores?
+
+### Q21.11 [S] (Code) — Tenant Isolation in Message Processing
+
+**Assume a message contains both an order ID and a tenant ID. What security problem exists in this consumer, and how would you fix it?**
+
+```csharp
+public async Task Handle(
+    OrderPlacedEvent message,
+    CancellationToken cancellationToken)
 {
-    public Order Order { get; set; }
-    public List<OrderLine> Lines { get; set; }
+    var order = await _db.Orders.FindAsync(
+        [message.OrderId],
+        cancellationToken);
+
+    order!.Status = OrderStatus.Confirmed;
+
+    await _db.SaveChangesAsync(cancellationToken);
 }
 ```
 
-- **Q21.10.1:** What coupling does this introduce?
+- Why is the presence of a tenant ID in a message not sufficient to prove authorization?
+- How should the consumer verify tenant ownership and enforce tenant-scoped data access?
+- Which database controls, authorization checks, message validation, and tests would provide defense in depth?
 
-**Q21.11 [S] (Code)** What is wrong with this cross-service query?
+### Q21.12 [S] (Code) — Consumer Loop Without Bounded Processing
+
+**What operational risks does this consumer loop introduce, and how would you make its execution safe under overload and shutdown?**
 
 ```csharp
-var orders = await _dbContext.Orders
-    .Join(_dbContext.Customers, o => o.CustomerId, c => c.Id, (o, c) => new { o, c })
-    .ToListAsync();
+public async Task ConsumeAsync(
+    CancellationToken cancellationToken)
+{
+    while (true)
+    {
+        var message = await _queue.ReceiveAsync(
+            cancellationToken);
+
+        await _processor.ProcessAsync(
+            message,
+            cancellationToken);
+    }
+}
 ```
 
-- **Q21.11.1:** What ownership boundary is being violated?
+- How should cancellation, bounded concurrency, queue prefetch, and graceful shutdown be handled?
+- When should a message be acknowledged, retried, or dead-lettered?
+- How would you prevent a failing or slow message from exhausting worker capacity or blocking unrelated work?
 
-**Q21.12 [S] (Code)** What is wrong with this mesh retry?
+### Q21.13 [S] (Code) — Insufficient DLQ Handling
+
+**What additional security and operational responsibilities are missing from this poison-message handler?**
+
+```csharp
+public async Task HandlePoisonMessage(
+    Message message,
+    CancellationToken cancellationToken)
+{
+    await _dlq.SendAsync(
+        message,
+        cancellationToken);
+}
+```
+
+- How should the system preserve failure reason, attempt history, message identity, and trace context?
+- How would access control, encryption, sensitive-payload handling, retention, and audit be enforced?
+- How should the original message's acknowledgement or disposition relate to successful DLQ publication?
+
+### Q21.14 [S] (Code) — Projection Correctness
+
+**What can cause this read-model handler to lose updates or become inconsistent, and how would you make projection processing reliable?**
+
+```csharp
+public async Task Handle(
+    OrderUpdatedEvent message,
+    CancellationToken cancellationToken)
+{
+    var projection = await _readDb.Orders.FindAsync(
+        [message.OrderId],
+        cancellationToken);
+
+    projection!.Status = message.Status;
+
+    await _readDb.SaveChangesAsync(cancellationToken);
+}
+```
+
+- What happens if the projection is missing, the event is duplicated, or an older event arrives after a newer one?
+- How could event versions, sequence numbers, idempotency, and conditional updates prevent stale overwrites?
+- How would reconciliation or projection rebuilding detect and repair missing events?
+
+### Q21.15 [S] (Code) — Incomplete Distributed Diagnostics
+
+**What context is missing from this handler's logs and outgoing message, and how would you improve traceability?**
+
+```csharp
+public async Task Handle(
+    OrderPlacedEvent message,
+    CancellationToken cancellationToken)
+{
+    _logger.LogInformation(
+        "Processing order {OrderId}",
+        message.OrderId);
+
+    await _eventPublisher.PublishAsync(
+        new InventoryReservedEvent(message.OrderId),
+        cancellationToken);
+}
+```
+
+- How should trace context, message identity, correlation, and causation be propagated?
+- Which properties belong in structured logs or traces, and which should not be recorded because they are sensitive?
+- How would the design support investigation when the consumer runs after the original HTTP request has ended?
+
+### Q21.16 [S] (Code) — Unsafe Mesh Retry Configuration
+
+**What must be established before enabling this generic Service Mesh retry policy for a service?**
 
 ```yaml
 retries:
@@ -1335,301 +2068,142 @@ retries:
   perTryTimeout: 2s
 ```
 
-- **Q21.12.1:** What application-level behavior does it assume?
-
-**Q21.13 [S] (Code)** What is missing from this DLQ handler?
-
-```csharp
-public async Task HandlePoisonMessage(Message message)
-{
-    await _dlq.SendAsync(message);
-}
-```
-
-- **Q21.13.1:** What security and operational concerns are missing?
-
-**Q21.14 [S] (Code)** What is wrong with this read-model handler?
-
-```csharp
-public async Task Handle(OrderUpdatedEvent evt)
-{
-    var projection = await _readDb.Orders.FindAsync(evt.OrderId);
-    projection.Status = evt.Status;
-    await _readDb.SaveChangesAsync();
-}
-```
-
-- **Q21.14.1:** What happens when an event is missed?
-
-**Q21.15 [S] (Code)** What is missing from this log?
-
-```csharp
-public async Task Handle(OrderPlacedEvent evt)
-{
-    _logger.LogInformation("Processing order {OrderId}", evt.OrderId);
-    await _eventPublisher.PublishAsync(new InventoryReservedEvent(evt.OrderId));
-}
-```
-
-- **Q21.15.1:** What context is missing?
-
-**Q21.16 [S] (Code)** What is wrong with this consumer?
-
-```csharp
-public async Task Handle(OrderPlacedEvent evt)
-{
-    var order = await _db.Orders.FindAsync(evt.OrderId);
-    order.Status = OrderStatus.Confirmed;
-    await _db.SaveChangesAsync();
-}
-```
-
-- **Q21.16.1:** What defense-in-depth control is missing?
-
-**Q21.17 [S] (Code)** What is wrong with this order view?
-
-```csharp
-public async Task<OrderView> GetOrderAsync(Guid id)
-{
-    var order = await _orderService.GetAsync(id);
-    var recommendations = await _recommendationService.GetAsync(id);
-    return new OrderView(order, recommendations);
-}
-```
-
-- **Q21.17.1:** What happens if recommendations are down?
-
-**Q21.18 [S] (Code)** What is wrong with this consumer loop?
-
-```csharp
-while (true)
-{
-    var message = await _queue.ReceiveAsync();
-    await _processor.ProcessAsync(message);
-}
-```
-
-- **Q21.18.1:** What backpressure mechanism is missing?
-
-**Q21.19 [S] (Code)** What is wrong with this query?
-
-```csharp
-public async Task<IActionResult> GetOrder(Guid id)
-{
-    var order = await _commandDb.Orders.FindAsync(id);
-    return Ok(order);
-}
-```
-
-- **Q21.19.1:** What pattern is missing?
-
-**Q21.20 [S] (Code)** What is wrong with this mapping?
-
-```csharp
-public async Task<Customer> GetCustomerAsync(Guid id)
-{
-    var vendorCustomer = await _vendorClient.GetAsync(id);
-    return new Customer
-    {
-        Id = vendorCustomer.CustomerId,
-        Name = vendorCustomer.FullName,
-        Email = vendorCustomer.EmailAddress
-    };
-}
-```
-
-- **Q21.20.1:** What pattern is missing, and why does it matter?
+- How do retry semantics differ for idempotent reads and non-idempotent business operations?
+- How should retryable conditions, overall deadlines, backoff, request budgets, and cancellation be configured in the actual mesh implementation?
+- How would you prevent the mesh from duplicating work already governed by application-level retry or workflow logic?
 
 ---
 
 ## 22. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+These scenarios are intended for 20–40 minute discussions. Evaluate the candidate's ability to clarify constraints, diagnose problems, compare alternatives, identify failure modes, and justify a decision. Strong answers should explain what evidence would change their recommendation rather than simply naming patterns.
 
-**Q22.1 [S] (Scenario)** An order is committed to the database, but the integration event announcing it is never published.
+### Q22.1 [S] (Scenario) — Choosing an Initial Architecture
 
-*Short alternative (optional):* "Tell me how you've closed the dual-write failure window."
+**Scenario:** A new business platform is expected to grow significantly, but its domain boundaries, workload profile, and team structure are still evolving. The organization proposes starting with microservices, CQRS, Event Sourcing, and an event broker to avoid future redesign.
 
-- **Q22.1.1:** How would you investigate?
-- **Q22.1.2:** What pattern would you apply?
-- **Q22.1.3:** How would you prevent recurrence?
+**Question:** How would you challenge or validate the proposal and select an appropriate initial architecture?
 
-**Q22.2 [S] (Scenario)** Customers are charged twice when payment events are processed.
+- Which business requirements justify independent deployment, scaling, fault isolation, or historical reconstruction?
+- How would you compare a modular monolith with a deliberately limited set of initial services?
+- What evidence would justify introducing additional patterns, and which architectural commitments should remain reversible?
 
-- **Q22.2.1:** How would you investigate?
-- **Q22.2.2:** What pattern would you apply?
-- **Q22.2.3:** How would you prevent recurrence?
+### Q22.2 [S] (Scenario) — Diagnosing Architectural Coupling
 
-**Q22.3 [S] (Scenario)** A long-running workflow remains in progress indefinitely after one participant becomes unavailable.
+**Scenario:** A company has many deployed services, but business changes routinely require coordinated pull requests, shared schema updates, and simultaneous releases. Teams report that the architecture increases rather than reduces delivery friction.
 
-- **Q22.3.1:** How would you diagnose?
-- **Q22.3.2:** What would you add?
-- **Q22.3.3:** How would you recover?
+**Question:** How would you determine whether the primary problem lies in service boundaries, data ownership, integration contracts, team structure, or deployment practices?
 
-**Q22.4 [S] (Scenario)** A retry policy causes a traffic storm during an outage.
+- What evidence would you collect from change history, dependency graphs, release records, and production traces?
+- How would you distinguish necessary business coordination from accidental technical coupling?
+- Which changes would you prioritize, and how would you measure improvement in independent delivery?
 
-- **Q22.4.1:** How would you investigate?
-- **Q22.4.2:** Where should retry ownership live?
-- **Q22.4.3:** How would you prevent recurrence?
+### Q22.3 [L] (Scenario) — Modernization with Competing Constraints
 
-**Q22.5 [S] (Scenario)** Multiple services share tables in one database, and no team can change the schema without coordinating with everyone else.
+**Scenario:** A legacy platform must support weekly feature delivery while being decomposed into independently deployable services. It has shared tables, undocumented dependencies, and a limited capacity for migration work. A failed migration could interrupt business-critical operations.
 
-- **Q22.5.1:** How would you untangle the coupling?
-- **Q22.5.2:** What pattern would you apply?
-- **Q22.5.3:** How would you migrate?
+**Question:** Develop an incremental modernization strategy with explicit migration and rollback boundaries.
 
-**Q22.6 [S] (Scenario)** Services must always be deployed together, and teams cannot release independently.
+- How would you identify and validate business capabilities for extraction?
+- How would the Strangler Fig pattern, Anti-Corruption Layers, contract changes, and data ownership transitions fit together?
+- What conditions must be satisfied before cutover, and what would make rollback unsafe?
+- How would you prioritize modernization work against feature delivery and demonstrate measurable progress?
 
-- **Q22.6.1:** How would you diagnose?
-- **Q22.6.2:** What pattern would you apply?
-- **Q22.6.3:** How would you fix?
+### Q22.4 [S] (Scenario) — Evolving Event Contracts Safely
 
-**Q22.7 [S] (Scenario)** One key overloads a partition in an event stream while the rest of the system is underused.
+**Scenario:** A team introduces a new event schema and deploys a producer canary. Some consumers fail while others continue operating. Older events remain in the broker, and one consumer uses replay to rebuild its state.
 
-- **Q22.7.1:** How would you diagnose?
-- **Q22.7.2:** What pattern would you apply?
-- **Q22.7.3:** How would you prevent recurrence?
+**Question:** How would you investigate the incompatibility and design a safe contract-evolution and deployment strategy?
 
-**Q22.8 [S] (Scenario)** A materialized view misses one event and remains silently incorrect.
+- How would you determine whether the failure comes from schema incompatibility, assumptions in consumer code, or differences between new and historical events?
+- How would compatibility checks, staged producer and consumer deployments, schema versioning, and replay testing interact?
+- What rollback, observability, and contract-ownership practices would prevent the same class of incident?
 
-- **Q22.8.1:** How would you detect the issue?
-- **Q22.8.2:** What pattern would you apply?
-- **Q22.8.3:** How would you prevent recurrence?
+### Q22.5 [L] (Scenario) — Conflicting Writes Across Regions
 
-**Q22.9 [S] (Scenario)** A Dead-Letter Queue grows continuously and contains sensitive payloads with broad operator access.
+**Scenario:** An active-active, multi-region platform accepts concurrent updates to the same business entity in different regions. Replication is delayed, and conflicting values can overwrite one another. The business requires both low-latency regional operations and correct enforcement of key invariants.
 
-- **Q22.9.1:** How would you investigate?
-- **Q22.9.2:** What pattern would you apply?
-- **Q22.9.3:** How would you prevent recurrence?
+**Question:** How would you design write ownership, consistency, conflict handling, and regional failure recovery?
 
-**Q22.10 [S] (Scenario)** A gateway becomes a bottleneck and a single failure domain for the entire system.
+- Which invariants require serialization or a single authoritative decision point, and which tolerate concurrent or eventually consistent updates?
+- How would you compare single-writer ownership, deterministic conflict resolution, mergeable data structures, and application-level reconciliation?
+- How would failover, replication lag, duplicate commands, and recovery after a network partition affect correctness?
+- How would you test the design under realistic multi-region failures?
 
-- **Q22.10.1:** How would you diagnose?
-- **Q22.10.2:** What pattern would you apply?
-- **Q22.10.3:** How would you fix?
+### Q22.6 [S] (Scenario) — Cross-Tenant Data Exposure
 
-**Q22.11 [S] (Scenario)** A tenant can access another tenant's data.
+**Scenario:** An asynchronous consumer updates a tenant's records using an identifier from a message. A defect in tenant filtering allows data belonging to another tenant to be modified. Investigation reveals that the gateway validates users, but internal messages and background workers rely on application conventions.
 
-- **Q22.11.1:** How would you investigate?
-- **Q22.11.2:** What pattern would you apply?
-- **Q22.11.3:** How would you prevent recurrence?
+**Question:** How would you contain the incident and redesign tenant isolation across synchronous and asynchronous processing?
 
-**Q22.12 [S] (Scenario)** An event schema change breaks downstream consumers while a canary deployment is running.
+- How would you investigate the scope of exposure, preserve audit evidence, and prevent further unauthorized operations?
+- Which message validation, workload identity, authorization, tenant-scoped repository, and database controls should be added?
+- How would you verify that cached data, retries, replay, administrative tools, and recovery procedures respect tenant boundaries?
+- Which regression tests and operational controls would demonstrate that the vulnerability is resolved?
 
-- **Q22.12.1:** How would you detect the break?
-- **Q22.12.2:** What pattern would you apply?
-- **Q22.12.3:** How would you prevent recurrence?
+### Q22.7 [S] (Scenario) — Cascading Failure Across Shared Dependencies
 
-**Q22.13 [S] (Scenario)** One tenant exhausts shared service capacity during peak hours.
+**Scenario:** Several critical services depend on a shared downstream capability. During peak traffic, its latency rises; clients retry, request queues grow, and otherwise healthy services begin failing. Recovery takes longer than the original outage.
 
-- **Q22.13.1:** How would you diagnose?
-- **Q22.13.2:** What pattern would you apply?
-- **Q22.13.3:** How would you prevent recurrence?
+**Question:** How would you diagnose the cascade and redesign the failure boundaries?
 
-**Q22.14 [S] (Scenario)** A gateway aggregation endpoint times out because one optional dependency is slow.
+- How would you reconstruct the sequence using traces, latency distributions, resource saturation, retry counts, and queue age?
+- How would timeout budgets, retry ownership, circuit breakers, bulkheads, and admission control interact?
+- When would caching, asynchronous processing, reduced fan-out, or cell isolation provide a more fundamental improvement?
+- What failure-injection tests and service-level objectives would validate the new design?
 
-- **Q22.14.1:** How would you investigate?
-- **Q22.14.2:** What pattern would you apply?
-- **Q22.14.3:** How would you fix?
+### Q22.8 [L] (Scenario) — Evaluating Service Mesh Adoption
 
-**Q22.15 [S] (Scenario)** A service mesh adds latency and cost, and the team is questioning its value.
+**Scenario:** A platform team proposes a Service Mesh to standardize secure communication, telemetry, and resilience. Some services would benefit from centralized traffic controls, while others have simple communication requirements. Early measurements show additional latency, memory consumption, and operational complexity.
 
-- **Q22.15.1:** How would you evaluate the trade-off?
-- **Q22.15.2:** What pattern would you apply?
-- **Q22.15.3:** What would you recommend?
+**Question:** How would you determine whether to adopt the mesh broadly, selectively, or not at all?
 
-**Q22.16 [S] (Scenario)** A team applies every pattern to a simple CRUD service, and the codebase becomes unreadable.
+- Which requirements cannot be met adequately by existing gateway, application, and platform capabilities?
+- How would you measure the incremental security and operational benefits against resource overhead and troubleshooting complexity?
+- How would you assign responsibility for retries, timeouts, authentication, telemetry, and traffic policy?
+- What adoption criteria and exit conditions would justify retaining or removing the mesh?
 
-- **Q22.16.1:** How would you simplify?
-- **Q22.16.2:** What would you remove?
-- **Q22.16.3:** How would you prevent recurrence?
+### Q22.9 [L] (Scenario) — Operational and Analytical Data Architecture
 
-**Q22.17 [S] (Scenario)** Every release across the estate requires coordination between teams.
+**Scenario:** Different business units need operational dashboards, cross-domain reporting, audit history, and analytical workloads. Data is owned by individual services, freshness requirements differ, and regulatory obligations govern access, retention, and deletion.
 
-- **Q22.17.1:** How would you diagnose the coupling?
-- **Q22.17.2:** What patterns would you apply?
-- **Q22.17.3:** How would you measure progress?
+**Question:** How would you design the cross-service data architecture while preserving clear ownership?
 
-**Q22.18 [L] (Scenario)** A monolith must be decomposed while features continue shipping weekly.
+- How would you divide responsibility between operational APIs, projections, CDC pipelines, event streams, and analytical stores?
+- How would you handle reconciliation, data lineage, retention, deletion propagation, and access control?
+- Which consistency guarantees are necessary for each workload?
+- How would you prevent replicated data from becoming an undocumented alternative source of truth?
 
-- **Q22.18.1:** How would you identify boundaries?
-- **Q22.18.2:** What patterns would you apply?
-- **Q22.18.3:** How would you sequence the work?
+### Q22.10 [L] (Scenario) — Long-Running Business Process and Recovery
 
-**Q22.19 [L] (Scenario)** A modular monolith needs independent scaling for one capability.
+**Scenario:** A multi-day onboarding process combines external verification, payment, document review, and human approval. Participants fail independently, external outcomes can be uncertain, and operators currently recover incomplete cases through direct database updates.
 
-- **Q22.19.1:** What evidence and migration pattern justify extracting it?
-- **Q22.19.2:** What would you recommend?
-- **Q22.19.3:** How would you sequence adoption?
+**Question:** How would you design the workflow so that it can pause, resume, recover, and remain auditable?
 
-**Q22.20 [L] (Scenario)** Teams want Event Sourcing mainly for audit history.
+- How would you model durable workflow state, timers, expected transitions, and participant ownership?
+- When should the process retry forward, compensate, wait for reconciliation, or escalate to a human operator?
+- How would idempotency, late responses, concurrency control, and duplicate events affect recovery?
+- What operator tools, audit records, alerts, and consistency checks would be required for safe production operation?
 
-- **Q22.20.1:** What simpler alternatives should be evaluated first?
-- **Q22.20.2:** What would you recommend?
-- **Q22.20.3:** How would you handle pushback?
+### Q22.11 [A] (Scenario) — Patterns Increasing Cost Without Clear Value
 
-**Q22.21 [L] (Scenario)** A proposed Service Mesh duplicates gateway and application resilience behavior.
+**Scenario:** A company has introduced many patterns and shared frameworks across its microservices. Infrastructure costs are rising, upgrades are difficult, and ordinary CRUD changes require extensive abstractions. Teams disagree about whether the platform needs more standardization or architectural simplification.
 
-- **Q22.21.1:** How would you assign clear responsibilities?
-- **Q22.21.2:** What would you do?
-- **Q22.21.3:** How would you measure the result?
+**Question:** How would you decide which patterns and shared capabilities to retain, simplify, replace, or retire?
 
-**Q22.22 [L] (Scenario)** An active-active multi-region system accepts conflicting writes.
+- How would you quantify infrastructure cost, implementation complexity, operational burden, upgrade friction, and delivery autonomy?
+- Which evidence would distinguish an expensive but necessary capability from complexity introduced without a demonstrated benefit?
+- How would you run controlled simplification experiments and manage migration risk?
+- How would you establish a feedback mechanism so standards evolve based on measured outcomes?
 
-- **Q22.22.1:** Which domain invariants and conflict patterns determine the design?
-- **Q22.22.2:** What would you design?
-- **Q22.22.3:** How would you test it?
+### Q22.12 [A] (Scenario) — Enterprise Platform Enablement and Governance
 
-**Q22.23 [L] (Scenario)** Platform teams want one mandatory Saga framework for all workflows.
+**Scenario:** An enterprise has dozens of teams, legacy applications, multiple technology stacks, regulatory requirements, and uneven platform maturity. Leadership wants consistent architecture, but teams are concerned about mandatory frameworks, slow approvals, and reduced autonomy.
 
-- **Q22.23.1:** Which complexity and recovery requirements justify an exception?
-- **Q22.23.2:** What would you recommend?
-- **Q22.23.3:** How would you govern exceptions?
+**Question:** Design a platform enablement and architecture-governance model that improves outcomes without centralizing every engineering decision.
 
-**Q22.24 [L] (Scenario)** Operational cost is rising faster than product value.
-
-- **Q22.24.1:** How would you identify patterns and services to simplify or consolidate?
-- **Q22.24.2:** What would you do?
-- **Q22.24.3:** How would you measure success?
-
-**Q22.25 [L] (Scenario)** A company has hundreds of services but every release requires coordination.
-
-- **Q22.25.1:** Which boundary, contract, and data patterns would you revisit?
-- **Q22.25.2:** What would you do?
-- **Q22.25.3:** How would you measure progress?
-
-**Q22.26 [A] (Scenario)** You are governing microservices design patterns across an enterprise with many teams, legacy systems, and regulatory obligations.
-
-- **Q22.26.1:** What would you standardize, and what would you leave to teams?
-- **Q22.26.2:** How would you handle regulated applications?
-- **Q22.26.3:** How would you measure whether the patterns are succeeding?
-- **Q22.26.4:** How would you evolve the standards over time without breaking teams?
-
-**Q22.27 [A] (Scenario)** You are designing an enterprise boundary map and integration architecture across many systems.
-
-- **Q22.27.1:** How would you map domains, teams, data, and dependencies?
-- **Q22.27.2:** How would you sequence adoption?
-- **Q22.27.3:** How would you balance central governance against domain autonomy?
-
-**Q22.28 [A] (Scenario)** You are designing reliability and security architecture across a multi-region platform.
-
-- **Q22.28.1:** How would you handle failover, consistency, and blast radius?
-- **Q22.28.2:** How would you design tenant isolation and audit?
-- **Q22.28.3:** How would you measure effectiveness?
-
-**Q22.29 [A] (Scenario)** You are building a platform enablement strategy for microservice teams across an enterprise.
-
-- **Q22.29.1:** What would the platform provide, and what would it require?
-- **Q22.29.2:** How would you balance standardization against team autonomy?
-- **Q22.29.3:** How would you measure the platform's value?
-
-**Q22.30 [A] (Scenario)** You are deciding whether microservices patterns are the right architectural style for a new platform.
-
-- **Q22.30.1:** What evidence would you require?
-- **Q22.30.2:** What alternatives would you evaluate?
-- **Q22.30.3:** How would you sequence adoption if microservices are chosen?
-- **Q22.30.4:** How would you measure whether the choice was right?
-
----
-
-*End of question bank.*
+- Which capabilities should the platform provide as self-service services, libraries, templates, reference implementations, or automated guardrails?
+- Which requirements should be non-negotiable, and how should architecture exceptions be justified, approved, and reviewed?
+- How would you accommodate legacy constraints, regulated applications, different workload profiles, and teams that cannot adopt standards simultaneously?
+- Which measures would demonstrate value across delivery lead time, independent releases, security, reliability, adoption effort, and total cost?
+- How would you evolve the platform based on evidence and retire capabilities that no longer provide sufficient benefit?

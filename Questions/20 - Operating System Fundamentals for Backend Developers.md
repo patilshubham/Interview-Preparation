@@ -1,1513 +1,1131 @@
 # Operating System Fundamentals for Backend Developers — Interview Question Bank
 
-**Purpose:** A curated, interview-ready question bank covering operating system fundamentals that backend developers and architects need to reason about production systems, including processes, threads, memory, scheduling, synchronization, files, sockets, containers, and diagnostics. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+**Purpose:** A practical interview bank for backend developers, senior engineers, technical leads, and architects. It covers the OS mechanisms that shape production behavior: process and thread execution, virtual memory, scheduling, synchronization, files and durability, I/O, sockets, IPC, isolation, containers, resource limits, diagnostics, and runtime interactions.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on OS fundamentals for backend work; Docker, .NET runtime, networking protocols, and distributed-systems topics have separate banks, though cross-references are noted where useful.
+**How to use:** Difficulty markers indicate expected reasoning depth: **[J]** Junior · **[M]** Mid-level · **[S]** Senior · **[L]** Lead · **[A]** Architect. Questions are designed to assess mechanisms, diagnosis, trade-offs, and decision-making—not recall alone. Platform-specific examples use Linux where noted; Windows and other operating systems may differ. .NET examples target modern .NET unless stated otherwise.
+
+**Scope note:** This bank includes the OS and runtime boundary that backend engineers should understand. Deep Docker/Kubernetes configuration, TCP/IP protocol internals, .NET language/runtime internals, and distributed-systems patterns belong in their dedicated banks; selected cross-cutting cases appear here only where they illuminate OS behavior.
 
 ---
 
 ## Table of Contents
 
-1. [OS Responsibilities & Modes](#1-os-responsibilities--modes)
+1. [OS Responsibilities & Execution Modes](#1-os-responsibilities--execution-modes)
 2. [Processes & Process Creation](#2-processes--process-creation)
-3. [Threads & Thread Pools](#3-threads--thread-pools)
+3. [Threads, Scheduling & Thread Pools](#3-threads-scheduling--thread-pools)
 4. [Process Memory & Virtual Memory](#4-process-memory--virtual-memory)
-5. [Memory Pressure, Managed & Native Memory](#5-memory-pressure-managed--native-memory)
+5. [Memory Pressure, Leaks & OOM](#5-memory-pressure-leaks--oom)
 6. [CPU Scheduling & Latency](#6-cpu-scheduling--latency)
 7. [Synchronization & Concurrency Failures](#7-synchronization--concurrency-failures)
 8. [Files, Storage & Durability](#8-files-storage--durability)
 9. [I/O Models](#9-io-models)
 10. [Sockets & Connection Resources](#10-sockets--connection-resources)
-11. [Inter-Process Communication & Signals](#11-inter-process-communication--signals)
+11. [IPC, Signals & Shutdown](#11-ipc-signals--shutdown)
 12. [Permissions & Isolation](#12-permissions--isolation)
 13. [Containers, Namespaces & Control Groups](#13-containers-namespaces--control-groups)
-14. [Resource Limits & Out-of-Memory Behavior](#14-resource-limits--out-of-memory-behavior)
+14. [Resource Limits & Failure Behavior](#14-resource-limits--failure-behavior)
 15. [Service Lifecycle & Backpressure](#15-service-lifecycle--backpressure)
 16. [Diagnostics & Production Debugging](#16-diagnostics--production-debugging)
 17. [.NET Runtime Interactions](#17-net-runtime-interactions)
 18. [Time, Clocks & Capacity Reasoning](#18-time-clocks--capacity-reasoning)
 19. [Code Reading & Debugging](#19-code-reading--debugging)
-20. [Scenario-Based Interviews](#20-scenario-based-interviews)
+20. [Integrated Scenario Interviews](#20-integrated-scenario-interviews)
 
 ---
 
-## 1. OS Responsibilities & Modes
+## 1. OS Responsibilities & Execution Modes
 
-**Q1.1 [J]** What is an operating system, and what are its main responsibilities?
+### Q1.1 [J] — Operating System Responsibilities
 
-**Q1.2 [J]** What is process execution, and what is CPU scheduling?
+**What responsibilities does an operating system provide to application processes?**
 
-**Q1.3 [M]** What is memory management, and how does the OS manage memory?
+- Cover CPU scheduling, virtual memory, filesystems, device and network access, security boundaries, and resource accounting.
+- Which responsibilities are visible to ordinary application code, and which are mostly abstracted by libraries or runtimes?
 
-**Q1.4 [M]** What is file and device access, and how does networking work at the OS level?
+### Q1.2 [J] — User Mode and Kernel Mode
 
-**Q1.5 [S]** What is isolation, and what are permissions, and why do they matter?
+**What is the difference between user mode and kernel mode, and why does the distinction exist?**
 
-**Q1.6 [S]** What is resource accounting, and how does the OS track resources?
+- Explain privilege, address-space protection, and why ordinary application code cannot directly perform arbitrary privileged operations.
+- Give examples of operations that require OS mediation.
 
-**Q1.7 [L] (Scenario)** You are explaining OS responsibilities to a backend developer who is new to systems-level reasoning.
+### Q1.3 [M] — System Calls
 
-- **Q1.7.1:** What misconceptions would you correct first?
-- **Q1.7.2:** Which responsibilities matter most for backend work?
+**What happens when a program requests an OS service through a system call?**
 
-**Q1.8 [A] (Scenario)** You are designing a backend that respects OS boundaries.
+- Distinguish a system call from a library call and a language-runtime call.
+- What work may occur during the transition, and why can a system call be inexpensive in one case but costly in another?
+- Avoid treating every system call as a full process context switch.
 
-- **Q1.8.1:** What would you consider about process model, resource limits, and failure isolation?
-- **Q1.8.2:** How would you validate the design against OS constraints?
+### Q1.4 [M] — Context Switches and Transitions
 
-**Q1.9 [J]** What is user mode, and what is kernel mode?
+**How do a user/kernel transition and a thread context switch differ?**
 
-**Q1.10 [J]** What is a privileged operation? Give examples.
+- Discuss what state may need to be saved or restored and the effects of caches, scheduling, and address-space changes.
+- Why is it misleading to assign one universal cost to a context switch?
 
-**Q1.11 [M]** What is a system call, and how does it work?
+### Q1.5 [S] — Isolation and Resource Accounting
 
-**Q1.12 [M]** What is context transition, and why does it cost?
+**How does the OS isolate processes and account for their resource use, and where can those boundaries be incomplete?**
 
-**Q1.13 [S]** What is application responsibility, and what is kernel responsibility?
+- Consider address spaces, credentials, handles/file descriptors, quotas, shared kernel resources, and shared files or memory.
+- How can a process affect other workloads without directly accessing their memory?
 
-**Q1.14 [S]** What is failure isolation, and how does it work?
+### Q1.6 [L] (Scenario) — Investigating an OS Boundary Failure
 
-**Q1.15 [S]** Why can't user-mode code directly access hardware, and what protects the kernel?
+**Scenario:** A backend operation intermittently fails with a permission, resource, or system-call error after a deployment.
 
-**Q1.16 [L] (Scenario)** You are debugging a system call failure.
+**Question:** How would you determine whether the cause is application logic, runtime behavior, OS policy, or exhausted host/container resources?
 
-- **Q1.16.1:** What would you check first?
-- **Q1.16.2:** How would you determine whether the fault is in application code, the runtime, or the kernel interaction?
-
-**Q1.17 [A] (Scenario)** You are designing for safe kernel interaction.
-
-- **Q1.17.1:** What patterns would you standardize?
-- **Q1.17.2:** How would you audit for unsafe interactions?
+- What error codes, logs, traces, process identity, limits, and recent changes would you collect?
+- How would you reproduce the failure without weakening production security controls?
 
 ---
 
 ## 2. Processes & Process Creation
 
-**Q2.1 [J]** What is a program, what is a process, and how do they differ?
+### Q2.1 [J] — Program vs. Process
 
-**Q2.2 [J]** What is a process identifier, and why is it important?
+**What is the difference between a program, a process, and a thread?**
 
-**Q2.3 [M]** What is an address space, and what does it contain?
+- Explain executable code versus a running instance with state and resources.
+- Can multiple processes execute the same program, and what do they share or keep separate?
 
-**Q2.4 [M]** What are executable and arguments, and what are environment variables?
+### Q2.2 [J] — Process Identity and State
 
-**Q2.5 [S]** What is a current working directory, and why does it matter?
+**What is a process identifier (PID), and why should a PID not be treated as a durable application identity?**
 
-**Q2.6 [S]** What is a parent process, and what is a child process?
+- Consider PID reuse, namespaces, process restarts, and supervisor/container identities.
 
-**Q2.7 [S]** What is an exit status, and how would you use it?
+### Q2.3 [M] — Process Configuration
 
-**Q2.8 [S]** How does a process terminate, and what happens to its resources?
+**How do command-line arguments, environment variables, the working directory, credentials, and standard streams shape a child process?**
 
-**Q2.9 [S]** What is executable loading, and how does it work?
+- Which of these are commonly inherited, and which may be explicitly overridden?
+- What security risks arise from secrets in environment variables, inherited file descriptors, or unsanitized command arguments?
 
-**Q2.10 [S]** What is a parent-child relationship, and how does it work?
+### Q2.4 [M] — Process Creation and Executable Loading
 
-**Q2.11 [S]** What is environment inheritance, and why does it matter?
+**At a high level, how does an OS create a process and load an executable?**
 
-**Q2.12 [S]** What is standard-stream redirection, and how would you use it?
+- Compare the concepts behind `fork`/`exec` on Unix-like systems with process creation on Windows; do not assume the APIs are equivalent.
+- Where can startup fail before application code reaches its entry point?
 
-**Q2.13 [S]** What is exit-code handling, and how would you use it?
+### Q2.5 [S] — Parent, Child, Orphan and Zombie
 
-**Q2.14 [S]** What is an orphan process, and what is a zombie process?
+**What are parent-child processes, and how do orphaned and zombie processes differ on Unix-like systems?**
 
-**Q2.15 [S]** What is a service supervisor, and why is it important?
+- Explain process reaping and why a zombie has terminated but still has a process-table entry.
+- What responsibilities does a supervisor or PID 1 process have in a containerized environment?
 
-**Q2.16 [S] (Scenario)** A process exits with code 0 but is considered failed.
+### Q2.6 [S] — Exit Status and Process Contract
 
-- **Q2.16.1:** How would you investigate?
-- **Q2.16.2:** What would you change about the process contract?
+**What should a reliable process exit code mean, and how should a caller interpret it?**
 
-**Q2.17 [L] (Scenario)** You are designing a process lifecycle for a backend service.
+- Distinguish normal completion, application failure, signal termination, and timeout/forced termination where the platform exposes these differently.
+- Why is exit code `0` insufficient to prove that a business operation succeeded?
 
-- **Q2.17.1:** What would you consider about startup, readiness, and shutdown?
-- **Q2.17.2:** How would you test the lifecycle?
+### Q2.7 [S] (Scenario) — Process Exits Successfully but Work Failed
 
-**Q2.18 [L] (Scenario)** You are designing process execution for a platform.
+**Scenario:** A scheduled child process exits with code `0`, but expected output is missing and the scheduler marks the job successful.
 
-- **Q2.18.1:** How would you handle isolation, environment, and exit-code semantics?
-- **Q2.18.2:** What would you standardize?
+**Question:** How would you investigate the process contract and make failure observable?
 
-**Q2.19 [A] (Scenario)** You are governing process management across a platform.
+- Check output validation, stdout/stderr handling, argument and environment construction, working directory, and whether the child detached or delegated work.
+- What tests should cover exit codes, partial output, timeout, cancellation, and signal termination?
 
-- **Q2.19.1:** What would you enforce, and what would you recommend?
-- **Q2.19.2:** How would you measure compliance?
+### Q2.8 [L] (Scenario) — Standardizing Service Process Lifecycle
+
+**Scenario:** Multiple teams deploy backend services with inconsistent startup, readiness, shutdown, and exit-code behavior.
+
+**Question:** What lifecycle contract would you standardize, and which choices should remain workload-specific?
+
+- Include startup failures, readiness semantics, child-process cleanup, termination deadlines, and evidence needed for compliance.
 
 ---
 
-## 3. Threads & Thread Pools
+## 3. Threads, Scheduling & Thread Pools
 
-**Q3.1 [J]** What is a thread, and how does it differ from a process?
+### Q3.1 [J] — Threads and Shared State
 
-**Q3.2 [J]** What is shared process memory, and what is per-thread stack?
+**What does a thread have of its own, and what does it share with other threads in the same process?**
 
-**Q3.3 [M]** What is a scheduling unit, and how does it work?
+- Discuss registers/execution state and stack versus shared address space, heap, and process resources.
+- Why can a thread failure or memory-safety bug have process-wide consequences?
 
-**Q3.4 [M]** What is concurrency, what is parallelism, and how do they differ?
+### Q3.2 [M] — Concurrency vs. Parallelism
 
-**Q3.5 [S]** What is thread safety, and why is it required?
+**What is the difference between concurrency and parallelism?**
 
-**Q3.6 [S]** What are the risks of shared mutable state, and how would you mitigate them?
+- Explain how concurrent work can make progress on one CPU without running simultaneously.
+- Why does adding threads not guarantee higher throughput?
 
-**Q3.7 [S] (Scenario)** A process creates a new thread per request and fails under load.
+### Q3.3 [M] — OS Scheduling
 
-- **Q3.7.1:** Why is pooled or asynchronous execution more scalable?
-- **Q3.7.2:** What would you change?
+**How does an OS scheduler choose runnable threads, and what do preemption, time slices, priorities, and affinity contribute?**
 
-**Q3.8 [S] (Scenario)** Thread count grows continuously while request rate remains stable.
+- Explain that scheduling policies and details differ by operating system and configuration.
+- What can happen when affinity is too restrictive or priorities are misused?
 
-- **Q3.8.1:** Which blocked work or lifecycle leak could cause it?
-- **Q3.8.2:** What would you fix?
+### Q3.4 [S] — Thread Pools
 
-**Q3.9 [S]** What is worker thread reuse, and why is it important?
+**Why do runtimes use thread pools, and what problems do pools solve—and not solve?**
 
-**Q3.10 [S]** What is queueing work, and how does it work?
+- Discuss reuse, thread creation cost, queueing, pool growth, and the need to bound work.
+- Why can a pool still be exhausted or starved by blocking work?
 
-**Q3.11 [S]** What is adaptive sizing, and how does it work?
+### Q3.5 [S] — Blocking and Asynchronous Work
 
-**Q3.12 [S]** What is starvation, and how would you detect it?
+**How does blocking I/O on a worker thread differ from awaiting an asynchronous operation?**
 
-**Q3.13 [S]** What is blocking work in async servers, and why is it dangerous?
+- Explain that `async`/`await` does not make CPU-bound work faster and does not guarantee that every underlying operation is implemented using nonblocking OS I/O.
+- When might a dedicated thread or bounded worker pool be more appropriate than thread-pool work?
 
-**Q3.14 [S]** What is long-running work, and how would you handle it?
+### Q3.6 [S] (Scenario) — Thread Count Rises Under Stable Traffic
 
-**Q3.15 [S]** How would you measure queue delay, and what would you monitor?
+**Scenario:** Request rate is stable, but a service's thread count increases continuously and latency worsens.
 
-**Q3.16 [S] (Scenario)** One background task monopolizes thread-pool workers and HTTP requests stall.
+**Question:** How would you distinguish thread leaks, blocked workers, queue growth, and legitimate workload changes?
 
-- **Q3.16.1:** How would you separate or bound the work?
-- **Q3.16.2:** What would you change?
+- Inspect thread stacks, queue delay, blocking calls, task lifetimes, and process/thread limits.
+- What evidence would show that adding more threads is treating the symptom rather than the cause?
 
-**Q3.17 [S]** What is a runnable queue, and how does it work?
+### Q3.7 [S] — Starvation, Oversubscription and Fairness
 
-**Q3.18 [S]** What is preemption, and why does it matter?
+**What are thread starvation and CPU oversubscription, and how would you recognize each?**
 
-**Q3.19 [S]** What is priority, and how does it work?
+- Distinguish runnable work waiting for CPU from work waiting on locks or I/O.
+- How do fairness, priority inversion, and long-running tasks affect responsiveness?
 
-**Q3.20 [S]** What is scheduler fairness?
+### Q3.8 [L] (Scenario) — Designing Worker Execution
 
-**Q3.21 [S]** What is context-switch cost?
+**Scenario:** A service handles low-latency HTTP requests and also runs CPU-heavy report generation and long-running background jobs.
 
-**Q3.22 [S]** What is affinity, and when would you use it?
+**Question:** How would you separate, schedule, and bound the workloads?
 
-**Q3.23 [S]** What is oversubscription, and how would you detect it?
-
-**Q3.24 [S] (Scenario)** A high-priority task waits on a lock held by lower-priority work.
-
-- **Q3.24.1:** Which scheduling issue may be involved?
-- **Q3.24.2:** What would you change?
-
-**Q3.25 [L] (Scenario)** You are designing a threading model for a backend service.
-
-- **Q3.25.1:** What would you consider about thread pool sizing, blocking work, and cancellation?
-- **Q3.25.2:** How would you test the model?
-
-**Q3.26 [L] (Scenario)** You are designing thread-pool usage across a platform.
-
-- **Q3.26.1:** What would you standardize?
-- **Q3.26.2:** How would you handle CPU-bound and I/O-bound workloads differently?
-
-**Q3.27 [A] (Scenario)** You are governing threading and thread-pool usage across a platform.
-
-- **Q3.27.1:** What would you enforce, and what would you recommend?
-- **Q3.27.2:** How would you measure effectiveness?
+- Discuss admission control, bounded queues, cancellation, isolation, and separate worker pools/processes where justified.
+- What measurements would guide sizing, and how would the design behave during overload?
 
 ---
 
 ## 4. Process Memory & Virtual Memory
 
-**Q4.1 [J]** What is code, and what is static data?
+### Q4.1 [J] — Stack, Heap and Program Data
 
-**Q4.2 [J]** What is the heap, and what is the stack?
+**What are the stack, heap, executable code, and static data in a process's memory model?**
 
-**Q4.3 [M]** What is virtual address space, and how does it work?
+- Explain typical roles without implying that every source-language variable maps directly to one fixed memory region.
+- How do stack overflows and heap exhaustion differ in symptoms and diagnosis?
 
-**Q4.4 [M]** What is a managed heap, what is native memory, and how do they differ?
+### Q4.2 [M] — Virtual Address Space
 
-**Q4.5 [S]** What is memory layout, and how would you inspect it?
+**What is virtual memory, and how does virtual addressing help isolate processes?**
 
-**Q4.6 [S] (Scenario)** Why does a process use more memory than its managed heap?
+- Explain that virtual addresses are translated through OS/hardware-managed mappings; virtual address space is not the same as resident physical memory.
+- What are permissions on memory pages used for?
 
-- **Q4.6.1:** What would you check first?
-- **Q4.6.2:** Which tooling would you use?
+### Q4.3 [S] — Pages, Page Tables and Page Faults
 
-**Q4.7 [S] (Scenario)** Managed heap size is stable, but process memory continues growing.
+**What happens during a page fault, and why is a page fault not necessarily an error?**
 
-- **Q4.7.1:** Which native, stack, mapped-file, and buffer categories would you inspect?
-- **Q4.7.2:** What would you change?
+- Distinguish demand-zero/minor faults from faults requiring storage I/O, noting that terminology varies by OS.
+- What evidence would indicate harmful paging rather than normal demand paging?
 
-**Q4.8 [S]** What is a virtual page, and what is physical memory?
+### Q4.4 [S] — Memory Mapping and Shared Pages
 
-**Q4.9 [S]** What is a page table, and how does it work?
+**How do memory-mapped files and shared memory work, and what problems can they solve?**
 
-**Q4.10 [S]** What is a page fault, and what triggers it?
+- Discuss mapping lifetime, access permissions, page-cache interactions, cross-process coordination, and failure modes.
+- Why does mapping a large file not necessarily mean that all of it is resident in RAM?
 
-**Q4.11 [S]** What is demand paging?
+### Q4.5 [S] — Copy-on-Write and Page Sharing
 
-**Q4.12 [S]** What is memory mapping?
+**What is copy-on-write, and what are its performance and memory implications?**
 
-**Q4.13 [S]** What are shared pages?
+- Explain how pages can initially be shared and copied when written, where this is supported.
+- How can writes after process creation or forking increase memory use unexpectedly?
 
-**Q4.14 [S]** What is process isolation?
+### Q4.6 [S] — Virtual Size, RSS and Working Set
 
-**Q4.15 [S] (Scenario)** A service swaps heavily and latency collapses before memory is fully exhausted.
+**How do virtual size, resident set size (RSS), working set, and managed-heap size differ?**
 
-- **Q4.15.1:** Which page-fault and working-set behavior matters?
-- **Q4.15.2:** What would you change?
+- Which values can include shared or file-backed pages, and why might they not be directly additive?
+- What would you measure before concluding that a process is leaking memory?
 
-**Q4.16 [S]** What is copy-on-write?
+### Q4.7 [S] — Page Cache and Memory Pressure
 
-**Q4.17 [S]** What is a memory-mapped file?
+**Why can a host appear to have little free memory while still having reclaimable memory, and when is that situation dangerous?**
 
-**Q4.18 [S]** What is shared memory?
+- Distinguish file cache from unreclaimable application working sets and explain why cache behavior varies by OS.
+- Which signals indicate pressure: reclaim activity, swap/page-in rate, major faults, pressure-stall metrics, latency, or OOM events?
 
-**Q4.19 [S]** What is page-cache interaction?
+### Q4.8 [L] (Scenario) — Memory Use Exceeds the Managed Heap
 
-**Q4.20 [S]** What is fragmentation?
+**Scenario:** A .NET service's managed heap is stable, but its process RSS keeps rising.
 
-**Q4.21 [S]** What are large pages?
+**Question:** How would you investigate native allocations, thread stacks, mapped files, JIT/runtime structures, and buffers without assuming one category is responsible?
 
-**Q4.22 [S]** What is NUMA awareness?
-
-**Q4.23 [S]** What is memory overcommit?
-
-**Q4.24 [S] (Scenario)** A large page cache makes host memory look full.
-
-- **Q4.24.1:** How would you distinguish reclaimable cache from application pressure?
-- **Q4.24.2:** What would you check?
-
-**Q4.25 [L] (Scenario)** You are analyzing process memory for a slow service.
-
-- **Q4.25.1:** What tools would you use?
-- **Q4.25.2:** How would you separate managed, native, stack, and mapped memory?
-
-**Q4.26 [L] (Scenario)** You are designing for virtual memory behavior.
-
-- **Q4.26.1:** How would you avoid swap-induced latency collapse?
-- **Q4.26.2:** What would you standardize?
-
-**Q4.27 [A] (Scenario)** You are governing memory across a platform.
-
-- **Q4.27.1:** What standards would you set?
-- **Q4.27.2:** How would you measure effectiveness?
-
-**Q4.28 [A] (Scenario)** You are designing memory-efficient backend services.
-
-- **Q4.28.1:** How would you think about allocation rate, retention, and headroom?
-- **Q4.28.2:** What patterns would you recommend?
+- Correlate runtime counters and dumps with OS-level memory maps and container accounting.
+- How would you distinguish a leak from allocator retention, cache growth, or a workload-related peak?
 
 ---
 
-## 5. Memory Pressure, Managed & Native Memory
+## 5. Memory Pressure, Leaks & OOM
 
-**Q5.1 [S]** What is a working set, and what is resident memory?
+### Q5.1 [S] — Allocation Churn vs. Memory Leak
 
-**Q5.2 [S]** What is anonymous memory, and what is file-backed memory?
+**How does a memory leak differ from high allocation rate or allocator-retained memory?**
 
-**Q5.3 [S]** What is swap, and what is a paging file?
+- Use trends after collection, object retention paths, native allocation evidence, and workload normalization.
+- Why does a high allocation rate matter even when the live heap remains stable?
 
-**Q5.4 [S]** What is a minor page fault, and what is a major page fault?
+### Q5.2 [S] — Managed and Native Memory
 
-**Q5.5 [S]** What is out-of-memory behavior, and how would you handle it?
+**What memory can contribute to process or container usage beyond a managed garbage-collected heap?**
 
-**Q5.6 [S]** What is a memory leak, what is high allocation, and how do they differ?
+- Consider native libraries, JIT/code pages, stacks, mapped files, runtime metadata, socket buffers, and kernel-accounted memory where relevant.
+- Which tool or measurement would you use for each category?
 
-**Q5.7 [S] (Scenario)** A container is OOM-killed without a managed out-of-memory exception.
+### Q5.3 [S] — Swap and Paging Pressure
 
-- **Q5.7.1:** How does cgroup enforcement explain it?
-- **Q5.7.2:** What would you change?
+**How can memory pressure degrade latency before the process reaches a hard memory limit?**
 
-**Q5.8 [S] (Scenario)** Memory spikes only during large uploads.
+- Discuss reclaim, page faults, swapping where enabled, working-set churn, and pressure on other processes.
+- Which graphs or counters would you correlate with p95/p99 latency?
 
-- **Q5.8.1:** How would streaming and bounded buffers change the profile?
-- **Q5.8.2:** What would you change?
+### Q5.4 [S] (Scenario) — Container OOM Without a Managed Exception
 
-**Q5.9 [S]** What is a garbage-collected heap?
+**Scenario:** A container is terminated for memory use, but the application logs no managed `OutOfMemoryException`.
 
-**Q5.10 [S]** What are native allocations?
+**Question:** What mechanisms could explain the termination, and how would you establish which one occurred?
 
-**Q5.11 [S]** What are thread stacks?
+- Check container/cgroup or orchestrator events, kernel logs, exit status, memory-current/peak metrics, and runtime evidence.
+- How would you set limits and operational headroom based on measured peak behavior?
 
-**Q5.12 [S]** What are memory-mapped files?
+### Q5.5 [S] (Scenario) — Large Uploads Cause Memory Spikes
 
-**Q5.13 [S]** What are socket and file buffers?
+**Scenario:** Memory peaks during file uploads and drops after traffic subsides.
 
-**Q5.14 [S]** What is runtime metadata?
+**Question:** How would you determine whether buffering, copies, concurrency, or retained references cause the spike?
 
-**Q5.15 [S]** What is total process memory versus managed heap?
+- Examine request concurrency, buffer sizes, streaming boundaries, pooled-buffer lifetimes, and large-object allocations.
+- How would you test peak memory with realistic simultaneous uploads and cancellations?
 
-**Q5.16 [S] (Scenario)** A memory dump shows objects retained by event handlers.
+### Q5.6 [S] — Out-of-Memory Failure Modes
 
-- **Q5.16.1:** How does reachability differ from allocation rate?
-- **Q5.16.2:** What would you fix?
+**What is the difference between an allocation failure returned to an application, a managed out-of-memory exception, and an OS/container killing a process?**
 
-**Q5.17 [S] (Scenario)** A native library leaks memory that .NET counters do not explain.
+- Explain why behavior depends on allocation type, OS policy, runtime, and container configuration.
+- What evidence can be lost when a process is killed abruptly?
 
-- **Q5.17.1:** Which process-level evidence is needed?
-- **Q5.17.2:** What would you fix?
+### Q5.7 [L] (Scenario) — Setting Memory Budgets Across Services
 
-**Q5.18 [S]** What is allocation failure?
+**Scenario:** Several services share a cluster, have different memory profiles, and some are repeatedly OOM-killed.
 
-**Q5.19 [S]** What is kernel OOM selection?
+**Question:** How would you establish evidence-based memory budgets and safeguards without imposing one limit on every workload?
 
-**Q5.20 [S]** What is container-scoped OOM?
-
-**Q5.21 [S]** What is a managed exception, and what is a process kill?
-
-**Q5.22 [S]** What is crash evidence?
-
-**Q5.23 [S]** What is headroom, and what are limits?
-
-**Q5.24 [S]** What is a recovery strategy for OOM?
-
-**Q5.25 [L] (Scenario)** You are diagnosing memory pressure across a service.
-
-- **Q5.25.1:** How would you distinguish a leak from high churn?
-- **Q5.25.2:** How would you identify the retaining root?
-
-**Q5.26 [L] (Scenario)** You are analyzing managed and native memory together.
-
-- **Q5.26.1:** What tooling would you use?
-- **Q5.26.2:** How would you correlate runtime counters with OS evidence?
-
-**Q5.27 [A] (Scenario)** You are governing memory across an enterprise.
-
-- **Q5.27.1:** What governance would you put in place?
-- **Q5.27.2:** How would you handle teams with different workloads?
+- Include peak and percentile usage, startup/transient overhead, burst behavior, headroom, alerts, and load tests.
+- What standards should be mandatory, and which tuning decisions should remain with service owners?
 
 ---
 
 ## 6. CPU Scheduling & Latency
 
-**Q6.1 [J]** What is a runnable state, what is a running state, what is a blocked state, and what is a terminated state?
+### Q6.1 [J] — Thread States
 
-**Q6.2 [M]** What is time slicing, and what is preemption?
+**What do running, runnable, blocked/waiting, and terminated states mean for a thread or task?**
 
-**Q6.3 [M]** What is a context switch, and what does it cost?
+- Distinguish an OS thread state from an application-level task state; runtimes may expose different abstractions.
 
-**Q6.4 [S]** What is CPU-bound work, what is I/O-bound work, and how do they differ?
+### Q6.2 [M] — CPU-Bound vs. I/O-Bound Work
 
-**Q6.5 [S]** What is multicore execution, and how does it work?
+**How do CPU-bound and I/O-bound workloads behave differently under load?**
 
-**Q6.6 [S] (Scenario)** A backend has low average CPU but high request latency and many runnable threads.
+- Which changes tend to help each workload, and why can adding threads reduce CPU-bound throughput?
 
-- **Q6.6.1:** Which scheduling and queueing evidence would you inspect?
-- **Q6.6.2:** What would you change?
+### Q6.3 [S] — CPU Metrics
 
-**Q6.7 [S] (Scenario)** CPU reaches 100 percent after traffic doubles, but adding threads makes throughput worse.
+**How do CPU utilization, load/run-queue pressure, user time, system time, I/O wait, and virtual-machine steal time differ?**
 
-- **Q6.7.1:** How do context switching and contention explain it?
-- **Q6.7.2:** What would you change?
+- Which of these metrics are platform-specific or easy to misinterpret?
+- Why does low average CPU not prove that CPU scheduling is irrelevant to request latency?
 
-**Q6.8 [S]** What is user time, and what is system time?
+### Q6.4 [S] (Scenario) — Low CPU, High Latency
 
-**Q6.9 [S]** What is I/O wait?
+**Scenario:** A service has low average CPU utilization, high p99 latency, and many runnable threads.
 
-**Q6.10 [S]** What is steal time?
+**Question:** How would you distinguish brief CPU bursts, throttling, lock contention, queueing, and downstream waits?
 
-**Q6.11 [S]** What is run-queue pressure?
+- What host/container metrics, traces, thread stacks, and off-CPU evidence would you collect?
+- How would you test whether the fix improves tail latency under load?
 
-**Q6.12 [S]** What is context-switch rate?
+### Q6.5 [S] — CPU Throttling and Noisy Neighbors
 
-**Q6.13 [S]** What is cache locality?
+**How can CPU quotas and shared-host contention affect a service that appears healthy on a developer machine?**
 
-**Q6.14 [S]** What is false sharing?
+- Distinguish utilization from throttled time and account for whether the process sees host CPUs or constrained CPUs.
+- When are dedicated capacity, reservations, lower concurrency, or quota changes justified?
 
-**Q6.15 [S]** What is CPU saturation?
+### Q6.6 [S] — Cache Locality and False Sharing
 
-**Q6.16 [S]** What is tail latency?
+**What are CPU cache locality and false sharing, and how can they affect a multithreaded backend?**
 
-**Q6.17 [S]** What is a long-running thread?
+- Explain why logically independent values can still contend when they share a cache line.
+- What measurement would justify changing memory layout instead of guessing?
 
-**Q6.18 [S]** What is lock-holder preemption?
+### Q6.7 [S] — Profiling CPU and Wait Time
 
-**Q6.19 [S]** What is timer resolution?
+**How do CPU profiling and off-CPU/wait analysis answer different questions?**
 
-**Q6.20 [S]** What is a noisy neighbor?
+- Explain what a flame graph can and cannot establish.
+- How would you separate time spent executing code from waiting on locks, I/O, or scheduling?
 
-**Q6.21 [S]** What is CPU throttling?
+### Q6.8 [L] (Scenario) — Throughput Falls After Adding Threads
 
-**Q6.22 [S] (Scenario)** A service performs well on a developer machine but is heavily throttled in a container.
+**Scenario:** Traffic doubles, CPU reaches saturation, and adding more workers lowers throughput while worsening p99 latency.
 
-- **Q6.22.1:** Which CPU quota and runtime metrics would you compare?
-- **Q6.22.2:** What would you change?
+**Question:** How would you determine whether the limiting factor is CPU capacity, contention, context-switch overhead, queueing, or downstream saturation?
 
-**Q6.23 [S]** What is CPU utilization, and what is load?
-
-**Q6.24 [S]** What is CPU profiling?
-
-**Q6.25 [S]** What is off-CPU analysis?
-
-**Q6.26 [S]** What is a flame graph?
-
-**Q6.27 [L] (Scenario)** You are designing for CPU scheduling behavior.
-
-- **Q6.27.1:** How would you prevent latency collapse under load?
-- **Q6.27.2:** What would you measure?
-
-**Q6.28 [L] (Scenario)** You are analyzing scheduling latency for a service.
-
-- **Q6.28.1:** What evidence would you collect?
-- **Q6.28.2:** How would you distinguish scheduling delay from execution cost?
-
-**Q6.29 [L] (Scenario)** You are leading performance diagnostics on a slow service.
-
-- **Q6.29.1:** How would you separate CPU time from wait time?
-- **Q6.29.2:** How would you identify the bottleneck?
-
-**Q6.30 [A] (Scenario)** You are governing CPU across a platform.
-
-- **Q6.30.1:** What standards would you set?
-- **Q6.30.2:** How would you measure effectiveness?
-
-**Q6.31 [A] (Scenario)** You are governing scheduling across an enterprise.
-
-- **Q6.31.1:** What governance would you put in place?
-- **Q6.31.2:** How would you handle noisy neighbors across teams?
+- What controlled experiments would you run, and which metrics would guide the next change?
 
 ---
 
 ## 7. Synchronization & Concurrency Failures
 
-**Q7.1 [J]** What is a race condition? Give an example.
+### Q7.1 [J] — Race Conditions and Critical Sections
 
-**Q7.2 [J]** What is a critical section, and why is it important?
+**What is a race condition, and how can unsynchronized access to shared mutable state produce an incorrect result?**
 
-**Q7.3 [M]** What is mutual exclusion, and how would you implement it?
+- Distinguish a general race condition from a data race as defined by a language or memory model.
+- What makes a critical section safe, and what performance cost can it introduce?
 
-**Q7.4 [M]** What is a lock, and what is a semaphore?
+### Q7.2 [M] — Mutexes, Monitors and Semaphores
 
-**Q7.5 [S]** What is an atomic operation, and when would you use one?
+**How do a mutex/lock, monitor, and semaphore differ in ownership and purpose?**
 
-**Q7.6 [S]** What is a deadlock, and how does it occur?
+- Which is appropriate for mutual exclusion, coordinating a signal/wait condition, or limiting concurrent access to a resource?
+- Why are these terms not perfectly interchangeable across APIs and operating systems?
 
-**Q7.7 [S] (Scenario)** A thread dump shows many threads waiting on one lock.
+### Q7.3 [S] — Atomic Operations and Compound Actions
 
-- **Q7.7.1:** How would you identify the lock owner and reduce contention?
-- **Q7.7.2:** What would you change?
+**What does atomicity guarantee, and why does a thread-safe collection not automatically make a multi-step check-then-act sequence atomic?**
 
-**Q7.8 [S] (Scenario)** A concurrent dictionary is used, but a check-then-act sequence still races.
+- Discuss compare-and-swap and collection APIs that combine lookup and update into one operation.
+- When is a simple lock more maintainable and reliable than a lock-free algorithm?
 
-- **Q7.8.1:** Which operation must become atomic?
-- **Q7.8.2:** What would you change?
+### Q7.4 [S] — Deadlock
 
-**Q7.9 [S]** What is a mutex, and what is a monitor?
+**What conditions can lead to deadlock, and how can consistent lock ordering or reduced lock scope prevent it?**
 
-**Q7.10 [S]** What is a semaphore, and when would you use one?
+- Describe how to prove a suspected deadlock from thread stacks or a wait-for graph.
+- What are the trade-offs of timeouts, cancellation, and recovery rather than prevention?
 
-**Q7.11 [S]** What is a reader-writer lock?
+### Q7.5 [S] — Livelock, Starvation and Priority Inversion
 
-**Q7.12 [S]** What is a condition variable, and what is an event?
+**How do deadlock, livelock, starvation, and priority inversion differ?**
 
-**Q7.13 [S]** What is compare-and-swap, and how does it work?
+- Give a production symptom that could distinguish each one.
+- When supported by the OS/runtime, how can priority inheritance or priority ceilings help with priority inversion?
 
-**Q7.14 [S]** What is spin waiting, and when would you use it?
+### Q7.6 [S] — Memory Ordering and Publication
 
-**Q7.15 [S]** How would you choose a synchronization primitive based on contention and ownership?
+**Why do visibility and memory ordering matter even when individual reads and writes appear atomic?**
 
-**Q7.16 [S]** What is a data race?
+- Explain happens-before relationships and acquire/release ordering at a conceptual level.
+- What guarantees do locks provide that unsynchronized shared state may not?
 
-**Q7.17 [S]** What is a lost update?
+### Q7.7 [S] — Lock-Free Algorithms
 
-**Q7.18 [S]** What is a livelock?
+**What are the trade-offs of compare-and-swap loops and lock-free data structures?**
 
-**Q7.19 [S]** What is starvation?
+- Explain the ABA problem and why atomicity alone does not prove algorithm correctness.
+- What evidence of a real bottleneck and what testing would justify adopting lock-free code?
 
-**Q7.20 [S]** What is priority inversion?
+### Q7.8 [S] (Scenario) — Threads Wait on One Lock
 
-**Q7.21 [S]** What is unsafe publication?
+**Scenario:** A production thread dump shows many threads waiting for one lock and only one thread making progress.
 
-**Q7.22 [S] (Scenario)** Two threads acquire the same locks in different orders and occasionally freeze.
+**Question:** How would you identify the lock owner, determine why it holds the lock, and reduce contention safely?
 
-- **Q7.22.1:** How would you prove and prevent deadlock?
-- **Q7.22.2:** What would you change?
+- Examine lock hold time, I/O inside critical sections, lock ordering, and contention profiles.
+- How would you establish that a change improves throughput without breaking correctness?
 
-**Q7.23 [S] (Scenario)** Lock-free code occasionally loses updates.
+### Q7.9 [L] (Scenario) — Choosing a Concurrency Model
 
-- **Q7.23.1:** What evidence would justify retaining it instead of using a simpler primitive?
-- **Q7.23.2:** What would you change?
+**Scenario:** A high-throughput service has complex shared state, frequent contention, and difficult concurrency bugs.
 
-**Q7.24 [S]** What is mutual exclusion, hold-and-wait, no preemption, and circular wait in the context of deadlock conditions?
+**Question:** How would you decide among shared-memory synchronization, immutable data, message passing, actor-style ownership, or queue-based ownership?
 
-**Q7.25 [S]** What is consistent lock ordering, and what is reducing lock scope?
-
-**Q7.26 [S]** What is memory ordering, and what is visibility?
-
-**Q7.27 [S]** What are acquire and release semantics?
-
-**Q7.28 [S]** What are lock-free data-structure risks?
-
-**Q7.29 [S]** What is the ABA problem?
-
-**Q7.30 [S]** What is contention profiling?
-
-**Q7.31 [S]** What is immutability, and what is message passing?
-
-**Q7.32 [L] (Scenario)** You are diagnosing concurrency failures across a service.
-
-- **Q7.32.1:** How would you organize the investigation?
-- **Q7.32.2:** What evidence would you collect?
-
-**Q7.33 [L] (Scenario)** You are designing synchronization for a high-contention system.
-
-- **Q7.33.1:** What primitives would you use, and where?
-- **Q7.33.2:** How would you test the design?
-
-**Q7.34 [L] (Scenario)** You are designing concurrency architecture for a platform.
-
-- **Q7.34.1:** When would you use shared-memory synchronization, message passing, actor-based ownership, or queue-based ownership?
-- **Q7.34.2:** How would you sequence adoption?
-
-**Q7.35 [A] (Scenario)** You are governing concurrency across an enterprise.
-
-- **Q7.35.1:** What governance would you put in place?
-- **Q7.35.2:** How would you measure effectiveness?
-
-**Q7.36 [A] (Scenario)** You are governing deadlock prevention across a platform.
-
-- **Q7.36.1:** What standards would you set?
-- **Q7.36.2:** How would you detect drift?
-
-**Q7.37 [A] (Scenario)** You are governing synchronization across an enterprise.
-
-- **Q7.37.1:** What would you standardize, and what would you leave to teams?
-- **Q7.37.2:** How would you handle teams that resist?
+- Compare complexity, latency, throughput, failure isolation, observability, and team expertise.
+- What would you prototype and measure before standardizing a pattern?
 
 ---
 
 ## 8. Files, Storage & Durability
 
-**Q8.1 [J]** What is a path, and what is a file descriptor?
+### Q8.1 [J] — Paths, Files and Descriptors
 
-**Q8.2 [J]** What is open, read, write, seek, and close?
+**What is the difference between a path, a directory entry, an open file description, and a file descriptor/handle?**
 
-**Q8.3 [M]** What are file permissions, and how do they work?
+- Explain why deleting a filename does not always immediately release the underlying storage while a process still has it open.
+- How do file descriptors and handles differ across operating systems?
 
-**Q8.4 [M]** What is standard input, standard output, and standard error?
+### Q8.2 [M] — Buffered I/O and the Page Cache
 
-**Q8.5 [S]** What is buffered I/O, what is flush, what is durability, and how do they differ?
+**How can application buffers, runtime buffers, the OS page cache, and device caches affect a file write?**
 
-**Q8.6 [S] (Scenario)** A process writes a configuration file and crashes midway, leaving it corrupt.
+- What does a successful `write` or stream write actually guarantee—and what does it not guarantee about persistence?
 
-- **Q8.6.1:** How can temporary write plus atomic rename help?
-- **Q8.6.2:** What would you change?
+### Q8.3 [M] — Sequential and Random I/O
 
-**Q8.7 [S] (Scenario)** An application reports disk full although the visible files are small.
+**How do sequential and random I/O patterns affect storage latency and throughput?**
 
-- **Q8.7.1:** Which deleted-open files, logs, volumes, or inode limits would you inspect?
-- **Q8.7.2:** What would you fix?
+- Discuss queue depth, access pattern, cache behavior, and the fact that local disks, network filesystems, and cloud volumes have different characteristics.
 
-**Q8.8 [J]** What is block storage, and what is a file system?
+### Q8.4 [S] — Flush, Sync and Durability
 
-**Q8.9 [M]** What is the page cache, and how does it work?
+**What is the difference between flushing an application/runtime buffer and requesting OS-level durable storage?**
 
-**Q8.10 [M]** What is sequential I/O, what is random I/O, and how do they differ?
+- On Linux, what do `fsync`/`fdatasync` aim to provide, and why may directory metadata need separate synchronization for a durable rename?
+- Why must the filesystem and storage device's guarantees be considered?
 
-**Q8.11 [S]** What is local storage, and what is network storage?
+### Q8.5 [S] — Atomic Replacement
 
-**Q8.12 [S]** What is latency, and what is throughput?
+**How would you update a configuration or state file so readers do not observe a partially written replacement?**
 
-**Q8.13 [S] (Scenario)** A network file share becomes slow and every request thread blocks.
+- Discuss writing a temporary file, validating it, replacing the destination atomically where the filesystem supports it, and the separate question of crash durability.
+- What changes when the source and destination are on different filesystems or a network mount?
 
-- **Q8.13.1:** How would async design, timeouts, and dependency isolation help?
-- **Q8.13.2:** What would you change?
+### Q8.6 [S] — Partial I/O and Corruption
 
-**Q8.14 [S] (Scenario)** A database on network storage shows unpredictable latency.
+**Why must code that performs low-level file or socket I/O handle partial reads/writes and errors?**
 
-- **Q8.14.1:** Which storage metrics and access patterns would you analyze?
-- **Q8.14.2:** What would you change?
+- Distinguish a complete application-level record from an individual system call completing successfully.
+- What recovery or validation strategy is appropriate for truncated, stale, or corrupt state?
 
-**Q8.15 [S]** What is metadata?
+### Q8.7 [S] (Scenario) — Disk Full but Files Look Small
 
-**Q8.16 [S]** What is a directory entry?
+**Scenario:** A service receives `ENOSPC` or an equivalent storage error, but visible files are small.
 
-**Q8.17 [S]** What is an inode?
+**Question:** How would you investigate capacity and filesystem state before deleting files or increasing a quota?
 
-**Q8.18 [S]** What is a hard link, and what is a symbolic link?
+- Check filesystem and inode usage, deleted-but-open files, mount/container volume limits, quotas, read-only remounts, and logs.
+- How would you prevent recurrence and preserve forensic evidence?
 
-**Q8.19 [S]** What is atomic rename?
+### Q8.8 [S] (Scenario) — A Successful Write Is Lost After Power Failure
 
-**Q8.20 [S]** What is a temporary-file pattern?
+**Scenario:** An application reported a successful state-file write, but after a power failure the most recent update is missing.
 
-**Q8.21 [S]** What is file locking?
+**Question:** Which assumptions about buffering, atomicity, and durability might be wrong, and how would you redesign and test the write path?
 
-**Q8.22 [S]** What is permission and ownership inheritance?
+- Distinguish process-crash tests from host/power-loss durability tests.
 
-**Q8.23 [S]** What is an application buffer, a runtime buffer, the kernel page cache, and a device cache?
+### Q8.9 [L] (Scenario) — Storage Choice for a Backend
 
-**Q8.24 [S]** What is flush, and what is sync?
+**Scenario:** A backend needs low-latency local state, durable recovery, and the ability to recover in another region.
 
-**Q8.25 [S]** What is atomicity, what is durability, and how do they differ?
+**Question:** How would you weigh local storage, network storage, a database, replication, backups, and restore objectives?
 
-**Q8.26 [S]** What is write-ahead logging?
-
-**Q8.27 [S] (Scenario)** A write call succeeds, but data is missing after a power failure.
-
-- **Q8.27.1:** Which buffering and durability assumptions were wrong?
-- **Q8.27.2:** What would you change?
-
-**Q8.28 [S]** What is disk full, inode exhaustion, a read-only filesystem, and a permission change?
-
-**Q8.29 [S]** What is a slow network mount, and what is a failed network mount?
-
-**Q8.30 [S]** What is a partial write, what is corrupt data, and what is stale data?
-
-**Q8.31 [S]** What is safe temporary-file replacement?
-
-**Q8.32 [L] (Scenario)** You are designing storage for a backend service.
-
-- **Q8.32.1:** How would you handle durability, atomicity, and failure recovery?
-- **Q8.32.2:** How would you test the design?
-
-**Q8.33 [L] (Scenario)** You are designing file handling across a platform.
-
-- **Q8.33.1:** What would you standardize?
-- **Q8.33.2:** How would you handle failure modes?
-
-**Q8.34 [A] (Scenario)** You are governing file access across a platform.
-
-- **Q8.34.1:** What standards would you set?
-- **Q8.34.2:** How would you measure compliance?
-
-**Q8.35 [A] (Scenario)** You are governing storage across an enterprise.
-
-- **Q8.35.1:** What governance would you put in place?
-- **Q8.35.2:** How would you handle teams with different workloads?
-
-**Q8.36 [A] (Scenario)** You are designing storage architecture across a platform.
-
-- **Q8.36.1:** How would you balance durability, consistency, locality, throughput, and latency?
-- **Q8.36.2:** How would you handle failover, backup, and restore?
+- Define recovery-point and recovery-time objectives and test restores, not just backups.
 
 ---
 
 ## 9. I/O Models
 
-**Q9.1 [S]** What is blocking I/O, and what is non-blocking I/O?
+### Q9.1 [S] — Blocking and Nonblocking I/O
 
-**Q9.2 [S]** What is readiness notification, and what is completion-based asynchronous I/O?
+**What is the difference between blocking I/O, nonblocking I/O, and asynchronous I/O?**
 
-**Q9.3 [S]** What is an event loop?
+- Explain that these terms describe different aspects of waiting and completion; exact APIs and implementation differ by OS and runtime.
+- Why does an API named `Async` not by itself prove that a separate OS thread is never involved?
 
-**Q9.4 [S]** What is thread-per-request, and what are the trade-offs?
+### Q9.2 [S] — Readiness vs. Completion
 
-**Q9.5 [S]** What is async I/O in .NET, and how does it work?
+**How do readiness-notification and completion-based I/O models differ?**
 
-**Q9.6 [S] (Scenario)** Thousands of connections remain in `TIME_WAIT`.
+- Explain the conceptual roles of `select`/`poll`, Linux `epoll`, BSD/macOS `kqueue`, and Windows I/O completion ports without implying identical semantics.
+- What changes in application design when the API reports readiness versus completion of a specific operation?
 
-- **Q9.6.1:** When is that normal, and when does connection churn become harmful?
-- **Q9.6.2:** What would you change?
+### Q9.3 [S] — Event Loops
 
-**Q9.7 [S]** What is `select`, and what is `poll`?
+**How does an event loop manage many concurrent I/O operations, and what can prevent it from making progress?**
 
-**Q9.8 [S]** What is `epoll`, and what is `kqueue`?
+- Consider blocking callbacks, CPU-heavy work on the loop, unbounded queues, cancellation, and fairness.
 
-**Q9.9 [S]** What is an I/O completion port?
+### Q9.4 [S] — Thread-per-Connection vs. Multiplexing
 
-**Q9.10 [S]** What is async runtime integration?
+**When can a thread-per-connection model be reasonable, and when is I/O multiplexing preferable?**
 
-**Q9.11 [S]** How would you avoid one blocked thread per connection?
+- Consider active versus mostly idle connections, memory per thread, implementation complexity, workload behavior, and operational limits.
 
-**Q9.12 [S]** What is readiness, and what is completion?
+### Q9.5 [L] (Scenario) — Selecting an I/O Model
 
-**Q9.13 [L] (Scenario)** You are choosing an I/O model for a backend.
+**Scenario:** A backend must handle tens of thousands of mostly idle network connections while doing CPU-heavy processing for a smaller fraction of them.
 
-- **Q9.13.1:** What factors drive the choice?
-- **Q9.13.2:** How would you test the model under load?
+**Question:** How would you choose the I/O model and isolate CPU work so one workload does not stall connection handling?
 
-**Q9.14 [L] (Scenario)** You are designing I/O multiplexing for a platform.
+- State the assumptions you would validate with a representative load test.
 
-- **Q9.14.1:** What would you standardize?
-- **Q9.14.2:** How would you handle teams with unusual I/O patterns?
+### Q9.6 [L] — I/O Model Validation
 
-**Q9.15 [A] (Scenario)** You are governing I/O across a platform.
+**Which measurements and failure tests would you use to compare two I/O implementations?**
 
-- **Q9.15.1:** What standards would you set?
-- **Q9.15.2:** How would you measure effectiveness?
-
-**Q9.16 [A] (Scenario)** You are governing I/O across an enterprise.
-
-- **Q9.16.1:** What governance would you put in place?
-- **Q9.16.2:** How would you handle teams that resist?
+- Include throughput, p50/p95/p99 latency, memory per connection, queue delay, CPU, cancellation, partial I/O, overload, and recovery.
 
 ---
 
 ## 10. Sockets & Connection Resources
 
-**Q10.1 [J]** What is an endpoint, and what is a listening socket?
+### Q10.1 [J] — Socket Lifecycle
 
-**Q10.2 [J]** What is an accepted connection, and how does it work?
+**What do `bind`, `listen`, `accept`, and `connect` do in the lifecycle of a TCP socket?**
 
-**Q10.3 [M]** What is a TCP stream, what is a UDP datagram, and how do they differ?
+- Distinguish a listening socket from an accepted connection and an outbound connection.
 
-**Q10.4 [M]** What is a blocking read, and what is a blocking write?
+### Q10.2 [M] — TCP Streams and UDP Datagrams
 
-**Q10.5 [S]** What is a connection close, and how does it work?
+**How does TCP's byte-stream model differ from UDP's datagram model?**
 
-**Q10.6 [S] (Scenario)** A service receives connection refused, timeout, and reset errors at different times.
+- Why can a single send correspond to multiple receives, or multiple sends be observed together by a receiver?
+- What framing must an application protocol provide over TCP?
 
-- **Q10.6.1:** What does each reveal about the failure stage?
-- **Q10.6.2:** What would you fix?
+### Q10.3 [S] — Partial Reads/Writes and Close Semantics
 
-**Q10.7 [S] (Scenario)** Outbound calls fail after a traffic spike despite healthy dependencies.
+**How should a program handle partial socket reads/writes, orderly close, half-close, and connection reset?**
 
-- **Q10.7.1:** How would ephemeral ports and connection pooling explain it?
-- **Q10.7.2:** What would you fix?
+- How do EOF, timeout, cancellation, and reset affect the application protocol state?
+- Why should a successful write not be interpreted as proof that the remote application processed the data?
 
-**Q10.8 [S] (Scenario)** A server's listen backlog fills during startup and clients time out.
+### Q10.4 [S] — Connection Errors
 
-- **Q10.8.1:** Which readiness and accept-rate behavior should change?
-- **Q10.8.2:** What would you fix?
+**What can `connection refused`, connect timeout, read timeout, reset, broken pipe, and DNS failure tell you—and what can they not prove?**
 
-**Q10.9 [S] (Scenario)** Thousands of connections remain in `TIME_WAIT`.
+- Trace the likely failure stages but avoid treating an error as a complete root-cause diagnosis.
+- What logs, packet-level evidence, server health, and timeout configuration would you correlate?
 
-- **Q10.9.1:** When is that normal, and when does connection churn become harmful?
-- **Q10.9.2:** What would you change?
+### Q10.5 [S] — Connection Pooling and `TIME_WAIT`
 
-**Q10.10 [S]** What is bind, listen, accept, connect, read, and write?
+**Why do clients use connection pooling, and when is a large number of TCP connections in `TIME_WAIT` normal versus harmful?**
 
-**Q10.11 [S]** What is half-close, orderly close, and reset?
+- Consider connection churn, local ephemeral-port availability, connection lifetime, NAT/load-balancer behavior, and OS TCP state handling.
+- Why is globally shortening `TIME_WAIT` or changing kernel TCP settings not the default first fix?
 
-**Q10.12 [S]** What is a file descriptor, and what is a handle?
+### Q10.6 [S] — Backlog, Accept Rate and Readiness
 
-**Q10.13 [S]** What are socket buffers?
+**What is a listening backlog, and what symptoms may occur when connection arrival outpaces acceptance or application startup?**
 
-**Q10.14 [S]** What is a listen backlog?
+- Distinguish the relevant OS queues and limits where the platform exposes them.
+- How should readiness and accept-loop behavior be tested during startup bursts?
 
-**Q10.15 [S]** What is an ephemeral port?
+### Q10.7 [S] — File Descriptors, Ports and Connection Budgets
 
-**Q10.16 [S]** What is a connection state?
+**How can open-file limits, ephemeral ports, socket buffers, connection pools, and egress quotas limit a service before CPU or memory appears saturated?**
 
-**Q10.17 [S]** What is `TIME_WAIT`?
+- How would you estimate a per-instance connection budget and inspect current usage?
 
-**Q10.18 [S]** What is connection pooling?
+### Q10.8 [S] (Scenario) — Outbound Calls Fail After a Traffic Spike
 
-**Q10.19 [S]** What is resource exhaustion?
+**Scenario:** Outbound calls start failing during a traffic spike although downstream services appear healthy.
 
-**Q10.20 [S] (Scenario)** A process reaches its open-file limit during a traffic burst.
+**Question:** How would you investigate local port exhaustion, socket/handle limits, connection churn, pool configuration, DNS, retries, and per-request connection creation?
 
-- **Q10.20.1:** Which sockets, files, and configured limits would you inspect?
-- **Q10.20.2:** What would you fix?
+- Which metrics would confirm or disprove each hypothesis?
 
-**Q10.21 [S]** What is resolver configuration, DNS lookup, host file, and resolver caching?
+### Q10.9 [S] (Scenario) — Client Times Out but Server Keeps Working
 
-**Q10.22 [S]** What is blocking resolution, and why is it dangerous?
+**Scenario:** Clients time out, but the server continues expensive computation and holds resources for several seconds.
 
-**Q10.23 [S]** What is a stale address, and how would you handle it?
+**Question:** How should disconnect detection, request cancellation, deadlines, and downstream operations interact?
 
-**Q10.24 [S] (Scenario)** DNS resolution blocks worker threads during an outage.
-
-- **Q10.24.1:** Which caching and asynchronous-boundary choices matter?
-- **Q10.24.2:** What would you fix?
-
-**Q10.25 [S]** What is connection refused, connect timeout, read timeout, reset by peer, broken pipe, DNS failure, port exhaustion, and backlog overflow?
-
-**Q10.26 [S] (Scenario)** A client times out, but the server continues expensive work.
-
-- **Q10.26.1:** How should disconnect and cancellation propagate?
-- **Q10.26.2:** What would you fix?
-
-**Q10.27 [S] (Scenario)** Partial socket writes corrupt a custom protocol.
-
-- **Q10.27.1:** Which assumption about write completion was wrong?
-- **Q10.27.2:** What would you change?
-
-**Q10.28 [S]** What is a connection budget, pool ownership, long-lived connections, egress limits, load-balancer behavior, regional routing, and failure and retry semantics?
-
-**Q10.29 [S] (Scenario)** A backend needs hundreds of thousands of mostly idle connections.
-
-- **Q10.29.1:** Which I/O and connection architecture is required?
-- **Q10.29.2:** What would you design?
-
-**Q10.30 [L] (Scenario)** You are designing socket handling for a backend.
-
-- **Q10.30.1:** How would you handle timeouts, pooling, and error semantics?
-- **Q10.30.2:** What would you standardize?
-
-**Q10.31 [L] (Scenario)** You are designing connection resources across a platform.
-
-- **Q10.31.1:** What would you standardize?
-- **Q10.31.2:** How would you handle teams with unusual connection needs?
-
-**Q10.32 [A] (Scenario)** You are governing sockets and networking across an enterprise.
-
-- **Q10.32.1:** What governance would you put in place?
-- **Q10.32.2:** How would you measure compliance?
-
-**Q10.33 [A] (Scenario)** You are designing network and connection architecture across a platform.
-
-- **Q10.33.1:** How would you balance availability, latency, and failure isolation?
-- **Q10.33.2:** How would you measure effectiveness?
+- Which work can safely be cancelled, and which side effects require idempotency or compensation?
 
 ---
 
-## 11. Inter-Process Communication & Signals
+## 11. IPC, Signals & Shutdown
 
-**Q11.1 [J]** What is a pipe, what is a file, and what is a socket?
+### Q11.1 [J] — Inter-Process Communication
 
-**Q11.2 [M]** What is shared memory, and when would you use it?
+**What IPC mechanisms are available, and how do pipes, Unix-domain sockets, network sockets, and shared memory differ?**
 
-**Q11.3 [M]** What is a signal, and how does it work?
+- Compare copying overhead, locality, access control, framing, backpressure, and operational complexity.
+- When is shared memory worth its synchronization and lifecycle complexity?
 
-**Q11.4 [S]** When would you use an explicit network protocol, and why?
+### Q11.2 [M] — Signals and Interrupts
 
-**Q11.5 [S]** What are the trade-offs between IPC mechanisms, and how would you choose?
+**What is an OS signal, and how is it different from a hardware interrupt?**
 
-**Q11.6 [S] (Scenario)** Two processes need to share data at high throughput.
+- Give common Unix signal examples, while noting that Windows uses different process-control mechanisms.
+- Why should low-level signal handlers do minimal, signal-safe work instead of logging, allocating, or performing complex cleanup?
 
-- **Q11.6.1:** Would you use shared memory, sockets, or pipes?
-- **Q11.6.2:** What would you design?
+### Q11.3 [M] — `SIGTERM` vs. `SIGKILL`
 
-**Q11.7 [J]** What is a signal? Give examples.
+**On Unix-like systems, how do `SIGTERM` and `SIGKILL` differ, and what can an application do in response to each?**
 
-**Q11.8 [M]** What is `SIGTERM`, what is `SIGKILL`, and how do they differ?
+- Explain that `SIGKILL` cannot be caught or handled and that graceful handling of `SIGTERM` depends on the process and its runtime.
 
-**Q11.9 [M]** What is an interrupt, and how does it work?
+### Q11.4 [S] — Graceful Shutdown
 
-**Q11.10 [S]** What is graceful shutdown, and how would you implement it?
+**What sequence should a long-running backend follow when it receives a termination request?**
 
-**Q11.11 [S]** What are signal-handling limits, and what can't you do in a signal handler?
+- Consider stopping admission, marking readiness false, draining in-flight work, cancelling background work, flushing essential state, and exiting before the deadline.
+- What should happen when the deadline expires?
 
-**Q11.12 [S] (Scenario)** A service receives `SIGTERM` while processing a queue message.
+### Q11.5 [S] (Scenario) — Termination During Message Processing
 
-- **Q11.12.1:** How should cancellation, acknowledgment, and idempotency coordinate?
-- **Q11.12.2:** What would you change?
+**Scenario:** A worker receives a termination request while processing a queue message, and it may be forcibly killed before completion.
 
-**Q11.13 [S] (Scenario)** A container receives `SIGTERM` but does not shut down before being killed.
+**Question:** How should cancellation, message acknowledgment, retries, idempotency, and shutdown deadlines be coordinated?
 
-- **Q11.13.1:** What would you inspect in the entrypoint and application?
-- **Q11.13.2:** What would you change?
+- How would you test termination before processing, during processing, after side effects, and before acknowledgment?
 
-**Q11.14 [S]** What are signal-safe constraints?
+### Q11.6 [S] — Child Processes and Signal Delivery
 
-**Q11.15 [S]** What is cooperative cancellation?
+**How can entrypoints, shell wrappers, child-process trees, and signal forwarding affect container shutdown?**
 
-**Q11.16 [S]** How would you stop accepting new work?
+- How would you verify that the intended application process receives the signal and that children are reaped?
 
-**Q11.17 [S]** How would you drain in-flight work?
+### Q11.7 [L] (Scenario) — Standardizing Shutdown
 
-**Q11.18 [S]** How would you flush essential state?
+**Scenario:** Services regularly exceed their termination grace period and are force-killed during deployments.
 
-**Q11.19 [S]** What is a deadline before forced termination?
+**Question:** What common shutdown contract, observability, and tests would you establish, while allowing workload-specific cleanup?
 
-**Q11.20 [S]** What is idempotent cleanup?
-
-**Q11.21 [S] (Scenario)** Forced termination occurs before logs and state flush.
-
-- **Q11.21.1:** How should termination grace and shutdown priorities be designed?
-- **Q11.21.2:** What would you change?
-
-**Q11.22 [L] (Scenario)** You are designing IPC for a system.
-
-- **Q11.22.1:** What mechanisms would you choose, and why?
-- **Q11.22.2:** How would you test the design?
-
-**Q11.23 [L] (Scenario)** You are designing graceful shutdown for a platform.
-
-- **Q11.23.1:** What would you standardize?
-- **Q11.23.2:** How would you test shutdown behavior?
-
-**Q11.24 [A] (Scenario)** You are governing IPC across a platform.
-
-- **Q11.24.1:** What standards would you set?
-- **Q11.24.2:** How would you measure compliance?
-
-**Q11.25 [A] (Scenario)** You are governing signal handling across a platform.
-
-- **Q11.25.1:** What governance would you put in place?
-- **Q11.25.2:** How would you measure effectiveness?
-
-**Q11.26 [A] (Scenario)** You are governing shutdown across an enterprise.
-
-- **Q11.26.1:** What would you standardize, and what would you leave to teams?
-- **Q11.26.2:** How would you handle teams that resist?
+- Measure drain duration, incomplete work, forced termination rate, and recovery correctness.
 
 ---
 
 ## 12. Permissions & Isolation
 
-**Q12.1 [J]** What is a user, and what is a group?
+### Q12.1 [J] — Users, Groups and Permissions
 
-**Q12.2 [J]** What are read, write, and execute permissions?
+**How do operating-system identities, groups, file permissions, and access-control lists determine what a process can do?**
 
-**Q12.3 [M]** What are process credentials, and how do they work?
+- Explain read/write/execute access and how directory permissions differ from file permissions on Unix-like systems.
 
-**Q12.4 [M]** What is least privilege, and why is it important?
+### Q12.2 [M] — Least Privilege
 
-**Q12.5 [S]** Why run services as non-root, and what risks does root pose?
+**Why should a backend service normally run with the least privileges it needs rather than as root or an administrator?**
 
-**Q12.6 [S] (Scenario)** A container runs as root and a vulnerable process writes to mounted host paths.
+- Which operations genuinely require elevated privileges, and how can they be isolated from request processing?
 
-- **Q12.6.1:** Which user, capability, and mount controls reduce impact?
-- **Q12.6.2:** What would you change?
+### Q12.3 [S] — Linux Capabilities and Mount Controls
 
-**Q12.7 [S] (Scenario)** A process works on a virtual machine but fails in a read-only container filesystem.
+**How do Linux capabilities, read-only mounts, device restrictions, and user namespaces reduce privilege compared with unrestricted root in a container?**
 
-- **Q12.7.1:** Which writable paths should be explicit?
-- **Q12.7.2:** What would you change?
+- Why is “runs as non-root” valuable but not, by itself, a complete isolation strategy?
 
-**Q12.8 [S]** What is user and kernel attack surface?
+### Q12.4 [S] — Attack Surface and Isolation Boundaries
 
-**Q12.9 [S]** What are Linux capabilities?
+**What are the isolation boundaries between processes, containers, virtual machines, and hosts, and what assumptions should not be made about them?**
 
-**Q12.10 [S]** What is privilege escalation?
+- Consider shared kernels, mounted host paths, privileged access, device access, and kernel vulnerabilities.
 
-**Q12.11 [S]** What are mount permissions?
+### Q12.5 [S] (Scenario) — Compromised Process Can Reach Cloud Metadata
 
-**Q12.12 [S]** What is device access?
+**Scenario:** A compromised service process can reach a cloud instance metadata endpoint and obtain credentials broader than its workload requires.
 
-**Q12.13 [S]** What are host networking risks?
+**Question:** How would you contain access and reduce the impact of credential theft?
 
-**Q12.14 [S]** What is container escape?
+- Discuss workload identity, least-privilege authorization, metadata endpoint protections, egress controls, and credential rotation/audit evidence.
 
-**Q12.15 [S] (Scenario)** An attacker accesses a cloud metadata endpoint from a compromised process.
+### Q12.6 [L] (Scenario) — Isolation for Multi-Tenant Workloads
 
-- **Q12.15.1:** Which network and workload-identity controls should contain it?
-- **Q12.15.2:** What would you fix?
+**Scenario:** A platform must host both trusted internal services and less-trusted customer-supplied workloads.
 
-**Q12.16 [L] (Scenario)** You are designing permissions for a service.
+**Question:** How would you choose and validate isolation boundaries, including when a separate VM or stronger sandbox is justified?
 
-- **Q12.16.1:** What would you standardize?
-- **Q12.16.2:** How would you verify least privilege?
-
-**Q12.17 [L] (Scenario)** You are designing isolation across a platform.
-
-- **Q12.17.1:** What isolation boundaries would you define?
-- **Q12.17.2:** How would you test them?
-
-**Q12.18 [A] (Scenario)** You are governing permissions across an enterprise.
-
-- **Q12.18.1:** What governance would you put in place?
-- **Q12.18.2:** How would you measure compliance?
-
-**Q12.19 [A] (Scenario)** You are governing isolation across an enterprise.
-
-- **Q12.19.1:** What standards would you set?
-- **Q12.19.2:** How would you handle teams that need different isolation levels?
-
-**Q12.20 [A] (Scenario)** You are hardenning a backend.
-
-- **Q12.20.1:** What controls would you apply?
-- **Q12.20.2:** How would you verify them?
+- Balance threat model, compliance, performance, operational cost, and blast radius rather than assuming one mechanism fits every workload.
 
 ---
 
 ## 13. Containers, Namespaces & Control Groups
 
-**Q13.1 [S]** What is a container, and how does it work?
+### Q13.1 [S] — What a Container Is
 
-**Q13.2 [S]** What is a Linux namespace?
+**What OS mechanisms make a container appear isolated, and how does that differ from a virtual machine?**
 
-**Q13.3 [S]** What is a control group?
+- Explain that typical containers share the host kernel while VMs run a guest OS kernel under a hypervisor or equivalent virtualization layer.
+- How does this affect isolation risk, startup, density, and kernel compatibility?
 
-**Q13.4 [S]** What is a filesystem layer?
+### Q13.2 [S] — Namespaces
 
-**Q13.5 [S]** What is a capability restriction?
+**What do Linux namespaces isolate, and which resources remain shared unless separately constrained?**
 
-**Q13.6 [S]** What is seccomp?
+- Cover PID, network, mount, IPC, UTS, and user namespaces at a conceptual level.
+- Why do namespaces provide views/isolation but not, by themselves, a complete resource limit or security boundary?
 
-**Q13.7 [S]** What is a shared host kernel?
+### Q13.3 [S] — Control Groups
 
-**Q13.8 [S] (Scenario)** A container runs as root and a vulnerable process writes to mounted host paths.
+**How do Linux control groups (cgroups) account for and constrain CPU, memory, processes, and I/O?**
 
-- **Q13.8.1:** Which user, capability, and mount controls reduce impact?
-- **Q13.8.2:** What would you change?
+- Distinguish CPU requests/shares or weights from hard quotas where the platform provides both.
+- What do memory limit events and process-limit failures reveal that host-wide metrics may hide?
 
-**Q13.9 [S]** What is a process identifier namespace?
+### Q13.4 [S] — Filesystem Layers and Mounts
 
-**Q13.10 [S]** What is a network namespace?
+**How do layered container filesystems and bind mounts affect writeability, capacity, and isolation?**
 
-**Q13.11 [S]** What is a mount namespace?
+- Explain why a read-only root filesystem requires explicit writable locations for temporary files, logs, caches, and runtime state.
+- What risk is introduced by mounting sensitive host paths or the container-runtime socket into a workload?
 
-**Q13.12 [S]** What is a hostname namespace?
+### Q13.5 [S] (Scenario) — CPU Throttling in a Container
 
-**Q13.13 [S]** What is an IPC namespace?
+**Scenario:** A backend performs well on a developer machine but has periodic latency spikes in a container despite moderate average CPU utilization.
 
-**Q13.14 [S]** What is a user namespace?
+**Question:** How would you investigate CPU quota throttling, scheduling contention, and workload concurrency?
 
-**Q13.15 [S]** What are isolation boundaries?
+- Correlate throttled time, run-queue pressure, latency, CPU profile, and orchestration settings before changing limits.
 
-**Q13.16 [S] (Scenario)** A container escape would expose workloads sharing the host kernel.
+### Q13.6 [S] (Scenario) — Runtime Misreads Container Memory
 
-- **Q13.16.1:** When would stronger virtual-machine isolation be justified?
-- **Q13.16.2:** What would you recommend?
+**Scenario:** Runtime behavior suggests the process is sizing itself using host memory even though it runs under a smaller container memory limit.
 
-**Q13.17 [S]** What is a CPU quota, memory limit, process limit, I/O accounting, out-of-memory termination, and runtime awareness of limits in the context of control groups?
+**Question:** What runtime version, cgroup version, configuration, and measurements would you inspect before changing GC or process settings?
 
-**Q13.18 [S] (Scenario)** A container reaches its process limit because an application spawns uncontrolled children.
+- Treat container-awareness as runtime- and version-dependent; validate actual observed behavior.
 
-- **Q13.18.1:** Which limit and design safeguard apply?
-- **Q13.18.2:** What would you change?
+### Q13.7 [L] (Scenario) — Containers vs. VMs for a Workload
 
-**Q13.19 [S] (Scenario)** The runtime sees host memory rather than the container limit and chooses unsafe settings.
+**Scenario:** A platform team proposes migrating every service from VMs to containers, including workloads with elevated privileges, strict isolation needs, and local state.
 
-- **Q13.19.1:** Which runtime and cgroup compatibility should be checked?
-- **Q13.19.2:** What would you fix?
+**Question:** How would you make a workload-by-workload decision and sequence migration safely?
 
-**Q13.20 [S]** What is a hypervisor boundary, a separate guest kernel, startup, density, isolation strength, operational model, and nested container workload in the context of VMs vs containers?
-
-**Q13.21 [L] (Scenario)** You are designing container workloads for OS isolation.
-
-- **Q13.21.1:** What namespaces, capabilities, and cgroups would you configure?
-- **Q13.21.2:** How would you test isolation?
-
-**Q13.22 [L] (Scenario)** You are designing namespace isolation across a platform.
-
-- **Q13.22.1:** What would you standardize?
-- **Q13.22.2:** How would you handle multi-tenant workloads?
-
-**Q13.23 [L] (Scenario)** You are choosing between VMs and containers.
-
-- **Q13.23.1:** What factors drive the choice?
-- **Q13.23.2:** When would stronger isolation be justified?
-
-**Q13.24 [L] (Scenario)** You are designing container resource behavior.
-
-- **Q13.24.1:** How would you handle CPU requests, quotas, throttling, and memory working sets?
-- **Q13.24.2:** How would you test the design?
-
-**Q13.25 [A] (Scenario)** You are governing container isolation across an enterprise.
-
-- **Q13.25.1:** What governance would you put in place?
-- **Q13.25.2:** How would you measure effectiveness?
-
-**Q13.26 [A] (Scenario)** You are governing control groups across a platform.
-
-- **Q13.26.1:** What standards would you set?
-- **Q13.26.2:** How would you handle teams that need different limits?
-
-**Q13.27 [A] (Scenario)** You are governing runtime platform selection across an enterprise.
-
-- **Q13.27.1:** What would you standardize, and what would you leave to teams?
-- **Q13.27.2:** How would you handle workloads that require different platforms?
-
-**Q13.28 [A] (Scenario)** You are governing container resources across a platform.
-
-- **Q13.28.1:** What governance would you put in place?
-- **Q13.28.2:** How would you measure compliance?
+- Compare isolation, compatibility, state handling, capacity, operations, cost, recovery, and evidence from representative pilots.
 
 ---
 
-## 14. Resource Limits & Out-of-Memory Behavior
+## 14. Resource Limits & Failure Behavior
 
-**Q14.1 [S]** What is an open-file limit?
+### Q14.1 [S] — Resource Limits
 
-**Q14.2 [S]** What is a process limit, and what is a thread limit?
+**Which operating-system or platform limits commonly affect backend services, and what are their observable failure modes?**
 
-**Q14.3 [S]** What is an address-space limit, and what is a memory limit?
+- Include open files/handles, process and thread counts, address space, memory, CPU, disk/inodes, ports, and connection capacity.
+- Distinguish a per-process limit from a host-wide or container-scoped limit.
 
-**Q14.4 [S]** What is a CPU quota?
+### Q14.2 [S] — Limit Discovery and Effective Configuration
 
-**Q14.5 [S]** What is a core dump?
+**How would you find the effective resource limits for a process running under a service manager, container runtime, or orchestrator?**
 
-**Q14.6 [S]** What is a disk quota?
+- Explain why an interactive shell's limits may differ from the service's actual limits.
+- What evidence would you preserve before raising a limit?
 
-**Q14.7 [S]** What are failure symptoms of resource limits?
+### Q14.3 [S] — OOM Selection and Process Termination
 
-**Q14.8 [S] (Scenario)** A process reaches its open-file limit during a traffic burst.
+**How can system-wide memory pressure and a container memory limit lead to different out-of-memory behavior?**
 
-- **Q14.8.1:** Which sockets, files, and configured limits would you inspect?
-- **Q14.8.2:** What would you fix?
+- Discuss allocation failure, reclaim, OOM selection, cgroup-scoped events, and orchestrator restart behavior without assuming every OOM ends in the same way.
+- Which kernel, runtime, and orchestration records should be correlated?
 
-**Q14.9 [S]** What is allocation failure, kernel OOM selection, container-scoped OOM, a managed exception, a process kill, crash evidence, headroom, limits, and recovery strategy in the context of OOM?
+### Q14.4 [S] (Scenario) — Open-File Limit During a Burst
 
-**Q14.10 [S] (Scenario)** A container is OOM-killed without a managed out-of-memory exception.
+**Scenario:** A service begins failing to open sockets or files during a traffic burst although CPU and memory look normal.
 
-- **Q14.10.1:** How does cgroup enforcement explain it?
-- **Q14.10.2:** What would you change?
+**Question:** How would you verify descriptor exhaustion, identify leaked versus legitimate descriptors, and decide whether to fix the leak, pool resources, or raise the limit?
 
-**Q14.11 [L] (Scenario)** You are designing resource limits for a service.
+- Include current descriptor counts, descriptor types, effective limits, churn, and the expected concurrency model.
 
-- **Q14.11.1:** How would you determine the right limits?
-- **Q14.11.2:** How would you validate them?
+### Q14.5 [L] (Scenario) — Setting Limits Without Guesswork
 
-**Q14.12 [L] (Scenario)** You are designing OOM handling for a platform.
+**Scenario:** Teams choose CPU and memory limits by copying values from unrelated services, causing throttling in some services and OOM kills in others.
 
-- **Q14.12.1:** What would you standardize?
-- **Q14.12.2:** How would you test?
+**Question:** What measurement-driven process would you introduce for setting, testing, and reviewing limits?
 
-**Q14.13 [A] (Scenario)** You are governing resource limits across a platform.
+- Consider baseline profiling, load and soak testing, burst/headroom policy, alerts, exceptions, ownership, and periodic revalidation.
 
-- **Q14.13.1:** What standards would you set?
-- **Q14.13.2:** How would you handle teams that resist?
+### Q14.6 [A] — Platform Resource Governance
 
-**Q14.14 [A] (Scenario)** You are governing OOM behavior across a platform.
+**Which resource policies should be enforced platform-wide, and which limits should be tailored to workload-specific service objectives?**
 
-- **Q14.14.1:** What governance would you put in place?
-- **Q14.14.2:** How would you measure effectiveness?
+- Define compliance evidence and exception/expiry processes.
+- How would you measure whether the policy reduces incidents without systematically wasting capacity?
 
 ---
 
 ## 15. Service Lifecycle & Backpressure
 
-**Q15.1 [J]** What is start, readiness, and running in a service lifecycle?
+### Q15.1 [J] — Startup, Readiness and Liveness
 
-**Q15.2 [M]** What is graceful stop, and what is forced termination?
+**What is the difference between a process being started, ready to receive traffic, and alive?**
 
-**Q15.3 [M]** What is restart, and what is a crash loop?
+- What failure can occur when a liveness check depends on a temporarily unavailable downstream service?
+- How should startup, readiness, and liveness checks influence deployment behavior?
 
-**Q15.4 [S] (Scenario)** A deployment enters a restart loop after a health check is added.
+### Q15.2 [M] — Graceful Stop and Forced Termination
 
-- **Q15.4.1:** How would you distinguish an incorrect check from an unhealthy application?
-- **Q15.4.2:** What would you fix?
+**How does graceful shutdown differ from forced termination, and what does the application need to do to shut down safely?**
 
-**Q15.5 [S]** What is a bounded queue?
+- Connect shutdown deadlines to admission control, in-flight work, cancellation, and persistent state.
 
-**Q15.6 [S]** What is producer throttling?
+### Q15.3 [S] — Bounded Queues and Backpressure
 
-**Q15.7 [S]** What is a slow consumer?
+**Why should work queues be bounded, and what choices exist when a queue reaches capacity?**
 
-**Q15.8 [S]** What are partial reads and writes?
+- Compare producer blocking, rejection, load shedding, durable queuing, and controlled degradation.
+- What overload behavior is safest depends on which business work may be dropped or delayed?
 
-**Q15.9 [S]** What is streaming?
+### Q15.4 [S] — Streaming and Bounded Buffers
 
-**Q15.10 [S]** What is admission control?
+**How can streaming and bounded buffers reduce memory pressure, and what constraints do they introduce?**
 
-**Q15.11 [S]** What is failure instead of unbounded buffering?
+- Consider partial I/O, buffer ownership, cancellation, consumer speed, retries, and resource cleanup.
 
-**Q15.12 [S] (Scenario)** A bounded queue is full during an outage.
+### Q15.5 [S] (Scenario) — Queue Fills During a Dependency Outage
 
-- **Q15.12.1:** Should producers block, reject, shed, or persist work?
-- **Q15.12.2:** What would you change?
+**Scenario:** A downstream dependency is unavailable, producers continue sending work, and the in-memory queue reaches its limit.
 
-**Q15.13 [S]** What is a retry loop without cancellation?
+**Question:** How would you choose between blocking, rejecting, shedding, persisting, or pausing producers?
 
-**Q15.14 [S] (Scenario)** A retry loop ignores cancellation and prevents deployment completion.
+- Define overload signals, recovery behavior, duplicate handling, and user-visible failure semantics.
 
-- **Q15.14.1:** Where should cooperative cancellation be checked?
-- **Q15.14.2:** What would you fix?
+### Q15.6 [S] — Cancellation and Retry Loops
 
-**Q15.15 [S]** What are startup dependencies?
+**How should a long-running worker propagate cancellation and bound retries during shutdown or dependency failure?**
 
-**Q15.16 [S]** What is graceful degradation?
+- Consider cancellation checks between operations, cancellable waits, retry budgets, backoff, deadlines, and idempotency.
+- What can happen when a retry loop ignores cancellation or retries immediately forever?
 
-**Q15.17 [S]** What is crash recovery?
+### Q15.7 [L] (Scenario) — Lifecycle and Backpressure Standards
 
-**Q15.18 [S]** What is idempotent restart?
+**Scenario:** A platform has recurring crash loops, unbounded queues, and deployments that exceed termination deadlines.
 
-**Q15.19 [S]** What is state externalization?
+**Question:** Which reusable lifecycle and backpressure contracts would you standardize, and how would teams demonstrate compliance?
 
-**Q15.20 [S] (Scenario)** A service crashes and restarts with inconsistent state.
-
-- **Q15.20.1:** How would you design idempotent recovery?
-- **Q15.20.2:** What would you change?
-
-**Q15.21 [L] (Scenario)** You are designing service lifecycle management.
-
-- **Q15.21.1:** What would you standardize?
-- **Q15.21.2:** How would you test the lifecycle?
-
-**Q15.22 [L] (Scenario)** You are designing backpressure for a platform.
-
-- **Q15.22.1:** What would you standardize?
-- **Q15.22.2:** How would you handle different producer and consumer workloads?
-
-**Q15.23 [L] (Scenario)** You are designing application lifecycle for a platform.
-
-- **Q15.23.1:** What would you standardize?
-- **Q15.23.2:** How would you handle crash loops?
-
-**Q15.24 [A] (Scenario)** You are governing service lifecycle across an enterprise.
-
-- **Q15.24.1:** What governance would you put in place?
-- **Q15.24.2:** How would you measure effectiveness?
-
-**Q15.25 [A] (Scenario)** You are governing backpressure across a platform.
-
-- **Q15.25.1:** What standards would you set?
-- **Q15.25.2:** How would you handle teams that resist?
-
-**Q15.26 [A] (Scenario)** You are governing lifecycle across an enterprise.
-
-- **Q15.26.1:** What would you standardize, and what would you leave to teams?
-- **Q15.26.2:** How would you handle teams that need different lifecycles?
+- Measure queue depth/age, rejected work, drain duration, forced kills, recovery correctness, and overload behavior.
 
 ---
 
 ## 16. Diagnostics & Production Debugging
 
-**Q16.1 [S]** How would you list processes?
+### Q16.1 [S] — Start with a Hypothesis
 
-**Q16.2 [S]** How would you monitor resources?
+**How would you investigate a slow backend when CPU and memory averages appear normal?**
 
-**Q16.3 [S]** How would you inspect open files?
+- Build a timeline and correlate request latency, queue depth, thread states, dependency timing, resource saturation, deployments, and errors.
+- How would you distinguish symptoms from root cause and avoid collecting expensive diagnostics indiscriminately?
 
-**Q16.4 [S]** How would you inspect listening ports?
+### Q16.2 [S] — OS-Level Evidence
 
-**Q16.5 [S]** How would you inspect connections?
+**Which operating-system tools and metrics would you use to inspect processes, threads, open files, ports, memory, disk, and system calls?**
 
-**Q16.6 [S]** How would you inspect disk space and inodes?
+- For Linux, consider tools such as `ps`, `top`/`pidstat`, `vmstat`, `iostat`, `ss`, `lsof`, `strace`, `perf`, `/proc`, and cgroup files where available.
+- What permissions, production overhead, and privacy/security risks do these tools introduce?
 
-**Q16.7 [S]** How would you read system and application logs?
+### Q16.3 [S] — Thread, Memory and CPU Diagnostics
 
-**Q16.8 [S]** How would you correlate timestamps?
+**What questions can thread dumps, memory dumps, allocation profiles, CPU profiles, and off-CPU analysis answer?**
 
-**Q16.9 [S] (Scenario)** A service is slow but CPU and memory are normal.
+- Choose evidence based on the hypothesis rather than collecting every artifact by default.
+- How would you protect dumps that may contain secrets or personal data?
 
-- **Q16.9.1:** What would you check first?
-- **Q16.9.2:** What would you measure?
+### Q16.4 [S] — Correlating Clocks and Logs
 
-**Q16.10 [S]** What is CPU utilization, load, memory usage, disk space, disk I/O, open files, network connections, and process and thread counts in the context of core resource metrics?
+**How would you correlate application logs, host logs, traces, and metrics when clocks may be skewed or timestamps use different time zones?**
 
-**Q16.11 [S]** What metrics would you monitor for a backend service, and why?
+- Distinguish wall-clock timestamps from monotonic elapsed-time measurements.
+- What contextual fields make an incident timeline more trustworthy?
 
-**Q16.12 [S]** What is a timeline, resource saturation, process evidence, runtime evidence, OS evidence, recent changes, mitigation, reproduction, and regression prevention in the context of production debugging?
+### Q16.5 [S] (Scenario) — High Latency Without Obvious Saturation
 
-**Q16.13 [S]** What is a thread dump, a memory dump, and allocation profiling?
+**Scenario:** Request latency has increased, but average CPU, memory, and disk utilization look normal.
 
-**Q16.14 [S]** What is system-call tracing?
+**Question:** How would you identify waiting, contention, queueing, throttling, connection exhaustion, or a slow dependency?
 
-**Q16.15 [S]** What is disk latency, and what is network latency?
+- Which high-resolution measurements would you collect first, and how would you avoid a misleading average?
 
-**Q16.16 [S] (Scenario)** A backend has low average CPU but high request latency and many runnable threads.
+### Q16.6 [L] (Scenario) — Safe Self-Service Diagnostics
 
-- **Q16.16.1:** Which scheduling and queueing evidence would you inspect?
-- **Q16.16.2:** What would you fix?
+**Scenario:** Production incidents repeatedly require privileged host access from a small platform team.
 
-**Q16.17 [L] (Scenario)** You are designing diagnostics for a service.
+**Question:** Which diagnostics could become safe self-service capabilities, and what access controls and auditability would they need?
 
-- **Q16.17.1:** What would you standardize?
-- **Q16.17.2:** How would you balance diagnostic depth against cost?
+- Balance time-to-diagnosis with least privilege, sensitive dump content, retention, and incident response requirements.
 
-**Q16.18 [L] (Scenario)** You are leading performance diagnostics on a slow service.
+### Q16.7 [A] — Observability Standards
 
-- **Q16.18.1:** How would you organize the investigation?
-- **Q16.18.2:** How would you communicate findings?
+**How would you establish cross-platform observability standards for OS and runtime behavior without forcing identical dashboards on different workloads?**
 
-**Q16.19 [L] (Scenario)** You are leading production debugging on a live incident.
-
-- **Q16.19.1:** How would you organize the timeline and evidence collection?
-- **Q16.19.2:** How would you prioritize mitigation versus root cause?
-
-**Q16.20 [L] (Scenario)** You are building a troubleshooting methodology for a platform.
-
-- **Q16.20.1:** What would you standardize across teams?
-- **Q16.20.2:** How would you measure effectiveness?
-
-**Q16.21 [L] (Scenario)** You are designing platform observability.
-
-- **Q16.21.1:** What host, runtime, and workload metrics would you standardize?
-- **Q16.21.2:** How would you balance retention against privacy?
-
-**Q16.22 [A] (Scenario)** You are governing diagnostics across an enterprise.
-
-- **Q16.22.1:** What governance would you put in place?
-- **Q16.22.2:** How would you measure effectiveness?
-
-**Q16.23 [A] (Scenario)** You are governing production debugging across an enterprise.
-
-- **Q16.23.1:** What standards would you set?
-- **Q16.23.2:** How would you handle teams that resist?
-
-**Q16.24 [A] (Scenario)** You are governing observability across an enterprise.
-
-- **Q16.24.1:** What would you standardize?
-- **Q16.24.2:** How would you handle teams with different observability needs?
+- Define baseline signals, ownership, retention, SLO relevance, escalation, and exception criteria.
+- How would you measure diagnostic effectiveness—for example, time to detect, time to mitigate, and recurrence rate?
 
 ---
 
 ## 17. .NET Runtime Interactions
 
-**Q17.1 [J]** What is a .NET process, and what is a managed thread?
+### Q17.1 [J] — Runtime and OS Threads
 
-**Q17.2 [M]** What is the thread pool, and how does it work?
+**How does a .NET process use OS processes, threads, handles, and memory while the runtime manages higher-level abstractions?**
 
-**Q17.3 [M]** What is the managed heap, and what is the garbage collector?
+- Distinguish a `Task` from an OS thread and from a request or logical operation.
 
-**Q17.4 [S]** What is a file handle, and what is a socket handle?
+### Q17.2 [M] — Thread Pool and Starvation
 
-**Q17.5 [S]** How does the runtime interact with OS primitives, and what does it abstract?
+**How does the .NET ThreadPool support queued work, and what symptoms indicate ThreadPool starvation?**
 
-**Q17.6 [S] (Scenario)** ASP.NET Core latency rises while CPU is low and thread-pool queue length grows.
+- Consider queue length, thread count, completed work, blocked stacks, request latency, and CPU utilization.
+- Runtime heuristics vary by .NET version; what evidence would you gather before tuning minimum/maximum thread settings?
 
-- **Q17.6.1:** Which sync-over-async or blocking calls would you investigate?
-- **Q17.6.2:** What would you fix?
+### Q17.3 [S] — Async I/O and Sync-over-Async
 
-**Q17.7 [S] (Scenario)** Garbage-collection pauses increase after memory limits are lowered.
+**Why can calling `.Result` or `.Wait()` on asynchronous work reduce server scalability, and under what conditions can it contribute to deadlock or ThreadPool starvation?**
 
-- **Q17.7.1:** How would heap size, allocation, and container headroom be tuned?
-- **Q17.7.2:** What would you change?
+- Explain how `await` can free the current thread while an operation is pending, without claiming that every async operation is inherently faster.
+- Which blocking APIs and dependency calls would you look for in traces or thread stacks?
 
-**Q17.8 [S]** What is thread-pool starvation?
+### Q17.4 [S] — GC Heap vs. Process Memory
 
-**Q17.9 [S]** What is sync-over-async?
+**How do the managed heap, Large Object Heap (LOH), pinned objects, native allocations, and process working set relate?**
 
-**Q17.10 [S]** What is server garbage collection?
+- Why is `GC.GetTotalMemory` not a measurement of total process memory or the container's memory limit?
+- How would you distinguish allocation pressure, retained objects, fragmentation, and native leaks?
 
-**Q17.11 [S]** What is the Large Object Heap?
+### Q17.5 [S] — Native Interop Lifetimes
 
-**Q17.12 [S]** What is pinned memory?
+**What lifetime and ownership issues arise when managed code uses native libraries, unmanaged buffers, pinned memory, or handles?**
 
-**Q17.13 [S]** What is native interop lifetime?
+- Explain deterministic disposal, safe-handle patterns, pinning costs, and how unmanaged allocations may escape managed heap counters.
 
-**Q17.14 [S]** What is a socket pool, and what is an HTTP connection pool?
+### Q17.6 [S] — Container-Aware Runtime Settings
 
-**Q17.15 [S]** What are container-aware runtime settings?
+**How can container CPU and memory limits influence .NET runtime behavior, and how would you verify the runtime's view of those limits?**
 
-**Q17.16 [S] (Scenario)** Kestrel stops accepting connections before CPU or memory saturates.
+- Discuss GC mode/heap sizing and processor-count behavior at a high level; validate details for the deployed .NET version and OS.
+- Why is blindly changing GC or ThreadPool settings a poor substitute for diagnosing resource pressure?
 
-- **Q17.16.1:** Which file-handle, socket, backlog, and connection limits would you inspect?
-- **Q17.16.2:** What would you fix?
+### Q17.7 [S] (Scenario) — Waiting Tasks, Few Active Threads
 
-**Q17.17 [S] (Scenario)** A `BackgroundService` prevents graceful process shutdown.
+**Scenario:** A dump shows many waiting tasks but few active threads, and requests are stalled.
 
-- **Q17.17.1:** How should cancellation and bounded completion work?
-- **Q17.17.2:** What would you fix?
+**Question:** How would you distinguish normal asynchronous suspension from a stuck dependency, an uncompleted task, a lock wait, or starvation elsewhere?
 
-**Q17.18 [S]** What are thread-pool counters, garbage-collection counters, allocation rate, exception rate, process CPU and memory, dumps, traces, and runtime counters?
+- Correlate task state, traces, dependency latency, thread stacks, and ThreadPool counters.
 
-**Q17.19 [S] (Scenario)** A dump contains many waiting tasks but few active threads.
+### Q17.8 [S] (Scenario) — Background Service Blocks Shutdown
 
-- **Q17.19.1:** How would you distinguish normal async suspension from a stuck dependency?
-- **Q17.19.2:** What would you check?
+**Scenario:** A .NET `BackgroundService` does not stop within the host's shutdown deadline.
 
-**Q17.20 [S] (Scenario)** A service allocates large buffers per request and pressures the Large Object Heap.
+**Question:** How should its loop, waits, downstream operations, and cleanup use the stopping token and bounded completion?
 
-- **Q17.20.1:** Would streaming or pooling be appropriate?
-- **Q17.20.2:** What would you change?
+- What should happen if a dependency ignores cancellation or one item takes longer than the remaining shutdown budget?
 
-**Q17.21 [S]** What is Data Protection key persistence, and how would you handle it in containers?
+### Q17.9 [S] — .NET Diagnostics
 
-**Q17.22 [L] (Scenario)** You are designing .NET services for OS efficiency.
+**Which .NET diagnostic tools would you use for high CPU, ThreadPool starvation, GC pressure, memory retention, or deadlock, and how would you correlate them with OS evidence?**
 
-- **Q17.21.1:** How would you handle thread pool usage, GC settings, and container limits?
-- **Q17.21.2:** What would you standardize?
+- Consider `dotnet-counters`, `dotnet-trace`, `dotnet-stack`, `dotnet-dump`, and platform profilers where supported.
+- How do you control diagnostic overhead and protect sensitive dump data?
 
-**Q17.23 [L] (Scenario)** You are designing .NET runtime interactions across a platform.
+### Q17.10 [S] — Data Protection Keys in Containers
 
-- **Q17.23.1:** What would you standardize?
-- **Q17.23.2:** How would you handle CPU-bound and I/O-bound workloads?
+**Why does a containerized ASP.NET Core service need an intentional Data Protection key-persistence and sharing strategy?**
 
-**Q17.24 [L] (Scenario)** You are designing .NET diagnostics for a platform.
-
-- **Q17.24.1:** What tooling and access would you standardize?
-- **Q17.24.2:** How would you balance diagnostics against security?
-
-**Q17.25 [A] (Scenario)** You are governing .NET runtime usage across a platform.
-
-- **Q17.25.1:** What would you enforce, and what would you recommend?
-- **Q17.25.2:** How would you measure effectiveness?
-
-**Q17.26 [A] (Scenario)** You are governing .NET runtime across a platform.
-
-- **Q17.26.1:** What governance would you put in place?
-- **Q17.26.2:** How would you handle teams that resist?
-
-**Q17.27 [A] (Scenario)** You are governing .NET diagnostics across a platform.
-
-- **Q17.27.1:** What would you standardize?
-- **Q17.27.2:** How would you handle regulated workloads?
+- What happens to encrypted/authenticated payloads if keys are lost or replicas use incompatible key rings?
+- How do persistence permissions, access controls, key rotation, and multi-replica behavior affect the design?
 
 ---
 
 ## 18. Time, Clocks & Capacity Reasoning
 
-**Q18.1 [S]** What is wall clock, and what is monotonic clock?
+### Q18.1 [S] — Wall Clock vs. Monotonic Clock
 
-**Q18.2 [S]** What is clock synchronization?
+**When should code use wall-clock time, and when should it use a monotonic clock?**
 
-**Q18.3 [S]** What is time-zone separation?
+- Use wall-clock time for calendar timestamps and monotonic time for elapsed durations and timeout measurement.
+- Why can NTP corrections, manual clock changes, or leap-handling behavior distort elapsed-time calculations based on wall-clock timestamps?
 
-**Q18.4 [S]** What is timeout measurement?
+### Q18.2 [S] — Clock Synchronization and Distributed Timestamps
 
-**Q18.5 [S]** What are distributed timestamp limitations?
+**What does clock synchronization provide, and why does it not make timestamps from separate machines a perfect total ordering of events?**
 
-**Q18.6 [S]** What is leap adjustment, and what is clock adjustment?
+- Consider clock skew, uncertainty, time zones, timestamp precision, and causality.
+- What evidence can request IDs, trace context, sequence numbers, or logical ordering add?
 
-**Q18.7 [S] (Scenario)** Clock adjustment causes a timeout to run too long.
+### Q18.3 [S] — Capacity Beyond CPU and RAM
 
-- **Q18.7.1:** Why should elapsed time use a monotonic clock?
-- **Q18.7.2:** What would you fix?
+**Which less-obvious host and process limits can cap horizontal scaling even when CPU and memory are available?**
 
-**Q18.8 [S]** What are CPU cores, memory headroom, file descriptors, connection limits, queue length, disk throughput, disk latency, network bandwidth, and per-instance concurrency in the context of capacity reasoning?
+- Include descriptors/handles, ephemeral ports, process/thread limits, queue capacity, disk IOPS/latency, bandwidth, and dependency connection budgets.
 
-**Q18.9 [S] (Scenario)** An application can scale horizontally, but a host-level file or port limit caps each instance.
+### Q18.4 [S] — Utilization vs. Tail Latency
 
-- **Q18.9.1:** How would capacity testing expose it?
-- **Q18.9.2:** What would you fix?
+**Why can a highly utilized cluster deliver poor p95/p99 latency even if aggregate throughput is good?**
 
-**Q18.10 [S]** What are workload resource profiles, overcommit policy, noisy-neighbor controls, reserved headroom, failure-domain capacity, autoscaling lag, and cost efficiency in the context of host and cluster capacity?
+- Explain queueing, burst headroom, noisy neighbors, throttling, uneven load, and autoscaling lag.
+- What evidence would justify reservations or dedicated capacity?
 
-**Q18.11 [S] (Scenario)** A shared cluster has excellent utilization but poor tail latency.
+### Q18.5 [S] (Scenario) — Horizontal Scaling Hits a Host Limit
 
-- **Q18.11.1:** How would reservations, quotas, and dedicated capacity trade off?
-- **Q18.11.2:** What would you change?
+**Scenario:** Adding replicas improves CPU capacity, but connection or file-open failures continue to cap throughput.
 
-**Q18.12 [L] (Scenario)** You are designing time handling for a platform.
+**Question:** How would you locate the limiting per-process, host, container, NAT, or downstream resource and verify the actual scaling ceiling?
 
-- **Q18.12.1:** What would you standardize?
-- **Q18.12.2:** How would you handle monotonic versus wall-clock time?
+- Use load tests that vary replica count and concurrency rather than assuming linear scaling.
 
-**Q18.13 [L] (Scenario)** You are reasoning about capacity for a platform.
+### Q18.6 [L] — Capacity Planning Under Uncertainty
 
-- **Q18.13.1:** How would you identify host-level limits that cap horizontal scaling?
-- **Q18.13.2:** How would you sequence capacity work?
+**How would you set capacity headroom and failure-domain budgets for workloads with different peaks, startup costs, and recovery requirements?**
 
-**Q18.14 [L] (Scenario)** You are managing host and cluster capacity.
+- Consider measured peaks, growth, burst duration, redundancy, autoscaling lag, and cost.
+- How would you prevent overcommit from creating correlated latency or failure across services?
 
-- **Q18.14.1:** How would you balance utilization against tail latency?
-- **Q18.14.2:** What would you measure?
+### Q18.7 [A] — Capacity Governance
 
-**Q18.15 [A] (Scenario)** You are governing time across a platform.
+**What capacity signals and review processes should be standardized across a platform, and which decisions should remain workload-specific?**
 
-- **Q18.15.1:** What governance would you put in place?
-- **Q18.15.2:** How would you handle distributed clock skew?
-
-**Q18.16 [A] (Scenario)** You are governing capacity across an enterprise.
-
-- **Q18.16.1:** What standards would you set?
-- **Q18.16.2:** How would you handle teams that resist?
+- Include ownership, forecasting, load/soak testing, alert thresholds, resource exceptions, and post-incident updates to sizing assumptions.
 
 ---
 
 ## 19. Code Reading & Debugging
 
-For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+For each snippet, ask the candidate to describe the behavior, identify concrete failure modes, and propose a safe correction. Do not assume a snippet is defective for a reason that is not supported by the shown code; request the missing context where necessary.
 
-**Q19.1 [S] (Code)** What is wrong with this threading approach?
+### Q19.1 [S] (Code) — Creating a Thread per Request
+
+**What scalability and lifecycle issues can this code introduce?**
 
 ```csharp
 public void HandleRequest()
 {
-    var thread = new Thread(() => ProcessRequest());
+    var thread = new Thread(ProcessRequest);
     thread.Start();
 }
 ```
 
-- **Q19.1.1:** What failure mode does this cause under load?
+- How would you bound concurrency, observe failures, and choose between a pool, asynchronous I/O, or a dedicated worker?
 
-**Q19.2 [S] (Code)** What is wrong with this call?
+### Q19.2 [S] (Code) — Sync-over-Async
+
+**Why is blocking on asynchronous work risky in a request handler?**
 
 ```csharp
-public IActionResult Get()
+public async Task<IResult> GetAsync()
 {
     var result = _service.GetDataAsync().Result;
-    return Ok(result);
+    return Results.Ok(result);
 }
 ```
 
-- **Q19.2.1:** What does this block, and why does it matter?
+- What thread remains blocked, and how could this affect throughput or starvation under load?
+- Rewrite the call to preserve asynchronous flow and propagate cancellation where appropriate.
 
-**Q19.3 [S] (Code)** What is wrong with this DNS lookup?
+### Q19.3 [S] (Code) — Unbounded Task Creation and Loop Capture
 
-```csharp
-var hostEntry = Dns.GetHostEntry("api.example.com");
-```
-
-- **Q19.3.1:** What blocks, and what alternative exists?
-
-**Q19.4 [S] (Code)** What is wrong with this task creation?
+**What are the concurrency and correctness risks in this loop?**
 
 ```csharp
-for (int i = 0; i < 10000; i++)
+for (int i = 0; i < 10_000; i++)
 {
-    Task.Run(() => ProcessItem(i));
+    _ = Task.Run(() => ProcessItemAsync(i));
 }
 ```
 
-- **Q19.4.1:** What resource is exhausted, and how would you bound it?
+- Discuss unbounded queued work, unobserved exceptions, cancellation, and the loop-variable capture behavior.
+- How would you implement bounded parallelism and wait for/observe all work?
 
-**Q19.5 [S] (Code)** What is wrong with this loop?
+### Q19.4 [S] (Code) — Missing Cancellation in a Worker Loop
+
+**What lifecycle behavior is missing from this background loop?**
 
 ```csharp
 public async Task ProcessAsync()
@@ -1519,593 +1137,333 @@ public async Task ProcessAsync()
 }
 ```
 
-- **Q19.5.1:** What lifecycle concern is missing?
+- Add cancellation and an appropriate delay/backoff or blocking wait when no work is available.
+- What should happen when one iteration fails?
 
-**Q19.6 [S] (Code)** What is wrong with this lock usage?
+### Q19.5 [S] (Code) — Lock Ordering
+
+**What deadlock can this code create, and how could it be prevented?**
 
 ```csharp
 // Thread 1
-lock (a) { lock (b) { } }
+lock (a) { lock (b) { DoWork(); } }
+
 // Thread 2
-lock (b) { lock (a) { } }
+lock (b) { lock (a) { DoOtherWork(); } }
 ```
 
-- **Q19.6.1:** What failure mode occurs?
+- Explain a consistent lock order and why reducing work inside locks often helps.
 
-**Q19.7 [S] (Code)** What is wrong with this file write?
+### Q19.6 [S] (Code) — Direct State-File Replacement
 
-```csharp
-File.WriteAllText("config.json", json);
-```
-
-- **Q19.7.1:** What failure mode can leave a corrupt file?
-
-**Q19.8 [S] (Code)** What is wrong with this code?
-
-```csharp
-public void ProcessFile(string path)
-{
-    var stream = File.OpenRead(path);
-    // stream never disposed
-}
-```
-
-- **Q19.8.1:** What resource is leaked?
-
-**Q19.9 [S] (Code)** What is wrong with this socket usage?
-
-```csharp
-var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-socket.Connect(endpoint);
-```
-
-- **Q19.9.1:** What timeout is missing?
-
-**Q19.10 [S] (Code)** What is wrong with this background service?
-
-```csharp
-public class Worker : BackgroundService
-{
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
-    {
-        while (true)
-        {
-            await ProcessAsync();
-        }
-    }
-}
-```
-
-- **Q19.10.1:** What happens on shutdown?
-
-**Q19.11 [S] (Code)** What is wrong with this memory-mapped file usage?
-
-```csharp
-var mmf = MemoryMappedFile.CreateFromFile("data.bin");
-// mmf never disposed
-```
-
-- **Q19.11.1:** What resource is leaked?
-
-**Q19.12 [S] (Code)** What is wrong with this Dockerfile user?
-
-```dockerfile
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
-COPY . /app
-WORKDIR /app
-USER root
-ENTRYPOINT ["dotnet", "app.dll"]
-```
-
-- **Q19.12.1:** What security risk does it introduce?
-
-**Q19.13 [S] (Code)** What is wrong with this Compose service?
-
-```yaml
-services:
-  api:
-    image: myapp:latest
-    # No memory or CPU limits
-```
-
-- **Q19.13.1:** What resource risk does this create?
-
-**Q19.14 [S] (Code)** What is wrong with this container config?
-
-```yaml
-services:
-  api:
-    image: myapp:latest
-    mem_limit: 512m
-    memswap_limit: 1g
-```
-
-- **Q19.14.1:** What performance risk does swap introduce?
-
-**Q19.15 [S] (Code)** What is wrong with this network configuration?
-
-```yaml
-services:
-  api:
-    network_mode: host
-```
-
-- **Q19.15.1:** What isolation does this remove?
-
-**Q19.16 [S] (Code)** What is wrong with this environment variable configuration?
-
-```yaml
-environment:
-  - DB_PASSWORD=secret123
-```
-
-- **Q19.16.1:** Where is the secret exposed?
-
-**Q19.17 [S] (Code)** What is wrong with this filesystem configuration?
-
-```dockerfile
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
-COPY . /app
-WORKDIR /app
-ENTRYPOINT ["dotnet", "app.dll"]
-```
-
-- **Q19.17.1:** What could be read-only, and why?
-
-**Q19.18 [S] (Code)** What is wrong with this file descriptor limit?
-
-```bash
-ulimit -n 1024
-```
-
-- **Q19.18.1:** What workload would hit this first?
-
-**Q19.19 [S] (Code)** What is wrong with this memory measurement?
-
-```csharp
-var memory = GC.GetTotalMemory(true);
-// Used to determine container memory limit
-```
-
-- **Q19.19.1:** What memory is not accounted for?
-
-**Q19.20 [S] (Code)** What is wrong with this elapsed time calculation?
-
-```csharp
-var start = DateTime.UtcNow;
-await Task.Delay(1000);
-var elapsed = DateTime.UtcNow - start;
-```
-
-- **Q19.20.1:** What clock adjustment could distort this?
-
-**Q19.21 [S] (Code)** What is wrong with this message loop?
-
-```csharp
-while (true)
-{
-    var message = await _queue.ReceiveAsync();
-    await _processor.ProcessAsync(message);
-}
-```
-
-- **Q19.21.1:** What backpressure is missing?
-
-**Q19.22 [S] (Code)** What is wrong with this signal handler?
-
-```csharp
-AppDomain.CurrentDomain.ProcessExit += (s, e) =>
-{
-    Thread.Sleep(5000); // Heavy work in signal handler
-};
-```
-
-- **Q19.22.1:** What constraint is violated?
-
-**Q19.23 [S] (Code)** What is wrong with this container configuration?
-
-```yaml
-services:
-  api:
-    image: myapp:latest
-    ports:
-      - "8080:8080"
-```
-
-- **Q19.23.1:** What operational feature is missing?
-
-**Q19.24 [S] (Code)** What is wrong with this thread pool usage?
-
-```csharp
-public async Task<IActionResult> Get()
-{
-    var result = _service.GetDataAsync().Result;
-    return Ok(result);
-}
-```
-
-- **Q19.24.1:** What starvation risk does this create?
-
-**Q19.25 [S] (Code)** What is wrong with this file write pattern?
+**What integrity and durability guarantees does this write provide, and which guarantees does it not provide?**
 
 ```csharp
 File.WriteAllText("state.json", json);
 ```
 
-- **Q19.25.1:** What durability assumption is unsafe?
+- Consider truncation/partial update on failure, concurrent readers/writers, atomic replacement, validation, and durable flush requirements.
+- Design a replacement strategy appropriate to the OS and filesystem.
 
-**Q19.26 [S] (Code)** What is wrong with this memory allocation?
+### Q19.7 [S] (Code) — Undisposed File Handle
+
+**What resource-lifetime issue is present, and what consequences can follow?**
+
+```csharp
+public void ProcessFile(string path)
+{
+    var stream = File.OpenRead(path);
+    // Process the file; stream is never disposed.
+}
+```
+
+- Rewrite using deterministic disposal and explain why relying on finalization is insufficient for predictable resource release.
+
+### Q19.8 [S] (Code) — Blocking DNS Lookup
+
+**What does this call block, and how would you choose an appropriate alternative?**
+
+```csharp
+var entry = Dns.GetHostEntry("api.example.com");
+```
+
+- Consider asynchronous DNS APIs, timeout/deadline behavior, caching, resolver outages, and the fact that cancellation support varies by API/runtime.
+
+### Q19.9 [S] (Code) — Measuring the Wrong Memory
+
+**Why is this measurement insufficient for deciding whether the process is near its container memory limit?**
+
+```csharp
+long managedBytes = GC.GetTotalMemory(forceFullCollection: true);
+```
+
+- Identify native allocations, stacks, mapped memory, runtime overhead, and container/kernel accounting that it does not represent.
+
+### Q19.10 [S] (Code) — Elapsed Time Based on Wall Clock
+
+**Why can this calculation be unsuitable for a timeout or elapsed duration?**
+
+```csharp
+var start = DateTime.UtcNow;
+await Task.Delay(TimeSpan.FromSeconds(1));
+var elapsed = DateTime.UtcNow - start;
+```
+
+- Replace wall-clock subtraction with a monotonic elapsed-time source such as `Stopwatch` or an appropriate `TimeProvider` API.
+
+### Q19.11 [S] (Code) — Allocating a Large Buffer Per Request
+
+**What risks arise from allocating this buffer for every concurrent request?**
 
 ```csharp
 var buffer = new byte[100_000_000];
-// Allocated for each request
 ```
 
-- **Q19.26.1:** What heap does this affect, and why?
+- Discuss large-object allocation, memory peaks, allocation rate, concurrency limits, streaming, and safe buffer pooling.
+- What ownership rules prevent pooled buffers from being reused while still in use?
 
-**Q19.27 [S] (Code)** What is wrong with this process monitoring?
+### Q19.12 [S] (Code) — Process Working Set as a Restart Trigger
+
+**Why is working-set size alone a weak restart policy?**
 
 ```csharp
-var process = Process.GetCurrentProcess();
-var memory = process.WorkingSet64;
-// Used to decide if service should restart
+using var process = Process.GetCurrentProcess();
+long workingSet = process.WorkingSet64;
+// Restart the service whenever workingSet exceeds a fixed threshold.
 ```
 
-- **Q19.27.1:** What does WorkingSet64 include that may not indicate a leak?
+- Explain reclaimable/shared pages, workload variation, transient peaks, container limits, and the risk of creating restart loops.
+- What additional signals and controlled remediation would you require?
 
-**Q19.28 [S] (Code)** What is wrong with this container mount?
+### Q19.13 [S] (Code) — Network Call Without a Deadline
+
+**What failure behavior is unspecified in this synchronous socket code?**
+
+```csharp
+using var socket = new Socket(
+    AddressFamily.InterNetwork,
+    SocketType.Stream,
+    ProtocolType.Tcp);
+
+socket.Connect(endpoint);
+```
+
+- Discuss bounded connect/read/write operations, cancellation and disposal semantics, endpoint family assumptions, and resource cleanup.
+- Why must the application distinguish connection timeout from response timeout?
+
+### Q19.14 [S] (Code) — Shutdown Handler Doing Long Work
+
+**What shutdown risks does this event handler introduce?**
+
+```csharp
+AppDomain.CurrentDomain.ProcessExit += (_, _) =>
+{
+    Thread.Sleep(5_000);
+};
+```
+
+- This .NET process-exit event is not the same thing as a POSIX signal handler; focus on blocking shutdown, the host's termination deadline, and unreliable cleanup under forced termination.
+- Move essential asynchronous cleanup into the host's controlled shutdown lifecycle and keep it bounded.
+
+### Q19.15 [S] (Code) — Container Writable Paths
+
+**What assumptions about filesystem writeability and privileges should be checked in this container image?**
+
+```dockerfile
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY . /app
+ENTRYPOINT ["dotnet", "app.dll"]
+```
+
+- Do not assume the container runs as root or non-root solely from this snippet; behavior depends on the base image and configuration.
+- How would you explicitly configure the runtime user and writable locations, and test with a read-only root filesystem?
+
+### Q19.16 [S] (Code) — Aggressive Health Check
+
+**What false failures or operational problems could this health check cause under load?**
 
 ```yaml
-volumes:
-  - /var/run/docker.sock:/var/run/docker.sock
+healthcheck:
+  test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+  interval: 1s
+  timeout: 100ms
+  retries: 1
 ```
 
-- **Q19.28.1:** What security boundary does this cross?
-
-**Q19.29 [S] (Code)** What is wrong with this resource setting?
-
-```yaml
-services:
-  api:
-    image: myapp:latest
-    deploy:
-      resources:
-        limits:
-          memory: 512M
-        reservations:
-          memory: 1024M
-```
-
-- **Q19.29.1:** What inconsistency does this create?
-
-**Q19.30 [S] (Code)** What is wrong with this health check?
-
-```yaml
-services:
-  api:
-    image: myapp:latest
-    ports:
-      - "8080:8080"
-    healthcheck:
-      test: ["CMD", "curl", "http://localhost:8080/health"]
-      interval: 1s
-      timeout: 100ms
-      retries: 1
-```
-
-- **Q19.30.1:** What false negative could this create under load?
+- Consider whether `curl` exists in the image, the endpoint's semantics, startup behavior, dependency sensitivity, and whether the timeout/retry policy is justified by measurements.
+- Distinguish a process liveness check from readiness to receive traffic.
 
 ---
 
-## 20. Scenario-Based Interviews
+## 20. Integrated Scenario Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+These scenarios are intended for 20–40 minute discussions. Ask candidates to state assumptions, identify the first evidence they would collect, describe competing hypotheses, propose a reversible mitigation, and explain how they would prove and prevent recurrence. Avoid leading them immediately to a single suspected cause.
 
-**Q20.1 [S] (Scenario)** A backend has low average CPU but high request latency and many runnable threads.
+### Q20.1 [S] (Scenario) — Low CPU, High Latency
 
-*Short alternative (optional):* "Tell me how you've investigated a service that is slow with low CPU."
+**Scenario:** p99 latency increases sharply while average CPU and memory remain normal. The thread count and queue depth rise, but no single downstream dependency is obviously slow.
 
-- **Q20.1.1:** Which scheduling and queueing evidence would you inspect?
-- **Q20.1.2:** What would you measure?
-- **Q20.1.3:** What would you fix?
+**Question:** Build an investigation plan that separates scheduler delay, blocking, lock contention, queueing, throttling, and dependency waits.
 
-**Q20.2 [S] (Scenario)** CPU reaches 100 percent after traffic doubles, but adding threads makes throughput worse.
+- Which measurements would you collect first, and why?
+- What would you mitigate before root cause is fully confirmed?
+- How would you verify that the fix improves tail latency and not just averages?
 
-- **Q20.2.1:** How do context switching and contention explain it?
-- **Q20.2.2:** What would you change?
-- **Q20.2.3:** How would you verify the fix?
+### Q20.2 [S] (Scenario) — Throughput Falls as Concurrency Increases
 
-**Q20.3 [S] (Scenario)** A service performs well on a developer machine but is heavily throttled in a container.
+**Scenario:** A CPU-heavy endpoint initially scales with added workers, then throughput declines while context switches and p99 latency increase.
 
-- **Q20.3.1:** Which CPU quota and runtime metrics would you compare?
-- **Q20.3.2:** What would you change?
-- **Q20.3.3:** How would you prevent recurrence?
+**Question:** How would you find the saturation point and decide whether to reduce concurrency, optimize CPU work, or add capacity?
 
-**Q20.4 [S] (Scenario)** One background task monopolizes thread-pool workers and HTTP requests stall.
+- Which controlled load tests and profiles would you run?
+- How would you rule out downstream throttling and shared-resource contention?
 
-- **Q20.4.1:** How would you separate or bound the work?
-- **Q20.4.2:** What would you change?
-- **Q20.4.3:** How would you test the fix?
+### Q20.3 [S] (Scenario) — Memory Grows Outside the Managed Heap
 
-**Q20.5 [S] (Scenario)** A thread dump shows many threads waiting on one lock.
+**Scenario:** Managed heap metrics remain steady, but RSS and container usage grow over several days until the container is OOM-killed.
 
-- **Q20.5.1:** How would you identify the lock owner and reduce contention?
-- **Q20.5.2:** What would you change?
-- **Q20.5.3:** How would you prevent recurrence?
+**Question:** Design an investigation across native allocations, mapped files, stacks, buffers, caches, and container accounting.
 
-**Q20.6 [S] (Scenario)** Two threads acquire the same locks in different orders and occasionally freeze.
+- Which artifacts can you collect safely in production?
+- How would you distinguish retained memory from allocator behavior and workload variation?
 
-- **Q20.6.1:** How would you prove and prevent deadlock?
-- **Q20.6.2:** What would you change?
-- **Q20.6.3:** How would you test deadlock prevention?
+### Q20.4 [S] (Scenario) — Memory Spike During Uploads
 
-**Q20.7 [S] (Scenario)** A process creates a new thread per request and fails under load.
+**Scenario:** A service is stable at ordinary traffic but exceeds its memory budget during large, concurrent uploads.
 
-- **Q20.7.1:** Why is pooled or asynchronous execution more scalable?
-- **Q20.7.2:** What would you change?
-- **Q20.7.3:** How would you test the fix?
+**Question:** How would you restructure request handling, buffer ownership, admission control, and upload limits?
 
-**Q20.8 [S] (Scenario)** Thread count grows continuously while request rate remains stable.
+- What risks remain with streaming or buffer pooling?
+- Which concurrency levels and adversarial payload sizes belong in the test plan?
 
-- **Q20.8.1:** Which blocked work or lifecycle leak could cause it?
-- **Q20.8.2:** What would you fix?
-- **Q20.8.3:** How would you prevent recurrence?
+### Q20.5 [S] (Scenario) — File State Corrupt After Restart
 
-**Q20.9 [S] (Scenario)** Managed heap size is stable, but process memory continues growing.
+**Scenario:** A process is killed during a configuration/state update; the next startup cannot parse the file.
 
-- **Q20.9.1:** Which native, stack, mapped-file, and buffer categories would you inspect?
-- **Q20.9.2:** What tools would you use?
-- **Q20.9.3:** What would you change?
+**Question:** Design a crash-safe update approach and explain the separate guarantees of atomic visibility and durability.
 
-**Q20.10 [S] (Scenario)** A container is OOM-killed without a managed out-of-memory exception.
+- How would you handle validation, concurrent writers, filesystem boundaries, and recovery from an incomplete temporary file?
+- What fault-injection tests would you run?
 
-- **Q20.10.1:** How does cgroup enforcement explain it?
-- **Q20.10.2:** What would you change?
-- **Q20.10.3:** How would you prevent recurrence?
+### Q20.6 [S] (Scenario) — Storage Dependency Blocks Request Threads
 
-**Q20.11 [S] (Scenario)** A service swaps heavily and latency collapses before memory is fully exhausted.
+**Scenario:** A network file share becomes intermittently slow, and request latency rises with worker threads blocked in file operations.
 
-- **Q20.11.1:** Which page-fault and working-set behavior matters?
-- **Q20.11.2:** What would you change?
-- **Q20.11.3:** How would you detect this earlier?
+**Question:** How would you isolate the storage dependency and choose timeouts, concurrency bounds, async behavior, caching, and fallback semantics?
 
-**Q20.12 [S] (Scenario)** Memory spikes only during large uploads.
+- Which operations are safe to retry, and how would you prevent duplicate or stale state?
+- What failure test would confirm that the service stays responsive when the mount stalls?
 
-- **Q20.12.1:** How would streaming and bounded buffers change the profile?
-- **Q20.12.2:** What would you change?
-- **Q20.12.3:** How would you test the fix?
+### Q20.7 [S] (Scenario) — Outbound Connection Failures
 
-**Q20.13 [S] (Scenario)** An application reports disk full although the visible files are small.
+**Scenario:** After traffic spikes, a client reports connection failures despite a healthy downstream service. Many short-lived connections and `TIME_WAIT` sockets are observed.
 
-- **Q20.13.1:** Which deleted-open files, logs, volumes, or inode limits would you inspect?
-- **Q20.13.2:** What would you fix?
-- **Q20.13.3:** How would you prevent recurrence?
+**Question:** Investigate connection churn, pooling, port/descriptor limits, DNS, retry behavior, and timeout budgets.
 
-**Q20.14 [S] (Scenario)** A process writes a configuration file and crashes midway, leaving it corrupt.
+- Which counters or OS tools would validate the leading hypothesis?
+- What change would you test first, and which kernel-level changes would you avoid without evidence?
 
-- **Q20.14.1:** How can temporary write plus atomic rename help?
-- **Q20.14.2:** What would you change?
-- **Q20.14.3:** How would you test the fix?
+### Q20.8 [S] (Scenario) — Lock Contention Becomes a Production Outage
 
-**Q20.15 [S] (Scenario)** A write call succeeds, but data is missing after a power failure.
+**Scenario:** Multiple request threads wait on one lock. The owner occasionally performs slow I/O while holding it, and throughput collapses under load.
 
-- **Q20.15.1:** Which buffering and durability assumptions were wrong?
-- **Q20.15.2:** What would you change?
-- **Q20.15.3:** How would you test durability?
+**Question:** How would you prove the contention path and redesign ownership or critical-section boundaries without introducing races?
 
-**Q20.16 [S] (Scenario)** A network file share becomes slow and every request thread blocks.
+- Would immutable snapshots, a narrower lock, a concurrent collection, or message passing fit best?
+- Which correctness and performance tests would be required?
 
-- **Q20.16.1:** How would async design, timeouts, and dependency isolation help?
-- **Q20.16.2:** What would you change?
-- **Q20.16.3:** How would you prevent recurrence?
+### Q20.9 [S] (Scenario) — Graceful Shutdown Loses Work
 
-**Q20.17 [S] (Scenario)** A service receives connection refused, timeout, and reset errors at different times.
+**Scenario:** A worker receives a termination signal while processing a queue message. The deployment deadline expires before logs and application state are flushed.
 
-- **Q20.17.1:** What does each reveal about the failure stage?
-- **Q20.17.2:** What would you fix?
-- **Q20.17.3:** How would you prevent recurrence?
+**Question:** Design the shutdown ordering, deadline budget, acknowledgment behavior, cancellation propagation, and recovery contract.
 
-**Q20.18 [S] (Scenario)** Outbound calls fail after a traffic spike despite healthy dependencies.
+- What guarantees are impossible after forced termination?
+- How would you test each interruption point and prove that retries are safe?
 
-- **Q20.18.1:** How would ephemeral ports and connection pooling explain it?
-- **Q20.18.2:** What would you fix?
-- **Q20.18.3:** How would you prevent recurrence?
+### Q20.10 [S] (Scenario) — Health Checks Create a Restart Loop
 
-**Q20.19 [S] (Scenario)** A server's listen backlog fills during startup and clients time out.
+**Scenario:** A service begins restarting after a health check is introduced. The endpoint occasionally takes longer under load, and it also depends on a shared database.
 
-- **Q20.19.1:** Which readiness and accept-rate behavior should change?
-- **Q20.19.2:** What would you fix?
-- **Q20.19.3:** How would you test the fix?
+**Question:** How would you separate incorrect probe design from a genuinely unhealthy process and configure startup, readiness, and liveness appropriately?
 
-**Q20.20 [S] (Scenario)** Thousands of connections remain in `TIME_WAIT`.
+- Which probe failures should remove traffic versus restart a process?
+- How would you test startup delays and dependency outages?
 
-- **Q20.20.1:** When is that normal, and when does connection churn become harmful?
-- **Q20.20.2:** What would you change?
-- **Q20.20.3:** How would you prevent recurrence?
+### Q20.11 [S] (Scenario) — Container Has CPU or Memory Trouble Despite Modest Averages
 
-**Q20.21 [S] (Scenario)** A client times out, but the server continues expensive work.
+**Scenario:** A container is periodically throttled or OOM-killed although host-level averages look safe.
 
-- **Q20.21.1:** How should disconnect and cancellation propagate?
-- **Q20.21.2:** What would you fix?
-- **Q20.21.3:** How would you test cancellation?
+**Question:** How would you correlate cgroup limits/events, runtime counters, workload peaks, and orchestration telemetry?
 
-**Q20.22 [S] (Scenario)** A process reaches its open-file limit during a traffic burst.
+- How would you choose revised resource limits and leave enough headroom without blindly increasing every limit?
 
-- **Q20.22.1:** Which sockets, files, and configured limits would you inspect?
-- **Q20.22.2:** What would you fix?
-- **Q20.22.3:** How would you prevent recurrence?
+### Q20.12 [S] (Scenario) — Descriptor or Process Limit Is Reached
 
-**Q20.23 [S] (Scenario)** DNS resolution blocks worker threads during an outage.
+**Scenario:** A service fails during a burst with errors creating sockets or child processes; host CPU and memory are not saturated.
 
-- **Q20.23.1:** Which caching and asynchronous-boundary choices matter?
-- **Q20.23.2:** What would you fix?
-- **Q20.23.3:** How would you test the fix?
+**Question:** How would you identify the effective limit, find resource leaks, and determine whether the correct fix is cleanup, bounded concurrency, pooling, or a changed limit?
 
-**Q20.24 [S] (Scenario)** A service receives `SIGTERM` while processing a queue message.
+- How would you reproduce the failure and verify that normal operations remain below the new budget?
 
-- **Q20.24.1:** How should cancellation, acknowledgment, and idempotency coordinate?
-- **Q20.24.2:** What would you change?
-- **Q20.24.3:** How would you test shutdown?
+### Q20.13 [S] (Scenario) — DNS or Dependency Calls Stall Workers
 
-**Q20.25 [S] (Scenario)** Forced termination occurs before logs and state flush.
+**Scenario:** During a resolver or downstream outage, synchronous calls block request workers and the service becomes unresponsive before CPU reaches saturation.
 
-- **Q20.25.1:** How should termination grace and shutdown priorities be designed?
-- **Q20.25.2:** What would you change?
-- **Q20.25.3:** How would you test the design?
+**Question:** How would you bound waits, propagate deadlines, avoid retry amplification, and preserve useful failure semantics?
 
-**Q20.26 [S] (Scenario)** A bounded queue is full during an outage.
+- What is the role and limit of asynchronous APIs, caching, circuit breakers, and bulkheads in this situation?
 
-- **Q20.26.1:** Should producers block, reject, shed, or persist work?
-- **Q20.26.2:** What would you change?
-- **Q20.26.3:** How would you test the behavior?
+### Q20.14 [S] (Scenario) — Timeouts Behave Differently After a Clock Change
 
-**Q20.27 [S] (Scenario)** A retry loop ignores cancellation and prevents deployment completion.
+**Scenario:** A process calculates elapsed time from UTC timestamps, and a system clock adjustment causes an operation to time out too early or too late.
 
-- **Q20.27.1:** Where should cooperative cancellation be checked?
-- **Q20.27.2:** What would you fix?
-- **Q20.27.3:** How would you test cancellation?
+**Question:** How would you audit timeout and deadline calculations and separate calendar-time requirements from elapsed-time requirements?
 
-**Q20.28 [S] (Scenario)** A container runs as root and a vulnerable process writes to mounted host paths.
+- How would you test time-dependent code deterministically?
 
-- **Q20.28.1:** Which user, capability, and mount controls reduce impact?
-- **Q20.28.2:** What would you change?
-- **Q20.28.3:** How would you verify the fix?
+### Q20.15 [L] (Scenario) — Multi-Tenant Cluster Has Good Utilization but Poor Tail Latency
 
-**Q20.29 [S] (Scenario)** A process works on a virtual machine but fails in a read-only container filesystem.
+**Scenario:** The cluster is cost-efficient by aggregate utilization metrics, but latency-sensitive services suffer from noisy neighbors and bursts from batch workloads.
 
-- **Q20.29.1:** Which writable paths should be explicit?
-- **Q20.29.2:** What would you change?
-- **Q20.29.3:** How would you test the configuration?
+**Question:** How would you weigh quotas, requests/reservations, admission control, workload isolation, dedicated capacity, and scheduling policy?
 
-**Q20.30 [S] (Scenario)** The runtime sees host memory rather than the container limit and chooses unsafe settings.
+- Define measurable objectives for both latency and cost.
+- How would you prevent a team-specific exception from silently becoming platform-wide policy?
 
-- **Q20.30.1:** Which runtime and cgroup compatibility should be checked?
-- **Q20.30.2:** What would you fix?
-- **Q20.30.3:** How would you test the fix?
+### Q20.16 [L] (Scenario) — Moving Workloads from VMs to Containers
 
-**Q20.31 [S] (Scenario)** A container reaches its process limit because an application spawns uncontrolled children.
+**Scenario:** A platform proposes migrating all services to containers, including stateful applications and workloads with special kernel, device, or isolation requirements.
 
-- **Q20.31.1:** Which limit and design safeguard apply?
-- **Q20.31.2:** What would you change?
-- **Q20.31.3:** How would you test the safeguard?
+**Question:** Create a decision framework and phased migration plan that evaluates security, compatibility, operations, storage, capacity, recovery, and cost.
 
-**Q20.32 [S] (Scenario)** An attacker accesses a cloud metadata endpoint from a compromised process.
+- Which workloads would you exclude from the first migration wave?
+- What rollback criteria and success metrics would you define?
 
-- **Q20.32.1:** Which network and workload-identity controls should contain it?
-- **Q20.32.2:** What would you fix?
-- **Q20.32.3:** How would you verify the fix?
+### Q20.17 [L] (Scenario) — Production Diagnostics Require Privileged Access
 
-**Q20.33 [S] (Scenario)** A container escape would expose workloads sharing the host kernel.
+**Scenario:** Incident responders frequently need host-level access to diagnose thread stalls, resource exhaustion, and network failures.
 
-- **Q20.33.1:** When would stronger virtual-machine isolation be justified?
-- **Q20.33.2:** What would you recommend?
-- **Q20.33.3:** How would you sequence migration if isolation needs change?
+**Question:** Design a safer diagnostic capability that provides useful evidence without giving every service team unrestricted host access.
 
-**Q20.34 [S] (Scenario)** ASP.NET Core latency rises while CPU is low and thread-pool queue length grows.
+- Consider preapproved commands, dump/trace capture, permissions, auditing, retention, and secrets in diagnostic output.
+- How would you assess whether the new capability shortens incident resolution?
 
-- **Q20.34.1:** Which sync-over-async or blocking calls would you investigate?
-- **Q20.34.2:** What would you fix?
-- **Q20.34.3:** How would you prevent recurrence?
+### Q20.18 [A] (Scenario) — Enterprise OS Standards Without One-Size-Fits-All Limits
 
-**Q20.35 [S] (Scenario)** Garbage-collection pauses increase after memory limits are lowered.
+**Scenario:** An enterprise platform serves interactive APIs, batch processing, stateful services, and regulated workloads across teams with different risk and latency requirements.
 
-- **Q20.35.1:** How would heap size, allocation, and container headroom be tuned?
-- **Q20.35.2:** What would you change?
-- **Q20.35.3:** How would you validate the tuning?
+**Question:** Define what should be standardized for process lifecycle, resource budgets, isolation, observability, diagnostics, and recovery—and what should remain workload-specific.
 
-**Q20.36 [S] (Scenario)** A dump contains many waiting tasks but few active threads.
+- How would you set measurable compliance criteria, time-bound exceptions, and an evolution process?
+- How would you demonstrate that the standards reduce incidents while allowing justified differences?
 
-- **Q20.36.1:** How would you distinguish normal async suspension from a stuck dependency?
-- **Q20.36.2:** What would you check?
-- **Q20.36.3:** What would you change?
+### Q20.19 [A] (Scenario) — Choose Containers, VMs, or Serverless
 
-**Q20.37 [S] (Scenario)** A service allocates large buffers per request and pressures the Large Object Heap.
+**Scenario:** A new workload has uncertain traffic, strict recovery objectives, potentially sensitive data, and a team with limited operational capacity.
 
-- **Q20.37.1:** Would streaming or pooling be appropriate?
-- **Q20.37.2:** What would you change?
-- **Q20.37.3:** How would you measure improvement?
+**Question:** What evidence and constraints would you evaluate before choosing containers, VMs, or a serverless platform?
 
-**Q20.38 [S] (Scenario)** A native library leaks memory that .NET counters do not explain.
-
-- **Q20.38.1:** Which process-level evidence is needed?
-- **Q20.38.2:** What would you fix?
-- **Q20.38.3:** How would you prevent recurrence?
-
-**Q20.39 [S] (Scenario)** Kestrel stops accepting connections before CPU or memory saturates.
-
-- **Q20.39.1:** Which file-handle, socket, backlog, and connection limits would you inspect?
-- **Q20.39.2:** What would you fix?
-- **Q20.39.3:** How would you test the fix?
-
-**Q20.40 [S] (Scenario)** A `BackgroundService` prevents graceful process shutdown.
-
-- **Q20.40.1:** How should cancellation and bounded completion work?
-- **Q20.40.2:** What would you fix?
-- **Q20.40.3:** How would you test shutdown?
-
-**Q20.41 [S] (Scenario)** Clock adjustment causes a timeout to run too long.
-
-- **Q20.41.1:** Why should elapsed time use a monotonic clock?
-- **Q20.41.2:** What would you fix?
-- **Q20.41.3:** How would you audit for similar issues?
-
-**Q20.42 [S] (Scenario)** An application can scale horizontally, but a host-level file or port limit caps each instance.
-
-- **Q20.42.1:** How would capacity testing expose it?
-- **Q20.42.2:** What would you fix?
-- **Q20.42.3:** How would you prevent recurrence?
-
-**Q20.43 [L] (Scenario)** A platform team proposes moving all services from virtual machines to containers.
-
-- **Q20.43.1:** Which isolation, state, operations, and cost factors should drive the decision?
-- **Q20.43.2:** What would you recommend?
-- **Q20.43.3:** How would you sequence migration?
-- **Q20.43.4:** How would you measure success?
-
-**Q20.44 [L] (Scenario)** A shared cluster has excellent utilization but poor tail latency.
-
-- **Q20.44.1:** How would reservations, quotas, and dedicated capacity trade off?
-- **Q20.44.2:** What would you change?
-- **Q20.44.3:** How would you measure improvement?
-
-**Q20.45 [L] (Scenario)** A backend needs hundreds of thousands of mostly idle connections.
-
-- **Q20.45.1:** Which I/O and connection architecture is required?
-- **Q20.45.2:** What would you design?
-- **Q20.45.3:** How would you test the design?
-
-**Q20.46 [L] (Scenario)** A stateful service requires extremely low local latency and regional recovery.
-
-- **Q20.46.1:** How would storage locality and replication trade off?
-- **Q20.46.2:** What would you design?
-- **Q20.46.3:** How would you test the design?
-
-**Q20.47 [L] (Scenario)** Teams set resource limits without measurement, causing throttling and OOM failures.
-
-- **Q20.47.1:** Which governance and feedback loop should replace guesswork?
-- **Q20.47.2:** What would you change?
-- **Q20.47.3:** How would you measure effectiveness?
-
-**Q20.48 [L] (Scenario)** Production incidents repeatedly require privileged host access.
-
-- **Q20.48.1:** Which platform diagnostics should become safe self-service capabilities?
-- **Q20.48.2:** What would you change?
-- **Q20.48.3:** How would you balance security against diagnostic capability?
-
-**Q20.49 [A] (Scenario)** You are governing OS-level behavior across an enterprise with many teams, workloads, and regulatory obligations.
-
-- **Q20.49.1:** What would you standardize, and what would you leave to teams?
-- **Q20.49.2:** How would you handle regulated workloads?
-- **Q20.49.3:** How would you measure whether the standards are succeeding?
-- **Q20.49.4:** How would you evolve the standards over time without breaking teams?
-
-**Q20.50 [A] (Scenario)** You are deciding whether containers, virtual machines, or serverless is the right platform for a new workload.
-
-- **Q20.50.1:** What evidence would you require?
-- **Q20.50.2:** What alternatives would you evaluate?
-- **Q20.50.3:** How would you sequence adoption if the choice is containers?
-- **Q20.50.4:** How would you measure whether the choice was right?
-
----
-
-*End of question bank.*
+- Compare isolation, startup behavior, runtime constraints, state, networking, observability, cost under realistic load, and operational ownership.
+- How would you validate the decision with a pilot and revisit it if workload characteristics change?

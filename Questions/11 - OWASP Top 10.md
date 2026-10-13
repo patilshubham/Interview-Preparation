@@ -1,8 +1,10 @@
-# OWASP Top 10:2025 — Interview Question Bank
+# OWASP Top 10:2025 — Interview Question Bank (Revised)
 
-**Purpose:** A curated, interview-ready question bank covering the OWASP Top 10:2025 categories, foundational application-security concepts, and the practical reasoning required to design, review, and troubleshoot secure systems. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+**Purpose:** A curated interview bank covering the OWASP Top 10:2025, application-security fundamentals, secure implementation, and the reasoning needed to design, review, test, and operate secure systems. Questions progress from fundamentals to senior, lead, and architect-level judgment. They focus on identifying security boundaries, understanding failure modes, choosing proportionate controls, and verifying that those controls work.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on the OWASP Top 10:2025 and its practical application; identity and OAuth topics, .NET/ASP.NET Core internals, and general web platform topics have separate banks, though cross-references are noted where useful.
+**How to use:** Difficulty markers indicate expected depth: [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. **Scenario** questions provide a concrete engineering situation; **Code** questions require the candidate to reason about the shown code. Discussion bullets are selective prompts, not mandatory sub-questions. Use the bank as an interview aid, not as a substitute for application-specific threat modeling or a verification standard.
+
+**Scope note:** The OWASP Top 10 is an awareness document, not a complete security standard or proof of compliance. Use OWASP ASVS for verifiable security requirements and the Web Security Testing Guide for testing guidance. This bank covers adjacent API, cloud-native, and ASP.NET Core controls where they help operationalize the Top 10; it does not attempt to replace dedicated identity/OAuth or .NET internals banks.
 
 ---
 
@@ -16,13 +18,13 @@
 6. [A04: Cryptographic Failures](#6-a04-cryptographic-failures)
 7. [A05: Injection](#7-a05-injection)
 8. [A06: Insecure Design](#8-a06-insecure-design)
-9. [A09: Authentication Failures](#9-a09-authentication-failures)
-10. [A08: Software & Data Integrity Failures](#10-a08-software--data-integrity-failures)
+9. [A07: Authentication Failures](#9-a07-authentication-failures)
+10. [A08: Software or Data Integrity Failures](#10-a08-software-or-data-integrity-failures)
 11. [A09: Security Logging & Alerting Failures](#11-a09-security-logging--alerting-failures)
 12. [A10: Mishandling of Exceptional Conditions](#12-a10-mishandling-of-exceptional-conditions)
 13. [Cross-Cutting Controls & Implementation](#13-cross-cutting-controls--implementation)
 14. [API & Cloud-Native Security](#14-api--cloud-native-security)
-15. [Security Program, Testing & Risk Prioritization](#15-security-program-testing--risk-prioritization)
+15. [Security Testing, Governance & Risk Prioritization](#15-security-testing-governance--risk-prioritization)
 16. [.NET / ASP.NET Core Security Controls](#16-net--aspnet-core-security-controls)
 17. [Code Reading & Debugging](#17-code-reading--debugging)
 18. [Scenario-Based Interviews](#18-scenario-based-interviews)
@@ -31,946 +33,804 @@
 
 ## 1. Security Fundamentals & Risk
 
-**Q1.1 [J]** What is the CIA triad, and how does each property relate to web application security?
+### Foundations
 
-**Q1.2 [J]** What is a threat, what is a vulnerability, and what is an exploit?
+### Q1.1 [J] — CIA Triad
+**What are confidentiality, integrity, and availability, and how can each be affected in a web application?**
 
-**Q1.3 [J]** What is attack surface, and what is a trust boundary?
+- Give one realistic example of a failure of each property.
 
-**Q1.4 [M]** What is the difference between likelihood and impact, and how do they combine into risk?
+### Q1.2 [J] — Threats, Vulnerabilities, and Exploits
+**How do a threat, a vulnerability, an exploit, and a security incident differ?**
 
-**Q1.5 [M]** What is defense in depth? Give an example across several layers.
+- Explain how a vulnerability can exist without being exploited, and how an exploit can lead to an incident.
 
-**Q1.6 [M]** What is least privilege, and what is deny by default?
+### Q1.3 [J] — Attack Surface and Trust Boundaries
+**What is an application’s attack surface, and what is a trust boundary?**
 
-**Q1.7 [S]** What is the difference between a risk category and an individual vulnerability, and why does the distinction matter for remediation?
+- Identify boundaries in a browser-to-API-to-database or service-to-service flow.
 
-**Q1.8 [S]** How does the OWASP Top 10 differ from a complete security standard, and what does it not cover?
+### Q1.4 [M] — Risk Assessment
+**How do likelihood, impact, exposure, and existing controls contribute to a risk assessment?**
 
-**Q1.9 [L] (Scenario)** You want to use the OWASP Top 10 as part of an engineering program.
+- Explain why severity scores alone do not fully determine remediation order.
 
-- **Q1.9.1:** What would you add beyond the Top 10 to make the program effective?
-- **Q1.9.2:** How would you avoid it becoming a checklist?
+### Q1.5 [M] — Defense in Depth
+**How would you apply defense in depth to protect a sensitive API operation?**
+
+- Explain why multiple controls should not all depend on the same assumption or trust boundary.
+
+### Q1.6 [M] — Least Privilege and Deny by Default
+**How do least privilege and deny-by-default differ, and how do they reinforce one another?**
+
+- Give examples for user permissions, service identities, and network access.
+
+### Q1.7 [S] — Risk Category vs. Vulnerability
+**How does a broad risk category differ from a specific vulnerability, and why does that distinction matter when assigning remediation?**
+
+- Explain how one design weakness can create many findings and how one finding can span multiple risk categories.
+
+### Q1.8 [S] — Security Requirements and Evidence
+**What evidence would you require before concluding that a security control is effective?**
+
+- Distinguish policy documentation, implementation evidence, test results, runtime telemetry, and independent verification.
+
+### Q1.9 [L] (Scenario) — Building a Security Program
+**Scenario:** An organization wants to use the OWASP Top 10 as the foundation of its application-security program.
+
+**Question:** What additional practices would you introduce, and how would you prevent the Top 10 from becoming a checkbox exercise?
+
+- Consider threat modeling, measurable security requirements, code review, automated tests, penetration testing, incident learning, risk ownership, and exception expiry.
 
 ---
 
 ## 2. OWASP Top 10:2025 Overview
 
-**Q2.1 [J]** What is the OWASP Top 10, and who maintains it?
+### Q2.1 [J] — Purpose and Scope
+**What is the OWASP Top 10, who maintains it, and what problem is it intended to solve?**
 
-**Q2.2 [J]** Name the OWASP Top 10:2025 categories.
+- What should teams not infer from a clean scan or from the absence of a listed category?
 
-**Q2.3 [M]** What changed between the 2021 and 2025 editions, and why?
+### Q2.2 [J] — 2025 Categories
+**Name the ten OWASP Top 10:2025 categories in order.**
 
-- **Q2.3.1:** What new risks were added, and what does that say about the threat landscape?
+- Explain why the labels describe broad risk areas rather than mutually exclusive vulnerability classes.
 
-**Q2.4 [M]** How should a team use the Top 10, and what should it not be used for?
+### Q2.3 [M] — Changes from 2021
+**What are the material changes between OWASP Top 10:2021 and OWASP Top 10:2025, and what do they indicate about the scope of application security?**
 
-**Q2.5 [S]** How does the OWASP Top 10 relate to ASVS and the Web Security Testing Guide?
+- Discuss the broader supply-chain category, the new exceptional-conditions category, and the consolidation or reorganization of existing risks.
 
-**Q2.6 [S] (Scenario)** A team treats a clean Top 10 scan as proof of security.
+### Q2.4 [M] — Applying the Top 10
+**How should a team use the Top 10 during development, assessment, and remediation—and what should it use for more complete verification?**
 
-- **Q2.6.1:** How would you reframe the conversation?
-- **Q2.6.2:** What evidence would you ask them to produce instead?
+- Distinguish awareness guidance from testable requirements and testing methodology.
 
-**Q2.7 [L] (Scenario)** You need to map Top 10 risks to your organization's application-specific threats.
+### Q2.5 [S] — Top 10, ASVS, and WSTG
+**How do the OWASP Top 10, Application Security Verification Standard (ASVS), and Web Security Testing Guide (WSTG) complement one another?**
 
-- **Q2.7.1:** What evidence would you require before treating a category as covered?
-- **Q2.7.2:** How would you keep the mapping current as the system evolves?
+- When would you turn a risk category into an explicit requirement and a repeatable test?
+
+### Q2.6 [S] (Scenario) — Scanner Results Mistaken for Assurance
+**Scenario:** A team claims its application is secure because the dynamic scanner reports no Top 10 findings.
+
+**Question:** How would you challenge that conclusion and establish a defensible assurance argument?
+
+- What evidence would you request for business logic, authorization, design-level abuse, production configuration, and untested attack paths?
+
+### Q2.7 [L] (Scenario) — Risk Mapping
+**Scenario:** You must map the Top 10 to threats and controls for a multi-tenant application that processes sensitive data.
+
+**Question:** How would you establish traceability from threat to requirement, implementation, test, owner, and residual risk?
+
+- How would you keep the mapping current as architecture and dependencies change?
 
 ---
 
 ## 3. A01: Broken Access Control
 
-### Fundamentals
+### Fundamentals and Authorization Design
 
-**Q3.1 [J]** What is Broken Access Control, and how does it differ from authentication?
+### Q3.1 [J] — Authentication vs. Authorization
+**What is Broken Access Control, and how is it different from an authentication failure?**
 
-**Q3.2 [J]** What is Insecure Direct Object Reference, and what does a typical example look like?
+- Explain why proving who a caller is does not establish what that caller may do.
 
-**Q3.3 [M]** What is horizontal privilege escalation, and what is vertical privilege escalation?
+### Q3.2 [J] — IDOR / BOLA
+**What is an Insecure Direct Object Reference (IDOR), often discussed as Broken Object Level Authorization (BOLA) in APIs?**
 
-**Q3.4 [M]** What is forced browsing, and how would you prevent it?
+- Give an example involving a user changing an object identifier in a request.
 
-**Q3.5 [M]** What is cross-tenant access, and how would you enforce tenant boundaries?
+### Q3.3 [M] — Privilege Escalation
+**What is the difference between horizontal and vertical privilege escalation?**
 
-**Q3.6 [M]** What is CSRF, and how does it relate to Broken Access Control?
+- Provide an example involving another user’s record and an administrator-only action.
 
-**Q3.7 [M]** What is SSRF, and why is it especially dangerous in cloud environments?
+### Q3.4 [M] — Function- and Property-Level Authorization
+**How do object-level, function-level, and property-level authorization differ?**
 
-### Authorization Design & Enforcement
+- Explain why hiding a button or omitting a field in the UI is not sufficient enforcement.
 
-**Q3.8 [S]** What is resource-level authorization, and where should it be enforced?
+### Q3.5 [M] — Tenant Isolation
+**How should an application establish and enforce a tenant boundary when handling a request?**
 
-**Q3.9 [S]** What is deny by default, and how would you implement it in an API?
+- Which request values may be treated as selectors, and which must be independently authorized or derived from trusted identity context?
 
-**Q3.10 [S]** What is property-level authorization, and when is it needed?
+### Q3.6 [M] — CSRF and Access Control
+**What is cross-site request forgery (CSRF), and why is it not the same vulnerability as broken authorization?**
 
-**Q3.11 [S]** What is Broken Function Level Authorization, and how does it differ from object-level authorization?
+- Explain why CSRF defenses depend on the authentication mechanism and browser behavior, and why they do not replace authorization.
 
-**Q3.12 [S]** What is a multi-step workflow bypass, and how would you prevent it?
+### Q3.7 [S] — Workflow and Route Bypass
+**How can alternate routes, HTTP methods, workflow-state transitions, or inconsistent canonicalization bypass access controls?**
 
-**Q3.13 [S]** What are HTTP method and alternate-route bypasses, and how would you test for them?
+- What should be tested beyond the main UI path?
 
-**Q3.14 [S]** What are encoded path and canonicalization issues, and how do they enable access control bypass?
+### Q3.8 [S] — Resource and Property Authorization
+**Where should resource-level and property-level authorization be enforced in a service, and how would you make omission less likely?**
 
-**Q3.15 [S]** What is SSRF through redirects, and what is DNS rebinding?
+- Discuss authorization near the data operation, explicit update contracts, shared policy mechanisms, and defense-in-depth database constraints where appropriate.
 
-**Q3.16 [S]** How would you restrict access to cloud metadata endpoints, and what egress controls would you add?
+### Q3.9 [S] — SSRF and Network Boundaries
+**What is server-side request forgery (SSRF), and why can it be particularly damaging in cloud environments?**
 
-### Scenario-Based
+- Consider redirects, DNS resolution and rebinding, internal services, cloud metadata endpoints, and the limits of validating a URL string once.
 
-**Q3.17 [S] (Scenario)** A user changes `/api/orders/123` to `/api/orders/124` and reads another customer's order.
+### Q3.10 [S] — SSRF Mitigation
+**How would you design outbound-request controls for a URL-preview or webhook feature?**
 
-- **Q3.17.1:** How would you fix the authorization boundary?
-- **Q3.17.2:** How would you regression-test it so the same class of bug cannot recur?
+- Discuss protocol and destination allowlists, validation after DNS resolution, redirect handling, address-range checks, connection-time validation, egress filtering, timeouts, and response-size limits.
 
-**Q3.18 [S] (Scenario)** An administrator endpoint is hidden from the UI but remains callable by ordinary users.
+### Scenarios
 
-- **Q3.18.1:** Which server-side control is missing?
-- **Q3.18.2:** How would you audit the rest of the application for the same pattern?
+### Q3.11 [S] (Scenario) — Cross-User Record Access
+**Scenario:** A user changes `/api/orders/123` to `/api/orders/124` and receives another customer’s order.
 
-**Q3.19 [S] (Scenario)** A tenant identifier comes from a request header and is trusted by every query.
+**Question:** How would you locate and fix the missing authorization boundary, then prove the defect is not present on similar endpoints?
 
-- **Q3.19.1:** How would you prevent cross-tenant access structurally?
-- **Q3.19.2:** How would you test that tenant isolation holds under every code path?
+- Consider ownership checks, tenant scoping, list/detail/update/download paths, and regression tests with two identities.
 
-**Q3.20 [S] (Scenario)** A file-download endpoint validates the user but not ownership of the requested file.
+### Q3.12 [S] (Scenario) — Hidden Administrator Endpoint
+**Scenario:** An administrator endpoint is not linked from the UI, but ordinary users can call it directly.
 
-- **Q3.20.1:** Where should resource authorization occur?
-- **Q3.20.2:** What would you change about how files are identified and served?
+**Question:** What control is missing, and how would you audit other actions for the same problem?
 
-**Q3.21 [S] (Scenario)** An internal URL-preview feature can request cloud metadata endpoints.
+- Consider route inventories, policy coverage, negative tests, and privileged-operation telemetry.
 
-- **Q3.21.1:** Which validation and network controls would mitigate SSRF?
-- **Q3.21.2:** What would you add at the platform level so every service benefits?
+### Q3.13 [S] (Scenario) — Untrusted Tenant Header
+**Scenario:** Every query trusts `X-Tenant-Id` supplied by the caller.
 
-**Q3.22 [L] (Scenario)** You are designing authorization for a multi-tenant API estate.
+**Question:** How would you redesign tenant resolution and make cross-tenant access structurally difficult?
 
-- **Q3.22.1:** What would you centralize, and what would you leave to each service?
-- **Q3.22.2:** How would you keep decisions explainable during an audit?
+- What defense-in-depth controls and automated tests would you use?
 
-**Q3.23 [A] (Scenario)** You must govern access control across a microservice estate.
+### Q3.14 [S] (Scenario) — Unprotected File Download
+**Scenario:** A download endpoint checks that the caller is signed in but never verifies access to the requested file.
 
-- **Q3.23.1:** What platform-level defaults would you set?
-- **Q3.23.2:** How would you detect a service that has drifted from them?
+**Question:** Where should authorization occur, and how would you redesign file identification and delivery?
+
+- Include guessed identifiers, object ownership, storage isolation, short-lived download links, and logging without leaking file contents.
+
+### Q3.15 [L] (Scenario) — Authorization Platform
+**Scenario:** Multiple services implement authorization differently across a multi-tenant estate.
+
+**Question:** Which primitives and defaults would you centralize, which business decisions must remain domain-owned, and how would you audit a decision?
+
+### Q3.16 [A] (Scenario) — Governance and Drift
+**Scenario:** A service has drifted from the organization’s access-control standard without anyone noticing.
+
+**Question:** How would you establish platform-level defaults, continuous verification, exception handling, and drift detection without making a central policy engine a single point of failure?
 
 ---
 
 ## 4. A02: Security Misconfiguration
 
-### Fundamentals
+### Fundamentals and Platform Hardening
 
-**Q4.1 [J]** What is Security Misconfiguration, and what are common examples?
+### Q4.1 [J] — Misconfiguration
+**What is Security Misconfiguration, and what are common application, server, cloud, and container examples?**
 
-**Q4.2 [J]** What are default accounts and credentials, and why are they dangerous?
+### Q4.2 [J] — Defaults and Debugging
+**Why are default credentials, debug features, verbose errors, and unnecessary services risky in production?**
 
-**Q4.3 [M]** Why should debug features be disabled in production, and what can detailed errors leak?
+- What should be exposed to the user versus retained in protected diagnostics?
 
-**Q4.4 [M]** What are unnecessary services, ports, pages, and features, and how would you reduce them?
+### Q4.3 [M] — Security Headers
+**Which browser security headers would you consider for a web application, and what does each one contribute?**
 
-**Q4.5 [M]** Which security headers should an application set, and what does each protect against?
+- Include Content Security Policy, HSTS, framing protection, MIME-sniffing protection, and an appropriate Referrer Policy; explain that header selection depends on the application.
 
-### Specific Misconfigurations
+### Q4.4 [M] — CORS and Cookies
+**What do CORS and cookie attributes protect, and what security assumptions are commonly misunderstood?**
 
-**Q4.6 [S]** What is overly permissive CORS, and why is `Access-Control-Allow-Origin: *` with credentials dangerous?
+- Explain why CORS is not authentication or authorization, and why credentialed cross-origin access requires a narrowly configured origin policy.
 
-**Q4.7 [S]** What are insecure cookie settings, and what attributes should be set?
+### Q4.5 [S] — Reverse Proxies and Host Headers
+**How can trusting forwarded headers or an unvalidated Host header create security problems?**
 
-**Q4.8 [S]** What are common cloud storage and IAM misconfigurations, and how would you detect them?
+- Discuss trusted proxy configuration, URL generation, host-based password-reset links, redirects, and cache poisoning risks where applicable.
 
-**Q4.9 [S]** What are XML external entities, and how would you prevent XXE?
+### Q4.6 [S] — Sensitive Responses and Caching
+**How would you prevent sensitive responses from being stored in browser, proxy, or shared caches when that is not appropriate?**
 
-**Q4.10 [S]** What is repeatable security hardening, and what is configuration drift detection?
+- Explain how cache directives should be chosen based on the data and required behavior, rather than applied blindly to every response.
 
-**Q4.11 [S]** What is reverse-proxy and forwarded-header trust, and what misconfiguration risks exist?
+### Q4.7 [S] — Upload and Request Limits
+**How are request-size, upload, decompression, and parser limits security controls?**
 
-**Q4.12 [S]** What is cache-control for sensitive responses, and how would you prevent caching of personal data?
+- Consider limits at the edge and application, content inspection, storage outside the web root, and safe handling of oversized requests.
 
-**Q4.13 [S]** What is host-header validation, and what attack does it prevent?
+### Q4.8 [S] — Cloud and Container Configuration
+**Which IAM, object-storage, container, and orchestrator settings most strongly affect application security?**
 
-**Q4.14 [S]** How would you configure request-size and upload limits, and why are they security controls?
+- Consider public-access blocks, workload permissions, non-root execution, read-only filesystems, capabilities, secret exposure, network policies, and admission controls.
 
-**Q4.15 [S]** What container and orchestrator security context settings matter, and how would you harden them?
+### Q4.9 [S] — Configuration as Code and Drift
+**How would you create a repeatable hardening baseline and detect configuration drift across environments?**
 
-**Q4.16 [S]** How would you prevent development features from reaching production, and what automated checks would you add?
+- How would you handle legitimate exceptions without silently weakening the baseline?
 
-### Scenario-Based
+### Scenarios
 
-**Q4.17 [S] (Scenario)** Production returns stack traces and framework versions after an unhandled error.
+### Q4.10 [S] (Scenario) — Production Stack Traces
+**Scenario:** Production responses expose stack traces, framework details, and internal paths after an exception.
 
-- **Q4.17.1:** Which configuration and exception controls would you change?
-- **Q4.17.2:** How would you verify the change across every environment?
+**Question:** Which application and deployment controls would you change, and how would you verify that debug behavior cannot be enabled accidentally?
 
-**Q4.18 [S] (Scenario)** An API uses `Access-Control-Allow-Origin: *` with credentialed browser requests.
+### Q4.11 [S] (Scenario) — Credentialed CORS
+**Scenario:** A browser application needs cross-origin cookie-based access, but the API currently uses a wildcard origin policy.
 
-- **Q4.18.1:** How would you assess the actual exposure?
-- **Q4.18.2:** How would you correct it without breaking legitimate clients?
+**Question:** How would you assess whether the current policy is exploitable, define the intended origins, and test the corrected configuration?
 
-**Q4.19 [S] (Scenario)** A cloud storage bucket containing exports becomes public after an infrastructure change.
+### Q4.12 [S] (Scenario) — Public Storage Regression
+**Scenario:** A deployment change makes a bucket containing sensitive exports publicly readable.
 
-- **Q4.19.1:** How would prevention and drift detection work together?
-- **Q4.19.2:** What would you change about the deployment pipeline to prevent a repeat?
+**Question:** How would you contain the exposure, identify affected objects and access, and prevent the infrastructure change from recurring?
 
-**Q4.20 [S] (Scenario)** A reverse proxy forwards requests with internal hostnames, and links in responses use them.
+### Q4.13 [L] (Scenario) — Platform Baseline
+**Scenario:** Teams deploy applications with inconsistent security settings.
 
-- **Q4.20.1:** How would you fix the forwarded-header trust and the link generation?
-- **Q4.20.2:** What would you standardize for the rest of the platform?
-
-**Q4.21 [L] (Scenario)** You are defining a security baseline for a platform.
-
-- **Q4.21.1:** What would the baseline cover?
-- **Q4.21.2:** How would you enforce it across environments?
-
-**Q4.22 [A] (Scenario)** You must manage configuration drift across many environments and teams.
-
-- **Q4.22.1:** What would you automate?
-- **Q4.22.2:** How would you handle legitimate environment-specific differences?
+**Question:** What baseline would you enforce through templates, infrastructure policy, deployment checks, and runtime monitoring, and how would you govern deviations?
 
 ---
 
 ## 5. A03: Software Supply Chain Failures
 
-### Fundamentals
+### Dependencies and Build Trust
 
-**Q5.1 [J]** What is a Software Supply Chain Failure? Give examples.
+### Q5.1 [J] — Supply-Chain Scope
+**What is a software supply-chain failure, and how does it extend beyond using a library with a known vulnerability?**
 
-**Q5.2 [J]** What is a vulnerable component, and what is an unsupported component?
+- Include source code, developer tooling, build systems, package registries, CI/CD identities, artifacts, and update channels.
 
-**Q5.3 [M]** What are direct dependencies, and what are transitive dependencies?
+### Q5.2 [J] — Dependency Inventory
+**What are direct and transitive dependencies, and why must both be tracked?**
 
-**Q5.4 [M]** What are untrusted package sources, and why do they matter?
+### Q5.3 [M] — SBOM and SCA
+**What is a Software Bill of Materials (SBOM), and how does Software Composition Analysis (SCA) differ from static application security testing?**
 
-**Q5.5 [M]** What is a Software Bill of Materials, and what does it contain?
+- What can an SBOM establish, and what can it not prove about exploitability or artifact integrity?
 
-**Q5.6 [M]** What is software composition analysis, and how does it differ from static analysis?
+### Q5.4 [M] — Trusted Package Sources
+**What are dependency confusion and typosquatting, and what repository and package-management controls mitigate them?**
 
-### Specific Threats
+- Discuss namespace ownership, source mapping, lockfiles, package review, and private-feed policy.
 
-**Q5.7 [S]** What is dependency confusion, and how would you prevent it?
+### Q5.5 [S] — Build Isolation and Provenance
+**What makes a build reproducible or hermetic, and what evidence does build provenance provide?**
 
-**Q5.8 [S]** What is typosquatting, and how would you detect it?
+- Distinguish an artifact checksum, a cryptographic signature, provenance, and a verified build process.
 
-**Q5.9 [S]** What is a compromised build tool, and what is a compromised CI/CD pipeline?
+### Q5.6 [S] — Artifact Promotion
+**Why is promoting the same immutable artifact across environments generally safer than rebuilding independently for each environment?**
 
-**Q5.10 [S]** How would you establish trusted repositories and immutable artifacts?
+- What must remain externalized as environment configuration, and what checks should occur at promotion time?
 
-**Q5.11 [S]** What is artifact signing, and what is provenance?
+### Q5.7 [S] — CI/CD Identity and Separation of Duties
+**How would you protect build and deployment pipelines against compromised tokens, over-privileged runners, and a single person pushing unreviewed changes to production?**
 
-**Q5.12 [S]** What is a hermetic build, and why does it matter?
+- Consider short-lived workload credentials, approval separation, protected branches, isolated runners, scoped secrets, and tamper-evident audit trails.
 
-**Q5.13 [S]** What is promotion instead of environment-specific rebuilds, and why is rebuilding per environment risky?
+### Q5.8 [S] — Vulnerability Prioritization
+**How would you prioritize a vulnerable or unsupported dependency when exploitability, reachability, exposure, and patch availability differ?**
 
-**Q5.14 [S]** What is patch prioritization, and what compensating controls would you use when patching is delayed?
+- How should teams document compensating controls and the deadline or trigger for reassessment?
 
-**Q5.15 [S]** What is canary rollout for vendor updates, and when would you use it?
+### Scenarios
 
-### Scenario-Based
+### Q5.9 [S] (Scenario) — Critical Dependency Without a Patch
+**Scenario:** A critical dependency has a published vulnerability, but no compatible patch is available.
 
-**Q5.16 [S] (Scenario)** A critical dependency has a published vulnerability, and no compatible patch exists.
+**Question:** How would you estimate actual risk, reduce exposure, monitor for exploitation, and decide when replacement or isolation is necessary?
 
-- **Q5.16.1:** How would you evaluate exploitability?
-- **Q5.16.2:** What compensating controls would you put in place while waiting for a fix?
-- **Q5.16.3:** When would you consider replacing the dependency?
+### Q5.10 [S] (Scenario) — Unexpected Transitive Dependency
+**Scenario:** A package appears in a production artifact, but no team can explain why it is included.
 
-**Q5.17 [S] (Scenario)** A transitive package appears in production, but no team knows why it is present.
+**Question:** How would you trace the dependency, determine whether it is needed, and remove it safely if appropriate?
 
-- **Q5.17.1:** How would an SBOM and dependency graph support the response?
-- **Q5.17.2:** How would you decide whether it can be removed?
+### Q5.11 [S] (Scenario) — Malicious Package or Pipeline Credential
+**Scenario:** A package under a trusted name or a stolen CI token is suspected of introducing a malicious artifact.
 
-**Q5.18 [S] (Scenario)** A package with a familiar name is downloaded from a public feed instead of the internal registry.
+**Question:** How would you identify affected builds and deployments, contain publication and promotion, verify artifact provenance, and recover trust?
 
-- **Q5.18.1:** How would source mapping and build policy prevent dependency confusion?
-- **Q5.18.2:** How would you audit for other packages with the same exposure?
+### Q5.12 [S] (Scenario) — Enterprise Program
+**Scenario:** You are establishing supply-chain controls for hundreds of repositories and services.
 
-**Q5.19 [S] (Scenario)** A CI token is used to publish a malicious artifact.
-
-- **Q5.19.1:** Which identity, approval, provenance, and signing controls would contain the attack?
-- **Q5.19.2:** How would you redesign the pipeline to prevent recurrence?
-
-**Q5.20 [S] (Scenario)** A trusted vendor update may have been compromised.
-
-- **Q5.20.1:** How would staged rollout and artifact verification limit the blast radius?
-- **Q5.20.2:** What would you do about deployments that already received the update?
-
-**Q5.21 [L] (Scenario)** You are building a supply-chain security program.
-
-- **Q5.21.1:** What would you standardize across teams?
-- **Q5.21.2:** How would you measure whether the program is reducing risk?
-
-**Q5.22 [A] (Scenario)** A portfolio-wide supply-chain incident is suspected.
-
-- **Q5.22.1:** How would inventory, ownership, containment, and coordinated recovery operate?
-- **Q5.22.2:** How would you communicate with stakeholders throughout?
+**Question:** Which controls would you standardize, which metrics would demonstrate risk reduction, and how would you coordinate a portfolio-wide incident?
 
 ---
 
 ## 6. A04: Cryptographic Failures
 
-### Fundamentals
+### Fundamentals and Lifecycle
 
-**Q6.1 [J]** What is a Cryptographic Failure? Give examples.
+### Q6.1 [J] — Sensitive Data and Cryptographic Goals
+**What is a cryptographic failure, and how should data classification influence protection requirements?**
 
-**Q6.2 [J]** What is sensitive-data classification, and why does it matter?
+- Distinguish confidentiality, integrity, authenticity, and non-repudiation where applicable.
 
-**Q6.3 [M]** What is data in transit, and what is data at rest?
+### Q6.2 [J] — Data in Transit and at Rest
+**What is the difference between protecting data in transit and data at rest, and what threats remain after encryption?**
 
-**Q6.4 [M]** What is plaintext transmission or storage, and why is it dangerous?
+### Q6.3 [M] — Password Storage
+**Why should passwords normally be stored using a dedicated password-hashing scheme instead of reversible encryption or a fast general-purpose hash?**
 
-**Q6.5 [M]** What are weak or obsolete algorithms? Give examples.
+- What roles do unique salts and configurable work factors play?
 
-**Q6.6 [M]** How should passwords be stored, and why should they not be encrypted?
+### Q6.4 [M] — Algorithm Selection
+**How would you identify weak or obsolete cryptographic choices, and how would you choose a modern construction without inventing your own cryptography?**
 
-### Implementation Depth
+### Q6.5 [S] — Authenticated Encryption and Nonces
+**What does authenticated encryption provide, and why can nonce or IV misuse undermine security even when a strong cipher is selected?**
 
-**Q6.7 [S]** What are hard-coded or exposed keys, and how would you detect them?
+- Explain why nonce requirements differ by algorithm and why reuse must be assessed against the selected construction.
 
-**Q6.8 [S]** What is secure randomness, and why is `Random` unsuitable for security?
+### Q6.6 [S] — Key Management
+**How would you design key generation, access, storage, rotation, revocation, backup, and recovery over the full key lifecycle?**
 
-**Q6.9 [S]** What is key generation, storage, rotation, and revocation, and how would you implement each?
+- Explain separation of duties, key hierarchy, envelope encryption, and the role of a KMS or HSM.
 
-**Q6.10 [S]** What is authenticated encryption, and why is it preferred over unauthenticated encryption?
+### Q6.7 [S] — TLS and Certificate Validation
+**What does TLS protect, and what security checks are lost if certificate or hostname validation is disabled?**
 
-**Q6.11 [S]** What is TLS, and what does it protect?
+### Q6.8 [S] — Constant-Time Operations and Secure Randomness
+**When are cryptographically secure randomness and constant-time comparisons relevant, and what can go wrong if ordinary pseudo-randomness or timing-sensitive comparisons are used?**
 
-**Q6.12 [S]** What is a key hierarchy, and what is envelope encryption?
+### Q6.9 [S] — Crypto Agility and Deletion
+**What are cryptographic agility and cryptographic deletion, and what operational dependencies can make them difficult?**
 
-**Q6.13 [S]** What is a nonce, and what happens if one is reused?
+- Consider data re-encryption, key versions, backups, replicas, retention obligations, and region-specific controls.
 
-**Q6.14 [S]** What is constant-time comparison, and why is it important?
+### Scenarios
 
-**Q6.15 [S]** What is certificate and trust-chain validation, and what can go wrong?
+### Q6.10 [S] (Scenario) — Reversible Passwords
+**Scenario:** Support staff can retrieve user passwords because they are stored with reversible encryption.
 
-**Q6.16 [S]** What is cryptographic deletion, and when would you use it?
+**Question:** How would you redesign password storage and account recovery, and how would you migrate existing accounts safely?
 
-**Q6.17 [S]** What is algorithm agility, and why is it important?
+- Do not imply that the server can transform an existing reversible ciphertext into a password hash without the user’s plaintext; discuss migration at authentication or a reset strategy.
 
-**Q6.18 [S]** What is a hardware security module, and when would you use one?
+### Q6.11 [S] (Scenario) — Key Stored Beside Backup
+**Scenario:** A database backup is encrypted, but its decryption key is stored in the same repository and access boundary.
 
-**Q6.19 [S]** What is emergency key-compromise response, and what would you do?
+**Question:** What trust boundaries must change, and how would you test restore capability without exposing the key?
 
-### Scenario-Based
+### Q6.12 [S] (Scenario) — Signing Key Exposure
+**Scenario:** A production signing key is found in source-control history.
 
-**Q6.20 [S] (Scenario)** Passwords are stored with reversible encryption so support staff can retrieve them.
+**Question:** How would you determine what it signs, revoke or replace trust safely, investigate prior use, and prevent recurrence?
 
-- **Q6.20.1:** How would you redesign storage and account recovery?
-- **Q6.20.2:** How would you migrate existing passwords without forcing every user to reset?
+### Q6.13 [L] / [A] (Scenario) — Cryptographic Standardization
+**Scenario:** A regulated platform uses multiple algorithms and key-management approaches across regions.
 
-**Q6.21 [S] (Scenario)** A database backup is encrypted, but the encryption key is stored beside it.
-
-- **Q6.21.1:** What trust boundary must change?
-- **Q6.21.2:** How would you design the key management so this cannot recur?
-
-**Q6.22 [S] (Scenario)** A production signing key is found in source control history.
-
-- **Q6.22.1:** What must be rotated, invalidated, investigated, and monitored?
-- **Q6.22.2:** How would you prevent secrets from reaching source control in the first place?
-
-**Q6.23 [S] (Scenario)** Encryption uses a repeated nonce with an authenticated cipher.
-
-- **Q6.23.1:** What security property is at risk?
-- **Q6.23.2:** How should nonce generation change?
-
-**Q6.24 [L] (Scenario)** You are governing cryptography across an engineering organization.
-
-- **Q6.24.1:** What would you standardize?
-- **Q6.24.2:** How would you handle teams that have already chosen different approaches?
-
-**Q6.25 [A] (Scenario)** You are designing a cryptographic architecture for a regulated system.
-
-- **Q6.25.1:** What compliance and audit requirements would shape the design?
-- **Q6.25.2:** How would you handle key lifecycle across regions?
+**Question:** How would you establish approved patterns, transition legacy data and keys, meet audit requirements, and manage regional availability and recovery?
 
 ---
 
 ## 7. A05: Injection
 
-### Fundamentals
+### Interpreter Boundaries
 
-**Q7.1 [J]** What is injection? Give examples.
+### Q7.1 [J] — Injection Fundamentals
+**What is injection, and why does it occur when data is interpreted as part of a command or executable expression?**
 
-**Q7.2 [J]** What is SQL injection, and how does it work?
+- Give examples involving SQL, HTML/JavaScript, operating-system commands, LDAP, and templates.
 
-**Q7.3 [J]** What is Cross-Site Scripting, and how does it differ from SQL injection?
+### Q7.2 [J] — SQL Injection
+**How does SQL injection occur, and how do parameterized queries prevent untrusted data from changing query structure?**
 
-**Q7.4 [M]** What is NoSQL injection, and how does it differ from SQL injection?
+### Q7.3 [J] — Cross-Site Scripting
+**What is cross-site scripting (XSS), and how does its execution context differ from SQL injection?**
 
-**Q7.5 [M]** What is command injection, and what is LDAP injection?
+### Q7.4 [M] — Dynamic Queries
+**How can an application safely support dynamic sorting, filtering, and query composition when SQL parameters cannot represent identifiers such as column names?**
 
-**Q7.6 [M]** What is expression injection, and where does it occur?
+- Distinguish values that can be parameterized from query structure that must come from a fixed allowlist or trusted query builder.
 
-**Q7.7 [M]** How do parameterized queries prevent SQL injection?
+### Q7.5 [M] — NoSQL, LDAP, Command, and Expression Injection
+**How do injection risks differ across database query languages, directory filters, shell commands, and expression evaluators?**
 
-**Q7.8 [M]** What is context-aware output encoding, and why is context important?
+- Why is escaping for one interpreter not a general-purpose defense for another?
 
-### Advanced Injection
+### Q7.6 [M] — Output Encoding and Sanitization
+**What is context-aware output encoding, and when is HTML sanitization required instead?**
 
-**Q7.9 [S]** What is second-order injection, and how does it differ from first-order?
+- Explain the difference between displaying untrusted text and intentionally allowing a restricted subset of HTML.
 
-**Q7.10 [S]** What is stored XSS, and what is DOM-based XSS?
+### Q7.7 [S] — Stored, Reflected, DOM-Based, and Second-Order Injection
+**How do stored, reflected, DOM-based, and second-order injection differ, and where should prevention occur?**
 
-**Q7.11 [S]** What is server-side template injection, and how would you prevent it?
+### Q7.8 [S] — Templates, Headers, and Logs
+**How can template injection, HTTP header injection, and log injection arise, and what context-appropriate controls prevent them?**
 
-**Q7.12 [S]** What is header injection, and what is log injection?
+### Q7.9 [S] — Validation, Canonicalization, and CSP
+**How should input validation and canonicalization complement output handling, and what role does Content Security Policy play in XSS defense?**
 
-**Q7.13 [S]** What are Unicode and canonicalization bypasses, and how would you prevent them?
+- Why are input filters and CSP not substitutes for context-safe rendering?
 
-**Q7.14 [S]** What are the limits of sanitization, and why is encoding preferred?
+### Q7.10 [S] — External Processes and Rich Text
+**How would you safely invoke an external process and safely support user-authored rich text?**
 
-**Q7.15 [S]** How does Content Security Policy act as defense in depth, and what does it not replace?
+- Consider avoiding a shell, passing arguments separately, allowlisting operations, resource limits, vetted HTML sanitizers, and safe rendering contexts.
 
-**Q7.16 [S]** What is allowlist validation, and when is it appropriate?
+### Scenarios
 
-**Q7.17 [S]** How would you safely invoke an external process, and what APIs would you use?
+### Q7.11 [S] (Scenario) — Quote Escaping in SQL
+**Scenario:** A developer escapes apostrophes before concatenating user input into a SQL statement.
 
-**Q7.18 [S]** How would you handle rich-text sanitization, and what libraries would you use?
+**Question:** Why is this fragile, and how would you replace the pattern and find similar queries across the codebase?
 
-### Scenario-Based
+### Q7.12 [S] (Scenario) — Untrusted Filename Passed to a Process
+**Scenario:** An API passes a user-supplied filename to a shell command.
 
-**Q7.19 [S] (Scenario)** A developer escapes single quotes before concatenating a SQL query.
+**Question:** How would you eliminate or constrain the interpreter boundary, validate the allowed operation, and limit the external process’s privileges and resources?
 
-- **Q7.19.1:** Why is parameterization still required?
-- **Q7.19.2:** How would you fix the pattern across the codebase?
+### Q7.13 [S] (Scenario) — Raw HTML Rendering
+**Scenario:** A Razor page renders user content as raw HTML, although other pages rely on automatic encoding.
 
-**Q7.20 [S] (Scenario)** A reporting endpoint allows users to choose sort columns and directions.
+**Question:** How would you determine whether to render plain text, sanitize a restricted HTML subset, or redesign the feature?
 
-- **Q7.20.1:** How would you support dynamic queries safely?
-- **Q7.20.2:** What would you standardize so other teams do not reintroduce the problem?
+### Q7.14 [S] (Scenario) — Canonicalization Bypass
+**Scenario:** An allowlist rejects obvious payloads but accepts a bypass involving alternate encodings or Unicode normalization.
 
-**Q7.21 [S] (Scenario)** Razor normally encodes output, but one page uses raw HTML rendering for user content.
+**Question:** At which boundary should input be decoded or canonicalized, and how would you ensure validation is applied to the representation actually consumed?
 
-- **Q7.21.1:** How would you distinguish encoding from sanitization?
-- **Q7.21.2:** How would you decide whether the page needs sanitization or a different rendering approach?
+### Q7.15 [L] / [A] (Scenario) — Secure Interpreter Use
+**Scenario:** Several teams use different databases, templates, and process APIs.
 
-**Q7.22 [S] (Scenario)** An API passes a user-supplied filename to a shell command.
-
-- **Q7.22.1:** How would you remove the command-injection boundary?
-- **Q7.22.2:** What would you change about the interface to the external process?
-
-**Q7.23 [S] (Scenario)** Stored user input is safe when written, but becomes executable in a later HTML or JavaScript context.
-
-- **Q7.23.1:** How would contextual output handling prevent second-order injection?
-- **Q7.23.2:** How would you test for this class of bug?
-
-**Q7.24 [S] (Scenario)** A file upload uses the submitted filename as a storage path.
-
-- **Q7.24.1:** Which path, content, size, and execution controls are needed?
-- **Q7.24.2:** How would you verify the controls are effective?
-
-**Q7.25 [S] (Scenario)** Validation rejects obvious payloads, but Unicode normalization bypasses the allowlist.
-
-- **Q7.25.1:** Where should canonicalization occur?
-- **Q7.25.2:** What would you change about the validation strategy?
-
-**Q7.26 [S] (Scenario)** A Content Security Policy blocks an XSS exploit in production.
-
-- **Q7.26.1:** Why must the underlying injection flaw still be fixed?
-- **Q7.26.2:** How would you communicate that to the team that considers the issue closed?
-
-**Q7.27 [L] (Scenario)** You are standardizing injection prevention across a codebase with multiple interpreter contexts.
-
-- **Q7.27.1:** What patterns would you require, and what would you forbid?
-- **Q7.27.2:** How would you detect drift from the standard?
-
-**Q7.28 [A] (Scenario)** You want to build injection resistance into a platform rather than relying on developer discipline.
-
-- **Q7.28.1:** What framework defaults and abstractions would you provide?
-- **Q7.28.2:** How would you measure adoption and effectiveness?
+**Question:** Which safe abstractions, framework defaults, static checks, and exception processes would you establish, and how would you measure adoption and defect recurrence?
 
 ---
 
 ## 8. A06: Insecure Design
 
-### Fundamentals
+### Design Reasoning
 
-**Q8.1 [J]** What is Insecure Design, and how does it differ from an implementation defect?
+### Q8.1 [J] — Insecure Design vs. Implementation Bug
+**What is Insecure Design, and how does it differ from implementing a sound security requirement incorrectly?**
 
-**Q8.2 [J]** What is a missing security control? Give an example.
+### Q8.2 [J] — Abuse Cases
+**How do use cases, misuse cases, and abuse cases differ, and how can they expose missing controls before code exists?**
 
-**Q8.3 [M]** What is business-logic abuse? Give an example.
+### Q8.3 [M] — Threat Modeling
+**What is threat modeling, when should it be performed, and what useful outputs should it produce?**
 
-**Q8.4 [M]** What are missing limits and abuse controls, and why are they design concerns?
+- Discuss assets, trust boundaries, attacker goals, threat scenarios, mitigations, owners, and residual risks.
 
-**Q8.5 [M]** What is threat modeling, and when should it be done?
+### Q8.4 [M] — Security Requirements and Invariants
+**How do security requirements and security invariants differ from general quality goals, and how would you make them testable?**
 
-**Q8.6 [M]** What are abuse and misuse cases, and how do they differ from use cases?
+- Give an example such as “a coupon is redeemed at most once” or “a tenant can never read another tenant’s data.”
 
-**Q8.7 [M]** What is a secure design pattern? Give an example.
+### Q8.5 [S] — Business Logic and Economic Abuse
+**How would you identify and constrain business-logic abuse, economic abuse, and resource-exhaustion abuse?**
 
-### Design Controls
+- Consider quotas, budgets, cost ceilings, rate limits, transaction value limits, and fraud signals.
 
-**Q8.8 [S]** What is trust-boundary review, and how would you conduct one?
+### Q8.6 [S] — State Transitions and Concurrency
+**How should a system enforce valid state transitions when requests may be repeated or processed concurrently?**
 
-**Q8.9 [S]** What are security requirements, and how do they differ from functional requirements?
+- Discuss atomicity, database constraints, optimistic concurrency, idempotency keys, and reconciliation.
 
-**Q8.10 [S]** What are security invariants, and how would you express one?
+### Q8.7 [S] — Fail-Secure Design
+**How should a system behave when a security dependency is unavailable, and how do you choose between denying, using a bounded cached decision, or another degraded mode?**
 
-**Q8.11 [S]** What is a race condition, and what is time-of-check/time-of-use?
+- Make the answer depend on the sensitivity, freshness requirements, and revocability of the decision—not on availability alone.
 
-**Q8.12 [S]** What is replay abuse, and how would you prevent duplicate transactions?
+### Scenarios
 
-**Q8.13 [S]** What is economic abuse, and what is resource-exhaustion abuse?
+### Q8.8 [S] (Scenario) — Concurrent Coupon Redemption
+**Scenario:** A coupon is validated for two requests at the same time, and both requests redeem it successfully.
 
-**Q8.14 [S]** What is a multi-tenant isolation model, and what design decisions does it involve?
+**Question:** What invariant was not enforced atomically, and how would you implement and test the redemption so concurrency cannot violate it?
 
-**Q8.15 [S]** What is trust minimization, and how does it reduce attack surface?
+### Q8.9 [S] (Scenario) — High-Entropy Reset Code Without Limits
+**Scenario:** A password-reset code has sufficient entropy but the endpoint permits unlimited attempts.
 
-**Q8.16 [S]** What are secure state transitions, and how would you model them?
+**Question:** Which abuse controls are missing, and how would you apply rate limits, expiry, single use, and monitoring without creating an easy denial-of-service path against legitimate users?
 
-### Scenario-Based
+### Q8.10 [S] (Scenario) — Ambiguous Payment Outcome
+**Scenario:** A payment request times out after the downstream provider may have accepted it; a retry could charge the customer twice.
 
-**Q8.17 [S] (Scenario)** A coupon can be redeemed repeatedly through concurrent requests even though each request passes validation.
+**Question:** How would idempotency, durable transaction state, provider reconciliation, and operational recovery work together?
 
-- **Q8.17.1:** Which invariant and concurrency control are missing?
-- **Q8.17.2:** How would you design the redemption so the invariant holds under concurrency?
+### Q8.11 [L] (Scenario) — Threat Modeling in the Lifecycle
+**Scenario:** Teams consider threat modeling too heavyweight to perform consistently.
 
-**Q8.18 [S] (Scenario)** A password-reset code has high entropy but unlimited attempts.
+**Question:** How would you risk-tier the process, integrate it into architecture and change reviews, and measure whether it discovers actionable risks?
 
-- **Q8.18.1:** Which design control is absent?
-- **Q8.18.2:** How would you add it without degrading the experience for legitimate users?
+### Q8.12 [A] (Scenario) — High-Value System Design
+**Scenario:** You are designing a system with sensitive data, financial actions, and multiple trust boundaries.
 
-**Q8.19 [S] (Scenario)** A payment workflow debits an account, then crashes before recording completion.
-
-- **Q8.19.1:** How should transaction and recovery semantics work?
-- **Q8.19.2:** How would you design the reconciliation process?
-
-**Q8.20 [S] (Scenario)** An authorization service times out, and the application grants access so users are not blocked.
-
-- **Q8.20.1:** When, if ever, is fail-open behavior acceptable?
-- **Q8.20.2:** What compensating controls would you add if it is unavoidable?
-
-**Q8.21 [S] (Scenario)** Repeated malformed uploads leak file handles until the service stops responding.
-
-- **Q8.21.1:** How would cleanup, limits, and stress testing expose and prevent this?
-- **Q8.21.2:** How would you test that the fix holds under sustained abuse?
-
-**Q8.22 [S] (Scenario)** An application accepts unlimited report complexity, causing CPU and database exhaustion.
-
-- **Q8.22.1:** Which resource and business limits belong in the design?
-- **Q8.22.2:** How would you communicate the limits to users?
-
-**Q8.23 [S] (Scenario)** Retries repeat a non-idempotent transaction after an ambiguous timeout.
-
-- **Q8.23.1:** How would idempotency and reconciliation prevent duplicate effects?
-- **Q8.23.2:** How would you test the ambiguous-outcome path?
-
-**Q8.24 [L] (Scenario)** You are integrating threat modeling into a development lifecycle.
-
-- **Q8.24.1:** When in the lifecycle would you require it, and how would you keep it lightweight?
-- **Q8.24.2:** How would you measure whether it is finding real risks?
-
-**Q8.25 [A] (Scenario)** You are designing a secure architecture for a high-value system.
-
-- **Q8.25.1:** What trust boundaries and invariants would you define up front?
-- **Q8.25.2:** How would you verify the design against them before implementation?
+**Question:** Which invariants, abuse cases, failure modes, and evidence requirements would you define before implementation, and how would you verify them at design and runtime?
 
 ---
 
 ## 9. A07: Authentication Failures
 
-### Fundamentals
+### Authentication and Session Fundamentals
 
-**Q9.1 [J]** What is an Authentication Failure? Give examples.
+### Q9.1 [J] — Authentication Failure
+**What is an authentication failure, and what are common causes involving credentials, recovery, sessions, or identity verification?**
 
-**Q9.2 [J]** What is a weak credential process, and what is a weak recovery process?
+### Q9.2 [M] — Credential Attacks and Enumeration
+**How do brute force, credential stuffing, password spraying, and user enumeration differ?**
 
-**Q9.3 [M]** What is credential stuffing, and how does it differ from brute force?
+- Which controls help each attack, and why is IP-only rate limiting often insufficient?
 
-**Q9.4 [M]** What is user enumeration, and how would you prevent it?
+### Q9.3 [M] — MFA
+**What threats does multi-factor authentication reduce, and which attacks can still succeed against MFA-protected accounts?**
 
-**Q9.5 [M]** Why is multi-factor authentication important, and what threats does it not eliminate?
+- Consider phishing-resistant methods, push fatigue, recovery paths, and stolen sessions.
 
-**Q9.6 [M]** What is a weak session identifier, and how would you generate strong ones?
+### Q9.4 [M] — Password and Recovery Design
+**What makes a secure password-reset or account-recovery process, beyond choosing a high-entropy token?**
 
-### Implementation Depth
+- Discuss single use, expiry, rate limiting, delivery-channel risk, identity proofing, session revocation, and user notification.
 
-**Q9.7 [S]** What is session fixation, and how would you prevent it?
+### Q9.5 [S] — Session Security
+**How would you prevent session fixation and decide when to rotate, expire, or revoke sessions?**
 
-**Q9.8 [S]** What is missing session invalidation, and when should sessions be invalidated?
+- Consider login, privilege changes, password reset, account recovery, suspected compromise, and logout semantics.
 
-**Q9.9 [S]** What is secure password hashing, and which algorithms are recommended?
+### Q9.6 [S] — Password Hashing and Frameworks
+**How would you select a password-hashing scheme and configure it over time, and why prefer a maintained identity framework over custom authentication primitives?**
 
-**Q9.10 [S]** What is rate limiting, and what is anomaly detection in the authentication context?
+### Q9.7 [S] — Adaptive Defense and Step-Up Authentication
+**How would you combine rate limiting, risk signals, anomaly detection, and step-up authentication without relying on a single brittle signal?**
 
-**Q9.11 [S]** What is a proven identity framework, and why use one instead of custom authentication?
+### Q9.8 [S] — Federated Login and Token Replay
+**What risks arise in federated login, account linking, refresh-token handling, and replay of bearer credentials?**
 
-**Q9.12 [S]** What is credential-stuffing defense, and what is adaptive authentication?
+- Distinguish token replay from replay of a business transaction, and explain where revocation and sender-constraining may help.
 
-**Q9.13 [S]** What is MFA fatigue, and what are recovery risks?
+### Q9.9 [S] — Authentication Dependency Failure
+**How should an application behave when its identity provider or authentication dependency is unavailable?**
 
-**Q9.14 [S]** What is token replay, and what is session replay?
+- Discuss existing sessions, new logins, cached validation material, emergency access, and the risk of extending trust beyond its intended lifetime.
 
-**Q9.15 [S]** What is refresh-token rotation, and why is it important?
+### Scenarios
 
-**Q9.16 [S]** What are federated-login threats, and what are account-linking risks?
+### Q9.10 [S] (Scenario) — Distributed Credential Stuffing
+**Scenario:** Credential-stuffing traffic is distributed across thousands of IP addresses, while aggressive throttling also blocks legitimate users.
 
-**Q9.17 [S]** What is authentication dependency failure, and how would you handle it?
+**Question:** How would you combine identity-, device-, behavior-, and network-based signals, and how would you measure both attack resistance and user impact?
 
-**Q9.18 [S]** What is step-up authentication, and when would you require it?
+### Q9.11 [S] (Scenario) — Password Change Leaves Sessions Active
+**Scenario:** A user changes a password, but sessions and refresh tokens on other devices remain usable.
 
-**Q9.19 [S]** What is reauthentication for sensitive actions, and how would you implement it?
+**Question:** How should revocation behavior depend on the reason for the change, and how would you make the behavior consistent across applications and token types?
 
-### Scenario-Based
+### Q9.12 [L] / [A] (Scenario) — Authentication Governance
+**Scenario:** Many applications use different login, recovery, MFA, and session-expiry rules.
 
-**Q9.20 [S] (Scenario)** A password-reset endpoint reveals whether an email exists.
-
-- **Q9.20.1:** How would you preserve usability while reducing enumeration?
-- **Q9.20.2:** How would you test the endpoint for timing and response differences?
-
-**Q9.21 [S] (Scenario)** Credential-stuffing traffic is distributed across thousands of IP addresses.
-
-- **Q9.21.1:** Which identity-based, behavioral, and MFA controls would you combine?
-- **Q9.21.2:** How would you measure whether the defenses are working?
-
-**Q9.22 [S] (Scenario)** A password change leaves existing sessions active.
-
-- **Q9.22.1:** How would you decide which sessions and tokens to revoke?
-- **Q9.22.2:** How would you communicate the change to users with legitimate sessions on other devices?
-
-**Q9.23 [S] (Scenario)** Login throttling is blocking legitimate users during a coordinated attack.
-
-- **Q9.23.1:** How would you redesign throttling so it does not become a denial-of-service tool?
-- **Q9.23.2:** What signals would you use to distinguish attackers from legitimate users?
-
-**Q9.24 [S] (Scenario)** A password reset can be brute-forced because the code space is small.
-
-- **Q9.24.1:** How would you design a secure password-reset flow?
-- **Q9.24.2:** What controls would you add around code generation, storage, and verification?
-
-**Q9.25 [L] (Scenario)** You are designing authentication for a high-security application.
-
-- **Q9.25.1:** What controls would you require beyond a standard implementation?
-- **Q9.25.2:** How would you balance security with usability?
-
-**Q9.26 [A] (Scenario)** You must govern authentication across many applications.
-
-- **Q9.26.1:** What would you standardize, and what would you leave to application teams?
-- **Q9.26.2:** How would you audit compliance without blocking delivery?
+**Question:** What would you standardize in a shared identity platform, what remains application-specific, and how would you verify compliance without preventing justified exceptions?
 
 ---
 
-## 10. A08: Software & Data Integrity Failures
+## 10. A08: Software or Data Integrity Failures
 
-### Fundamentals
+### Integrity and Trust Boundaries
 
-**Q10.1 [J]** What is a Software or Data Integrity Failure? Give examples.
+### Q10.1 [J] — Integrity Failure
+**What is a software or data integrity failure, and how does it differ from a confidentiality failure?**
 
-**Q10.2 [J]** What is trusting code or data without integrity verification?
+### Q10.2 [J] — Unsigned Updates and Untrusted Scripts
+**Why must software updates, plugins, scripts, and other executable content come from trusted sources and be verified appropriately?**
 
-**Q10.3 [M]** What are unsigned software and updates, and why are they dangerous?
+### Q10.3 [M] — Deserialization
+**What makes deserialization unsafe, and why does the risk depend on the serializer, type-handling features, input trust, and resulting object behavior?**
 
-**Q10.4 [M]** What is an untrusted script or plugin, and what is an untrusted CDN?
+- Distinguish parsing untrusted JSON into a fixed data model from allowing input to choose arbitrary runtime types.
 
-**Q10.5 [M]** What is insecure deserialization, and why is it dangerous?
+### Q10.4 [M] — Overposting and Mass Assignment
+**What are overposting and mass assignment, and how can request contracts prevent client-controlled updates to server-owned fields?**
 
-**Q10.6 [M]** What is client-controlled trusted state? Give an example.
+### Q10.5 [S] — Artifact Integrity
+**What do checksums, digital signatures, attestations, and provenance each establish, and what must be trusted for verification to be meaningful?**
 
-### Implementation Depth
+### Q10.6 [S] — Signed State and Replay
+**What security properties can signed client-side state provide, and why does signing alone not prevent replay or make client-supplied claims automatically authorized?**
 
-**Q10.7 [S]** What is overposting, and what is mass assignment?
+### Q10.7 [S] — Third-Party JavaScript and SRI
+**What risks arise from third-party JavaScript, and how do Subresource Integrity (SRI), CSP, dependency minimization, and isolation complement one another?**
 
-**Q10.8 [S]** What is an artifact signature, and how does it protect integrity?
+### Q10.8 [S] — Trusted Update Channels
+**How would you verify an update and protect against rollback, freeze, or downgrade attacks as well as unauthorized modification?**
 
-**Q10.9 [S]** What is a trusted data source, and how would you establish trust?
+### Scenarios
 
-**Q10.10 [S]** What is a safe serialization format, and how would you handle type safety?
+### Q10.9 [S] (Scenario) — Arbitrary Runtime Types
+**Scenario:** An API accepts serialized data that allows the sender to choose arbitrary runtime types.
 
-**Q10.11 [S]** What is unsafe polymorphic deserialization, and how would you prevent it?
+**Question:** How would you determine whether the serializer can instantiate dangerous types, replace the design with an explicit contract, and search for similar patterns elsewhere?
 
-**Q10.12 [S]** What is signed state, and what is replay protection?
+### Q10.10 [S] (Scenario) — Client-Bound Administrative Field
+**Scenario:** A request DTO accepts an `IsAdmin` field that the UI never displays, and the server maps the entire request into a persisted entity.
 
-**Q10.13 [S]** What is build and deployment artifact verification, and how would you implement it?
+**Question:** How would explicit request models and server-controlled updates fix the issue, and how would you test for overposting systematically?
 
-**Q10.14 [S]** What is a trusted update channel, and how would you verify updates?
+### Q10.11 [S] (Scenario) — Compromised Third-Party Script
+**Scenario:** A vendor-hosted script changes upstream and begins collecting information from the application page.
 
-**Q10.15 [S]** What is third-party JavaScript trust, and how would you mitigate the risk?
+**Question:** How would you contain the exposure, determine which pages and users were affected, and choose suitable integrity, isolation, and vendor-governance controls?
 
-**Q10.16 [S]** What is client-side data tampering, and how would you detect it?
+### Q10.12 [L] / [A] (Scenario) — Integrity Across Vendors
+**Scenario:** A distributed product consumes artifacts and data from multiple vendors and internal pipelines.
 
-**Q10.17 [S]** What is mass-assignment boundary enforcement, and how would you implement it?
-
-**Q10.18 [S]** What is the difference between integrity and confidentiality, and when does each matter more?
-
-**Q10.19 [S]** What is Subresource Integrity, and how would you use it?
-
-### Scenario-Based
-
-**Q10.20 [S] (Scenario)** An application downloads and executes updates without checking a signature.
-
-- **Q10.20.1:** How would you establish update trust and rollback safety?
-- **Q10.20.2:** How would you migrate existing deployments to the new mechanism?
-
-**Q10.21 [S] (Scenario)** An API accepts serialized objects that specify arbitrary runtime types.
-
-- **Q10.21.1:** How would you remove the unsafe deserialization path?
-- **Q10.21.2:** How would you audit the rest of the codebase for similar issues?
-
-**Q10.22 [S] (Scenario)** A request DTO binds an `IsAdmin` property that the UI never displays.
-
-- **Q10.22.1:** How would explicit contracts and server-controlled fields prevent overposting?
-- **Q10.22.2:** How would you test for overposting across the API?
-
-**Q10.23 [S] (Scenario)** A third-party script loaded by the application is modified upstream.
-
-- **Q10.23.1:** Which trust, integrity, and isolation decisions would you revisit?
-- **Q10.23.2:** How would you contain the impact on users who already loaded the compromised script?
-
-**Q10.24 [S] (Scenario)** A signed token is replayed.
-
-- **Q10.24.1:** How would you prevent it going forward?
-- **Q10.24.2:** How would you handle tokens already issued?
-
-**Q10.25 [L] (Scenario)** You are designing integrity controls for a distributed system.
-
-- **Q10.25.1:** What would you verify at each boundary?
-- **Q10.25.2:** How would you balance integrity checks against latency?
-
-**Q10.26 [A] (Scenario)** You must establish trust across a multi-vendor supply chain.
-
-- **Q10.26.1:** What verification would you require from each vendor?
-- **Q10.26.2:** How would you handle a vendor that cannot meet the standard?
+**Question:** What would you verify at each trust boundary, how would you handle a vendor that cannot meet the standard, and how would you balance verification cost against risk?
 
 ---
 
 ## 11. A09: Security Logging & Alerting Failures
 
-### Fundamentals
+### Useful and Safe Telemetry
 
-**Q11.1 [J]** What is a Security Logging and Alerting Failure? Give examples.
+### Q11.1 [J] — Security Events
+**Which authentication, authorization, administrative, and high-value business events should be logged, and what purpose should each log serve?**
 
-**Q11.2 [J]** Why are authentication events important to log, and why are authorization events important to log?
+### Q11.2 [J] — Sensitive Data in Logs
+**Which data should generally not be logged, and how would you prevent credentials, bearer tokens, secrets, and unnecessary personal data from entering logs?**
 
-**Q11.3 [M]** What is a high-value transaction audit, and what should it include?
+### Q11.3 [M] — Structured Logs and Correlation
+**What do structured logging, correlation identifiers, and consistent event schemas contribute to incident investigation?**
 
-**Q11.4 [M]** What is log correlation, and what context is needed?
+- Why should client-supplied correlation values be validated or treated as untrusted metadata?
 
-**Q11.5 [M]** What is log tampering, and how would you protect logs?
+### Q11.4 [M] — Log Integrity and Access
+**How would you protect logs against unauthorized reading, modification, and deletion?**
 
-**Q11.6 [M]** What sensitive data should never be logged, and how would you prevent it?
+### Q11.5 [S] — Audit vs. Operational Logs
+**When should audit records be separated from operational diagnostics, and what integrity, retention, access, and privacy requirements apply to each?**
 
-**Q11.7 [M]** Why is alerting important, and what makes an alert actionable?
+### Q11.6 [S] — Alert Quality and Detection Coverage
+**How would you design actionable security alerts and measure detection coverage, false positives, time to detect, and time to respond?**
 
-### Implementation Depth
+### Q11.7 [S] — Pipeline Failure and Resilience
+**How should a service detect dropped, delayed, or unavailable log delivery, and how should it behave when required audit events cannot be durably recorded?**
 
-**Q11.8 [S]** What is a centralized log, and how would you protect it?
+- The answer should distinguish audit-critical actions from ordinary telemetry and make the business/security trade-off explicit.
 
-**Q11.9 [S]** What is log retention, and what is time synchronization?
+### Scenarios
 
-**Q11.10 [S]** What is a security event taxonomy, and how would you define one?
+### Q11.8 [S] (Scenario) — Account Takeover Without Useful Logs
+**Scenario:** An account takeover is discovered, but logs record only HTTP status codes.
 
-**Q11.11 [S]** What is a tamper-evident log, and how would you implement one?
+**Question:** What event context would you add to investigate and detect similar activity while minimizing sensitive data collection?
 
-**Q11.12 [S]** What is cross-service event correlation, and how would you implement it?
+### Q11.9 [S] (Scenario) — Secrets Exposed in Logs
+**Scenario:** Production logs contain bearer tokens, passwords, and personal data.
 
-**Q11.13 [S]** What is alert quality, and how would you control false positives?
+**Question:** How would you contain the incident, decide whether credentials must be revoked, handle retained copies, and prevent recurrence across all logging sinks?
 
-**Q11.14 [S]** What is detection coverage, and what is response time?
+### Q11.10 [S] (Scenario) — Forged Log Entries
+**Scenario:** An attacker supplies line breaks and crafted text that make application logs appear to contain events that never occurred.
 
-**Q11.15 [S]** What is log pipeline failure monitoring, and why does it matter?
+**Question:** How would structured logging, safe encoding, schema validation, and log viewer design mitigate the issue, and how would you test the fix?
 
-**Q11.16 [S]** What is audit-log separation, and why separate audit from operational logs?
+### Q11.11 [S] (Scenario) — Alert Fatigue
+**Scenario:** A critical alert fires thousands of times and is routinely ignored.
 
-**Q11.17 [S]** What are privacy and retention constraints, and how do they affect logging?
+**Question:** How would you improve aggregation, thresholds, severity, ownership, runbooks, and feedback while ensuring that suppression does not hide a real incident?
 
-**Q11.18 [S]** How would you log without leaking sensitive data, and what redaction strategies exist?
+### Q11.12 [L] / [A] (Scenario) — Enterprise Detection and Response
+**Scenario:** You are designing security logging and alerting across a large platform with privacy and retention obligations.
 
-### Scenario-Based
-
-**Q11.19 [S] (Scenario)** Account takeover occurred, but logs contain only successful HTTP status codes.
-
-- **Q11.19.1:** Which security events and context were missing?
-- **Q11.19.2:** What would you add to enable detection next time?
-
-**Q11.20 [S] (Scenario)** Logs contain bearer tokens, passwords, and personal data.
-
-- **Q11.20.1:** How would you contain the exposure?
-- **Q11.20.2:** How would you redesign redaction across the logging pipeline?
-
-**Q11.21 [S] (Scenario)** Attackers inject line breaks into a username and forge log entries.
-
-- **Q11.21.1:** How should structured logging and encoding address this?
-- **Q11.21.2:** How would you verify the fix?
-
-**Q11.22 [S] (Scenario)** Authorization denials surge after a deployment.
-
-- **Q11.22.1:** How would you distinguish an attack from a policy regression?
-- **Q11.22.2:** What dashboards or alerts would you consult first?
-
-**Q11.23 [S] (Scenario)** A critical alert fires thousands of times, and responders ignore it.
-
-- **Q11.23.1:** How would aggregation, thresholds, and runbooks improve actionability?
-- **Q11.23.2:** How would you rebuild trust in the alerting system?
-
-**Q11.24 [S] (Scenario)** An attacker deletes local logs after compromising a server.
-
-- **Q11.24.1:** How should log transport, access control, and integrity change?
-- **Q11.24.2:** How would you verify the new design is resilient?
-
-**Q11.25 [S] (Scenario)** The logging platform is unavailable during a critical business window.
-
-- **Q11.25.1:** Should sensitive transactions continue, fail, or buffer audit records?
-- **Q11.25.2:** How would you decide what trade-off is acceptable?
-
-**Q11.26 [L] (Scenario)** You are designing security logging for a platform.
-
-- **Q11.26.1:** What would you standardize across services?
-- **Q11.26.2:** How would you balance audit requirements with privacy and cost?
-
-**Q11.27 [A] (Scenario)** You must build a detection and response capability.
-
-- **Q11.27.1:** What detection coverage would you prioritize?
-- **Q11.27.2:** How would you measure the effectiveness of the program?
+**Question:** What would you standardize, how would you validate end-to-end event delivery, and which outcome measures would show the program is effective?
 
 ---
 
 ## 12. A10: Mishandling of Exceptional Conditions
 
-### Fundamentals
+### Failure Semantics
 
-**Q12.1 [J]** What is Mishandling of Exceptional Conditions? Give examples.
+### Q12.1 [J] — Exceptional Conditions
+**What does Mishandling of Exceptional Conditions cover, and what security failures can arise when abnormal inputs, timeouts, or internal errors are handled incorrectly?**
 
-**Q12.2 [J]** What is missing malformed-input handling, and why is it dangerous?
+### Q12.2 [J] — Exceptions and Return Values
+**What risks arise when a program ignores exceptions, fails to check an error result, or reports success after a failed operation?**
 
-**Q12.3 [M]** What are unchecked errors and return values, and what problems do they cause?
+### Q12.3 [M] — Fail-Open vs. Fail-Closed
+**What is the difference between fail-open and fail-closed behavior, and why is the appropriate choice context-dependent?**
 
-**Q12.4 [M]** What is an uncaught exception, and what is an ignored exception?
+- Explain why an authorization failure must not silently become an allow decision.
 
-**Q12.5 [M]** What is failing open, and why is it dangerous?
+### Q12.4 [M] — Partial State and Resource Cleanup
+**How can exceptions leave partial business state or leak file handles, connections, memory, or other resources?**
 
-**Q12.6 [M]** What is partial transaction state, and how would you prevent it?
+### Q12.5 [S] — Error Responses and Central Handling
+**How should an application separate safe client errors from protected diagnostic details, and what should centralized exception handling do beyond returning a generic response?**
 
-**Q12.7 [M]** What is a resource cleanup failure, and what problems does it cause?
+### Q12.6 [S] — Retries, Timeouts, and Cancellation
+**How would you define retry, timeout, cancellation, rollback, and idempotency behavior for operations that cross service boundaries?**
 
-### Implementation Depth
+- Why can automatic retries amplify load or duplicate side effects?
 
-**Q12.8 [S]** What are sensitive error details, and how would you avoid leaking them?
+### Q12.7 [S] — Error Storms and Resource Exhaustion
+**How can malformed input and repeated failures cause denial of service through CPU, memory, handles, downstream calls, or log amplification?**
 
-**Q12.9 [S]** What is centralized exception handling, and how would you implement it?
+### Q12.8 [S] — Fault Injection
+**How do fault injection, stress testing, and concurrency testing differ, and when would you use each to validate safe failure behavior?**
 
-**Q12.10 [S]** What is fail-secure behavior, and how does it differ from fail-open?
+### Scenarios
 
-**Q12.11 [S]** What are resource limits and recovery, and why are they security controls?
+### Q12.9 [S] (Scenario) — Authorization Dependency Timeout
+**Scenario:** An authorization service times out, and a catch-all handler grants access so users are not blocked.
 
-**Q12.12 [S]** What is fail-open authorization, and when, if ever, is it acceptable?
+**Question:** How would you redesign the failure path and test degraded-mode behavior? Under what narrowly defined conditions, if any, could a bounded cached decision be acceptable?
 
-**Q12.13 [S]** What are partial distributed operations, and how would you handle them?
+### Q12.10 [S] (Scenario) — Crash Leaves Partial State
+**Scenario:** A process crashes after one service commits a change but before a second service records completion.
 
-**Q12.14 [S]** What are exception-driven resource leaks, and how would you prevent them?
+**Question:** How would you define transaction boundaries, durable state, retries, compensation, and reconciliation so recovery does not duplicate or lose effects?
 
-**Q12.15 [S]** What are error storms, and what is log amplification?
+### Q12.11 [S] (Scenario) — Malformed Input Exhausts Resources
+**Scenario:** Repeated malformed uploads exhaust CPU, memory, and file handles until the service stops responding.
 
-**Q12.16 [S]** What is inconsistent retry and rollback behavior, and how would you standardize it?
+**Question:** Which parsing limits, quotas, timeouts, resource-lifetime controls, and abuse tests would you add at the edge and application layers?
 
-**Q12.17 [S]** What is cancellation and timeout propagation, and why does it matter?
+### Q12.12 [L] / [A] (Scenario) — Platform Failure Semantics
+**Scenario:** Services implement exception handling and retry behavior inconsistently across a distributed platform.
 
-**Q12.18 [S]** What are concurrency and race failures, and how would you test for them?
-
-**Q12.19 [S]** What is fault injection, and what is stress testing?
-
-### Scenario-Based
-
-**Q12.20 [S] (Scenario)** A global exception handler returns generic errors but silently swallows every exception.
-
-- **Q12.20.1:** How would you preserve safe responses, rollback, logging, and alerting?
-- **Q12.20.2:** How would you prevent this pattern from being reintroduced?
-
-**Q12.21 [S] (Scenario)** A process crashes mid-operation, leaving partial state.
-
-- **Q12.21.1:** How should transaction and recovery semantics work?
-- **Q12.21.2:** How would you test the recovery path?
-
-**Q12.22 [S] (Scenario)** An authorization service times out, and access is granted so users are not blocked.
-
-- **Q12.22.1:** When is fail-open acceptable, and when is it not?
-- **Q12.22.2:** What compensating controls would you add if fail-open is required?
-
-**Q12.23 [S] (Scenario)** Repeated malformed input causes CPU, memory, and file handles to be exhausted.
-
-- **Q12.23.1:** How would resource limits, quotas, and timeouts prevent the failure?
-- **Q12.23.2:** What stress testing would you add to catch this before production?
-
-**Q12.24 [S] (Scenario)** The same exception fires thousands of times per minute, and the logs are unreadable.
-
-- **Q12.24.1:** How would you aggregate repeated errors without losing actionable detail?
-- **Q12.24.2:** What alerts should fire on anomalous failure rates?
-
-**Q12.25 [L] (Scenario)** You are designing exceptional-condition handling for a distributed system.
-
-- **Q12.25.1:** What failure semantics would you standardize across services?
-- **Q12.25.2:** How would you verify they hold under partial failure?
-
-**Q12.26 [A] (Scenario)** You must build resilient failure semantics into a platform.
-
-- **Q12.26.1:** What platform-level patterns would you provide to teams?
-- **Q12.26.2:** How would you measure whether the patterns are being applied?
+**Question:** Which resilience patterns and observability standards would you provide, which semantics remain domain-specific, and how would you verify the platform under partial failure?
 
 ---
 
 ## 13. Cross-Cutting Controls & Implementation
 
-**Q13.1 [J]** What is server-side enforcement, and why can't client-side controls be trusted?
+### Q13.1 [J] — Server-Side Enforcement
+**Why must security-critical validation and authorization be enforced on the server even when the UI hides controls or validates input?**
 
-**Q13.2 [J]** What is input validation, and what is output encoding?
+### Q13.2 [J] — Validation, Encoding, and Sanitization
+**How do input validation, output encoding, and sanitization differ, and when is each appropriate?**
 
-**Q13.3 [M]** What are secure defaults? Give an example.
+### Q13.3 [M] — Secure Defaults
+**What makes a default secure, and how should applications expose or govern exceptions to that default?**
 
-**Q13.4 [M]** How do validation and encoding complement each other, and when is each appropriate?
+### Q13.4 [S] — Authorization Coverage
+**How would you test that authorization is consistently enforced across routes, HTTP methods, resource types, properties, background jobs, exports, and alternate workflows?**
 
-**Q13.5 [S]** What is safe failure, and how does it relate to exceptional conditions?
+### Q13.5 [S] — Browser Session Protections
+**How do `Secure`, `HttpOnly`, and `SameSite` cookie attributes work, and what attacks do they not independently prevent?**
 
-**Q13.6 [S]** How would you enforce authorization on every request path, and what would you check?
+- Explain how cookie choices interact with CSRF defenses, cross-site workflows, HTTPS, and browser behavior.
 
-**Q13.7 [S]** How would you deny unlisted actions, and what should the default behavior be?
+### Q13.6 [S] — CSRF and Redirects
+**How would you protect cookie-authenticated state-changing requests against CSRF and validate post-login redirects against open-redirect attacks?**
 
-**Q13.8 [S]** How would you avoid trusting client-supplied authority, and what would you validate server-side?
+### Q13.7 [S] — Browser Storage and CSP
+**What are the security trade-offs of storing credentials or tokens in browser-accessible storage, and how can CSP reduce—but not eliminate—the impact of XSS?**
 
-**Q13.9 [S]** How would you authorize file and URL path access?
+### Q13.8 [S] — Baseline Hardening
+**How would configuration-as-code, minimal runtime images, reduced services, and automated configuration checks reinforce one another?**
 
-**Q13.10 [S]** What is outbound URL allowlisting, and what is egress restriction?
+### Q13.9 [S] — Security Testing by Boundary
+**How would you build a reusable test matrix across roles, tenants, resource ownership, input contexts, and dependency failure modes?**
 
-**Q13.11 [S]** How would you test authorization across roles, resources, and tenants?
+### Q13.10 [L] / [A] (Scenario) — Browser and Application Baselines
+**Scenario:** Many applications need consistent browser, cookie, redirect, and server-side security settings but have different product requirements.
 
-**Q13.12 [S]** What are secure, HttpOnly, and SameSite cookies, and how does each protect against attacks?
-
-**Q13.13 [S]** What is a CSRF token, and how does it work?
-
-**Q13.14 [S]** What is session rotation after authentication, and why is it important?
-
-**Q13.15 [S]** What is session revocation, and how would you implement it?
-
-**Q13.16 [S]** What is Content Security Policy, and how would you deploy one safely?
-
-**Q13.17 [S]** What is safe redirect validation, and how would you prevent open redirects?
-
-**Q13.18 [S]** Why avoid sensitive data in browser storage, and what alternatives exist?
-
-**Q13.19 [S]** What is configuration as code, and why does it matter for security?
-
-**Q13.20 [S]** What is baseline hardening, and how would you maintain it?
-
-**Q13.21 [S]** What are minimal images and services, and how do they reduce attack surface?
-
-**Q13.22 [S]** What automated configuration checks would you add, and what would they catch?
-
-**Q13.23 [S] (Scenario)** A cookie works in development but not in production.
-
-- **Q13.23.1:** How would you reason about `SameSite`, `Secure`, domains, and browser rules?
-- **Q13.23.2:** How would you test the fix without breaking legitimate users?
-
-**Q13.24 [S] (Scenario)** You need to test CSRF protection across an application.
-
-- **Q13.24.1:** What would you cover?
-- **Q13.24.2:** How would you automate the tests?
-
-**Q13.25 [L] (Scenario)** You are defining a standard browser security configuration for the platform.
-
-- **Q13.25.1:** What would you standardize across applications?
-- **Q13.25.2:** How would you handle applications with legitimate deviations?
-
-**Q13.26 [A] (Scenario)** You must govern browser security across many applications.
-
-- **Q13.26.1:** How would you measure compliance?
-- **Q13.26.2:** How would you handle non-compliance without blocking delivery?
+**Question:** What would you standardize, how would you support safe rollout and legitimate deviations, and how would you monitor compliance over time?
 
 ---
 
@@ -978,318 +838,244 @@
 
 ### API Security
 
-**Q14.1 [S]** What is object-level authorization, function-level authorization, and property-level authorization in an API?
+### Q14.1 [S] — API Authorization Model
+**How would you combine object-, function-, and property-level authorization in an API, and how would you prevent mass assignment?**
 
-**Q14.2 [S]** What is mass assignment, and how would you prevent it in an API?
+### Q14.2 [S] — Resource Consumption
+**How would you limit API resource consumption across page size, query complexity, uploads, concurrency, execution time, and expensive downstream operations?**
 
-**Q14.3 [S]** What is unrestricted resource consumption, and what are pagination and query-complexity limits?
+- How would you set limits based on business requirements and service capacity?
 
-**Q14.4 [S]** How would you handle file upload safely, and how would you handle file download?
+### Q14.3 [S] — Schema and Content Validation
+**How should an API validate request schemas, content types, payload size, and unexpected fields without treating schema validation as a substitute for authorization?**
 
-**Q14.5 [S]** What is schema validation, and what is content-type validation?
+### Q14.4 [S] — Rate Limiting
+**How do rate limits by IP, identity, tenant, operation, and resource differ, and how would you handle distributed deployments and legitimate bursts?**
 
-**Q14.6 [S]** What is rate limiting by identity, and what about rate limiting by resource?
+### Q14.5 [S] — Inventory and Version Retirement
+**How would you maintain an API inventory, identify undocumented or obsolete endpoints, and retire versions without leaving unmanaged attack surfaces?**
 
-**Q14.7 [S]** What is API inventory, and what is version retirement?
+### Q14.6 [L] / [A] (Scenario) — API Security Standards
+**Scenario:** Different teams publish APIs with inconsistent authorization, limits, schemas, and deprecation practices.
 
-**Q14.8 [S] (Scenario)** An API accepts unlimited page size.
-
-- **Q14.8.1:** What attack is possible?
-- **Q14.8.2:** What limits would you set, and how would you communicate them?
-
-**Q14.9 [S] (Scenario)** An API trusts a client-supplied role.
-
-- **Q14.9.1:** How would you fix it?
-- **Q14.9.2:** How would you audit for other client-trusted authority across the API?
-
-**Q14.10 [L] (Scenario)** You are securing an API estate.
-
-- **Q14.10.1:** What standards would you enforce?
-- **Q14.10.2:** How would you detect APIs that have drifted from the standard?
-
-**Q14.11 [A] (Scenario)** You must govern API security across teams.
-
-- **Q14.11.1:** What would you centralize, and what would you leave to each team?
-- **Q14.11.2:** How would you measure effectiveness?
+**Question:** What belongs in a shared gateway or platform capability, what must remain in service logic, and how would you detect security drift?
 
 ### Cloud-Native Security
 
-**Q14.12 [S]** What is workload identity, and how does it differ from static credentials?
+### Q14.7 [S] — Workload Identity and IAM
+**What is workload identity, why is it generally preferable to long-lived static credentials, and how would you scope cloud permissions to least privilege?**
 
-**Q14.13 [S]** What is least-privilege IAM?
+### Q14.8 [S] — Secrets and Rotation
+**How should services obtain, use, rotate, and revoke secrets without exposing them in source code, logs, images, or build output?**
 
-**Q14.14 [S]** What are network egress controls, and why do they matter for SSRF?
+### Q14.9 [S] — Network Egress and SSRF
+**How do egress restrictions, metadata-service protections, network segmentation, and application-level destination checks complement one another?**
 
-**Q14.15 [S]** What is secret injection, and what is secret rotation?
+### Q14.10 [S] — Containers and Admission Policies
+**Which container image, runtime, workload, and admission controls help prevent a compromised application from gaining unnecessary privileges?**
 
-**Q14.16 [S]** What is image scanning, and what is deployment scanning?
+### Q14.11 [S] — Runtime Detection and Isolation
+**What can runtime detection reveal that image scanning cannot, and what isolation boundaries matter in a shared cluster?**
 
-**Q14.17 [S]** What are admission policies in a container platform?
+### Q14.12 [L] / [A] (Scenario) — Multi-Tenant Cloud Platform
+**Scenario:** A shared cloud-native platform must serve tenants with different sensitivity and regulatory requirements.
 
-**Q14.18 [S]** What is runtime detection?
-
-**Q14.19 [S]** What are tenant and namespace isolation in a shared cluster?
-
-**Q14.20 [S] (Scenario)** A workload has broad cloud permissions that exceed what it needs.
-
-- **Q14.20.1:** How would you reduce them?
-- **Q14.20.2:** How would you keep them reduced as the workload evolves?
-
-**Q14.21 [S] (Scenario)** An SSRF attack reaches cloud metadata endpoints.
-
-- **Q14.21.1:** What controls would prevent it?
-- **Q14.21.2:** How would you verify the controls hold across services?
-
-**Q14.22 [L] (Scenario)** You are designing cloud-native security for a new platform.
-
-- **Q14.22.1:** What identity, network, and admission controls would you standardize?
-- **Q14.22.2:** How would you handle teams that need elevated permissions?
-
-**Q14.23 [A] (Scenario)** You must govern cloud security across a multi-tenant platform.
-
-- **Q14.23.1:** How would you balance tenant isolation against operational cost?
-- **Q14.23.2:** How would you handle a regulated tenant with stricter requirements?
+**Question:** How would you evaluate identity, compute, network, data, key, audit, and operational isolation, and how would you justify the cost and complexity of stronger isolation for selected tenants?
 
 ---
 
-## 15. Security Program, Testing & Risk Prioritization
+## 15. Security Testing, Governance & Risk Prioritization
 
-### Security Testing
+### Verification Strategy
 
-**Q15.1 [S]** What is manual abuse-case testing, and how does it differ from functional testing?
+### Q15.1 [S] — Security Tests
+**How do unit tests for security logic, integration tests, dynamic testing, penetration testing, and red-team exercises differ in purpose and evidence?**
 
-**Q15.2 [S]** How would you unit test authorization policies?
+### Q15.2 [S] — SAST, DAST, SCA, and Secret Scanning
+**What does each of SAST, DAST, SCA, and secret scanning detect well, and what important classes of risk can each miss?**
 
-**Q15.3 [S]** How would you integration test across roles and tenants?
+### Q15.3 [S] — Fuzzing and Property-Based Testing
+**How do fuzz testing and property-based testing help find security bugs, and how would you apply them to parsers, authorization rules, and stateful workflows?**
 
-**Q15.4 [S]** What is static application security testing, and what is dynamic application security testing?
+### Q15.4 [S] — Security-Focused Review
+**What does a security-focused code review look for that a general maintainability review might not?**
 
-**Q15.5 [S]** What is software composition analysis, and what is secret scanning?
+### Q15.5 [S] — Authorization and Isolation Verification
+**How would you test BOLA, cross-tenant isolation, property-level access, and alternate-route authorization beyond a few hand-written happy-path tests?**
 
-**Q15.6 [S]** What is infrastructure scanning, and what is configuration review?
+### Q15.6 [L] / [A] (Scenario) — Pipeline Security Gates
+**Scenario:** Security checks are slow and noisy, so teams regularly bypass them.
 
-**Q15.7 [S]** What is security-focused code review, and how does it differ from general review?
-
-**Q15.8 [S]** What is property-based testing, and what is fuzz testing?
-
-**Q15.9 [S]** What is penetration testing, and what is a red-team exercise?
-
-**Q15.10 [S]** What is fault injection in a security context?
-
-**Q15.11 [S]** How would you test signing-key or Data Protection key rotation?
-
-**Q15.12 [S]** How would you test for Broken Object Level Authorization?
-
-**Q15.13 [S]** How would you test cross-tenant isolation?
-
-**Q15.14 [S] (Scenario)** A scanner reports hundreds of findings with identical severity.
-
-- **Q15.14.1:** How would you prioritize using reachability, exposure, and business impact?
-- **Q15.14.2:** How would you reduce noise without missing real issues?
-
-**Q15.15 [L] (Scenario)** You are integrating security testing into a pipeline.
-
-- **Q15.15.1:** What would you run where, and what would you block on?
-- **Q15.15.2:** How would you handle findings that are real but low priority?
-
-**Q15.16 [A] (Scenario)** You must build a security verification strategy for an organization.
-
-- **Q15.16.1:** What verification stages would you require?
-- **Q15.16.2:** How would you measure the strategy's effectiveness?
+**Question:** How would you stage checks by development phase, prioritize blocking findings, make feedback faster, govern exceptions, and measure whether the controls reduce risk?
 
 ### Risk Prioritization
 
-**Q15.17 [S]** What is exploitability, and what is exposure?
+### Q15.7 [S] — Contextual Risk
+**How would you prioritize findings using exploitability, reachability, exposure, business and data impact, asset criticality, existing controls, and remediation effort?**
 
-**Q15.18 [S]** What is business impact, and what is data impact?
+### Q15.8 [S] — CVSS and Application Context
+**What does CVSS communicate, and why should it not be treated as the application’s complete risk score?**
 
-**Q15.19 [S]** What are compensating controls, and how do they affect priority?
+### Q15.9 [S] — Compensating Controls and Acceptance
+**What makes a compensating control credible, who should accept residual risk, and how should exceptions be documented and expire?**
 
-**Q15.20 [S]** What is internet-facing reachability, and how does it differ from internal reachability?
+### Q15.10 [S] (Scenario) — Prioritizing Scanner Findings
+**Scenario:** A scanner reports hundreds of findings with similar severity, including a critical issue that appears unreachable and a lower-rated issue exposed to the internet.
 
-**Q15.21 [S]** What is remediation cost, and what is urgency?
+**Question:** How would you validate the evidence and prioritize remediation without treating current exploit sightings or static reachability results as conclusive proof?
 
-**Q15.22 [S]** What is CVSS, and how does it differ from application context?
+### Q15.11 [L] / [A] (Scenario) — Enterprise Risk Program
+**Scenario:** Teams need to deliver features quickly while meeting different security and regulatory obligations.
 
-**Q15.23 [S]** What is risk acceptance, who owns it, and when does it expire?
+**Question:** How would you define risk appetite, assign ownership, establish minimum verification, sequence adoption, and measure meaningful risk reduction rather than scanner closure rates alone?
 
-**Q15.24 [S] (Scenario)** A critical vulnerability has no exploit in the wild.
+### Governance and Incident Readiness
 
-- **Q15.24.1:** How would you prioritize it?
-- **Q15.24.2:** What evidence would change your prioritization?
+### Q15.12 [S] — Security Ownership
+**How should ownership be divided among application teams, platform teams, security engineering, operations, and incident response?**
 
-**Q15.25 [S] (Scenario)** A high-severity finding is in a non-reachable code path.
+### Q15.13 [S] — Identity and Secret Standards
+**What governance should exist for OAuth client registration, redirect URIs, scopes, client ownership, secrets, signing keys, and emergency revocation?**
 
-- **Q15.25.1:** How would you prioritize it?
-- **Q15.25.2:** How would you verify the code is truly unreachable?
+### Q15.14 [S] — Feature Security Review
+**What changes should trigger a security review or updated threat model, and how would you keep the process proportional to risk?**
 
-**Q15.26 [L] (Scenario)** You are building a risk-based vulnerability management program.
+### Q15.15 [L] / [A] (Scenario) — Sustainable Security Governance
+**Scenario:** Teams use inconsistent security terminology and repeatedly introduce patterns prohibited by organizational standards.
 
-- **Q15.26.1:** What factors would drive prioritization?
-- **Q15.26.2:** How would you measure whether the program is reducing risk?
-
-**Q15.27 [A] (Scenario)** You must balance security risk against delivery velocity across many teams.
-
-- **Q15.27.1:** How would you set risk appetite and communicate it?
-- **Q15.27.2:** How would you handle teams that consistently exceed acceptable risk?
-
-### Governance & Program
-
-**Q15.28 [S]** What are approved OAuth flows and client types?
-
-**Q15.29 [S]** What is redirect-URI registration, and what policies would you set?
-
-**Q15.30 [S]** What is client onboarding and ownership?
-
-**Q15.31 [S]** What is scope and permission governance?
-
-**Q15.32 [S]** What are key and secret standards?
-
-**Q15.33 [S]** What is threat modeling and security review for a new feature?
-
-**Q15.34 [S]** What is incident-response ownership for security events?
-
-**Q15.35 [S] (Scenario)** Teams use security terminology inconsistently and deploy insecure patterns.
-
-- **Q15.35.1:** Which platform defaults, policies, testing, and governance would you establish?
-- **Q15.35.2:** How would you detect a team that has drifted from the standard?
-
-**Q15.36 [L] (Scenario)** You must govern security across many teams.
-
-- **Q15.36.1:** What would you standardize, and what would you leave to teams?
-- **Q15.36.2:** How would you handle a team that resists the standard?
-
-**Q15.37 [A] (Scenario)** You must build a security program across an enterprise.
-
-- **Q15.37.1:** What would the program own, and what would it delegate?
-- **Q15.37.2:** How would you measure the program's effectiveness?
+**Question:** How would you combine paved-road platform capabilities, policy-as-code, training, evidence-based exceptions, remediation support, and escalation to improve outcomes without relying solely on enforcement?
 
 ---
 
 ## 16. .NET / ASP.NET Core Security Controls
 
-**Q16.1 [S]** How does authentication middleware work, and where does it fit in the pipeline?
+### Framework and Middleware
 
-**Q16.2 [S]** How does authorization middleware work, and what is `[Authorize]`?
+### Q16.1 [S] — Middleware Ordering
+**How do authentication and authorization middleware work in ASP.NET Core, and why does middleware ordering and endpoint configuration matter?**
 
-**Q16.3 [S]** What is resource-based authorization in ASP.NET Core, and when is it needed?
+### Q16.2 [S] — Resource-Based Authorization
+**When is `[Authorize]` insufficient by itself, and how would you implement resource-based authorization using policies or handlers?**
 
-**Q16.4 [S]** What is antiforgery protection, and how does it work?
+### Q16.3 [S] — Antiforgery and Cookies
+**How does ASP.NET Core antiforgery protection work, and when is it relevant to cookie-authenticated browser requests?**
 
-**Q16.5 [S]** What is model validation, and what are explicit DTOs?
+### Q16.4 [S] — DTOs and Model Validation
+**How do explicit request DTOs, validation, and deliberate mapping reduce mass-assignment risk, and what must still be checked separately?**
 
-**Q16.6 [S]** How does EF Core parameterize queries, and when can raw SQL be unsafe?
+### Q16.5 [S] — EF Core and Raw SQL
+**How does EF Core parameterize normal queries, and how can developers reintroduce injection through raw SQL or dynamically constructed query fragments?**
 
-**Q16.7 [S]** How does Razor encode output, and how can developers bypass it?
+### Q16.6 [S] — Razor Output Encoding
+**How does Razor’s normal output encoding help prevent XSS, and what changes when developers emit raw HTML or use unsafe client-side DOM APIs?**
 
-**Q16.8 [S]** What are Data Protection APIs, and when would you use them?
+### Q16.7 [S] — Data Protection
+**What does ASP.NET Core Data Protection provide, how does it differ from a general-purpose secret store or signing-key service, and what must be configured for multi-instance hosting?**
 
-**Q16.9 [S]** What is HTTPS redirection, and what is HSTS?
+### Q16.8 [S] — HTTPS, HSTS, and Rate Limiting
+**How would you configure HTTPS redirection, HSTS, and rate limiting safely behind a reverse proxy or gateway?**
 
-**Q16.10 [S]** What is rate limiting middleware, and when would you use it?
+### Q16.9 [S] — Exception Handling and Problem Details
+**What should centralized exception handling and `ProblemDetails` provide, and how would you ensure exceptions are neither leaked to clients nor silently swallowed?**
 
-**Q16.11 [S]** What is `IExceptionHandler`, and what is `ProblemDetails`?
+### Q16.10 [S] — Structured Logging
+**How would you use structured logging while ensuring that request headers, tokens, secrets, and sensitive payloads are not accidentally captured?**
 
-**Q16.12 [S]** What is structured logging, and how would you redact sensitive data?
+### Scenarios
 
-**Q16.13 [S] (Scenario)** An ASP.NET Core controller uses `[Authorize]` but does not check resource ownership.
+### Q16.11 [S] (Scenario) — Authorized Endpoint, Unauthorized Resource
+**Scenario:** A controller uses `[Authorize]` but returns a database record based on a caller-provided ID without verifying access to that resource.
 
-- **Q16.13.1:** Which policy or handler design would you use?
-- **Q16.13.2:** How would you audit other endpoints for the same gap?
+**Question:** How would you add resource-based authorization and audit comparable endpoints systematically?
 
-**Q16.14 [S] (Scenario)** An EF Core query is parameterized until a raw SQL fragment is added for dynamic filtering.
+### Q16.12 [S] (Scenario) — Raw SQL Fragment
+**Scenario:** An EF Core query is parameterized until a developer adds a dynamic sort or filter fragment.
 
-- **Q16.14.1:** How would you preserve safe dynamic behavior?
-- **Q16.14.2:** What would you standardize for the rest of the codebase?
+**Question:** Which parts should be parameters, which must be selected from an allowlist, and what code-review or analyzer rule would prevent recurrence?
 
-**Q16.15 [S] (Scenario)** Developer Exception Page is enabled in production.
+### Q16.13 [S] (Scenario) — Developer Exception Page in Production
+**Scenario:** Developer Exception Page middleware is enabled in a production deployment.
 
-- **Q16.15.1:** Which environment and middleware configuration failed?
-- **Q16.15.2:** What automated checks would catch this before deployment?
+**Question:** How would you correct environment and middleware configuration, and what pipeline checks would prevent the configuration from returning?
 
-**Q16.16 [S] (Scenario)** Model binding updates every property on an entity received from the client.
+### Q16.14 [S] (Scenario) — Custom Fast Password Hash
+**Scenario:** A custom password hasher stores a single SHA-256 digest of each password.
 
-- **Q16.16.1:** How would DTOs and explicit mapping prevent mass assignment?
-- **Q16.16.2:** How would you audit the rest of the API for the same pattern?
+**Question:** Which maintained password-hashing abstraction and supported algorithm would you use, and how would you migrate stored hashes safely when users next authenticate?
 
-**Q16.17 [S] (Scenario)** A custom password hasher uses a single SHA-256 operation.
+### Q16.15 [S] (Scenario) — Ephemeral Data Protection Keys
+**Scenario:** A container restart invalidates protected cookies or antiforgery tokens because the Data Protection key ring is ephemeral or differs across instances.
 
-- **Q16.17.1:** Which framework abstraction should replace it?
-- **Q16.17.2:** How would you migrate existing password hashes without forcing every user to reset?
+**Question:** How would you persist and protect the key ring, coordinate it across instances, and plan rotation and recovery?
 
-**Q16.18 [S] (Scenario)** A service catches `Exception`, returns success, and continues after a failed authorization dependency.
+### Q16.16 [S] (Scenario) — In-Memory Rate Limiting
+**Scenario:** Each application instance enforces its own in-memory rate limit, so a client can multiply the effective limit by distributing requests across instances.
 
-- **Q16.18.1:** How would you redesign the failure path?
-- **Q16.18.2:** How would you detect this pattern across the codebase?
+**Question:** When is per-instance limiting sufficient, and when is gateway- or distributed coordination needed? How would you prevent the limiter itself becoming a denial-of-service vector?
 
-**Q16.19 [S] (Scenario)** A Data Protection key ring is ephemeral across container restarts.
+### Q16.17 [L] / [A] (Scenario) — Secure Application Platform
+**Scenario:** Many teams build services from a shared ASP.NET Core platform.
 
-- **Q16.19.1:** How should key persistence and protection work?
-- **Q16.19.2:** How would you verify the change?
-
-**Q16.20 [S] (Scenario)** A rate limiter uses in-memory counters across many instances.
-
-- **Q16.20.1:** When is local limiting sufficient, and when is coordinated enforcement needed?
-- **Q16.20.2:** What would you change?
-
-**Q16.21 [L] (Scenario)** You are defining a standard ASP.NET Core security configuration.
-
-- **Q16.21.1:** What would you standardize across services?
-- **Q16.21.2:** How would you enforce it?
-
-**Q16.22 [A] (Scenario)** You must build a secure ASP.NET Core platform that many teams will build on.
-
-- **Q16.22.1:** What would the platform provide, and what would it require?
-- **Q16.22.2:** How would you handle teams that need to deviate?
+**Question:** Which safe defaults, libraries, templates, analyzers, middleware, observability, and conformance tests would the platform provide, and how would you govern exceptions?
 
 ---
 
 ## 17. Code Reading & Debugging
 
-For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+For each snippet, explain what it does, identify what is demonstrably unsafe versus what depends on surrounding context, and propose a correction. Do not assume that every incomplete snippet is independently exploitable; identify the missing requirements and trust boundaries.
 
-**Q17.1 [S] (Code)** What is missing here, and how would you fix it?
+### Q17.1 [S] (Code) — Resource Authorization
+**What security check is missing, and how would you implement and test it?**
 
 ```csharp
 [Authorize]
-[HttpGet("/orders/{id}")]
-public IActionResult GetOrder(int id)
+[HttpGet("/orders/{id:int}")]
+public async Task<IActionResult> GetOrder(int id)
 {
-    return Ok(_db.Orders.Find(id));
+    var order = await _db.Orders.FindAsync(id);
+    return order is null ? NotFound() : Ok(order);
 }
 ```
 
-- **Q17.1.1:** What would you add to enforce ownership?
+- How would you avoid revealing the existence of records the caller is not allowed to access, while keeping not-found and forbidden behavior consistent with the API’s policy?
 
-**Q17.2 [S] (Code)** What is wrong with this query, and how would you fix it?
+### Q17.2 [S] (Code) — SQL Injection
+**What is wrong with this query construction, and how would you correct it?**
 
 ```csharp
 var sql = "SELECT * FROM Users WHERE Email = '" + email + "'";
 var users = _db.Users.FromSqlRaw(sql).ToList();
 ```
 
-**Q17.3 [S] (Code)** What is wrong with this endpoint, and how would you fix it?
+- How would you search for similar dynamic SQL and distinguish parameterizable values from identifiers that require allowlisting?
+
+### Q17.3 [S] (Code) — Mass Assignment
+**What is risky about accepting and persisting an entity directly from the request?**
 
 ```csharp
-[HttpPost]
-public IActionResult Update(User user)
+[HttpPost("/users")]
+public async Task<IActionResult> Update(User user)
 {
     _db.Users.Update(user);
-    _db.SaveChanges();
+    await _db.SaveChangesAsync();
     return Ok();
 }
 ```
 
-- **Q17.3.1:** What attack does this enable?
+- How would a dedicated request DTO and explicit mapping protect server-owned fields, while still enforcing resource authorization?
 
-**Q17.4 [S] (Code)** What is wrong with this password hashing, and how would you fix it?
+### Q17.4 [S] (Code) — Password Hashing
+**Why is this not an appropriate password-storage scheme, and what would you use instead?**
 
 ```csharp
 var hash = Convert.ToBase64String(
     SHA256.HashData(Encoding.UTF8.GetBytes(password)));
 ```
 
-**Q17.5 [S] (Code)** What is wrong with this CORS configuration, and how would you fix it?
+- Discuss an established password-hashing scheme, per-password salts, work-factor tuning, and versioned migration.
+
+### Q17.5 [S] (Code) — Invalid CORS Policy
+**What is wrong with this ASP.NET Core CORS policy, and how should the policy be expressed for a credentialed browser client?**
 
 ```csharp
 app.UseCors(policy => policy
@@ -1299,17 +1085,19 @@ app.UseCors(policy => policy
     .AllowAnyMethod());
 ```
 
-- **Q17.5.1:** What does the browser do when these options are combined?
+- ASP.NET Core treats the combination of wildcard origins and credentials as invalid and returns an invalid CORS response when the policy is evaluated. Explain how to specify trusted origins and why CORS does not replace server-side authorization.
 
-**Q17.6 [S] (Code)** What is wrong with this line of startup configuration?
+### Q17.6 [S] (Code) — Developer Exception Page
+**Why is unconditional use of Developer Exception Page middleware unsafe in a production deployment?**
 
 ```csharp
 app.UseDeveloperExceptionPage();
 ```
 
-- **Q17.6.1:** What information can leak?
+- How would you configure environment-specific error handling and test the deployed configuration rather than only the source code?
 
-**Q17.7 [S] (Code)** What is wrong with this authorization logic?
+### Q17.7 [S] (Code) — Fail-Open Authorization
+**What is the security defect in this error path, and how should dependency failure be handled?**
 
 ```csharp
 try
@@ -1319,14 +1107,15 @@ try
 }
 catch
 {
-    // allow so users are not blocked
+    // Allow so users are not blocked.
 }
 return Ok(_data);
 ```
 
-- **Q17.7.1:** When, if ever, is this pattern acceptable?
+- Under what conditions, if any, might a bounded cached decision be acceptable, and what freshness and revocation risks must be considered?
 
-**Q17.8 [S] (Code)** What is wrong with this cookie, and how would you fix it?
+### Q17.8 [S] (Code) — Cookie Security
+**Which security properties are not explicitly configured in this cookie, and what else must be considered if it contains a bearer token?**
 
 ```csharp
 Response.Cookies.Append("session", token, new CookieOptions
@@ -1335,26 +1124,36 @@ Response.Cookies.Append("session", token, new CookieOptions
 });
 ```
 
-**Q17.9 [S] (Code)** What is wrong with this logging statement?
+- Discuss `Secure`, `HttpOnly`, appropriate `SameSite` behavior, expiration, CSRF exposure, cookie scope, and whether a framework-managed authentication cookie is more suitable.
+
+### Q17.9 [S] (Code) — Sensitive Logging
+**What is risky about logging an Authorization header, and how would you prevent similar leaks centrally?**
 
 ```csharp
-_logger.LogInformation("Auth header: {Header}",
-    Request.Headers.Authorization);
+_logger.LogInformation("Authorization header: {Header}",
+    Request.Headers.Authorization.ToString());
 ```
 
-**Q17.10 [S] (Code)** What is wrong with this redirect, and how would you fix it?
+### Q17.10 [S] (Code) — Open Redirect
+**How could this redirect be abused, and how would you validate the destination?**
 
 ```csharp
 return Redirect(Request.Query["returnUrl"]);
 ```
 
-**Q17.11 [S] (Code)** What is wrong with this deserialization, and how would you fix it?
+- Prefer framework helpers for local URLs or use a strict allowlist of approved destinations; account for encoded and normalized forms.
+
+### Q17.11 [S] (Code) — JSON Deserialization Semantics
+**Does deserializing into `object` with `System.Text.Json` automatically instantiate arbitrary attacker-selected .NET types? Explain the actual behavior and what additional patterns would create a deserialization risk.**
 
 ```csharp
-var obj = JsonSerializer.Deserialize<object>(payload);
+object? value = JsonSerializer.Deserialize<object>(payload);
 ```
 
-**Q17.12 [S] (Code)** What is wrong with this file handling, and how would you fix it?
+- Discuss `JsonElement` behavior for `object`, explicit target types, custom converters, and polymorphic type handling. Recommend a fixed, validated contract rather than enabling arbitrary type resolution.
+
+### Q17.12 [S] (Code) — File Upload Path
+**What path-traversal and file-handling risks exist here, and what additional upload controls are required?**
 
 ```csharp
 var path = Path.Combine(uploadDir, file.FileName);
@@ -1362,76 +1161,98 @@ await using var stream = File.Create(path);
 await file.CopyToAsync(stream);
 ```
 
-- **Q17.12.1:** What attack is possible?
+- Consider server-generated names, canonicalized path containment, size limits, file/content validation, malware handling where appropriate, storage outside the web root, and non-executable storage.
 
-**Q17.13 [S] (Code)** What is wrong with this login endpoint, and how would you fix it?
+### Q17.13 [S] (Code) — Minimal Login Endpoint
+**What important protections are not visible in this simplified login implementation, and what should be implemented by a maintained authentication system rather than custom code?**
 
 ```csharp
 [HttpPost("/login")]
 public async Task<IActionResult> Login(LoginRequest request)
 {
     var user = await _users.FindByEmailAsync(request.Email);
-    if (user == null || !Verify(request.Password, user.Hash))
+    if (user is null || !Verify(request.Password, user.Hash))
         return Unauthorized();
+
     return Ok(GenerateToken(user));
 }
 ```
 
-- **Q17.13.1:** What defenses are missing?
+- Discuss rate limiting, safe recovery, password-hash upgrades, session/token lifecycle, MFA where appropriate, generic external errors, audit events, and token validation requirements. Do not infer that every control must appear inside this method.
 
-**Q17.14 [S] (Code)** What is wrong with this session handling?
+### Q17.14 [S] (Code) — Session Semantics
+**What must be true before this line is safe, and why does setting a session value not, by itself, establish authenticated identity or prove session fixation has been prevented?**
 
 ```csharp
 HttpContext.Session.SetString("userId", user.Id);
 return Ok();
 ```
 
-- **Q17.14.1:** Why does session rotation matter here?
+- Explain the distinction between application session data and an authenticated principal, and discuss session rotation or framework-managed sign-in after authentication.
 
-**Q17.15 [S] (Code)** What is wrong with this exception handling?
+### Q17.15 [S] (Code) — Swallowed Exception
+**Why is silently ignoring this exception and returning success dangerous?**
 
 ```csharp
-try { await _service.ProcessAsync(); }
-catch { /* ignore */ }
+try
+{
+    await _service.ProcessAsync();
+}
+catch
+{
+    // Ignore.
+}
 return Ok();
 ```
 
-**Q17.16 [S] (Code)** What is wrong with this endpoint?
+- How would you decide whether to translate, retry, compensate, or propagate the failure while preserving safe diagnostics?
+
+### Q17.16 [S] (Code) — Transfer Invariants
+**The endpoint below contains no implementation. Which security and correctness invariants must be established before a transfer can be accepted, and where should they be enforced?**
 
 ```csharp
 [HttpPost("/transfer")]
-public IActionResult Transfer(TransferRequest request)
+public async Task<IActionResult> Transfer(TransferRequest request)
 {
+    // Transfer implementation omitted.
     return Ok();
 }
 ```
 
-- **Q17.16.1:** What defense is missing?
+- Discuss authenticated actor, source-account authorization, amount and currency validation, limits, atomic state changes, idempotency, anti-replay requirements, audit trail, and reconciliation. Do not assume any single mechanism replaces all the others.
 
-**Q17.17 [S] (Code)** What is wrong with this key handling?
+### Q17.17 [S] (Code) — Hard-Coded Key Material
+**What is wrong with sourcing cryptographic key material from a string literal, and why might this byte array also be an invalid key length for the chosen algorithm?**
 
 ```csharp
 var key = Encoding.UTF8.GetBytes("MySuperSecretKey1234567890");
 ```
 
-**Q17.18 [S] (Code)** What is wrong with this outbound call, and how would you fix it?
+- Discuss key generation, algorithm-specific key size, secret storage, rotation, and why encoding a memorable string does not make it a secure key.
+
+### Q17.18 [S] (Code) — Untrusted Outbound URL
+**What SSRF risks exist when a request-controlled URL is fetched directly, and how would you constrain the operation?**
 
 ```csharp
 var content = await _httpClient.GetStringAsync(request.Url);
 ```
 
-- **Q17.18.1:** What attack is possible?
+- Consider schemes, DNS resolution, IP ranges, redirects, metadata endpoints, egress controls, timeouts, and response-size limits. Explain why a one-time string check may be insufficient.
 
-**Q17.19 [S] (Code)** What is wrong with this query?
+### Q17.19 [S] (Code) — Tenant Boundary
+**Why is this query unsafe if the tenant header is controlled by the caller?**
 
 ```csharp
-var tenantId = Request.Headers["X-Tenant-Id"];
-var orders = _db.Orders.Where(o => o.TenantId == tenantId).ToList();
+var tenantId = Request.Headers["X-Tenant-Id"].ToString();
+var orders = await _db.Orders
+    .Where(o => o.TenantId == tenantId)
+    .ToListAsync();
 ```
 
-- **Q17.19.1:** How would you fix the tenant boundary?
+- How should the tenant context be established from trusted identity and authorization, and where could defense-in-depth tenant filtering be enforced?
 
-**Q17.20 [S] (Code)** What is wrong with this error response?
+### Q17.20 [S] (Code) — Leaking Exception Details
+**What can this response disclose, and what should be returned to the caller instead?**
 
 ```csharp
 catch (Exception ex)
@@ -1440,166 +1261,122 @@ catch (Exception ex)
 }
 ```
 
-- **Q17.20.1:** What information can leak, and what should be returned instead?
+- Discuss a stable error contract, correlation identifier, protected server-side diagnostics, and avoiding exposure of internal paths, queries, secrets, or stack traces.
 
 ---
 
 ## 18. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+Use these scenarios for a 20–40 minute discussion. Ask the candidate to clarify assumptions, identify affected assets and trust boundaries, prioritize containment, propose a durable fix, and explain how success will be verified. Avoid re-running every category-level scenario; these are intended to assess synthesis across topics.
 
-**Q18.1 [S] (Scenario)** A penetration test reveals users can access other users' records through ID manipulation.
+### Q18.1 [S] (Scenario) — IDOR Discovered in Penetration Testing
+**Scenario:** A penetration test reveals that users can read other users’ records by changing object identifiers.
 
-*Short alternative (optional):* "Tell me how you've handled an IDOR finding from a penetration test."
+**Question:** How would you assess exposure, contain the issue, fix the authorization boundary, and prevent the same defect across other operations?
 
-- **Q18.1.1:** How would you investigate the scope of the exposure?
-- **Q18.1.2:** What would you fix first, and how would you prevent recurrence?
-- **Q18.1.3:** How would you audit other endpoints for the same pattern?
+- Include read, update, delete, export, and download paths; log and communicate the incident proportionately.
 
-**Q18.2 [S] (Scenario)** A cloud storage bucket containing sensitive exports becomes public.
+### Q18.2 [S] (Scenario) — Sensitive Cloud Storage Exposure
+**Scenario:** A configuration change makes a storage location containing sensitive exports public.
 
-- **Q18.2.1:** How would you detect and contain the exposure?
-- **Q18.2.2:** How would you prevent recurrence?
-- **Q18.2.3:** What would you change about the deployment pipeline?
+**Question:** How would you contain access, determine what was exposed, assess evidence of access, and prevent recurrence through infrastructure policy and deployment controls?
 
-**Q18.3 [S] (Scenario)** A malicious package is published under a trusted name, and it is pulled into builds.
+### Q18.3 [S] (Scenario) — Compromised Supply Chain
+**Scenario:** A malicious package or artifact enters production through a trusted package source or CI/CD pipeline.
 
-- **Q18.3.1:** How would you detect it?
-- **Q18.3.2:** What would you contain?
-- **Q18.3.3:** How would you prevent dependency confusion going forward?
+**Question:** How would you establish the affected scope, contain publishing and deployments, preserve evidence, recover trustworthy artifacts, and prevent recurrence?
 
-**Q18.4 [S] (Scenario)** A production signing key is found in source control history.
+### Q18.4 [S] (Scenario) — Signing Key Exposure
+**Scenario:** A production signing key is discovered in source-control history.
 
-- **Q18.4.1:** What would you rotate?
-- **Q18.4.2:** What would you investigate, and what would you communicate?
-- **Q18.4.3:** How would you prevent secrets from reaching source control again?
+**Question:** How would you determine which trust relationships depend on it, invalidate or replace that trust, assess misuse, and coordinate the migration without creating a wider outage?
 
-**Q18.5 [S] (Scenario)** A new feature introduces SQL injection despite the team using an ORM.
+### Q18.5 [S] (Scenario) — Injection Despite an ORM
+**Scenario:** A feature introduces SQL injection into an application that uses an ORM for most database operations.
 
-- **Q18.5.1:** How would you detect the flaw?
-- **Q18.5.2:** What would you fix, and how would you test the fix?
-- **Q18.5.3:** How would you prevent the pattern from recurring?
+**Question:** How would you locate the interpreter boundary, fix dynamic query construction, test exploitability and regression, and prevent similar use of raw queries?
 
-**Q18.6 [S] (Scenario)** A coupon can be reused through concurrent requests.
+### Q18.6 [S] (Scenario) — Concurrent Business-Rule Bypass
+**Scenario:** A coupon or credit can be redeemed twice through concurrent requests, although each request passes validation.
 
-- **Q18.6.1:** How would you investigate the underlying race?
-- **Q18.6.2:** What would you fix, and how would you test that the invariant holds?
-- **Q18.6.3:** How would you audit other workflows for the same pattern?
+**Question:** How would you identify the violated invariant, correct the atomicity or concurrency design, and verify behavior under retries and race conditions?
 
-**Q18.7 [S] (Scenario)** A password-reset flow allows an attacker to take over an account.
+### Q18.7 [S] (Scenario) — Account Takeover Through Recovery
+**Scenario:** An attacker takes over an account using a password-reset or account-recovery flow.
 
-- **Q18.7.1:** How would you investigate what went wrong?
-- **Q18.7.2:** What would you fix?
-- **Q18.7.3:** How would you test the redesigned flow?
+**Question:** How would you reconstruct the attack path, contain affected sessions and tokens, redesign recovery, and test the full account lifecycle?
 
-**Q18.8 [S] (Scenario)** A CDN-hosted third-party script is compromised.
+### Q18.8 [S] (Scenario) — Compromised Third-Party Script
+**Scenario:** A third-party script changes upstream and steals data available to the page.
 
-- **Q18.8.1:** How would you detect it?
-- **Q18.8.2:** What would you contain?
-- **Q18.8.3:** What integrity and isolation controls would you add going forward?
+**Question:** How would you determine the impact and affected users, contain further execution where possible, and choose integrity, isolation, minimization, and vendor-management controls?
 
-**Q18.9 [S] (Scenario)** An attacker operates in the environment for weeks without detection.
+### Q18.9 [S] (Scenario) — Intrusion Not Detected for Weeks
+**Scenario:** An attacker maintains access for weeks before the incident is discovered.
 
-- **Q18.9.1:** How would you investigate what logging was missing?
-- **Q18.9.2:** What logging and alerting would you add?
-- **Q18.9.3:** How would you improve detection coverage?
+**Question:** How would you investigate telemetry gaps, reconstruct activity from available evidence, prioritize new detection rules, and test that the detection and response process works end to end?
 
-**Q18.10 [S] (Scenario)** An authorization-service outage grants unauthorized access because the application fails open.
+### Q18.10 [S] (Scenario) — Fail-Open Authorization Outage
+**Scenario:** An authorization dependency outage causes an application to grant access rather than block requests.
 
-- **Q18.10.1:** How would you investigate the failure mode?
-- **Q18.10.2:** What would you fix?
-- **Q18.10.3:** What compensating controls would you add so the same failure cannot recur?
+**Question:** How would you contain unauthorized access, establish the failure path, redesign degraded-mode semantics, and test the system during dependency failures and recovery?
 
-**Q18.11 [S] (Scenario)** Security scanners produce hundreds of findings, and teams ignore them.
+### Q18.11 [S] (Scenario) — Scanner Findings Ignored
+**Scenario:** Teams ignore hundreds of scanner findings because they appear noisy and uniformly severe.
 
-- **Q18.11.1:** How would you prioritize the findings?
-- **Q18.11.2:** What would you fix first?
-- **Q18.11.3:** How would you reduce noise without missing real risk?
+**Question:** How would you validate findings, prioritize risk, improve signal quality and ownership, and track whether the program is reducing exposure rather than merely closing tickets?
 
-**Q18.12 [S] (Scenario)** A legacy application cannot be patched quickly and processes sensitive data.
+### Q18.12 [S] (Scenario) — Unpatchable Legacy Application
+**Scenario:** A legacy application processes sensitive data but cannot be patched quickly.
 
-- **Q18.12.1:** How would you mitigate the risk in the interim?
-- **Q18.12.2:** What compensating controls would you add?
-- **Q18.12.3:** How would you modernize it over time?
+**Question:** How would you assess risk, apply time-bounded compensating controls, monitor for exploitation, define risk acceptance, and build a modernization plan?
 
-**Q18.13 [S] (Scenario)** A multi-tenant query returns another tenant's data under specific conditions.
+### Q18.13 [S] (Scenario) — Cross-Tenant Data Leakage
+**Scenario:** A tenant-isolation defect exposes another tenant’s data only under certain filters, background jobs, or cache conditions.
 
-- **Q18.13.1:** How would you investigate the failure?
-- **Q18.13.2:** What controls would you add?
-- **Q18.13.3:** How would you test for cross-tenant leakage across the platform?
+**Question:** How would you trace the root cause, contain the impact, add structural defenses, and test isolation across synchronous, asynchronous, cached, and export paths?
 
-**Q18.14 [S] (Scenario)** An attacker publishes a malicious artifact through the CI/CD pipeline.
+### Q18.14 [S] (Scenario) — Cryptography Migration
+**Scenario:** A system uses deprecated cryptographic algorithms and has encrypted data, signed artifacts, and active tokens that depend on them.
 
-- **Q18.14.1:** How would you detect it?
-- **Q18.14.2:** What would you contain?
-- **Q18.14.3:** How would you redesign the pipeline to prevent recurrence?
+**Question:** How would you inventory dependencies, prioritize the migration, support key and format rotation, preserve legitimate access, and verify that weak paths are actually retired?
 
-**Q18.15 [S] (Scenario)** A system uses deprecated cryptographic algorithms that must be migrated.
+### Q18.15 [L] (Scenario) — Risk-Based Verification Program
+**Scenario:** An enterprise wants measurable risk reduction rather than checklist compliance across its application portfolio.
 
-- **Q18.15.1:** How would you plan the migration?
-- **Q18.15.2:** What would you change first?
-- **Q18.15.3:** How would you validate the migration without disrupting users?
+**Question:** How would you define minimum verification evidence, tier systems by risk, sequence adoption, allocate ownership, and measure outcomes?
 
-**Q18.16 [L] (Scenario)** An organization wants to move beyond checklist security toward measurable risk reduction.
+### Q18.16 [L] (Scenario) — Security Controls Add Latency
+**Scenario:** Authorization, key access, and audit logging add noticeable latency to every request.
 
-- **Q18.16.1:** How would you measure risk reduction?
-- **Q18.16.2:** What would you prioritize?
-- **Q18.16.3:** How would you build a sustainable program?
+**Question:** How would you locate the actual bottlenecks and improve the architecture without weakening enforcement, auditability, freshness, or revocation guarantees?
 
-**Q18.17 [L] (Scenario)** You must build a risk-based verification program for applications across the enterprise.
+### Q18.17 [L] (Scenario) — Authorization at Scale
+**Scenario:** Hundreds of services implement authorization differently, and a central authorization platform may become unavailable.
 
-- **Q18.17.1:** What would the program require from each application?
-- **Q18.17.2:** How would you sequence adoption?
-- **Q18.17.3:** How would you handle applications that cannot meet the requirements on the standard timeline?
+**Question:** Which policy primitives and enforcement patterns belong in the platform, which decisions remain domain-owned, and how would you design caching, degraded operation, rollout, and drift detection?
 
-**Q18.18 [L] (Scenario)** Security controls add substantial latency to every request.
+### Q18.18 [L] (Scenario) — Pipeline Controls Bypassed
+**Scenario:** Developers disable pipeline security checks because scans are slow, noisy, or block releases for accepted risks.
 
-- **Q18.18.1:** How would you preserve enforcement while redesigning policy, key, and logging dependencies?
-- **Q18.18.2:** What would you change?
-- **Q18.18.3:** How would you explain the trade-off to product and security stakeholders?
+**Question:** How would you improve feedback time, finding quality, risk-tiered gates, exception ownership, and escalation while preserving non-negotiable controls?
 
-**Q18.19 [L] (Scenario)** Hundreds of services implement authorization differently.
+### Q18.19 [L] (Scenario) — Portfolio-Wide Supply-Chain Incident
+**Scenario:** A widely used dependency or build component is suspected of compromise across many services.
 
-- **Q18.19.1:** Which controls should become platform capabilities, and which decisions must remain domain-owned?
-- **Q18.19.2:** What would you do first?
-- **Q18.19.3:** How would you measure the impact?
+**Question:** How would inventory, ownership, evidence preservation, containment, artifact replacement, coordinated recovery, and stakeholder communication work across the portfolio?
 
-**Q18.20 [L] (Scenario)** A multi-tenant SaaS platform needs stronger isolation for a regulated customer.
+### Q18.20 [A] (Scenario) — Secure Platform for Many Teams
+**Scenario:** You must build a secure application platform used by many teams with different technology choices and delivery constraints.
 
-- **Q18.20.1:** Which identity, data, key, compute, and audit boundaries would you evaluate?
-- **Q18.20.2:** What would you design?
-- **Q18.20.3:** How would you sequence the work without affecting other tenants?
+**Question:** What safe defaults, paved-road capabilities, verification contracts, observability, and exception mechanisms would you establish, and how would you demonstrate that the platform changes security outcomes?
 
-**Q18.21 [L] (Scenario)** A supply-chain incident affects a widely used package across the portfolio.
+### Q18.21 [A] (Scenario) — Regulated Multi-Tenant Architecture
+**Scenario:** A SaaS platform must provide stronger isolation and auditability for a regulated tenant without disrupting other tenants.
 
-- **Q18.21.1:** How would inventory, ownership, containment, and coordinated recovery operate?
-- **Q18.21.2:** What would you do?
-- **Q18.21.3:** How would you communicate progress to stakeholders?
+**Question:** How would you evaluate tenant identity, compute, network, data, encryption keys, backups, support access, monitoring, and disaster recovery boundaries, then sequence a defensible architecture and migration?
 
-**Q18.22 [L] (Scenario)** Teams disable pipeline security checks because they are slow and noisy.
+### Q18.22 [A] (Scenario) — Enterprise Security Governance
+**Scenario:** An enterprise has many applications, teams, legacy systems, and regulatory requirements, with uneven security maturity.
 
-- **Q18.22.1:** How would you improve signal, feedback speed, exception handling, and ownership?
-- **Q18.22.2:** What would you change?
-- **Q18.22.3:** How would you measure whether the changes improved the situation?
-
-**Q18.23 [L] (Scenario)** A central authorization platform becomes unavailable.
-
-- **Q18.23.1:** Which decisions can be cached or enforced locally without creating unsafe fail-open behavior?
-- **Q18.23.2:** What would you design?
-- **Q18.23.3:** How would you test the degraded-mode behavior?
-
-**Q18.24 [A] (Scenario)** You must build a secure ASP.NET Core platform that many teams will build on.
-
-- **Q18.24.1:** What would the platform provide, and what would it require?
-- **Q18.24.2:** How would you handle teams that need to deviate?
-- **Q18.24.3:** How would you measure whether the platform is improving security outcomes?
-
-**Q18.25 [A] (Scenario)** You must govern application security across an enterprise with many teams, applications, and regulatory requirements.
-
-- **Q18.25.1:** What would you standardize, and what would you leave to teams?
-- **Q18.25.2:** How would you handle regulated applications with stricter requirements?
-- **Q18.25.3:** How would you measure program effectiveness across the enterprise?
-
----
-
-*End of question bank.*
+**Question:** What should be centrally governed versus delegated, how should residual risk and exceptions be owned, and which measures would demonstrate sustained improvement without reducing security to a single score?

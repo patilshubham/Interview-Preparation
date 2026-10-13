@@ -1,8 +1,10 @@
 # Kubernetes, Helm, Flux GitOps & Terraform — Interview Question Bank
 
-**Purpose:** A curated, interview-ready question bank covering Kubernetes, Helm, Flux GitOps, Terraform, and the combined delivery model for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+**Purpose:** A practical interview bank for engineers, senior engineers, technical leads, and architects working with Kubernetes-based delivery platforms. It covers workload operation, cluster behavior, Helm packaging, Flux reconciliation, Terraform-managed infrastructure, and the boundaries between them.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on Kubernetes, Helm, Flux, and Terraform as a combined delivery platform; AWS, Azure, Docker, CI/CD, and OS fundamentals have separate banks, though cross-references are noted where useful.
+**How to use:** Difficulty markers indicate expected depth: **[J]** Junior · **[M]** Mid · **[S]** Senior · **[L]** Lead · **[A]** Architect. Scenario questions test diagnosis and decisions; code-reading questions test whether a candidate can distinguish a definite defect from a context-dependent risk. Follow-up bullets are prompts for deeper discussion, not a checklist that every answer must cover.
+
+**Scope note:** Cloud-provider specifics, container build fundamentals, CI systems, and operating-system fundamentals can be covered in companion banks. This bank focuses on how those concerns interact with Kubernetes, Helm, Flux, and Terraform.
 
 ---
 
@@ -38,2095 +40,1305 @@
 
 ## 1. Container, Kubernetes & Platform Fundamentals
 
-**Q1.1 [J]** What is a Linux process, and what is a signal?
+### Q1.1 [J] — Processes, Signals & Containers
+**What is a process, what is a signal, and how does a container use operating-system isolation?**
+- Distinguish a container from a virtual machine without implying that a container has its own kernel.
+- Explain the roles of namespaces, cgroups, the container image, and the runtime at a high level.
 
-**Q1.2 [J]** What is a container, and how does it differ from a virtual machine?
+### Q1.2 [J] — Images & Registries
+**What is a container image, how is it different from a running container, and what role does a registry play?**
+- Discuss image layers, tags, digests, provenance, and why a tag alone may not identify immutable content.
 
-**Q1.3 [J]** What is an image, and what is a registry?
+### Q1.3 [J] — Network Fundamentals
+**How do DNS, HTTP, TCP, and TLS contribute to a typical request from a client to a Kubernetes-hosted application?**
+- Describe where name resolution, connection establishment, encryption, and HTTP routing can fail.
 
-**Q1.4 [J]** What is HTTP, what is DNS, and what is TLS?
+### Q1.4 [M] — Declarative Configuration
+**What is YAML used for in Kubernetes, and what kinds of errors can occur even when a YAML document parses successfully?**
+- Distinguish syntax validity from Kubernetes schema validation, admission-policy acceptance, and runtime correctness.
 
-**Q1.5 [M]** What is YAML, and how does it differ from JSON?
+### Q1.5 [M] — Git as a Delivery Primitive
+**How do commits, branches, pull requests, and protected branches support traceable infrastructure and application delivery?**
+- Discuss reviewability, provenance, emergency changes, and the limits of treating Git history alone as proof of what is running.
 
-**Q1.6 [M]** What is Git, what is a commit, and what is a branch?
+### Q1.6 [S] — Infrastructure as Code
+**What problems does infrastructure as code solve, and what failure modes does it introduce if state, ownership, and access are poorly managed?**
 
-**Q1.7 [S]** What is infrastructure as code, and why is it important?
+### Q1.7 [S] — Immutable Artifacts
+**What does it mean to promote an immutable application artifact between environments, and how would you prove that production runs the artifact that was tested?**
+- Consider image digests, signatures, build provenance, chart versions, and environment-specific configuration.
 
-**Q1.8 [S]** What is an immutable artifact, and why does immutability matter?
+### Q1.8 [S] — Observability Fundamentals
+**How do logs, metrics, traces, events, and deployment metadata complement one another during an incident?**
+- Explain what each signal can show, where cardinality or retention costs arise, and how to correlate a symptom with a release.
 
-**Q1.9 [S]** What is observability, and what are logs, metrics, and traces?
+### Q1.9 [J] — Kubernetes Purpose
+**What problems does Kubernetes solve, and what operational responsibilities remain even when a managed Kubernetes service is used?**
 
-**Q1.10 [S]** What is a health check, and why is it important?
+### Q1.10 [J] — Cluster, Node & Control Plane
+**What are a cluster, control plane, and worker node, and how do their responsibilities differ?**
 
-**Q1.11 [J]** What is Kubernetes, and what problem does it solve?
+### Q1.11 [M] — Core Control-Plane Components
+**What do the API server, etcd, scheduler, controller manager, kubelet, and container runtime do?**
+- Trace the high-level path from submitting a Deployment to a container starting on a node.
+- Distinguish control-plane decisions from node-level execution.
 
-**Q1.12 [J]** What is a cluster, and what is a node?
+### Q1.12 [S] — Desired State & Self-Healing
+**How does Kubernetes use desired state and reconciliation to maintain a workload, and what does “self-healing” not guarantee?**
+- Explain why Kubernetes may recreate a Pod without recovering data, fixing a bad release, or guaranteeing application-level correctness.
 
-**Q1.13 [J]** What is a control plane, and what is a worker node?
+### Q1.13 [S] (Scenario) — Unhealthy Node
+**Scenario:** A node stops reporting healthy status while several application Pods are running on it.
 
-**Q1.14 [M]** What is the API server, and what is etcd?
+**Question:** How would Kubernetes respond, and what determines whether replacement Pods become available?
+- Consider node-controller behavior, eviction timing, workload controllers, scheduling capacity, storage attachment, and disruption constraints.
+- Explain what you would inspect before assuming that a new Pod will start immediately.
 
-**Q1.15 [M]** What is the scheduler, and what is the controller manager?
+### Q1.14 [L] (Scenario) — Cluster Topology & Isolation
+**Scenario:** You must define a Kubernetes cluster pattern for production services with different availability, compliance, and resource needs.
 
-**Q1.16 [S]** What is kubelet, and what is the container runtime?
+**Question:** How would you choose node pools, failure-domain placement, environment boundaries, and tenant isolation?
+- Explain the criteria for a shared cluster, dedicated node pools, and dedicated clusters.
+- Discuss operational cost, blast radius, privilege boundaries, and the exceptions process.
 
-**Q1.17 [S]** What is declarative desired state, and how does self-healing work?
+### Q1.15 [A] (Scenario) — Enterprise Kubernetes Strategy
+**Scenario:** Multiple business units want Kubernetes, but they differ in scale, criticality, skills, and regulatory requirements.
 
-**Q1.18 [S] (Scenario)** A cluster node becomes unhealthy.
-
-- **Q1.18.1:** How does Kubernetes respond?
-- **Q1.18.2:** Which controllers participate in the response?
-
-**Q1.19 [L] (Scenario)** You are designing a Kubernetes cluster for a workload.
-
-- **Q1.19.1:** What would you standardize for cluster topology, node pools, and isolation?
-- **Q1.19.2:** How would you handle multi-tenancy?
-
-**Q1.20 [A] (Scenario)** You are governing Kubernetes across an enterprise.
-
-- **Q1.20.1:** What governance would you put in place?
-- **Q1.20.2:** How would you measure effectiveness?
+**Question:** What platform capabilities and governance would you establish, and how would you measure whether they improve outcomes?
+- Define measurable outcomes such as deployment lead time, reliability, security posture, recovery performance, platform adoption, and cost attribution.
+- Explain which decisions should be centrally enforced and which should remain with product teams.
 
 ---
 
 ## 2. Combined Delivery Model & Tool Ownership
 
-**Q2.1 [J]** What is Git as source of truth, and why does it matter?
+### Q2.1 [J] — Tool Responsibilities
+**At a high level, what are Terraform, Kubernetes, Helm, and Flux each responsible for?**
 
-**Q2.2 [J]** What is Terraform used for, and what is Helm used for?
+### Q2.2 [M] — Desired State Across Layers
+**How would you divide ownership among Terraform-managed infrastructure, Kubernetes resources, Helm charts, Flux reconciliation, and CI-built artifacts?**
+- Give examples such as cloud networks and clusters, application Deployments, chart templates, and Git-tracked environment configuration.
+- Explain why the exact boundary may vary, but each resource or field needs a deliberate ownership model.
 
-**Q2.3 [J]** What is Flux used for, and what is Kubernetes used for?
+### Q2.3 [M] — Git as Source of Truth
+**In a GitOps platform, what does “Git is the source of truth” mean, and what does it not mean?**
+- Distinguish approved desired configuration from live state, generated artifacts, secrets held outside Git, and runtime state.
 
-**Q2.4 [M]** How do these tools divide responsibility, and what owns what?
+### Q2.4 [S] — One Authoritative Owner
+**Why is it risky for Terraform and Flux, or two Flux reconciliations, to manage the same Kubernetes resource?**
+- Discuss conflicting reconciliation, server-side apply field ownership, drift, lifecycle ordering, and incident recovery.
+- Distinguish intentional field-level co-management from two controllers competing to own the same fields.
 
-**Q2.5 [M]** What happens when two tools manage the same resource, and why is it a problem?
+### Q2.5 [S] (Scenario) — Terraform and Flux Conflict
+**Scenario:** Terraform creates a namespace and application resources inside it, while Flux also declares those objects. Each apply or reconciliation changes fields set by the other tool.
 
-**Q2.6 [S] (Scenario)** A team uses Terraform to manage Kubernetes resources that Flux also manages.
+**Question:** How would you establish a safe ownership boundary and migrate without an outage?
+- Inventory the actual resources, fields, state entries, and reconciliation sources before changing ownership.
+- Consider importing, removing from state without destroying, moving configuration, and sequencing the handoff.
+- Explain how you would detect similar conflicts automatically.
 
-- **Q2.6.1:** How would you resolve the ownership conflict?
-- **Q2.6.2:** What would you change to prevent recurrence?
+### Q2.6 [S] — Build, Release & Deployment
+**How would you separate source-code CI, artifact creation, artifact verification, environment promotion, and cluster reconciliation?**
+- Explain why a successful image build or Terraform apply is not the same as a healthy application rollout.
 
-**Q2.7 [S] (Scenario)** A team wants one tool to do everything.
+### Q2.7 [L] (Scenario) — Standard Toolchain with Exceptions
+**Scenario:** A platform team wants a standard delivery model, while one product team needs a custom operator and a different rollout strategy.
 
-- **Q2.7.1:** What problems does this create?
-- **Q2.7.2:** What would you recommend instead?
+**Question:** What would you standardize, what would you permit teams to change, and how would exceptions be reviewed and retired?
+- Consider interface contracts, security controls, support ownership, and evidence needed to justify an exception.
 
-**Q2.8 [S]** What does Terraform provision, what does Flux reconcile, what does Helm define, and what does Git record?
+### Q2.8 [A] (Scenario) — Enterprise Control-Plane Ownership
+**Scenario:** An enterprise has several clouds, clusters, platform teams, and regulated workloads.
 
-**Q2.9 [S]** What is one authoritative reconciler per resource, and why is it important?
-
-**Q2.10 [L] (Scenario)** You are defining tool ownership boundaries for a platform.
-
-- **Q2.10.1:** What would you standardize across teams?
-- **Q2.10.2:** How would you handle teams that need to deviate?
-
-**Q2.11 [L] (Scenario)** You are defining control-plane ownership across a platform.
-
-- **Q2.11.1:** What does each tool control, and what does it not?
-- **Q2.11.2:** How would you detect ownership conflicts?
-
-**Q2.12 [A] (Scenario)** You are governing tool ownership across an enterprise.
-
-- **Q2.12.1:** What governance would you put in place?
-- **Q2.12.2:** How would you measure compliance?
+**Question:** How would you assign ownership for infrastructure, cluster add-ons, application resources, artifacts, secrets, and runtime policy without creating gaps or overlapping authority?
+- Describe an ownership matrix, audit evidence, escalation routes, and a periodic review process.
 
 ---
 
 ## 3. Kubernetes Architecture & Reconciliation
 
-**Q3.1 [S]** What is spec versus status, and how does it work?
+### Q3.1 [S] — Spec, Status & Generation
+**How do `spec`, `status`, `metadata.generation`, `metadata.resourceVersion`, and `status.observedGeneration` differ?**
+- Explain why `generation` and `resourceVersion` are not interchangeable, and how status conditions communicate controller progress.
 
-**Q3.2 [S]** What is a controller, and how does it work?
+### Q3.2 [S] — Controller Reconciliation
+**What does a Kubernetes controller do, and how should a robust reconcile loop behave when events are duplicated, delayed, or missed?**
+- Discuss idempotency, retries, rate limiting, optimistic concurrency, and observing actual state before taking action.
 
-**Q3.3 [S]** What is eventual convergence, and why does it matter?
+### Q3.3 [S] — Eventual Convergence
+**What is eventual convergence in a declarative control plane, and which factors can prevent or delay it?**
+- Consider unavailable dependencies, invalid specs, permissions, quotas, provider outages, and non-idempotent external side effects.
 
-**Q3.4 [S]** What is resource generation, and what is observed generation?
+### Q3.4 [S] — API Writes & Concurrency
+**How does Kubernetes persist API objects, and how do resource versions and optimistic concurrency help prevent lost updates?**
+- Explain why clients should retry appropriate conflicts instead of overwriting newer changes blindly.
 
-**Q3.5 [S]** What is a finalizer, and when would you use one?
+### Q3.5 [S] — Watch-Based Controllers
+**How do list/watch APIs help controllers observe changes, and how should a controller recover from a dropped watch or expired resource version?**
 
-**Q3.6 [S]** What is a declarative update, and how does it differ from an imperative one?
+### Q3.6 [S] — Admission Control
+**Where do authentication, authorization, admission, validation, and persistence fit into a Kubernetes API request?**
+- Distinguish admission mutation/validation from RBAC authorization and runtime enforcement.
 
-**Q3.7 [S] (Scenario)** A controller is not reconciling a resource.
+### Q3.7 [S] — Finalizers & Garbage Collection
+**How do finalizers, owner references, and Kubernetes garbage collection differ?**
+- Explain how a finalizer can leave an object terminating when cleanup never completes, and why a finalizer is not a general-purpose deletion lock.
 
-- **Q3.7.1:** How would you diagnose?
-- **Q3.7.2:** What evidence would you collect first?
+### Q3.8 [S] — CRDs & Operators
+**What does a CustomResourceDefinition add to the API, and what additional behavior does an operator provide?**
+- Discuss schema validation, conversion/defaulting webhooks, controller behavior, status conditions, and lifecycle support.
 
-**Q3.8 [S]** What is API persistence in etcd, and how does it work?
+### Q3.9 [S] (Scenario) — Controller Not Reconciling
+**Scenario:** A custom resource exists, but its status never advances and the expected workload is not created.
 
-**Q3.9 [S]** What is optimistic concurrency, and what is a resource version?
+**Question:** How would you narrow the problem to API validation, controller health, permissions, dependencies, or reconcile logic?
+- Inspect resource conditions, events, controller logs, leader status, RBAC, and the controller's observed generation.
+- Explain which evidence would distinguish a stuck controller from a rejected or invalid resource.
 
-**Q3.10 [S]** What is a watch-based controller, and how does it work?
+### Q3.10 [S] (Scenario) — CRD Upgrade Compatibility
+**Scenario:** A new operator version changes a CRD schema while existing custom resources use fields or versions that are no longer accepted.
 
-**Q3.11 [S]** What is leader election, and how does it work?
+**Question:** How would you plan a compatible migration and verify that rollback remains possible?
+- Consider served and storage versions, conversion, stored-object migration, controller compatibility, and install/upgrade ordering.
+- Discuss why deleting and recreating a CRD can be destructive to custom resources.
 
-**Q3.12 [S]** What is the admission chain, and how does it work?
+### Q3.11 [L] (Scenario) — Designing a Controller
+**Scenario:** You need to build a controller that provisions an external resource and reflects its status in Kubernetes.
 
-**Q3.13 [S]** What is API discovery, and how does it work?
+**Question:** How would you design reconciliation, retries, cleanup, observability, and recovery from partial external failures?
+- Explain idempotency and how to avoid duplicate external resources.
+- Describe unit, API/integration, fault-injection, and upgrade tests.
 
-**Q3.14 [S]** What is a Custom Resource Definition, and what is an operator?
+### Q3.12 [A] (Scenario) — Enterprise CRD Lifecycle
+**Scenario:** Many teams depend on platform CRDs and operators, with different upgrade windows and criticality.
 
-**Q3.15 [S] (Scenario)** A CRD upgrade is incompatible with existing custom resources.
-
-- **Q3.15.1:** Which ordering and compatibility checks are needed?
-- **Q3.15.2:** What would you change?
-
-**Q3.16 [L] (Scenario)** You are designing a custom controller or operator.
-
-- **Q3.16.1:** What reconciliation model would you use?
-- **Q3.16.2:** How would you test the controller?
-
-**Q3.17 [A] (Scenario)** You are governing CRDs and operators across an enterprise.
-
-- **Q3.17.1:** What governance would you put in place?
-- **Q3.17.2:** How would you handle lifecycle and deprecation?
+**Question:** How would you govern compatibility, ownership, deprecation, version support, and lifecycle testing across clusters?
 
 ---
 
 ## 4. Core Kubernetes Objects & Metadata
 
-**Q4.1 [J]** What is a Pod, and what is a container?
+### Q4.1 [J] — Pod, ReplicaSet & Deployment
+**What are Pods, ReplicaSets, and Deployments, and why do most stateless applications use a Deployment rather than a standalone Pod?**
 
-**Q4.2 [J]** What is a ReplicaSet, and what is a Deployment?
+### Q4.2 [J] — Service & Configuration Objects
+**What problems do Services, ConfigMaps, and Secrets solve, and how are their lifecycles different from a Pod's lifecycle?**
 
-**Q4.3 [J]** What is a Service, and what is a ConfigMap?
+### Q4.3 [M] — Workload Controller Selection
+**When would you choose a Deployment, StatefulSet, DaemonSet, Job, or CronJob?**
+- Explain the identity, ordering, storage, scheduling, and retry semantics that matter for each workload.
 
-**Q4.4 [M]** What is a Secret, and what is a Namespace?
+### Q4.4 [M] — Names, Labels & Selectors
+**How do object names, namespaces, labels, and selectors work together, and what operational problems arise from inconsistent labels?**
+- Discuss selectors as contracts between controllers and Services; avoid changing a controller's immutable selector casually.
 
-**Q4.5 [M]** What is a ServiceAccount, and what is an Ingress?
+### Q4.5 [M] — Labels vs Annotations
+**When should information be stored in labels versus annotations?**
+- Consider selection/query requirements, cardinality, ownership, provenance, and metadata size.
 
-**Q4.6 [S]** What is a Job, what is a CronJob, and what is a DaemonSet?
+### Q4.6 [S] — Owner References & Lifecycle
+**How do owner references affect dependent-resource deletion, and when would you avoid using an owner reference?**
+- Discuss namespace scope, cluster-scoped resources, and cases where a dependent should outlive its creator.
 
-**Q4.7 [S]** What is a StatefulSet, and how does it differ from a Deployment?
+### Q4.7 [S] (Scenario) — Service Has No Endpoints
+**Scenario:** A Deployment is available, but a Service has no ready endpoints.
 
-**Q4.8 [J]** What is a name, what is a namespace, what is a label, and what is a selector?
+**Question:** What would you inspect to determine whether the problem is selector mismatch, readiness, namespace, port mapping, or endpoint publication?
+- Use the EndpointSlice and Pod labels/conditions as evidence rather than assuming the Service itself is broken.
 
-**Q4.9 [M]** What is an annotation, and how does it differ from a label?
+### Q4.8 [S] (Scenario) — Unexpected Resource Deletion
+**Scenario:** A resource disappears after its apparent owner is deleted.
 
-**Q4.10 [M]** What is an owner reference, and how does garbage collection work?
+**Question:** How would you establish whether owner references, a GitOps prune operation, a Helm uninstall, Terraform destroy, or a human action caused the deletion?
+- Explain what logs, events, inventory, audit records, and state history you would consult.
 
-**Q4.11 [S] (Scenario)** A Service has no endpoints.
+### Q4.9 [L] (Scenario) — Workload Standards
+**Scenario:** A platform supports web APIs, queue workers, scheduled tasks, and stateful systems.
 
-- **Q4.11.1:** Which labels, selectors, and readiness assumptions would you verify?
-- **Q4.11.2:** What would you change?
-
-**Q4.12 [S] (Scenario)** A resource is accidentally deleted but should have been protected.
-
-- **Q4.12.1:** How would owner references and finalizers affect the outcome?
-- **Q4.12.2:** What would you change to prevent recurrence?
-
-**Q4.13 [L] (Scenario)** You are choosing the correct workload controller for a workload.
-
-- **Q4.13.1:** What factors drive the choice?
-- **Q4.13.2:** How would you handle workloads that span multiple controllers?
-
-**Q4.14 [L] (Scenario)** You are designing a labeling and annotation strategy.
-
-- **Q4.14.1:** What would you standardize?
-- **Q4.14.2:** How would you enforce the standard?
-
-**Q4.15 [A] (Scenario)** You are standardizing workload patterns across an enterprise.
-
-- **Q4.15.1:** What would you enforce, and what would you recommend?
-- **Q4.15.2:** How would you handle teams with unusual needs?
-
-**Q4.16 [A] (Scenario)** You are governing metadata standards across an enterprise.
-
-- **Q4.16.1:** What governance would you put in place?
-- **Q4.16.2:** How would you detect drift?
+**Question:** What workload patterns and metadata standards would you provide as supported defaults, and where would you allow exceptions?
 
 ---
 
 ## 5. Pods & Lifecycle
 
-**Q5.1 [J]** What is a Pod, and why is it ephemeral?
+### Q5.1 [J] — Pod Lifecycle
+**What do the Pod phases `Pending`, `Running`, `Succeeded`, and `Failed` mean, and why are they not a complete description of container health?**
+- Distinguish Pod phase from container states such as `Waiting`, `Running`, and `Terminated`, including waiting reasons like `CrashLoopBackOff`.
 
-**Q5.2 [J]** What is an init container, and how does it differ from a regular container?
+### Q5.2 [J] — Init Containers & Sidecars
+**How do init containers and sidecars differ, and when is a sidecar justified?**
+- Discuss startup ordering, resource accounting, shared volumes, failure coupling, and the operational cost of adding another container.
 
-**Q5.3 [M]** What is a sidecar, and when would you use one?
+### Q5.3 [M] — Container Restart Behavior
+**How do container restart behavior and Pod `restartPolicy` work, and how does that differ from a Deployment replacing a failed Pod?**
 
-**Q5.4 [M]** What is restart behavior, and what is the restart policy?
+### Q5.4 [S] — Shared Pod Networking & Storage
+**What do containers in the same Pod share, and how would you choose between an `emptyDir`, projected volume, and persistent volume for inter-container data?**
 
-**Q5.5 [S]** What is a shared network namespace, and how does it affect communication?
+### Q5.5 [S] — Graceful Termination
+**What happens when Kubernetes terminates a Pod, and how should the application, endpoint removal, `preStop` hook, `SIGTERM`, and termination grace period coordinate?**
+- Explain that hook duration consumes the termination grace period and that forceful termination can occur when the grace period expires.
+- Discuss long-running requests, connection draining, worker cancellation, and idempotent shutdown.
 
-**Q5.6 [S] (Scenario)** A Pod has multiple containers that need to share data.
+### Q5.6 [S] (Scenario) — Node Drain Interrupts Work
+**Scenario:** A Pod works normally but a node drain causes failed requests or lost in-flight messages.
 
-- **Q5.6.1:** How would you design the volume sharing?
-- **Q5.6.2:** What trade-offs would you consider?
+**Question:** How would you diagnose the interaction among readiness, replica placement, PodDisruptionBudget, termination handling, and application-level work completion?
+- Distinguish voluntary disruptions from node failure and other involuntary disruptions.
+- Explain what the PDB does and does not guarantee.
 
-**Q5.7 [S]** What is Pending, Running, Succeeded, Failed, ContainerWaiting, ContainerRunning, and ContainerTerminated?
+### Q5.7 [L] (Scenario) — Production Pod Template
+**Scenario:** You are defining the default Pod template for production services.
 
-**Q5.8 [S]** What is graceful termination, and how does it work?
-
-**Q5.9 [S]** What is a `preStop` hook, and when would you use one?
-
-**Q5.10 [S]** What is a termination grace period, and how would you configure it?
-
-**Q5.11 [S] (Scenario)** A Pod is healthy until its node is drained.
-
-- **Q5.11.1:** Which disruption budget, replica placement, and termination behavior determine availability?
-- **Q5.11.2:** What would you fix?
-
-**Q5.12 [L] (Scenario)** You are designing a Pod for a production workload.
-
-- **Q5.12.1:** What container composition, probes, and lifecycle settings would you standardize?
-- **Q5.12.2:** How would you handle sidecar justification?
-
-**Q5.13 [L] (Scenario)** You are designing Pod lifecycle management.
-
-- **Q5.13.1:** What would you standardize for termination and disruption?
-- **Q5.13.2:** How would you test lifecycle behavior?
-
-**Q5.14 [A] (Scenario)** You are governing Pod design across an enterprise.
-
-- **Q5.14.1:** What standards would you set?
-- **Q5.14.2:** How would you handle teams that resist?
-
-**Q5.15 [A] (Scenario)** You are governing Pod lifecycle across an enterprise.
-
-- **Q5.15.1:** What would you enforce, and what would you recommend?
-- **Q5.15.2:** How would you measure effectiveness?
+**Question:** Which lifecycle, security, resource, probe, placement, and observability settings belong in the default, and which should remain workload-specific?
+- Include how you would test drain, rollout, node loss, slow startup, and termination under load.
 
 ---
 
 ## 6. Deployments, Services & Networking
 
-**Q6.1 [J]** What is a Deployment, and what is a desired replica count?
+### Q6.1 [J] — Deployment & Rollout
+**How does a Deployment manage ReplicaSets and desired replica count, and how does a rolling update progress?**
 
-**Q6.2 [M]** What is a ReplicaSet, and how does it relate to a Deployment?
+### Q6.2 [M] — Rollout Controls
+**How do `maxSurge`, `maxUnavailable`, readiness, resource quotas, and scheduling capacity affect a Deployment rollout?**
+- Explain why both old and new Pods can remain present while a rollout is stalled.
 
-**Q6.3 [M]** What is a rolling update, and how does it work?
+### Q6.3 [S] — Rollback Semantics
+**What does a Deployment rollback restore, and what application or data changes might not be reversible by rolling back the manifest?**
+- Consider schema changes, external side effects, feature flags, and image/chart provenance.
 
-**Q6.4 [S]** What is rollout status, and how would you check it?
+### Q6.4 [J] — Service Types
+**What are `ClusterIP`, `NodePort`, and `LoadBalancer` Services, and how do their exposure and operational implications differ?**
 
-**Q6.5 [S]** What is a rollback, and how does it work?
+### Q6.5 [M] — Cluster Networking & DNS
+**How do Pod IPs, Service virtual IPs, EndpointSlices, and Kubernetes DNS cooperate to route traffic?**
+- Explain why Pod IPs should generally not be treated as durable application addresses.
 
-**Q6.6 [S] (Scenario)** A rollout stalls with old and new Pods both present.
+### Q6.6 [M] — Headless Service
+**What does a headless Service change, and when is it useful for StatefulSets or direct endpoint discovery?**
 
-- **Q6.6.1:** How would surge, unavailable capacity, readiness, quota, and scheduling constraints explain it?
-- **Q6.6.2:** What would you change?
+### Q6.7 [M] — Ingress & Gateway API
+**What role does an Ingress resource play, and why does it require an Ingress controller? How does Gateway API extend or differ from the Ingress model?**
+- Discuss implementation support and maturity for the particular controller and API features being proposed.
 
-**Q6.7 [S] (Scenario)** A Deployment is running, but its Service has no endpoints.
+### Q6.8 [S] — CNI, kube-proxy & CoreDNS
+**What responsibilities do the CNI plugin, kube-proxy or its replacement, and CoreDNS have?**
+- Explain why their implementation details vary by cluster distribution and networking stack.
 
-- **Q6.7.1:** Which labels, selectors, readiness, and namespace assumptions would you verify?
-- **Q6.7.2:** What would you fix?
+### Q6.9 [S] — NetworkPolicy
+**How does a NetworkPolicy restrict traffic, and what must be true for the cluster network implementation to enforce it?**
+- Discuss ingress and egress isolation, additive allow rules, DNS dependencies, and how to validate policy behavior.
 
-**Q6.8 [J]** What is a Service, what is a ClusterIP, a NodePort, and a LoadBalancer?
+### Q6.10 [S] — Network Failure Domains
+**How would you distinguish a DNS failure, connection timeout, refused connection, TLS failure, HTTP 404, and HTTP 503 in a service-to-service request?**
 
-**Q6.9 [M]** What is a headless Service, and when would you use one?
+### Q6.11 [S] (Scenario) — Works Through Port Forwarding, Fails Through Ingress
+**Scenario:** An application responds through `kubectl port-forward` but returns 503 through its public route.
 
-**Q6.10 [M]** What is a stable virtual IP, and how does it work?
+**Question:** How would you trace the request through DNS, load balancer, Ingress/Gateway controller, route, Service, endpoints, and application?
+- Check Service `port` versus `targetPort`, endpoint readiness, host/path matching, TLS settings, and controller-specific backend diagnostics.
 
-**Q6.11 [S]** What is label-based endpoint selection, and how does it work?
+### Q6.12 [S] (Scenario) — Cross-Namespace Connectivity
+**Scenario:** One Pod resolves a service name but cannot connect, while another namespace can reach it.
 
-**Q6.12 [S] (Scenario)** A Service resolves in one namespace but not another.
+**Question:** How would you separate DNS naming, NetworkPolicy, service selection, port, and application-level causes?
 
-- **Q6.12.1:** How would Kubernetes DNS names and Network Policies affect the diagnosis?
-- **Q6.12.2:** What would you change?
+### Q6.13 [S] — Service Mesh Trade-Offs
+**When does a service mesh provide enough value to justify its operational cost?**
+- Consider mutual TLS, identity, retries, traffic shaping, telemetry, latency, sidecar or ambient overhead, and the risk of duplicating capabilities elsewhere.
 
-**Q6.13 [S] (Scenario)** An application works through port forwarding but returns 503 through Ingress.
+### Q6.14 [L] (Scenario) — Enterprise Networking Design
+**Scenario:** A platform hosts internal APIs, public endpoints, privileged services, and regulated workloads across multiple clusters.
 
-- **Q6.13.1:** Which Service port, target port, readiness, route, and controller logs would you inspect?
-- **Q6.13.2:** What would you fix?
-
-**Q6.14 [J]** What is a Pod IP, and what is Service DNS?
-
-**Q6.15 [M]** What is in-cluster communication, and how does it work?
-
-**Q6.16 [M]** What is an Ingress, and how does it route traffic?
-
-**Q6.17 [S]** What is a Network Policy, and how does it work?
-
-**Q6.18 [S] (Scenario)** A Pod can reach some services but not others.
-
-- **Q6.18.1:** How would Network Policies and DNS affect the diagnosis?
-- **Q6.18.2:** What would you fix?
-
-**Q6.19 [S]** What is Container Network Interface, kube-proxy, CoreDNS, EndpointSlice, and an Ingress controller?
-
-**Q6.20 [S]** What is Gateway API, and how does it differ from Ingress?
-
-**Q6.21 [S]** What is east-west traffic, north-south traffic, default-deny Network Policy, DNS caching, and DNS failure?
-
-**Q6.22 [S]** What is service mesh adoption criteria, and when would you use one?
-
-**Q6.23 [L] (Scenario)** You are designing Service networking for a workload.
-
-- **Q6.23.1:** What would you standardize?
-- **Q6.23.2:** How would you handle teams with unusual needs?
-
-**Q6.24 [L] (Scenario)** You are designing advanced networking for a Kubernetes workload.
-
-- **Q6.24.1:** What topology, policy, and DNS design would you standardize?
-- **Q6.24.2:** How would you test the design?
-
-**Q6.25 [A] (Scenario)** You are governing networking across an enterprise.
-
-- **Q6.25.1:** What governance would you put in place?
-- **Q6.25.2:** How would you measure compliance?
-
-**Q6.26 [A] (Scenario)** You are governing Service design across an enterprise.
-
-- **Q6.26.1:** What standards would you set?
-- **Q6.26.2:** How would you handle teams that resist?
+**Question:** How would you define ingress, egress, DNS, identity, policy, and failure-domain standards without blocking legitimate service-specific needs?
 
 ---
 
 ## 7. Configuration, Secrets & Health Probes
 
-**Q7.1 [J]** What is a ConfigMap, and what is a Secret?
+### Q7.1 [J] — ConfigMap, Secret & Delivery Mechanisms
+**How do ConfigMaps and Secrets differ, and when would you inject configuration through environment variables versus mounted files?**
+- Explain that a Kubernetes Secret's `data` field is base64-encoded, not thereby encrypted; security depends on access control and cluster configuration as well.
 
-**Q7.2 [J]** What is an environment variable, and what is a mounted file?
+### Q7.2 [M] — Configuration Reload
+**What happens when a ConfigMap or Secret changes, and what determines whether a running application observes the new value?**
+- Distinguish environment variables, normal projected volume updates, `subPath` mounts, application reload behavior, and explicit restart triggers.
 
-**Q7.3 [M]** How do ConfigMaps and Secrets differ, and when would you use each?
+### Q7.3 [S] — External Secret Delivery
+**How would you choose among an external secret manager, External Secrets Operator, Secret Store CSI Driver, and workload identity?**
+- Discuss whether secrets are copied into Kubernetes, rotation semantics, application reload behavior, key permissions, and auditability.
 
-**Q7.4 [M]** What is configuration reload behavior, and how does it work?
+### Q7.4 [S] (Scenario) — Secret Exposure
+**Scenario:** A secret was committed to Git, then removed from the latest commit, but it may remain in Git history, artifacts, state, caches, logs, or running workloads.
 
-**Q7.5 [S]** What is immutable configuration, and why is it important?
+**Question:** How would you contain exposure, rotate credentials, identify all copies, and prevent recurrence?
+- Treat rotation/revocation as the immediate priority; deleting a file or rewriting history does not invalidate a leaked credential.
 
-**Q7.6 [S] (Scenario)** A configuration change is visible in a ConfigMap but not in the running process.
+### Q7.5 [J] — Startup, Readiness & Liveness
+**What do startup, readiness, and liveness probes test, and what does Kubernetes do when each fails?**
 
-- **Q7.6.1:** Which mount, environment-variable, reload, and rollout behavior matters?
-- **Q7.6.2:** What would you change?
+### Q7.6 [M] — Probe Design
+**How should probe paths, timeouts, periods, failure thresholds, and initial delays be selected for a real application?**
+- Explain why readiness failure normally removes a Pod from ready service endpoints, while liveness failure can restart the container.
+- Discuss startup probes for slow initialization and the risk of using one expensive deep-dependency check for every probe.
 
-**Q7.7 [S] (Scenario)** A secret is removed from Git history but remains in running Pods.
+### Q7.7 [S] (Scenario) — Slow Startup Causes Restart Loop
+**Scenario:** A .NET service requires several minutes to warm caches, but liveness checks begin too early and repeatedly restart it.
 
-- **Q7.7.1:** How would you rotate and clean up?
-- **Q7.7.2:** What would you change?
+**Question:** How would you redesign startup, readiness, and liveness behavior and verify that it does not hide genuine deadlocks?
 
-**Q7.8 [S]** What is an external secret store, Secret Store CSI Driver, workload identity, trigger-rollout-on-config-change, and secret rotation?
+### Q7.8 [S] (Scenario) — Downstream Outage Makes Every Pod Unready
+**Scenario:** Readiness checks synchronously call a database and all replicas become unready during a database outage, preventing useful health responses or recovery traffic.
 
-**Q7.9 [S] (Scenario)** A secret mounted as a file rotates, but the .NET options object remains stale.
+**Question:** How would you distinguish process health from serving readiness and dependency degradation?
+- Consider whether the application can safely serve some requests while a dependency is degraded, and avoid making liveness depend on a transient downstream outage without a clear reason.
 
-- **Q7.9.1:** How should configuration reload and connection renewal work?
-- **Q7.9.2:** What would you fix?
+### Q7.9 [L] (Scenario) — Enterprise Configuration and Secret Standards
+**Scenario:** Different teams handle configuration, secret rotation, and health probes differently.
 
-**Q7.10 [J]** What is a startup probe, a readiness probe, and a liveness probe?
-
-**Q7.11 [M]** How do they differ, and what happens when each fails?
-
-**Q7.12 [M]** What is a safe failure threshold, and how would you set one?
-
-**Q7.13 [S]** What is probe independence, and why does it matter?
-
-**Q7.14 [S] (Scenario)** A liveness probe restarts a slow-starting application continuously.
-
-- **Q7.14.1:** How should startup, readiness, and liveness probes differ?
-- **Q7.14.2:** What would you fix?
-
-**Q7.15 [S] (Scenario)** Health probes call a slow downstream service and make all replicas unready during its outage.
-
-- **Q7.15.1:** How should liveness, readiness, and degradation be designed?
-- **Q7.15.2:** What would you change?
-
-**Q7.16 [L] (Scenario)** You are designing configuration and secret delivery.
-
-- **Q7.16.1:** What would you standardize for configuration, secrets, and rotation?
-- **Q7.16.2:** How would you handle teams with different approaches?
-
-**Q7.17 [L] (Scenario)** You are designing health probes for a workload.
-
-- **Q7.17.1:** What would you standardize for probe timing and independence?
-- **Q7.17.2:** How would you test the probes?
-
-**Q7.18 [A] (Scenario)** You are governing secrets across an enterprise.
-
-- **Q7.18.1:** What governance would you put in place?
-- **Q7.18.2:** How would you handle regulated workloads?
-
-**Q7.19 [A] (Scenario)** You are standardizing probe design across an enterprise.
-
-- **Q7.19.1:** What would you enforce, and what would you recommend?
-- **Q7.19.2:** How would you measure effectiveness?
+**Question:** What safe defaults and minimum requirements would you establish, and how would you accommodate applications that need reloads or specialized readiness semantics?
 
 ---
 
 ## 8. Resource Management & Scheduling
 
-**Q8.1 [J]** What is a CPU request, and what is a CPU limit?
+### Q8.1 [J] — Requests & Limits
+**What do CPU and memory requests and limits mean, and how do they influence scheduling and runtime enforcement?**
+- Distinguish scheduler capacity accounting from CPU throttling and memory-limit enforcement.
 
-**Q8.2 [J]** What is a memory request, and what is a memory limit?
+### Q8.2 [M] — QoS Classes & Eviction
+**How are Kubernetes QoS classes determined, and how do requests, limits, node pressure, and eviction priority interact?**
+- Avoid assuming that every `OOMKilled` container was selected by the node-pressure eviction process; container/cgroup OOM and node eviction are different mechanisms.
 
-**Q8.3 [M]** What is scheduling capacity, and how do requests affect it?
+### Q8.3 [S] — CPU Throttling
+**Why can a CPU-limited container be throttled even when the node has idle CPU capacity, and how would you determine whether the limit harms latency?**
+- Consider throttling metrics, request/limit configuration, workload burstiness, and measured latency before changing policy.
 
-**Q8.4 [M]** What is throttling, and when does it occur?
+### Q8.4 [S] — Memory & Ephemeral Storage
+**How would you diagnose memory-limit termination when average usage looks normal, and how do working set, peak usage, runtime metrics, and ephemeral-storage pressure affect the investigation?**
+- Include the limits of time-averaged dashboards and the need to correlate container, Pod, node, and runtime measurements.
 
-**Q8.5 [S]** What is out-of-memory termination, and how does it work?
+### Q8.5 [S] — Placement Constraints
+**How do node selectors, node affinity, Pod affinity/anti-affinity, taints/tolerations, topology spread constraints, and priority classes affect placement?**
+- Compare hard constraints with preferences and explain how overly restrictive rules can leave workloads Pending.
 
-**Q8.6 [S]** What are Quality of Service classes, and how are they determined?
+### Q8.6 [S] — Quotas & Noisy Neighbors
+**How would ResourceQuota and LimitRange help control a shared namespace, and what problems do they not solve?**
+- Consider quota scope, missing defaults, priority, node-pool capacity, and noisy-neighbor workload behavior.
 
-**Q8.7 [S] (Scenario)** A container is repeatedly OOMKilled while average memory looks normal.
+### Q8.7 [S] (Scenario) — Pending Pod on Healthy Nodes
+**Scenario:** A Pod remains Pending while the nodes appear Ready and cluster CPU utilization looks low.
 
-- **Q8.7.1:** Which peak usage, limit, runtime, and workload behavior would you investigate?
-- **Q8.7.2:** What would you fix?
+**Question:** How would you identify the actual scheduling blocker?
+- Inspect scheduler events, requests, allocatable resources, affinity, taints, topology constraints, PVC binding, quota, and node selectors.
+- Explain why aggregate utilization alone does not prove that a Pod fits on any eligible node.
 
-**Q8.8 [S] (Scenario)** Pods are CPU-throttled despite unused node capacity.
+### Q8.8 [S] (Scenario) — .NET Memory After Limit Change
+**Scenario:** After a container memory limit is lowered, the .NET process's memory behavior changes and the container is killed, but dashboard figures seem inconsistent.
 
-- **Q8.8.1:** How would CPU limits and runtime behavior explain this?
-- **Q8.8.2:** What would you change?
+**Question:** Which runtime, GC, cgroup, container, and node metrics would you compare before changing the limit?
 
-**Q8.9 [S]** What is CPU throttling, memory working set, OOM selection, ephemeral-storage limits, node pressure, and eviction?
+### Q8.9 [S] — Dedicated and Specialized Capacity
+**How would you schedule high-priority services, Spot/preemptible workloads, GPU workloads, and dedicated tenants without wasting capacity or weakening isolation?**
+- Consider topology, autoscaler behavior, disruption tolerance, taints, quotas, and fallback capacity.
 
-**Q8.10 [S]** What are container runtime signals, and how do they work?
+### Q8.10 [L] (Scenario) — Resource Standards
+**Scenario:** Teams either over-request resources and inflate cost or under-request and create contention.
 
-**Q8.11 [S] (Scenario)** .NET reports the wrong memory behavior after container limits change.
-
-- **Q8.11.1:** Which runtime and Kubernetes memory metrics would you compare?
-- **Q8.11.2:** What would you change?
-
-**Q8.12 [S]** What is a resource request, and how does it affect scheduling?
-
-**Q8.13 [S]** What is a node selector, node affinity, pod affinity, and pod anti-affinity?
-
-**Q8.14 [S]** What is a taint, and what is a toleration?
-
-**Q8.15 [S]** What is a topology spread constraint, and how does it work?
-
-**Q8.16 [S]** What is a priority class, and when would you use one?
-
-**Q8.17 [S] (Scenario)** A Pod remains Pending although cluster nodes appear healthy.
-
-- **Q8.17.1:** How would requests, affinity, taints, volume binding, and quotas explain it?
-- **Q8.17.2:** What would you change?
-
-**Q8.18 [S]** What is topology-aware placement, hard affinity, preferred affinity, disruption and autoscaler interaction, dedicated node pools, Spot or preemptible nodes, GPU or specialized nodes, and scheduler-extender or custom-scheduler trade-offs?
-
-**Q8.19 [S] (Scenario)** One tenant consumes most shared cluster capacity.
-
-- **Q8.19.1:** Which quotas, priorities, node pools, or dedicated boundaries would you use?
-- **Q8.19.2:** What would you change?
-
-**Q8.20 [L] (Scenario)** You are designing resource management for a workload.
-
-- **Q8.20.1:** What request and limit standards would you set?
-- **Q8.20.2:** How would you handle runtime-specific behavior?
-
-**Q8.21 [L] (Scenario)** You are designing advanced scheduling for a workload.
-
-- **Q8.21.1:** What placement rules would you standardize?
-- **Q8.21.2:** How would you handle multi-tenant clusters?
-
-**Q8.22 [A] (Scenario)** You are governing resource standards across an enterprise.
-
-- **Q8.22.1:** What governance would you put in place?
-- **Q8.22.2:** How would you measure compliance?
-
-**Q8.23 [A] (Scenario)** You are governing scheduling across an enterprise.
-
-- **Q8.23.1:** What would you standardize?
-- **Q8.23.2:** How would you handle teams with different needs?
-
----
+**Question:** How would you set request/limit guidance, measure utilization, handle runtimes with different behavior, and provide a safe exception process?
 
 ## 9. Storage & Stateful Workloads
 
-**Q9.1 [J]** What is an ephemeral volume, and what is a PersistentVolume?
+### Q9.1 [J] — Volume Types
+**How do Pod-scoped ephemeral volumes and persistent storage differ, and what happens to each when a Pod is replaced?**
 
-**Q9.2 [M]** What is a PersistentVolumeClaim, and what is a StorageClass?
+### Q9.2 [M] — PV, PVC & StorageClass
+**How do PersistentVolumes, PersistentVolumeClaims, and StorageClasses work together, including dynamic provisioning and binding?**
+- Explain how access mode, topology, volume binding mode, and a CSI driver can affect scheduling.
 
-**Q9.3 [M]** What is dynamic provisioning, and how does it work?
+### Q9.3 [S] — Access Modes & Reclaim Policy
+**What do the common volume access modes guarantee, and how do reclaim policy and storage-provider behavior affect deletion and reuse?**
+- Do not equate an access mode with an application-level locking or consistency guarantee.
 
-**Q9.4 [S]** What are access modes, and how do they differ?
+### Q9.4 [S] — StatefulSet Storage
+**How does a StatefulSet provide stable identity and per-replica volume claims, and what does it not provide automatically for a distributed database?**
+- Consider quorum, replication, backup, application consistency, and operator responsibilities.
 
-**Q9.5 [S]** What is a reclaim policy, and why does it matter?
+### Q9.5 [S] — Volume Expansion & Recovery
+**How would you plan volume expansion, backup, restore, and recovery testing for a stateful workload?**
+- Distinguish snapshot availability from application-consistent backup and a successfully tested restore.
 
-**Q9.6 [S]** What is volume expansion, and how does it work?
+### Q9.6 [S] (Scenario) — Moving a State Store to Kubernetes
+**Scenario:** A team proposes moving a production database into Kubernetes because all other services run there.
 
-**Q9.7 [S]** What is a StatefulSet volume claim, and how does it work?
+**Question:** What requirements would you evaluate before choosing a self-managed stateful workload over a managed database service?
+- Compare reliability, operational skills, patching, upgrades, backup consistency, restore time, performance, portability, and total cost.
+- Explain which Kubernetes features help and which database responsibilities remain with the team.
 
-**Q9.8 [S]** What is backup and restore responsibility, and who owns it?
+### Q9.7 [L] (Scenario) — Storage Platform Standard
+**Scenario:** Teams require different performance tiers, retention, encryption, recovery objectives, and data-residency controls.
 
-**Q9.9 [S] (Scenario)** A stateful workload is moved into Kubernetes.
-
-- **Q9.9.1:** Which data, recovery, operator, and managed-service trade-offs would you challenge?
-- **Q9.9.2:** What would you recommend?
-
-**Q9.10 [L] (Scenario)** You are designing storage for a Kubernetes workload.
-
-- **Q9.10.1:** What provisioner, class, and access mode would you standardize?
-- **Q9.10.2:** How would you handle backup and restore?
-
-**Q9.11 [L] (Scenario)** You are designing storage for a stateful workload.
-
-- **Q9.11.1:** How would you handle data, recovery, and operator concerns?
-- **Q9.11.2:** How would you test the design?
-
-**Q9.12 [A] (Scenario)** You are governing storage across an enterprise.
-
-- **Q9.12.1:** What governance would you put in place?
-- **Q9.12.2:** How would you handle regulated workloads?
+**Question:** How would you define supported StorageClasses, backup/restore ownership, retention, access, and exception policies?
+- Explain how you would prove recoverability through scheduled restore exercises rather than policy declarations alone.
 
 ---
 
 ## 10. Kubernetes Security, Multi-Tenancy & Supply Chain
 
-**Q10.1 [S]** What is a ServiceAccount, an RBAC Role, a ClusterRole, a RoleBinding, and a ClusterRoleBinding?
+### Q10.1 [S] — RBAC & Service Accounts
+**How do ServiceAccounts, Roles, ClusterRoles, RoleBindings, and ClusterRoleBindings work together?**
+- Explain least privilege, namespace scope, token projection, and why an application should not inherit broad permissions by default.
 
-**Q10.2 [S]** What is a security context, and how does it work?
+### Q10.2 [S] — Workload Hardening
+**How would you use security contexts, non-root execution, a read-only root filesystem, Linux capabilities, seccomp, and Pod Security Standards to reduce container risk?**
+- Discuss necessary writable paths, application compatibility, and how to test enforcement without treating every workload as identical.
 
-**Q10.3 [S]** What is running as non-root, and why is it important?
+### Q10.3 [S] (Scenario) — Overprivileged Service Account
+**Scenario:** A compromised application Pod can list Secrets in namespaces unrelated to its workload.
 
-**Q10.4 [S]** What is a read-only root filesystem, and why is it important?
+**Question:** How would you establish the access path, limit privilege, rotate exposed credentials, and prevent recurrence?
+- Check both Kubernetes RBAC and any cloud permissions made available through workload identity.
 
-**Q10.5 [S]** What are Linux capabilities, and how would you limit them?
+### Q10.4 [S] — Tenant Isolation
+**What boundaries do namespaces, RBAC, NetworkPolicy, ResourceQuota, admission policy, node pools, and separate clusters provide, and where are their limits?**
+- Compare soft multi-tenancy with stronger isolation for mutually untrusted or regulated tenants.
 
-**Q10.6 [S]** What is Pod Security Standards, and how does it work?
+### Q10.5 [S] (Scenario) — Shared Cluster Decision
+**Scenario:** One cluster hosts development, production, and multiple business tenants with different data sensitivity and incident tolerance.
 
-**Q10.7 [S] (Scenario)** A Pod uses the default ServiceAccount and can read unrelated secrets.
+**Question:** Which security, blast-radius, cost, and operating-model factors would lead you to separate namespaces, node pools, clusters, accounts, or environments?
 
-- **Q10.7.1:** Which RBAC and service-account changes are required?
-- **Q10.7.2:** What would you fix?
+### Q10.6 [S] — Image Supply-Chain Controls
+**How do image scanning, image digests, signing, signature verification, SBOMs, build provenance, trusted registries, and admission policies address different supply-chain risks?**
+- Explain why scanning alone does not prove that a deployed image came from an approved build.
 
-**Q10.8 [S] (Scenario)** A container runs as root with a writable filesystem and broad capabilities.
+### Q10.7 [S] (Scenario) — Mutable Image Tag
+**Scenario:** An image tag changes after approval, and a later rollout uses different bytes under the same tag.
 
-- **Q10.8.1:** Which security-context controls would you introduce?
-- **Q10.8.2:** What would you change?
+**Question:** How would you make artifact identity and deployment authorization verifiable from build through runtime?
+- Consider digest pinning, signature/provenance verification, promotion records, and what the admission policy actually verifies.
 
-**Q10.9 [S]** What is a namespace boundary, an RBAC boundary, Network Policy isolation, ResourceQuota, and LimitRange?
+### Q10.8 [S] — Admission Policy Design
+**How would you choose and operate built-in admission policies, OPA Gatekeeper, Kyverno, or another policy engine?**
+- Consider policy expressiveness, ownership, testing, failure behavior, audit visibility, and operational support.
+- Explain how you would progress from audit to enforcement and manage emergency exceptions.
 
-**Q10.10 [S]** What is Pod Security admission, dedicated node boundaries, dedicated cluster boundaries, soft multitenancy, and hard multitenancy?
+### Q10.9 [S] (Scenario) — Policy Differs by Environment
+**Scenario:** A deployment passes policy in staging but is blocked in production, where the policy bundle has changed.
 
-**Q10.11 [S] (Scenario)** A platform uses one cluster for every environment and tenant.
+**Question:** How would you investigate the mismatch and roll out policy changes without making production dependent on untested rules?
 
-- **Q10.11.1:** Which isolation, blast-radius, and cost factors determine whether to split it?
-- **Q10.11.2:** What would you recommend?
+### Q10.10 [L] (Scenario) — Security and Supply-Chain Baseline
+**Scenario:** Several teams build and deploy workloads with different security maturity and release processes.
 
-**Q10.12 [S]** What is a minimal base image, a non-root container, image vulnerability scanning, image signing and verification, a Software Bill of Materials, registry trust, admission policies, and build provenance?
+**Question:** Which controls would be mandatory, which would be advisory, and how would you measure adoption, exception risk, and actual risk reduction?
 
-**Q10.13 [S] (Scenario)** An image tag is mutated after approval, so production runs unreviewed code.
+### Q10.11 [A] (Scenario) — Regulated Multi-Tenant Platform
+**Scenario:** An enterprise must host regulated and non-regulated applications across multiple clusters and regions.
 
-- **Q10.13.1:** How would digests, signing, and admission verification prevent this?
-- **Q10.13.2:** What would you implement?
-
-**Q10.14 [S]** What is admission validation, built-in validating admission policies, OPA Gatekeeper, Kyverno, required labels and ownership, approved registries, resource and security requirements, audit mode, and enforce mode?
-
-**Q10.15 [S] (Scenario)** An admission policy blocks an urgent deployment in production but not staging.
-
-- **Q10.15.1:** How should policy versions and audit-to-enforce rollout work?
-- **Q10.15.2:** What would you change?
-
-**Q10.16 [L] (Scenario)** You are designing Kubernetes security for a workload.
-
-- **Q10.16.1:** What RBAC, security context, and admission controls would you standardize?
-- **Q10.16.2:** How would you test them?
-
-**Q10.17 [L] (Scenario)** You are designing multi-tenancy for a platform.
-
-- **Q10.17.1:** What isolation boundaries would you define?
-- **Q10.17.2:** How would you sequence adoption?
-
-**Q10.18 [L] (Scenario)** You are designing supply-chain security for Kubernetes.
-
-- **Q10.18.1:** What controls would you standardize?
-- **Q10.18.2:** How would you measure effectiveness?
-
-**Q10.19 [L] (Scenario)** You are designing policy as code for a platform.
-
-- **Q10.19.1:** What policies would you standardize?
-- **Q10.19.2:** How would you roll them out?
-
-**Q10.20 [A] (Scenario)** You are governing Kubernetes security across an enterprise.
-
-- **Q10.20.1:** What governance would you put in place?
-- **Q10.20.2:** How would you handle regulated workloads?
-
-**Q10.21 [A] (Scenario)** You are governing multi-tenancy across an enterprise.
-
-- **Q10.21.1:** What would you standardize?
-- **Q10.21.2:** How would you handle teams that resist?
-
-**Q10.22 [A] (Scenario)** You are governing supply-chain security across an enterprise.
-
-- **Q10.22.1:** What standards would you set?
-- **Q10.22.2:** How would you measure compliance?
-
-**Q10.23 [A] (Scenario)** You are governing policy across an enterprise.
-
-- **Q10.23.1:** What governance would you put in place?
-- **Q10.23.2:** How would you handle exceptions?
+**Question:** How would you define trust boundaries, identity, data separation, evidence retention, policy ownership, and time-bound exceptions?
+- Include how requirements are mapped to verifiable controls instead of relying on a generic “compliant cluster” label.
 
 ---
 
 ## 11. Autoscaling & Availability
 
-**Q11.1 [S]** What is Horizontal Pod Autoscaler, and how does it work?
+### Q11.1 [S] — Horizontal Pod Autoscaler
+**How does the Horizontal Pod Autoscaler calculate desired replicas, and how do metrics, requests, readiness, and stabilization behavior affect scaling?**
+- Explain why CPU utilization is generally calculated relative to a CPU request and how missing requests can make a utilization target unusable or ambiguous.
 
-**Q11.2 [S]** What is CPU-based scaling, memory-based scaling, and custom-metric scaling?
+### Q11.2 [S] — HPA, Cluster Autoscaler & KEDA
+**How do HPA, cluster autoscaling, KEDA, and Vertical Pod Autoscaler solve different scaling problems, and where can their interactions be problematic?**
+- Discuss queue depth, metric lag, cold starts, node provisioning delay, and conflicting ownership of resource recommendations.
 
-**Q11.3 [S]** What is cluster autoscaling, and how does it interact with HPA?
+### Q11.3 [S] — Downstream Capacity
+**How should scaling policy account for the maximum capacity of a database, API, message broker, or other downstream dependency?**
+- Consider per-replica connection pools, concurrency controls, backpressure, queue lag, and load shedding.
 
-**Q11.4 [S]** What is KEDA, and how does event-driven scaling work?
+### Q11.4 [S] — Disruptions & Replica Placement
+**How do replicas, topology spread, anti-affinity, PodDisruptionBudgets, readiness, and rolling-update settings contribute to availability?**
+- Distinguish planned voluntary disruptions from failures that Kubernetes cannot prevent.
 
-**Q11.5 [S]** What is scaling stabilization, and why is it important?
+### Q11.5 [S] (Scenario) — Scale-Out Causes an Outage
+**Scenario:** HPA adds replicas during a traffic spike, but the database reaches its connection limit and request latency increases across the system.
 
-**Q11.6 [S]** What are downstream-capacity limits, and how would you protect them?
+**Question:** How would you cap or shape load, tune scaling signals, and prove that added replicas improve end-to-end capacity?
 
-**Q11.7 [S] (Scenario)** HPA does not scale because CPU requests are missing.
+### Q11.6 [S] (Scenario) — Cluster Autoscaler Too Slow
+**Scenario:** New Pods remain Pending during a burst because node provisioning and image startup take longer than the traffic ramp.
 
-- **Q11.7.1:** Why are requests part of utilization calculation?
-- **Q11.7.2:** What would you fix?
+**Question:** How would you determine the capacity buffer, minimum node count, node provisioning behavior, image-pull time, and application warm-up needed for the latency objective?
 
-**Q11.8 [S] (Scenario)** HPA creates more Pods, but a database connection limit causes a larger outage.
+### Q11.7 [S] (Scenario) — Queue Worker Termination
+**Scenario:** Event-driven workers scale down while processing messages, causing retries and duplicate effects.
 
-- **Q11.8.1:** How would downstream-aware capacity limits change the policy?
-- **Q11.8.2:** What would you change?
+**Question:** How should message visibility/lease renewal, graceful shutdown, cancellation, idempotency, and termination grace periods work together?
 
-**Q11.9 [S]** What is HPA metric lag, requests as utilization denominator, scale-up and scale-down behavior, KEDA queue-based scaling, Vertical Pod Autoscaler, cluster autoscaler bin packing, and cold-start and capacity-buffer strategy?
+### Q11.8 [L] (Scenario) — Availability Standard
+**Scenario:** Several production services share clusters but have different traffic patterns and service-level objectives.
 
-**Q11.10 [S] (Scenario)** Cluster autoscaling adds nodes too slowly for a traffic spike.
+**Question:** How would you standardize scaling signals, disruption controls, capacity planning, failure-domain placement, and availability testing without applying one replica policy to every service?
 
-- **Q11.10.1:** Which minimum capacity, overprovisioning, and startup optimizations would you consider?
-- **Q11.10.2:** What would you change?
+### Q11.9 [A] (Scenario) — Fleet-Wide Capacity Governance
+**Scenario:** Many teams compete for limited capacity across regions and node pools.
 
-**Q11.11 [S] (Scenario)** Event-driven workers scale from queue depth but process duplicate messages during scale-in.
-
-- **Q11.11.1:** Which shutdown and idempotency controls are required?
-- **Q11.11.2:** What would you fix?
-
-**Q11.12 [S]** What is a multiple replica strategy, a PodDisruptionBudget, anti-affinity across failure domains, a readiness gate, rolling-update surge, unavailable capacity, and graceful connection draining?
-
-**Q11.13 [L] (Scenario)** You are designing autoscaling for a workload.
-
-- **Q11.13.1:** What metrics and stabilization would you standardize?
-- **Q11.13.2:** How would you protect downstream capacity?
-
-**Q11.14 [L] (Scenario)** You are designing advanced autoscaling for a workload.
-
-- **Q11.14.1:** How would you handle HPA, cluster autoscaling, and KEDA together?
-- **Q11.14.2:** How would you test the design?
-
-**Q11.15 [L] (Scenario)** You are designing availability controls for a workload.
-
-- **Q11.15.1:** What PodDisruptionBudget, anti-affinity, and drain behavior would you standardize?
-- **Q11.15.2:** How would you test availability?
-
-**Q11.16 [A] (Scenario)** You are governing autoscaling across an enterprise.
-
-- **Q11.16.1:** What governance would you put in place?
-- **Q11.16.2:** How would you handle teams that resist?
-
-**Q11.17 [A] (Scenario)** You are governing availability across an enterprise.
-
-- **Q11.17.1:** What standards would you set?
-- **Q11.17.2:** How would you measure effectiveness?
+**Question:** How would you govern quotas, priorities, capacity reserves, autoscaling, cost attribution, and business-criticality exceptions?
 
 ---
 
 ## 12. Helm Fundamentals
 
-**Q12.1 [J]** What is a Helm chart, and what is a release?
+### Q12.1 [J] — Chart & Release
+**What is a Helm chart, what is a Helm release, and how do they differ from a live Kubernetes workload?**
 
-**Q12.2 [J]** What is `Chart.yaml`, and what is `values.yaml`?
+### Q12.2 [J] — Chart Files
+**What are `Chart.yaml`, `values.yaml`, `templates/`, `charts/`, and `values.schema.json` used for?**
 
-**Q12.3 [M]** What is a template, and what is a values override?
+### Q12.3 [M] — Values & Overrides
+**How does Helm combine chart defaults with supplied values files and command-line overrides, and why should override precedence be tested?**
 
-**Q12.4 [M]** What is a chart repository, and what is an OCI registry?
+### Q12.4 [M] — Chart Distribution
+**How do traditional chart repositories and OCI registries differ in how they package and distribute charts?**
 
-**Q12.5 [S]** What is install, upgrade, rollback, and uninstall?
+### Q12.5 [S] — Helm Lifecycle
+**How do install, upgrade, rollback, uninstall, release history, and release storage work at a high level?**
+- Discuss why a Helm rollback primarily reverses release-managed Kubernetes resources and does not automatically reverse database or external side effects.
 
-**Q12.6 [S]** What is a Helm hook, and when would you use one?
+### Q12.6 [S] — Hooks
+**What problem do Helm hooks solve, and what risks arise from hook ordering, deletion policy, retries, and failed hook Jobs?**
+- Explain why hooks should be used deliberately and why hook-created resources may not behave like ordinary release-managed resources.
 
-**Q12.7 [S] (Scenario)** A Helm upgrade renders valid YAML but fails because a Deployment field is immutable.
+### Q12.7 [S] (Scenario) — Immutable Field Upgrade
+**Scenario:** Helm renders valid manifests, but an upgrade fails because a field on an existing Kubernetes resource is immutable.
 
-- **Q12.7.1:** How would you identify and safely migrate the resource?
-- **Q12.7.2:** What would you fix?
+**Question:** How would you identify the changed field and select among a compatible migration, controlled replacement, or a staged resource handoff?
+- Include stateful data, downtime, ownership, and rollback implications.
 
-**Q12.8 [S] (Scenario)** A value intended as a string is rendered as a boolean or number.
+### Q12.8 [S] (Scenario) — Values Type Mismatch
+**Scenario:** A Helm value intended as a string renders as a boolean or number and the API rejects the resulting object.
 
-- **Q12.8.1:** How would schema validation and quoting prevent the failure?
-- **Q12.8.2:** What would you change?
+**Question:** How would you diagnose type coercion and prevent it with schema validation, quoting, and template tests?
 
-**Q12.9 [L] (Scenario)** You are designing a Helm chart for a production workload.
+### Q12.9 [L] (Scenario) — Production Chart Contract
+**Scenario:** Multiple teams consume a shared chart and require predictable upgrades across environments.
 
-- **Q12.9.1:** What chart structure, defaults, and schema would you standardize?
-- **Q12.9.2:** How would you handle environment overrides?
+**Question:** How would you design the chart structure, values contract, versioning, defaults, support policy, and deprecation process?
 
-**Q12.10 [L] (Scenario)** You are authoring a Helm chart for a platform.
+### Q12.10 [A] (Scenario) — Enterprise Chart Governance
+**Scenario:** Hundreds of releases use a collection of platform charts with varying quality and upgrade cadence.
 
-- **Q12.10.1:** What values contract and templates would you standardize?
-- **Q12.10.2:** How would you handle teams with unusual needs?
-
-**Q12.11 [A] (Scenario)** You are governing Helm across an enterprise.
-
-- **Q12.11.1:** What governance would you put in place?
-- **Q12.11.2:** How would you measure compliance?
+**Question:** How would you govern chart provenance, compatibility, ownership, security, test evidence, and support without forcing all workloads into one chart?
 
 ---
 
 ## 13. Helm Chart Authoring & Values Design
 
-**Q13.1 [S]** What is a template value, and how does it work?
+### Q13.1 [S] — Template Language
+**How do Helm values, built-in objects, named templates, functions, pipelines, conditionals, and `range` loops work together?**
+- Explain scope changes inside loops and the role of `$` as the root context.
 
-**Q13.2 [S]** What are built-in objects, and how would you use them?
+### Q13.2 [S] — Template Readability
+**How would you decide when to extract helpers, split templates, or remove conditional complexity from a chart?**
+- Discuss whether a chart is exposing a stable product interface or encoding every possible Kubernetes option.
 
-**Q13.3 [S]** What are functions and pipelines, and how do they work?
+### Q13.3 [S] — Values Schema & Defaults
+**How do you design a public values contract with safe defaults, schema validation, environment-specific overrides, and backward-compatible evolution?**
+- Explain when to reject an invalid value rather than silently choose a fallback.
 
-**Q13.4 [S]** What are named templates and helpers?
+### Q13.4 [S] — Reproducible Rendering
+**What makes Helm rendering deterministic, and how can dependencies, lookup calls, cluster capabilities, random functions, and default changes complicate reproducibility?**
 
-**Q13.5 [S]** What are conditional resources, and how would you implement them?
+### Q13.5 [S] — Dependencies & Library Charts
+**When are chart dependencies or library charts useful, and what risks arise from global values, helper-name collisions, and tightly coupled chart versions?**
 
-**Q13.6 [S]** What are loops, and how would you use them?
+### Q13.6 [S] — CRDs in Charts
+**How does Helm treat CRDs placed in a chart's `crds/` directory, and why is this lifecycle model limited for CRD upgrades and deletion?**
+- Explain why installing a new CRD schema is not the same as migrating existing custom resources or ensuring a compatible controller upgrade.
 
-**Q13.7 [S]** What are whitespace and quoting, and why do they matter?
+### Q13.7 [S] (Scenario) — Shared Resource Ownership
+**Scenario:** Two Helm releases try to create or claim the same cluster-scoped resource, such as a shared CRD or cluster-wide policy.
 
-**Q13.8 [S]** What is a release namespace, and what is a release name?
+**Question:** How would you choose a single owner and transition existing releases safely?
 
-**Q13.9 [S] (Scenario)** Teams cannot understand a chart with deeply nested conditionals.
+### Q13.8 [S] (Scenario) — Default Change Breaks Consumers
+**Scenario:** A chart release changes a default and silently changes resource requests, exposure, or security posture in production.
 
-- **Q13.9.1:** When should templates be simplified or split?
-- **Q13.9.2:** What would you change?
+**Question:** How would chart versioning, schema contracts, release notes, golden tests, and staged promotion reduce the risk?
 
-**Q13.10 [S]** What is a public values contract, safe defaults, environment overrides, a values schema, excessive templating, embedded secrets, and backward-compatible value changes?
+### Q13.9 [S] (Scenario) — Database Migration and Rollback
+**Scenario:** A Helm rollback restores an earlier application version, but a database migration has already changed the schema.
 
-**Q13.11 [S] (Scenario)** A chart upgrade changes defaults and silently alters production.
+**Question:** How would you design expand/contract migrations, compatibility windows, job ownership, and release sequencing so rollback remains safe where possible?
 
-- **Q13.11.1:** How should values contracts and versioning protect consumers?
-- **Q13.11.2:** What would you change?
+### Q13.10 [L] (Scenario) — Shared Chart Strategy
+**Scenario:** Leadership requests one universal chart for web APIs, background workers, scheduled jobs, and stateful services.
 
-**Q13.12 [S]** What is a library chart, chart dependencies, global values trade-offs, template namespace collisions, deterministic rendering, CRD lifecycle limitations, hook ordering and cleanup, and release ownership metadata?
+**Question:** How would you decide what belongs in common helpers or library charts, what requires separate charts, and how exceptions should be maintained?
 
-**Q13.13 [S] (Scenario)** Two charts create the same cluster-scoped resource and claim ownership.
+### Q13.11 [L] (Scenario) — Upgrade-Test Strategy
+**Scenario:** Chart templates pass linting, but upgrades still break existing releases.
 
-- **Q13.13.1:** Where should that resource be managed?
-- **Q13.13.2:** What would you change?
-
-**Q13.14 [S]** What are immutable-field changes, stateful workload upgrades, database migration ordering, pre-upgrade hooks, post-upgrade hooks, atomic rollback limitations, value-contract compatibility, and stored release-state recovery?
-
-**Q13.15 [S] (Scenario)** A rollback restores Kubernetes manifests but cannot reverse a database migration.
-
-- **Q13.15.1:** How should release and schema strategy change?
-- **Q13.15.2:** What would you change?
-
-**Q13.16 [L] (Scenario)** You are designing a Helm values contract.
-
-- **Q13.16.1:** What would you standardize?
-- **Q13.16.2:** How would you enforce it?
-
-**Q13.17 [L] (Scenario)** You are designing advanced Helm charts.
-
-- **Q13.17.1:** How would you handle library charts, dependencies, and CRDs?
-- **Q13.17.2:** How would you test the charts?
-
-**Q13.18 [L] (Scenario)** You are designing safe Helm upgrades.
-
-- **Q13.18.1:** How would you handle immutable fields, migrations, and rollback?
-- **Q13.18.2:** How would you test the upgrade paths?
-
-**Q13.19 [A] (Scenario)** You are governing Helm values across an enterprise.
-
-- **Q13.19.1:** What governance would you put in place?
-- **Q13.19.2:** How would you measure compliance?
-
-**Q13.20 [A] (Scenario)** You are governing Helm upgrades across an enterprise.
-
-- **Q13.20.1:** What standards would you set?
-- **Q13.20.2:** How would you handle teams that resist?
+**Question:** What test layers would you implement, including render tests, schema checks, ephemeral-cluster tests, upgrade-path tests, and migration tests?
 
 ---
 
 ## 14. Helm Release Lifecycle & Testing
 
-**Q14.1 [S]** What is an upgrade strategy, and how would you choose one?
+### Q14.1 [S] — Atomic Upgrades, Wait & Timeout
+**What do Helm's `--atomic`, `--wait`, and timeout settings do, and what do they not guarantee?**
+- Discuss the release resource readiness criteria, hooks, workload health, and why a successful Helm operation does not prove end-user correctness.
 
-**Q14.2 [S]** What is an atomic upgrade, and how does it work?
+### Q14.2 [S] — Remediation & Rollback Limits
+**How would you set rollback and remediation policy for a stateless API versus a stateful workload or schema-changing release?**
 
-**Q14.3 [S]** What is wait and timeout, and how do they work?
+### Q14.3 [S] — Release History & Recovery
+**How would you use Helm release history and stored release state to diagnose a failed upgrade, and what risks arise from manually editing release storage?**
 
-**Q14.4 [S]** What are rollback limits, and how would you configure them?
+### Q14.4 [S] — Test Layers
+**What should Helm linting, rendering, values-schema validation, Kubernetes schema validation, unit tests, ephemeral-cluster tests, and upgrade tests each verify?**
+- Explain which classes of failures remain undetected by rendering alone.
 
-**Q14.5 [S]** What are hooks, and how do they work?
+### Q14.5 [S] (Scenario) — Failed Pre-Upgrade Hook
+**Scenario:** A pre-upgrade Job fails, leaves resources behind, and causes subsequent upgrades to fail.
 
-**Q14.6 [S]** What is release history, and how would you use it?
+**Question:** How would you diagnose hook execution and cleanup, make the operation idempotent, and design recovery from partially completed work?
 
-**Q14.7 [S]** What is Custom Resource Definition handling, and why is it problematic?
+### Q14.6 [S] (Scenario) — CRD Compatibility Failure
+**Scenario:** A chart upgrade deploys a controller version before the API schema or custom resources are compatible.
 
-**Q14.8 [S] (Scenario)** A pre-upgrade hook Job fails and remains in the cluster.
+**Question:** How would you sequence CRD, controller, and custom-resource changes and test both upgrade and rollback paths?
 
-- **Q14.8.1:** How should hook policy, diagnostics, and cleanup work?
-- **Q14.8.2:** What would you fix?
+### Q14.7 [L] (Scenario) — Standard Release Pipeline
+**Scenario:** Different teams deploy charts with inconsistent validation and approval requirements.
 
-**Q14.9 [S]** What is linting, local template rendering, Kubernetes schema validation, values-schema validation, chart unit tests, ephemeral-cluster installation, and upgrade-path testing?
+**Question:** What should be mandatory in chart publication and deployment pipelines, and which checks belong in a development sandbox versus a protected production environment?
 
-**Q14.10 [S] (Scenario)** A chart upgrade is incompatible with existing custom resources.
+### Q14.8 [A] (Scenario) — Chart Portfolio Governance
+**Scenario:** A platform team owns dozens of charts and has limited capacity to support them all.
 
-- **Q14.10.1:** Which ordering and compatibility checks are needed?
-- **Q14.10.2:** What would you change?
-
-**Q14.11 [L] (Scenario)** You are designing a Helm release lifecycle.
-
-- **Q14.11.1:** What upgrade strategy, hooks, and rollback policy would you standardize?
-- **Q14.11.2:** How would you handle stateful workloads?
-
-**Q14.12 [L] (Scenario)** You are testing Helm charts.
-
-- **Q14.12.1:** What would you test and how?
-- **Q14.12.2:** How would you catch upgrade-path regressions?
-
-**Q14.13 [A] (Scenario)** You are governing Helm releases across an enterprise.
-
-- **Q14.13.1:** What governance would you put in place?
-- **Q14.13.2:** How would you measure effectiveness?
-
-**Q14.14 [A] (Scenario)** You are governing Helm testing across an enterprise.
-
-- **Q14.14.1:** What standards would you set?
-- **Q14.14.2:** How would you handle teams that resist?
+**Question:** How would you set support tiers, release cadence, compatibility policy, deprecation timelines, and measurable quality standards?
 
 ---
 
 ## 15. GitOps Fundamentals & Flux
 
-**Q15.1 [J]** What is GitOps, and what is declarative configuration?
+### Q15.1 [J] — GitOps & Pull-Based Delivery
+**What is GitOps, and how does a pull-based reconciler differ from a CI pipeline that pushes changes to a cluster?**
+- Discuss identity exposure, auditability, drift correction, and the fact that GitOps still relies on secure source and controller configuration.
 
-**Q15.2 [J]** What is versioned history, and why is it important?
+### Q15.2 [M] — Reconciliation & Drift
+**How does Flux compare desired state in its source with live cluster state, and what kinds of drift can it detect or correct?**
+- Explain that reconciliation behavior depends on the controller, object inventory, field ownership, and configuration—not on a universal promise that every manual field change will always be reverted.
 
-**Q15.3 [M]** What is pull-based deployment, and how does it differ from push-based?
+### Q15.3 [M] — Flux Components
+**What are Flux source-controller, kustomize-controller, helm-controller, and notification-controller responsible for?**
 
-**Q15.4 [M]** What is automated reconciliation, and how does it work?
+### Q15.4 [M] — Key Flux Resources
+**What are `GitRepository`, `OCIRepository`, `HelmRepository`, `Kustomization`, and `HelmRelease`, and how do they relate?**
 
-**Q15.5 [S]** What is drift detection, and how does it work?
+### Q15.5 [S] — Source Artifacts & Revisions
+**How does Flux turn a source into an artifact, and how would you confirm which revision and artifact a reconciliation actually applied?**
+- Discuss source readiness, observed revision, build/render output, target path, interval, and controller status.
 
-**Q15.6 [S]** What is desired state versus live state, and why does it matter?
+### Q15.6 [S] — Pruning & Inventory
+**How does Flux pruning work, why is resource inventory important, and what safety risks arise when a source path or ownership boundary changes?**
+- Explain the implications of `prune: true` and `prune: false`; neither should be chosen without understanding resource lifecycle.
 
-**Q15.7 [S] (Scenario)** An engineer fixes production with `kubectl`, but Flux immediately reverts the change.
+### Q15.7 [S] — Dependencies & Health
+**How do Flux `Kustomization` dependencies, health checks, wait behavior, and timeouts coordinate platform and application deployment?**
+- Explain why dependency readiness is only as meaningful as the health signals being checked, and why circular dependencies prevent progress.
 
-- **Q15.7.1:** What is the correct emergency-change workflow?
-- **Q15.7.2:** What would you change?
+### Q15.8 [S] — Server-Side Apply & Field Ownership
+**How does server-side apply field ownership affect Flux reconciliation when another manager changes the same Kubernetes fields?**
+- Discuss conflicts, managed fields, force-conflict choices, and why broad co-management is difficult to reason about.
 
-**Q15.8 [J]** What is Flux bootstrap, and what is a source controller?
+### Q15.9 [S] (Scenario) — Flux Reverts an Emergency Patch
+**Scenario:** An engineer patches a production Deployment with `kubectl`, but Flux later restores the committed configuration.
 
-**Q15.9 [J]** What is a Kustomize controller, and what is a Helm controller?
+**Question:** What break-glass process would let the team mitigate the incident while restoring a reviewed, auditable desired state?
+- Include emergency authorization, reconciliation suspension only when justified, Git correction, audit evidence, and a check that the live system has converged afterward.
 
-**Q15.10 [M]** What is a notification controller, and what does it do?
+### Q15.10 [S] (Scenario) — Old Revision Applied
+**Scenario:** A `GitRepository` reports Ready, but the downstream `Kustomization` still appears to apply an older revision.
 
-**Q15.11 [M]** What is a `GitRepository`, a `Kustomization`, and a `HelmRelease`?
+**Question:** How would you trace the source artifact, revision, path, reconciliation interval, dependencies, and controller events to find the discrepancy?
 
-**Q15.12 [S] (Scenario)** A `GitRepository` is ready, but its `Kustomization` applies an old revision.
+### Q15.11 [S] (Scenario) — Unexpected Pruning
+**Scenario:** A production object is deleted after a change to a Flux source path or manifest tree.
 
-- **Q15.12.1:** Which artifact, path, interval, and dependency state would you inspect?
-- **Q15.12.2:** What would you fix?
+**Question:** How would you reconstruct the deletion path and strengthen path ownership, review, inventory inspection, and staged rollout?
 
-**Q15.13 [S] (Scenario)** A Flux `Kustomization` prunes a production resource unexpectedly.
+### Q15.12 [S] — Image Automation & Promotion
+**How should Flux image automation, image policies, tags/digests, Git commit ownership, and environment promotion interact?**
+- Explain why automatically updating production to the newest matching tag may bypass needed validation or approval.
 
-- **Q15.13.1:** How should ownership, path boundaries, and review prevent this?
-- **Q15.13.2:** What would you change?
+### Q15.13 [S] — Progressive Delivery
+**How would you model canary or blue/green delivery alongside GitOps, metrics-based promotion, traffic shifting, feature flags, and rollback?**
+- Distinguish Git's desired configuration from live rollout state and customer-cohort behavior.
 
-**Q15.14 [S]** What is source artifact production, dependency ordering, server-side apply ownership, inventory and pruning, health assessment, backoff and retry, reconciliation intervals, and manual changes and drift correction?
+### Q15.14 [S] (Scenario) — Canary Failure for One Cohort
+**Scenario:** Aggregate canary metrics look healthy, but users in one geography or customer segment experience a high error rate.
 
-**Q15.15 [S]** What are controller service accounts, namespace-scoped reconciliation, source authentication, cross-namespace reference restrictions, SOPS-encrypted secrets, external secret management, repository and path ownership, and tenant onboarding?
+**Question:** What segmented metrics and rollout controls would you require before promoting the release?
 
-**Q15.16 [S] (Scenario)** An encrypted secret can be decrypted by more tenants than intended.
+### Q15.15 [L] (Scenario) — Flux Platform Design
+**Scenario:** A platform has many teams, clusters, environments, and different release approvals.
 
-- **Q15.16.1:** Which repository, key, and controller-service-account boundaries are wrong?
-- **Q15.16.2:** What would you fix?
+**Question:** How would you design repository/path ownership, sources, reconciliation dependencies, pruning, image promotion, secret handling, and emergency changes?
 
-**Q15.17 [S]** What is image repository scanning, image policy, update automation, SemVer policy, digest policy, Git commit ownership, promotion and approval boundaries, and uncontrolled production update avoidance?
+### Q15.16 [A] (Scenario) — GitOps Governance
+**Scenario:** An enterprise wants repeatable delivery but has regulated production environments, regional variance, and independently owned services.
 
-**Q15.18 [S] (Scenario)** Image automation updates production faster than teams can verify staging.
-
-- **Q15.18.1:** How should policy and promotion boundaries change?
-- **Q15.18.2:** What would you change?
-
-**Q15.19 [S]** What are declarative canary resources, metrics-based promotion, traffic shifting, automated rollback, feature flags, Git state versus runtime rollout state, and failure diagnostics?
-
-**Q15.20 [S] (Scenario)** A canary looks healthy overall but fails for one customer segment.
-
-- **Q15.20.1:** Which cohort metrics and rollout controls are needed?
-- **Q15.20.2:** What would you change?
-
-**Q15.21 [L] (Scenario)** You are designing a GitOps workflow.
-
-- **Q15.21.1:** What repository structure, reconciliation, and promotion would you standardize?
-- **Q15.21.2:** How would you handle emergency changes?
-
-**Q15.22 [L] (Scenario)** You are designing Flux for a platform.
-
-- **Q15.22.1:** What controllers, sources, and tenancy would you standardize?
-- **Q15.22.2:** How would you handle teams with unusual needs?
-
-**Q15.23 [L] (Scenario)** You are designing Flux reconciliation for a platform.
-
-- **Q15.23.1:** How would you handle dependency ordering, pruning, and health?
-- **Q15.23.2:** How would you test the design?
-
-**Q15.24 [L] (Scenario)** You are designing Flux security and tenancy.
-
-- **Q15.24.1:** How would you handle service accounts, secrets, and path ownership?
-- **Q15.24.2:** How would you sequence adoption?
-
-**Q15.25 [L] (Scenario)** You are designing Flux image automation.
-
-- **Q15.25.1:** How would you handle image policy, promotion, and approvals?
-- **Q15.25.2:** How would you test the design?
-
-**Q15.26 [L] (Scenario)** You are designing progressive delivery with GitOps.
-
-- **Q15.26.1:** How would you handle canary, metrics, and rollback?
-- **Q15.26.2:** How would you handle cohort-level failures?
-
-**Q15.27 [A] (Scenario)** You are governing GitOps across an enterprise.
-
-- **Q15.27.1:** What governance would you put in place?
-- **Q15.27.2:** How would you measure effectiveness?
-
-**Q15.28 [A] (Scenario)** You are governing Flux across an enterprise.
-
-- **Q15.28.1:** What standards would you set?
-- **Q15.28.2:** How would you handle teams that resist?
-
-**Q15.29 [A] (Scenario)** You are governing Flux reconciliation across an enterprise.
-
-- **Q15.29.1:** What governance would you put in place?
-- **Q15.29.2:** How would you handle regulated workloads?
-
-**Q15.30 [A] (Scenario)** You are governing Flux security across an enterprise.
-
-- **Q15.30.1:** What would you enforce, and what would you recommend?
-- **Q15.30.2:** How would you measure effectiveness?
-
-**Q15.31 [A] (Scenario)** You are governing image automation across an enterprise.
-
-- **Q15.31.1:** What standards would you set?
-- **Q15.31.2:** How would you handle teams that resist?
-
-**Q15.32 [A] (Scenario)** You are governing progressive delivery across an enterprise.
-
-- **Q15.32.1:** What governance would you put in place?
-- **Q15.32.2:** How would you handle regulated workloads?
+**Question:** What GitOps rules would be centrally enforced, which would be configurable, and how would you measure reconciliation reliability, change safety, auditability, and team autonomy?
 
 ---
 
 ## 16. Flux Sources, Kustomizations & Helm Releases
 
-**Q16.1 [S]** What is a `GitRepository`, an `OCIRepository`, and a `HelmRepository`?
+### Q16.1 [S] — Source Authentication & Rotation
+**How would you configure and rotate credentials for Git, OCI, and Helm sources while minimizing the blast radius of a compromised credential?**
+- Consider read-only deploy keys, short-lived identity where supported, secret ownership, expiry alerts, and redundant access paths.
 
-**Q16.2 [S]** What is a source interval, and how does it work?
+### Q16.2 [S] (Scenario) — Expired Source Credential
+**Scenario:** A deploy key expires and Flux stops receiving new source revisions, but already-running applications remain healthy.
 
-**Q16.3 [S]** What is authentication, and how would you configure it?
+**Question:** How would you detect the incident, restore source access, verify current desired state, and test credential rotation before the next expiry?
 
-**Q16.4 [S]** What is an artifact revision, and how does it work?
+### Q16.3 [S] — Kustomization Controls
+**How do `path`, `targetNamespace`, `prune`, `dependsOn`, `healthChecks`, `wait`, `timeout`, `suspend`, and reconciliation requests affect a Flux Kustomization?**
+- Explain the distinction between ordering, health validation, and deletion behavior.
 
-**Q16.5 [S]** What is source readiness, and how would you check it?
+### Q16.4 [S] — Secret Decryption & Tenant Boundaries
+**How should SOPS decryption keys, controller service accounts, repository permissions, source references, and tenant namespaces be scoped?**
+- Discuss why access to encrypted Git content and access to the decryption key are both relevant security boundaries.
 
-**Q16.6 [S] (Scenario)** A Git deploy key expires and all reconciliation stops.
+### Q16.5 [S] (Scenario) — Dependency Not Actually Healthy
+**Scenario:** Application resources begin reconciliation even though a lower-level platform component is not yet ready.
 
-- **Q16.6.1:** Which alerts, credential rotation, and source redundancy should exist?
-- **Q16.6.2:** What would you implement?
+**Question:** How would you inspect dependency declarations and health assessment, and what readiness signal should gate the dependent reconciliation?
 
-**Q16.7 [S]** What is a path, pruning, health checks, dependencies, wait and timeout, variable substitution, suspend and resume, and manual reconciliation?
+### Q16.6 [S] — HelmRelease Controls
+**How do a Flux `HelmRelease` chart source, values references, install/upgrade remediation, drift detection, dependencies, tests, timeout, and suspension work together?**
+- Explain where Helm behavior and Flux controller behavior overlap and where they differ.
 
-**Q16.8 [S] (Scenario)** A lower-level platform `Kustomization` is unhealthy, but application reconciliation starts anyway.
+### Q16.7 [S] (Scenario) — HelmRelease Retry Loop
+**Scenario:** A bad values change causes repeated failed install or upgrade attempts.
 
-- **Q16.8.1:** How should dependencies and health checks be modeled?
-- **Q16.8.2:** What would you change?
+**Question:** How would you stop unsafe retries, inspect release/controller status, revert desired state, choose remediation, and verify recovery?
 
-**Q16.9 [S]** What is a chart source, values and values references, install remediation, upgrade remediation, drift detection, release dependencies, test behavior, rollback behavior, suspend, and reconcile?
+### Q16.8 [L] (Scenario) — Multi-Tenant Flux Layout
+**Scenario:** Teams share a Flux control plane but require separate repository permissions, namespaces, and secret scopes.
 
-**Q16.10 [S] (Scenario)** A `HelmRelease` repeatedly fails and retries after a bad value change.
+**Question:** How would you organize sources, service accounts, Kustomizations, HelmReleases, reference permissions, and ownership so one tenant cannot control another tenant's resources?
 
-- **Q16.10.1:** How would remediation, suspend, rollback, and Git revert be used?
-- **Q16.10.2:** What would you fix?
+### Q16.9 [L] (Scenario) — Flux Release Validation
+**Scenario:** A chart installs successfully in a test cluster but fails in production because of cluster-specific CRDs, policies, capacity, or values.
 
-**Q16.11 [L] (Scenario)** You are designing Flux sources for a platform.
+**Question:** What pre-promotion validation, dependency health checks, rollback evidence, and environment-specific tests would you require?
 
-- **Q16.11.1:** What authentication, intervals, and redundancy would you standardize?
-- **Q16.11.2:** How would you test sources?
+### Q16.10 [A] (Scenario) — Source and Reconciliation Governance
+**Scenario:** Multiple teams operate Flux sources and reconciliations across a regulated fleet.
 
-**Q16.12 [L] (Scenario)** You are designing Flux Kustomizations for a platform.
-
-- **Q16.12.1:** How would you handle paths, pruning, health checks, and dependencies?
-- **Q16.12.2:** How would you avoid accidental production changes?
-
-**Q16.13 [L] (Scenario)** You are designing Flux Helm releases for a platform.
-
-- **Q16.13.1:** How would you handle remediation, values references, and dependencies?
-- **Q16.13.2:** How would you test releases?
-
-**Q16.14 [A] (Scenario)** You are governing Flux sources across an enterprise.
-
-- **Q16.14.1:** What governance would you put in place?
-- **Q16.14.2:** How would you handle regulated workloads?
-
-**Q16.15 [A] (Scenario)** You are governing Flux Kustomizations across an enterprise.
-
-- **Q16.15.1:** What standards would you set?
-- **Q16.15.2:** How would you handle teams that resist?
-
-**Q16.16 [A] (Scenario)** You are governing Flux Helm releases across an enterprise.
-
-- **Q16.16.1:** What would you enforce, and what would you recommend?
-- **Q16.16.2:** How would you measure effectiveness?
+**Question:** How would you govern credentials, source provenance, revision pinning, dependency ordering, pruning, manual intervention, and audit evidence?
 
 ---
-
 ## 17. Terraform Fundamentals & State
 
-**Q17.1 [J]** What is declarative infrastructure, and what is HCL?
+### Q17.1 [J] — HCL, Providers & Resources
+**What are HCL, providers, resources, data sources, variables, locals, and outputs in Terraform?**
 
-**Q17.2 [J]** What is a provider, and what is a resource?
+### Q17.2 [M] — Plan & Apply
+**What happens during `terraform init`, `validate`, `plan`, and `apply`, and what kinds of problems can each step detect?**
+- Distinguish syntax/type validation, provider planning, policy checks, API operations, and post-apply verification.
 
-**Q17.3 [M]** What is a data source, a variable, a local value, and an output?
+### Q17.3 [S] — State & Resource Identity
+**Why does Terraform maintain state, how does it map configuration addresses to real objects, and what can go wrong if state is lost or stale?**
+- Explain the one-to-one binding expectation and why a configuration rename does not necessarily rename the underlying cloud object.
 
-**Q17.4 [M]** What is plan, and what is apply?
+### Q17.4 [S] — Remote State & Locking
+**How do remote state, access controls, backups, encryption, and state locking support safe collaboration?**
+- Explain that locking depends on backend support and is not a substitute for clear pipeline ownership or least-privilege access.
 
-**Q17.5 [S]** What is state, and why does Terraform need it?
+### Q17.5 [S] — Saved Plans & Review
+**When should a pipeline create and apply a saved plan, and what must be considered about its freshness, integrity, access, and sensitive contents?**
+- Explain why a stale plan may be unsafe and why plan files should be treated as sensitive artifacts.
 
-**Q17.6 [S]** What is remote state, and what is state locking?
+### Q17.6 [S] — Drift & Reconciliation
+**How does Terraform detect drift, and how should a team decide whether to change configuration, accept a legitimate external change, or restore the declared configuration?**
+- Distinguish refresh/observation from applying a plan that changes real infrastructure.
 
-**Q17.7 [S] (Scenario)** Terraform plans to recreate a production database after a resource rename.
+### Q17.7 [S] (Scenario) — Resource Rename Plans Destruction
+**Scenario:** A Terraform resource block is renamed, and the plan proposes destroying and recreating a production database.
 
-- **Q17.7.1:** How would a moved block preserve identity?
-- **Q17.7.2:** What would you change?
+**Question:** How would you determine whether this is a state-address refactor and preserve the existing object safely?
+- Discuss `moved` blocks, state operations, backups, plan review, and how you would verify the intended identity transition.
 
-**Q17.8 [S] (Scenario)** Two pipelines attempt to apply the same state concurrently.
+### Q17.8 [S] (Scenario) — Concurrent Applies
+**Scenario:** Two pipelines attempt to modify the same state at the same time.
 
-- **Q17.8.1:** How should remote locking and pipeline ownership prevent corruption?
-- **Q17.8.2:** What would you fix?
+**Question:** How would backend locking, pipeline serialization, cancellation handling, and apply identity prevent unsafe concurrent writes?
 
-**Q17.9 [J]** What is `terraform init`, `terraform plan`, `terraform apply`, `terraform fmt`, and `terraform validate`?
+### Q17.9 [S] (Scenario) — Partial Apply Failure
+**Scenario:** An apply creates several resources, then fails before all dependent resources finish.
 
-**Q17.10 [M]** What is a saved plan, and why would you use one?
+**Question:** How would you inspect the state and actual infrastructure, refresh and plan the next operation, and avoid blindly rerunning or manually editing state?
 
-**Q17.11 [S]** What is plan review, and how would you implement it?
+### Q17.10 [S] — State Refactoring & Import
+**How do `import`, `moved`, and `removed` blocks support resource adoption and refactoring, and when are CLI state operations still relevant?**
+- Explain how removing a resource from state differs from destroying the real object.
 
-**Q17.12 [S]** What is drift detection, and how does it work?
+### Q17.11 [S] (Scenario) — Stale Lock
+**Scenario:** A pipeline crashed and a lock remains, but you cannot immediately prove whether another apply is still running.
 
-**Q17.13 [S] (Scenario)** A partial apply creates some resources and then fails.
+**Question:** What evidence and recovery steps are required before considering a force-unlock?
+- Explain why force-unlocking an active operation can create concurrent writers and corrupt state.
 
-- **Q17.13.1:** How would you inspect state, refresh reality, and produce the next safe plan?
-- **Q17.13.2:** What would you change?
+### Q17.12 [S] — Sensitive Values
+**What does Terraform's `sensitive` marking redact, and what additional controls are required for state files, saved plans, logs, and backend access?**
+- Distinguish hiding CLI output from preventing a value from being stored in state.
 
-**Q17.14 [S]** What is refresh, desired configuration, prior state, provider reads and diffs, the dependency graph, replacement, in-place update, unknown values, sensitive values, and partial-apply implications?
+### Q17.13 [S] (Scenario) — Secret in State
+**Scenario:** A secret was removed from the configuration, but it remains in Terraform state and a saved plan artifact.
 
-**Q17.15 [S] (Scenario)** A partial apply creates some resources and then fails.
+**Question:** How would you rotate it, remove unnecessary copies where possible, secure retained history, and prevent future exposure?
 
-- **Q17.15.1:** How would you inspect state, refresh reality, and produce the next safe plan?
-- **Q17.15.2:** What would you change?
+### Q17.14 [L] (Scenario) — State and Pipeline Operating Model
+**Scenario:** Multiple teams provision shared and application-owned infrastructure through different pipelines.
 
-**Q17.16 [S]** What is an import block, a moved block, a removed block, state recovery, state locking failure, provider replacement, refactoring without resource recreation, and routine manual state edit avoidance?
+**Question:** How would you set state boundaries, ownership, backend controls, apply identity, plan review, break-glass procedures, and recovery drills?
 
-**Q17.17 [S] (Scenario)** A resource was changed manually and the next plan wants to revert it.
+### Q17.15 [A] (Scenario) — Enterprise Terraform Governance
+**Scenario:** The organization has many state files, providers, cloud accounts, and teams with different criticality.
 
-- **Q17.17.1:** How would you decide whether configuration or reality is authoritative?
-- **Q17.17.2:** What would you change?
-
-**Q17.18 [S] (Scenario)** A secret marked sensitive appears in the remote state.
-
-- **Q17.18.1:** What does the `sensitive` flag protect, and what storage controls are still required?
-- **Q17.18.2:** What would you change?
-
-**Q17.19 [S] (Scenario)** An engineer deletes a cloud resource outside Terraform during an incident.
-
-- **Q17.19.1:** How would refresh, import, replacement, and recovery decisions proceed?
-- **Q17.19.2:** What would you do?
-
-**Q17.20 [L] (Scenario)** You are designing a Terraform workflow.
-
-- **Q17.20.1:** What state, workspace, and identity boundaries would you standardize?
-- **Q17.20.2:** How would you handle teams with unusual needs?
-
-**Q17.21 [L] (Scenario)** You are designing a Terraform delivery pipeline.
-
-- **Q17.21.1:** How would you handle plan review, apply identity, and drift detection?
-- **Q17.21.2:** How would you sequence adoption?
-
-**Q17.22 [L] (Scenario)** You are designing Terraform planning for a platform.
-
-- **Q17.22.1:** How would you handle refresh, unknown values, and partial applies?
-- **Q17.22.2:** How would you test the plan?
-
-**Q17.23 [L] (Scenario)** You are designing advanced Terraform state operations.
-
-- **Q17.23.1:** How would you handle import, move, remove, and state recovery?
-- **Q17.23.2:** How would you test state operations?
-
-**Q17.24 [L] (Scenario)** You are designing Terraform state management.
-
-- **Q17.24.1:** How would you handle remote state, locking, and backups?
-- **Q17.24.2:** How would you handle sensitive contents?
-
-**Q17.25 [L] (Scenario)** You are designing Terraform lifecycle and safety.
-
-- **Q17.25.1:** How would you handle `create_before_destroy`, `prevent_destroy`, preconditions, and postconditions?
-- **Q17.25.2:** How would you enforce destructive-plan review?
-
-**Q17.26 [A] (Scenario)** You are governing Terraform across an enterprise.
-
-- **Q17.26.1:** What governance would you put in place?
-- **Q17.26.2:** How would you measure compliance?
-
-**Q17.27 [A] (Scenario)** You are governing Terraform delivery across an enterprise.
-
-- **Q17.27.1:** What standards would you set?
-- **Q17.27.2:** How would you handle teams that resist?
-
-**Q17.28 [A] (Scenario)** You are governing Terraform state across an enterprise.
-
-- **Q17.28.1:** What would you enforce, and what would you recommend?
-- **Q17.28.2:** How would you handle regulated workloads?
-
-**Q17.29 [A] (Scenario)** You are governing Terraform lifecycle across an enterprise.
-
-- **Q17.29.1:** What governance would you put in place?
-- **Q17.29.2:** How would you measure effectiveness?
+**Question:** What baseline controls and risk-tiered exceptions would you establish, and how would you measure whether they reduce destructive changes and recovery time?
 
 ---
 
 ## 18. Terraform Language, Modules & Delivery
 
-**Q18.1 [S]** What are expressions and collections?
+### Q18.1 [S] — Expressions & Collections
+**How do Terraform expressions, type constraints, collection transformations, conditionals, and dynamic blocks work, and when do dynamic blocks reduce rather than increase clarity?**
 
-**Q18.2 [S]** What is `for_each`, what is `count`, and how do they differ?
+### Q18.2 [S] — `count` vs `for_each`
+**How do `count` and `for_each` differ in resource identity, and why can list reordering cause unintended changes when `count` is used?**
+- Discuss stable keys, address changes, migration strategy, and how to read the resulting plan.
 
-**Q18.3 [S]** What are dynamic blocks, and when would you use them?
+### Q18.3 [S] — Dependency Graph
+**How does Terraform infer dependencies from references, when is `depends_on` warranted, and how can unnecessary explicit dependencies reduce concurrency?**
+- Explain unknown values during planning and why dependency ordering should represent a real requirement.
 
-**Q18.4 [S]** What are provider aliases, and how do they work?
+### Q18.4 [S] — Provider Configuration & Pinning
+**How do required-provider constraints, provider aliases, and `.terraform.lock.hcl` work together?**
+- Distinguish allowed version ranges from the selected provider version recorded in the lock file.
 
-**Q18.5 [S]** What are lifecycle settings, and how do they work?
+### Q18.5 [S] — Lifecycle Meta-Arguments
+**How do `create_before_destroy`, `prevent_destroy`, `ignore_changes`, preconditions, and postconditions affect a Terraform lifecycle?**
+- Explain limitations: lifecycle controls are not substitutes for backups, provider-aware migration, and destructive-plan review.
 
-**Q18.6 [S]** What are data sources, and how do they work?
+### Q18.6 [S] — Module Contracts
+**What makes a Terraform module's input and output contract stable, testable, and useful to consumers?**
+- Discuss composition, sensible defaults, optional features, provider ownership, semantic versioning, and avoiding unbounded configuration surfaces.
 
-**Q18.7 [S]** What are outputs between layers, and how do they work?
+### Q18.7 [S] (Scenario) — Universal Module Request
+**Scenario:** Leadership wants one generic module for every application, database, network, and cluster resource.
 
-**Q18.8 [S] (Scenario)** Changing `count` order causes unrelated resources to be replaced.
+**Question:** How would you balance reuse with provider-specific needs and avoid creating a module that is difficult to understand or safely evolve?
 
-- **Q18.8.1:** When would stable `for_each` keys be safer?
-- **Q18.8.2:** What would you fix?
+### Q18.8 [S] — Environment Configuration
+**How should module code, environment-specific values, state boundaries, and provider configurations be organized across development, staging, and production?**
+- Compare Terraform workspaces with separate configurations or directories, considering access boundaries and blast radius rather than prescribing one layout universally.
 
-**Q18.9 [S]** What are references, implicit dependencies, explicit dependencies, parallel creation, unknown values at plan time, and unnecessary `depends_on`?
+### Q18.9 [S] — Module & Provider Testing
+**What should formatting, validation, static analysis, plan assertions, native Terraform tests, integration tests, upgrade tests, and destruction/cleanup tests verify?**
 
-**Q18.10 [S] (Scenario)** A module has unnecessary dependencies that slow down applies.
+### Q18.10 [S] (Scenario) — Provider Upgrade Changes Defaults
+**Scenario:** A provider upgrade changes defaults or diff behavior across many resources.
 
-- **Q18.10.1:** How would you analyze and fix the graph?
-- **Q18.10.2:** What would you change?
+**Question:** How would constraints, lock files, representative plans, staged rollout, regression tests, and rollback of the provider version reduce risk?
 
-**Q18.11 [S]** What is an input contract, an output contract, composition, versioning, reusable modules, workload-specific modules, deeply nested modules, and provider configuration ownership?
+### Q18.11 [S] — Identity & Infrastructure Secrets
+**How should CI obtain cloud credentials, and why are workload identity federation and short-lived credentials generally preferable to long-lived secrets?**
+- Consider the trust relationship, token audience, permissions, audit evidence, and resources that cannot yet use federated identity.
 
-**Q18.12 [S] (Scenario)** Leadership wants one universal Terraform module for all services.
+### Q18.12 [S] (Scenario) — Secret Across Delivery Systems
+**Scenario:** A secret was removed from Git but may remain in Terraform state, saved plan files, Flux source artifacts, rendered manifests, and running Pods.
 
-- **Q18.12.1:** How would you balance standardization against unusable abstraction?
-- **Q18.12.2:** What would you recommend?
+**Question:** How would you identify exposure paths, rotate the credential, remove avoidable copies, and close the design gap?
 
-**Q18.13 [S]** What is a stable module contract, composition over deep abstraction, environment configuration outside modules, version constraints, a provider lock file, upgrade testing, module deprecation, and universal module avoidance?
+### Q18.13 [L] (Scenario) — Module Portfolio
+**Scenario:** Multiple teams publish modules with different quality, versioning, provider requirements, and support expectations.
 
-**Q18.14 [S] (Scenario)** Leadership wants one universal Terraform module for all services.
+**Question:** How would you define module ownership, compatibility, release process, tests, deprecation, and emergency patch policy?
 
-- **Q18.14.1:** How would you balance standardization against unusable abstraction?
-- **Q18.14.2:** What would you recommend?
+### Q18.14 [A] (Scenario) — Infrastructure Delivery Governance
+**Scenario:** Terraform changes affect shared networking, identity, cluster foundations, and application-specific services.
 
-**Q18.15 [S]** What is static validation, plan assertions, native Terraform tests, policy tests, ephemeral integration tests, idempotency, upgrade tests, and destruction and cleanup tests?
-
-**Q18.16 [S] (Scenario)** A provider upgrade changes defaults across many resources.
-
-- **Q18.16.1:** How should lock files, constraints, plans, and staged upgrades work?
-- **Q18.16.2:** What would you change?
-
-**Q18.17 [S]** What is remote state encryption, backend access controls, CI workload identity federation, short-lived cloud credentials, sensitive output limitations, secret references instead of secret values, and state-access auditing?
-
-**Q18.18 [S] (Scenario)** A secret is removed from Git history but remains in Flux artifacts and Terraform state.
-
-- **Q18.18.1:** Which systems require rotation and cleanup?
-- **Q18.18.2:** What would you do?
-
-**Q18.19 [L] (Scenario)** You are designing Terraform configurations for a platform.
-
-- **Q18.19.1:** What would you standardize for expressions, collections, and lifecycle?
-- **Q18.19.2:** How would you handle teams with different needs?
-
-**Q18.20 [L] (Scenario)** You are designing Terraform modules for a platform.
-
-- **Q18.20.1:** What module contracts, composition, and versioning would you standardize?
-- **Q18.20.2:** How would you handle teams with unusual modules?
-
-**Q18.21 [L] (Scenario)** You are designing Terraform module architecture.
-
-- **Q18.21.1:** How would you handle contracts, composition, and versioning?
-- **Q18.21.2:** How would you test modules?
-
-**Q18.22 [L] (Scenario)** You are testing Terraform code.
-
-- **Q18.22.1:** What would you test and how?
-- **Q18.22.2:** How would you catch provider upgrade regressions?
-
-**Q18.23 [L] (Scenario)** You are designing infrastructure secrets and identity.
-
-- **Q18.23.1:** How would you handle state encryption, workload identity, and secret references?
-- **Q18.23.2:** How would you handle legacy systems?
-
-**Q18.24 [A] (Scenario)** You are governing Terraform configurations across an enterprise.
-
-- **Q18.24.1:** What governance would you put in place?
-- **Q18.24.2:** How would you measure compliance?
-
-**Q18.25 [A] (Scenario)** You are governing Terraform modules across an enterprise.
-
-- **Q18.25.1:** What standards would you set?
-- **Q18.25.2:** How would you handle teams that resist?
-
-**Q18.26 [A] (Scenario)** You are governing Terraform testing across an enterprise.
-
-- **Q18.26.1:** What would you enforce, and what would you recommend?
-- **Q18.26.2:** How would you handle regulated workloads?
-
-**Q18.27 [A] (Scenario)** You are governing secrets across an enterprise.
-
-- **Q18.27.1:** What governance would you put in place?
-- **Q18.27.2:** How would you measure effectiveness?
+**Question:** How would you apply risk-based plan policies, separate duties, federated identity, state isolation, provider controls, and audit requirements without making routine delivery unnecessarily slow?
 
 ---
 
 ## 19. Kubernetes Application Debugging
 
-**Q19.1 [S]** What is workload status, and how would you check it?
+### Q19.1 [S] — A Repeatable Diagnostic Sequence
+**When a Kubernetes workload is unhealthy, what sequence of checks helps you identify the failing layer before changing configuration?**
+- Start with desired/live workload state, events, Pod conditions, container state, current and previous logs, scheduling, dependencies, network path, and recent changes.
+- Explain how you preserve evidence before restarting or deleting resources.
 
-**Q19.2 [S]** What are events, and how would you use them?
+### Q19.2 [S] — Failure States
+**How would you distinguish and investigate `Pending`, `CrashLoopBackOff`, `ImagePullBackOff`, `ErrImagePull`, `OOMKilled`, readiness failure, eviction, and `Unschedulable`?**
+- Explain that some labels describe a Pod phase while others describe a container waiting reason or termination reason.
 
-**Q19.3 [S]** What are container logs, and what are previous-container logs?
+### Q19.3 [S] — Diagnostic Access
+**When would you use `kubectl describe`, logs with `--previous`, `exec`, ephemeral debug containers, port forwarding, or temporary diagnostic Pods?**
+- Consider production access controls, minimal images without shells, sensitive output, and the risk of changing the system while diagnosing it.
 
-**Q19.4 [S]** What is resource description, and how would you use it?
+### Q19.4 [S] — Network Triage
+**How would you isolate whether a failed request is caused by DNS, routing, NetworkPolicy, TLS, Service configuration, application listening port, or a downstream dependency?**
+- Describe tests from the caller's network context and correlate them with Service/EndpointSlice state and controller logs.
 
-**Q19.5 [S]** What is a shell, and what is a debug container?
+### Q19.5 [S] (Scenario) — CrashLoopBackOff
+**Scenario:** A container exits repeatedly, but the current logs show little information.
 
-**Q19.6 [S]** What is port forwarding, and how does it work?
+**Question:** What would you inspect next, and how would you distinguish an application crash from probe failure, OOM termination, bad command/arguments, unavailable configuration, or dependency failure?
+- Include previous-container logs, exit code/reason, events, mounted files, runtime arguments, resource limits, and recent rollout changes.
 
-**Q19.7 [S]** What are Service endpoints, and how would you check them?
+### Q19.6 [S] (Scenario) — Pending Despite Healthy Nodes
+**Scenario:** A Pod remains Pending even though nodes are Ready and average cluster utilization is low.
 
-**Q19.8 [S]** What are DNS and network checks, and how would you perform them?
+**Question:** How would you identify the exact scheduling constraint and decide whether to change the Pod or add capacity?
 
-**Q19.9 [S] (Scenario)** A Pod is in `CrashLoopBackOff`.
+### Q19.7 [L] (Scenario) — Repeated Production Incident
+**Scenario:** A Kubernetes incident has occurred three times, each time resolved by manually restarting a workload.
 
-- **Q19.9.1:** Which status, events, current logs, previous logs, command, and dependency evidence would you inspect?
-- **Q19.9.2:** What would you fix?
+**Question:** How would you lead the investigation from mitigation through evidence collection, root-cause analysis, corrective action, and prevention?
+- Separate a proximate trigger from the underlying design weakness and define how the fix will be verified.
 
-**Q19.10 [S]** What is `Pending`, `CrashLoopBackOff`, `ImagePullBackOff`, `ErrImagePull`, `OOMKilled`, a failed readiness probe, eviction, and an unschedulable Pod?
+### Q19.8 [A] (Scenario) — Enterprise Troubleshooting Standards
+**Scenario:** Teams use inconsistent diagnostics and often delete Pods before collecting evidence.
 
-**Q19.11 [S] (Scenario)** A Pod remains Pending although cluster nodes appear healthy.
-
-- **Q19.11.1:** How would requests, affinity, taints, volume binding, and quotas explain it?
-- **Q19.11.2:** What would you change?
-
-**Q19.12 [L] (Scenario)** You are troubleshooting a Kubernetes workload.
-
-- **Q19.12.1:** How would you organize the investigation?
-- **Q19.12.2:** How would you prevent recurrence?
-
-**Q19.13 [L] (Scenario)** You are troubleshooting common Kubernetes failures.
-
-- **Q19.13.1:** How would you approach each failure state?
-- **Q19.13.2:** How would you standardize diagnostics across teams?
-
-**Q19.14 [A] (Scenario)** You are governing troubleshooting across an enterprise.
-
-- **Q19.14.1:** What governance would you put in place?
-- **Q19.14.2:** How would you measure effectiveness?
-
-**Q19.15 [A] (Scenario)** You are governing failure handling across an enterprise.
-
-- **Q19.15.1:** What standards would you set?
-- **Q19.15.2:** How would you handle teams that resist?
+**Question:** What access model, runbooks, telemetry, incident records, and learning loop would you establish, and which outcomes would demonstrate improvement?
 
 ---
 
 ## 20. .NET on Kubernetes
 
-**Q20.1 [S]** What is an ASP.NET Core health-check endpoint, and how does it work?
+### Q20.1 [S] — ASP.NET Core Health Endpoints
+**How would you design ASP.NET Core health endpoints for startup, readiness, and liveness, and how should they map to Kubernetes probes?**
+- Explain why the correct health semantics depend on the application and why calling every downstream dependency from every probe can amplify an outage.
 
-**Q20.2 [S]** What is Kestrel graceful shutdown, and how does it work?
+### Q20.2 [S] — Graceful Shutdown
+**How do Kubernetes termination, `SIGTERM`, the .NET Generic Host, Kestrel, cancellation tokens, and the Pod termination grace period interact?**
+- Consider draining active HTTP requests, stopping background work, cancellation timeouts, and the difference between best-effort shutdown and guaranteed completion.
 
-**Q20.3 [S]** What is configuration from environment and mounted files, and how does it work?
+### Q20.3 [S] — Configuration & Secret Reload
+**How does ASP.NET Core load configuration from environment variables and mounted files, and what is required for options and open connections to observe a rotated secret?**
+- Distinguish file updates, provider reload behavior, `IOptions<T>` versus reload-capable options patterns, and connection-pool credential refresh.
 
-**Q20.4 [S]** What is secret-provider integration, and how does it work?
+### Q20.4 [S] — Data Protection Keys
+**Why does ASP.NET Core Data Protection key persistence matter in a replicated deployment, and how would you protect and rotate shared key material?**
+- Consider cookies or tokens protected by one replica and later read by another, encryption at rest, access scope, and key lifetime.
 
-**Q20.5 [S]** What is Data Protection key persistence, and why is it important?
+### Q20.5 [S] — Logs, Metrics & Traces
+**How would you configure `ILogger`, OpenTelemetry, and correlation metadata so application logs and traces can be joined to a Pod, image, and deployment revision?**
 
-**Q20.6 [S]** What is `ILogger` output to standard streams, and how does it work?
+### Q20.6 [S] — EF Core Schema Migrations
+**Why can running EF Core migrations independently from every application replica be unsafe, and what are the alternatives?**
+- Discuss controlled migration jobs, serialization, expand/contract changes, readiness gates, and compatibility between old and new application versions.
 
-**Q20.7 [S]** What is OpenTelemetry export, and how does it work?
+### Q20.7 [S] — Background Services
+**How should a .NET `BackgroundService` respond to cancellation and termination while processing a message or job?**
+- Consider idempotency, lock/lease renewal, visibility timeout, checkpoints, bounded shutdown, and recovery after forced termination.
 
-**Q20.8 [S]** What is an EF Core migration Job, and how does it work?
+### Q20.8 [S] — Container Memory Behavior
+**How would you investigate .NET GC and allocation behavior when Kubernetes memory limits or CPU limits change?**
+- Compare runtime counters, GC heap/committed memory, container/cgroup usage, peak RSS, throttling, and `OOMKilled` evidence; avoid drawing conclusions from a single metric.
 
-**Q20.9 [S]** What is background worker concurrency, and what is idempotency?
+### Q20.9 [S] (Scenario) — Cookies Fail Across Replicas
+**Scenario:** Users experience intermittent authentication-cookie failures after requests start landing on different replicas.
 
-**Q20.10 [S] (Scenario)** An ASP.NET Core Pod becomes ready before migrations or required dependencies are usable.
+**Question:** How would you investigate Data Protection key-ring persistence, application identity, key protection, and rollout history?
 
-- **Q20.10.1:** What should readiness verify without creating cascading failure?
-- **Q20.10.2:** What would you fix?
+### Q20.10 [S] (Scenario) — Requests Lost During Rollout
+**Scenario:** Kestrel logs show interrupted requests when Kubernetes terminates Pods during deployment.
 
-**Q20.11 [S] (Scenario)** Data Protection keys are local to each replica, causing authentication-cookie failures.
+**Question:** How would you coordinate readiness, endpoint removal, connection draining, .NET host shutdown, worker cancellation, and the termination grace period?
 
-- **Q20.11.1:** Where should key material be persisted and protected?
-- **Q20.11.2:** What would you change?
+### Q20.11 [L] (Scenario) — .NET Workload Baseline
+**Scenario:** The platform team supports HTTP APIs and background workers built on multiple .NET versions.
 
-**Q20.12 [S] (Scenario)** Kestrel drops requests when Pods terminate during rollout.
-
-- **Q20.12.1:** How should readiness removal, grace period, and application shutdown coordinate?
-- **Q20.12.2:** What would you fix?
-
-**Q20.13 [S] (Scenario)** An EF Core migration runs from every replica at startup and deadlocks deployment.
-
-- **Q20.13.1:** Why is a controlled migration Job safer?
-- **Q20.13.2:** What would you change?
-
-**Q20.14 [S] (Scenario)** A `BackgroundService` receives `SIGTERM` while processing a message.
-
-- **Q20.14.1:** How should cancellation, lock renewal, and idempotency interact?
-- **Q20.14.2:** What would you fix?
-
-**Q20.15 [S] (Scenario)** .NET reports the wrong memory behavior after container limits change.
-
-- **Q20.15.1:** Which runtime and Kubernetes memory metrics would you compare?
-- **Q20.15.2:** What would you change?
-
-**Q20.16 [S] (Scenario)** Health probes call a slow downstream service and make all replicas unready during its outage.
-
-- **Q20.16.1:** How should liveness, readiness, and degradation be designed?
-- **Q20.16.2:** What would you fix?
-
-**Q20.17 [S] (Scenario)** A secret mounted as a file rotates, but the .NET options object remains stale.
-
-- **Q20.17.1:** How should configuration reload and connection renewal work?
-- **Q20.17.2:** What would you change?
-
-**Q20.18 [L] (Scenario)** You are designing a .NET application for Kubernetes.
-
-- **Q20.18.1:** What health checks, configuration, Data Protection, and observability patterns would you standardize?
-- **Q20.18.2:** How would you handle migrations?
-
-**Q20.19 [A] (Scenario)** You are standardizing .NET on Kubernetes across an enterprise.
-
-- **Q20.19.1:** What would you enforce, and what would you recommend?
-- **Q20.19.2:** How would you handle teams that resist?
+**Question:** What would you standardize for probes, configuration, secret rotation, graceful shutdown, resource sizing, Data Protection, migrations, and telemetry?
 
 ---
 
 ## 21. Platform Engineering, Multi-Cluster & Governance
 
-**Q21.1 [S]** What is a golden-path service template, and how would you design it?
+### Q21.1 [S] — Golden Paths
+**What is a golden-path service template, and how can it improve delivery without forcing every team into an identical architecture?**
+- Identify which defaults should be opinionated, which capabilities should be composable, and how a team requests an exception.
 
-**Q21.2 [S]** What is a standard Helm contract, and how would you define it?
+### Q21.2 [S] — Self-Service Platform
+**Which platform capabilities let application teams provision environments and deploy safely without waiting on a central team for every change?**
+- Consider service templates, namespace onboarding, workload identity, secret delivery, standard charts, GitOps promotion, observability, and support boundaries.
 
-**Q21.3 [S]** What is namespace provisioning, and how would you implement it?
+### Q21.3 [S] — Cluster Fleet Architecture
+**How would you decide between shared and dedicated clusters, and how would you manage fleet inventory, cluster registration, regional overlays, and lifecycle?**
+- Consider trust boundaries, failure domains, regulatory constraints, utilization, operational burden, and differences that are intentional rather than drift.
 
-**Q21.4 [S]** What is workload identity, and how does it work?
+### Q21.4 [S] — Repository Architecture
+**How would you organize application source, chart/module source, cluster configuration, and environment desired-state repositories?**
+- Compare monorepo and multi-repository patterns in terms of ownership, promotion, access, change coupling, discoverability, and rollback.
 
-**Q21.5 [S]** What is secret delivery, and how would you implement it?
+### Q21.5 [S] — Identity & Access Boundaries
+**How would you separate identities and privileges used by developers, CI, Terraform, Flux controllers, Kubernetes workloads, and cluster administrators?**
+- Include short-lived credentials, least privilege, break-glass access, and auditability.
 
-**Q21.6 [S]** What are observability defaults, and how would you define them?
+### Q21.6 [S] — Platform Metrics
+**How would you measure platform performance across delivery speed, reliability, security, cost, developer experience, and adoption?**
+- Distinguish activity metrics from outcomes and explain how to avoid optimizing one metric at the expense of service reliability or developer autonomy.
 
-**Q21.7 [S]** What are self-service environments, and how would you implement them?
+### Q21.7 [S] (Scenario) — Central Team Is a Bottleneck
+**Scenario:** Terraform can provision infrastructure reliably, but application teams wait several days for a central platform team to deploy a routine service change.
 
-**Q21.8 [S]** What are escape hatches with ownership, and how would you design them?
+**Question:** What self-service, guardrail, documentation, ownership, or automation capabilities are missing, and how would you safely transfer responsibility?
 
-**Q21.9 [S] (Scenario)** Terraform provisions infrastructure reliably, but application teams wait days for a central team to deploy.
+### Q21.8 [S] (Scenario) — Shared Baseline Breaks the Fleet
+**Scenario:** A shared Flux baseline is promoted to every cluster and a faulty change breaks workloads across regions.
 
-- **Q21.9.1:** Which self-service platform capabilities are missing?
-- **Q21.9.2:** What would you recommend?
+**Question:** How would rollout waves, canary clusters, policy validation, pause conditions, and rollback reduce blast radius?
+- Discuss the trade-off between fleet consistency and controlled variance.
 
-**Q21.10 [S]** What is a fleet inventory, cluster registration, shared baselines, cluster overlays, tenant configuration, staged promotion, regional variance, and failure containment?
+### Q21.9 [S] (Scenario) — Unclear Repository Ownership
+**Scenario:** Application teams can change Terraform foundations, Helm charts, and production GitOps manifests without clear ownership or approval boundaries.
 
-**Q21.11 [S] (Scenario)** Flux makes every cluster consistent, but a faulty shared baseline breaks all of them.
+**Question:** How would you redesign repository permissions, CODEOWNERS/reviews, separation of duties, and emergency changes while avoiding unnecessary approval bottlenecks?
 
-- **Q21.11.1:** How would fleet rollout waves limit blast radius?
-- **Q21.11.2:** What would you change?
+### Q21.10 [L] (Scenario) — Platform Operating Model
+**Scenario:** A platform spans infrastructure teams, runtime teams, security, SRE, and product teams.
 
-**Q21.12 [S]** What is a cloud account or subscription boundary, a network foundation, cluster provisioning with Terraform, Flux bootstrap and tenancy, Helm and Kustomize standards, identity and secrets and policy services, central observability, and developer self-service?
+**Question:** How would you define the platform's product boundary, supported interfaces, service ownership, support model, exception process, and roadmap?
+- Explain which outcomes would prove that the platform creates value instead of merely adding another layer of tools.
 
-**Q21.13 [S] (Scenario)** A platform must support multiple teams with different needs.
+### Q21.11 [L] (Scenario) — Multi-Region Migration
+**Scenario:** Legacy services must move to a standardized multi-cluster platform while retaining service availability and meeting different data-residency requirements.
 
-- **Q21.13.1:** How would you design the architecture?
-- **Q21.13.2:** How would you handle exceptions?
+**Question:** How would you assess workload readiness, choose rehost/replatform/refactor paths, sequence migration waves, manage coexistence, and prove rollback/recovery?
 
-**Q21.14 [S]** What are shared clusters, dedicated clusters, environment separation, region and failure-domain placements, tenant isolation requirements, fleet size and operational overhead, cluster lifecycle, and workload placement policy?
+### Q21.12 [L] (Scenario) — Kubernetes vs Managed Hosting
+**Scenario:** A small team proposes Kubernetes for a new workload, citing portability as the main benefit.
 
-**Q21.15 [S] (Scenario)** A platform uses one cluster for every environment and tenant.
+**Question:** What evidence would you require before choosing Kubernetes over simpler managed hosting or a platform-as-a-service option?
+- Compare workload needs, operational maturity, compliance, portability requirements, time-to-market, reliability, and total lifecycle cost.
 
-- **Q21.15.1:** Which isolation, blast-radius, and cost factors determine whether to split it?
-- **Q21.15.2:** What would you recommend?
+### Q21.13 [L] (Scenario) — Shared Cluster Noisy Neighbor
+**Scenario:** One tenant repeatedly consumes shared capacity and degrades other teams' workloads.
 
-**Q21.16 [S]** What is an application source repository, a Helm chart repository, an infrastructure module repository, a cluster configuration repository, an environment desired state repository, promotion boundaries, and ownership and access control?
+**Question:** How would you combine requests, limits, quota, priority, node pools, cost attribution, workload scheduling, and tenant communication to control the problem?
 
-**Q21.17 [S] (Scenario)** Application teams can edit Terraform, Helm, and production GitOps configuration without clear boundaries.
+### Q21.14 [L] (Scenario) — Control-Plane Ownership Model
+**Scenario:** Terraform manages cloud and cluster foundations, Flux manages cluster configuration, Helm packages applications, and Kubernetes controllers manage runtime state—but ownership overlaps at namespace and add-on boundaries.
 
-- **Q21.17.1:** How would ownership and approvals be redesigned?
-- **Q21.17.2:** What would you do?
+**Question:** How would you map resource ownership, automate conflict detection, and migrate existing resources to clear ownership with minimal disruption?
 
-**Q21.18 [S]** What does Terraform control, what does Flux control, what do Kubernetes controllers control, what does Helm define, what does CI build and verify, and what does it not control?
+### Q21.15 [A] (Scenario) — Enterprise Platform Strategy
+**Scenario:** An enterprise has acquired new business units, each with different cloud providers, delivery practices, compliance obligations, and platform maturity.
 
-**Q21.19 [S] (Scenario)** Terraform and Flux both manage one Kubernetes namespace and continuously overwrite each other.
-
-- **Q21.19.1:** How should ownership be separated?
-- **Q21.19.2:** What would you change?
-
-**Q21.20 [S] (Scenario)** A team wants one tool to do everything.
-
-- **Q21.20.1:** What problems does this create?
-- **Q21.20.2:** What would you recommend?
-
-**Q21.21 [S]** What is a `CODEOWNERS`, what are signed commits, and how do they work?
-
-**Q21.22 [S]** What is a repository and directory ownership, a pull-request approval boundary, a promotion strategy, an emergency change process, a drift policy, controller ownership, and audit and compliance evidence?
-
-**Q21.23 [S] (Scenario)** Application teams can edit Terraform, Helm, and production GitOps configuration without clear boundaries.
-
-- **Q21.23.1:** How would ownership and approvals be redesigned?
-- **Q21.23.2:** What would you do?
-
-**Q21.24 [L] (Scenario)** You are building a platform.
-
-- **Q21.24.1:** What would the platform provide, and what would it require?
-- **Q21.24.2:** How would you balance standardization against team autonomy?
-
-**Q21.25 [L] (Scenario)** You are designing multi-cluster GitOps.
-
-- **Q21.25.1:** How would you handle fleet inventory, shared baselines, and promotion?
-- **Q21.25.2:** How would you handle regional variance?
-
-**Q21.26 [L] (Scenario)** You are designing a GitOps operating model.
-
-- **Q21.26.1:** How would you handle repository ownership, promotion, and emergency changes?
-- **Q21.26.2:** How would you measure effectiveness?
-
-**Q21.27 [L] (Scenario)** You are designing a Terraform operating model.
-
-- **Q21.27.1:** How would you handle state boundaries, module ownership, and identity?
-- **Q21.27.2:** How would you handle break-glass operations?
-
-**Q21.28 [L] (Scenario)** You are designing a control-plane ownership model.
-
-- **Q21.28.1:** How would you define what each tool controls and how conflicts are avoided?
-- **Q21.28.2:** How would you detect and resolve conflicts?
-
-**Q21.29 [L] (Scenario)** You are designing a repository architecture.
-
-- **Q21.29.1:** How would you structure source, module, config, and environment repositories?
-- **Q21.29.2:** How would you handle promotion boundaries?
-
-**Q21.30 [L] (Scenario)** You are designing delivery governance.
-
-- **Q21.30.1:** How would you handle PR policy, separation of duties, conformance, and evidence?
-- **Q21.30.2:** How would you move from manual gates to guardrails?
-
-**Q21.31 [L] (Scenario)** You are measuring platform success.
-
-- **Q21.31.1:** Which delivery, reliability, security, cost, and developer-experience outcomes would you measure?
-- **Q21.31.2:** How would you report them?
-
-**Q21.32 [L] (Scenario)** You are designing platform architecture.
-
-- **Q21.32.1:** What account, network, cluster, and identity foundations would you design?
-- **Q21.32.2:** How would you sequence adoption?
-
-**Q21.33 [L] (Scenario)** You are designing cluster strategy.
-
-- **Q21.33.1:** How would you handle shared versus dedicated clusters, environments, and tenants?
-- **Q21.33.2:** How would you handle cluster lifecycle?
-
-**Q21.34 [L] (Scenario)** You are designing repository architecture.
-
-- **Q21.34.1:** How would you handle application, chart, module, cluster, and environment repositories?
-- **Q21.34.2:** How would you handle ownership?
-
-**Q21.35 [L] (Scenario)** You are designing control-plane ownership.
-
-- **Q21.35.1:** How would you define what each tool controls?
-- **Q21.35.2:** How would you handle conflicts?
-
-**Q21.36 [L] (Scenario)** You are designing multi-cluster GitOps.
-
-- **Q21.36.1:** How would you handle fleet inventory, baselines, and promotion waves?
-- **Q21.36.2:** How would you limit blast radius?
-
-**Q21.37 [L] (Scenario)** You are designing security architecture for a platform.
-
-- **Q21.37.1:** How would you handle federated identity, private access, signing, and admission?
-- **Q21.37.2:** How would you test the design?
-
-**Q21.38 [L] (Scenario)** You are designing reliability architecture for a platform.
-
-- **Q21.38.1:** How would you handle control-plane failure, worker failure, zone loss, and region loss?
-- **Q21.38.2:** How would you test recovery?
-
-**Q21.39 [L] (Scenario)** You are designing delivery governance.
-
-- **Q21.39.1:** How would you handle pull-request policy, separation of duties, and conformance?
-- **Q21.39.2:** How would you handle emergency patching?
-
-**Q21.40 [L] (Scenario)** You are designing cost architecture for a platform.
-
-- **Q21.40.1:** How would you handle utilization, autoscaling, Spot capacity, and observability cost?
-- **Q21.40.2:** How would you measure cost efficiency?
-
-**Q21.41 [L] (Scenario)** You are planning a migration to a new platform.
-
-- **Q21.41.1:** How would you handle container readiness, waves, coexistence, and rollback?
-- **Q21.41.2:** How would you sequence the migration?
-
-**Q21.42 [L] (Scenario)** You are defining architecture outcomes.
-
-- **Q21.42.1:** How would you measure autonomy, reproducibility, security, availability, recovery, developer experience, cost, and complexity?
-- **Q21.42.2:** How would you report them?
-
-**Q21.43 [L] (Scenario)** You are evaluating platform suitability.
-
-- **Q21.43.1:** When would you choose Kubernetes versus simpler managed hosting?
-- **Q21.43.2:** What evidence would you require?
-
-**Q21.44 [L] (Scenario)** You are designing workload architecture.
-
-- **Q21.44.1:** How would you handle stateless services, stateful placement, and event-driven scaling?
-- **Q21.44.2:** How would you handle sidecar and service mesh justification?
-
-**Q21.45 [L] (Scenario)** You are designing resource governance.
-
-- **Q21.45.1:** How would you handle requests, limits, quotas, priorities, and cost attribution?
-- **Q21.45.2:** How would you handle noisy neighbors?
-
-**Q21.46 [L] (Scenario)** You are designing deployment architecture.
-
-- **Q21.46.1:** How would you handle immutable images, versioned charts, GitOps, and progressive delivery?
-- **Q21.46.2:** How would you handle database migrations and rollback?
-
-**Q21.47 [L] (Scenario)** You are designing platform metrics.
-
-- **Q21.47.1:** How would you measure deployment lead time, change failure rate, reconciliation success, and availability?
-- **Q21.47.2:** How would you measure platform adoption?
-
-**Q21.48 [L] (Scenario)** You are designing platform architecture.
-
-- **Q21.48.1:** How would you handle account boundaries, network foundations, and cluster provisioning?
-- **Q21.48.2:** How would you handle identity, secrets, and policy?
-
-**Q21.49 [L] (Scenario)** You are designing cluster strategy.
-
-- **Q21.49.1:** How would you handle shared clusters, environments, and tenants?
-- **Q21.49.2:** How would you handle cluster lifecycle?
-
-**Q21.50 [L] (Scenario)** You are designing repository architecture.
-
-- **Q21.50.1:** How would you handle source, chart, module, cluster, and environment repositories?
-- **Q21.50.2:** How would you handle ownership?
-
-**Q21.51 [A] (Scenario)** You are governing platform engineering across an enterprise.
-
-- **Q21.51.1:** What governance would you put in place?
-- **Q21.51.2:** How would you measure effectiveness?
-
-**Q21.52 [A] (Scenario)** You are governing multi-cluster GitOps across an enterprise.
-
-- **Q21.52.1:** What standards would you set?
-- **Q21.52.2:** How would you handle teams that resist?
-
-**Q21.53 [A] (Scenario)** You are governing a GitOps operating model across an enterprise.
-
-- **Q21.53.1:** What would you enforce, and what would you recommend?
-- **Q21.53.2:** How would you handle regulated workloads?
-
-**Q21.54 [A] (Scenario)** You are governing a Terraform operating model across an enterprise.
-
-- **Q21.54.1:** What governance would you put in place?
-- **Q21.54.2:** How would you measure compliance?
-
-**Q21.55 [A] (Scenario)** You are governing platform architecture across an enterprise.
-
-- **Q21.55.1:** What would you standardize?
-- **Q21.55.2:** How would you handle acquisitions?
-
-**Q21.56 [A] (Scenario)** You are governing cluster strategy across an enterprise.
-
-- **Q21.56.1:** What governance would you put in place?
-- **Q21.56.2:** How would you handle teams that resist?
-
-**Q21.57 [A] (Scenario)** You are governing repository architecture across an enterprise.
-
-- **Q21.57.1:** What standards would you set?
-- **Q21.57.2:** How would you measure effectiveness?
-
-**Q21.58 [A] (Scenario)** You are governing control-plane ownership across an enterprise.
-
-- **Q21.58.1:** What would you enforce, and what would you recommend?
-- **Q21.58.2:** How would you handle teams that resist?
-
-**Q21.59 [A] (Scenario)** You are governing security architecture across an enterprise.
-
-- **Q21.59.1:** What governance would you put in place?
-- **Q21.59.2:** How would you handle regulated workloads?
-
-**Q21.60 [A] (Scenario)** You are governing reliability architecture across an enterprise.
-
-- **Q21.60.1:** What standards would you set?
-- **Q21.60.2:** How would you measure effectiveness?
-
-**Q21.61 [A] (Scenario)** You are governing delivery across an enterprise.
-
-- **Q21.61.1:** What would you enforce, and what would you recommend?
-- **Q21.61.2:** How would you handle teams that resist?
-
-**Q21.62 [A] (Scenario)** You are governing cost across an enterprise.
-
-- **Q21.62.1:** What governance would you put in place?
-- **Q21.62.2:** How would you measure effectiveness?
-
-**Q21.63 [A] (Scenario)** You are governing migration across an enterprise.
-
-- **Q21.63.1:** What standards would you set?
-- **Q21.63.2:** How would you handle teams that cannot move at the same pace?
-
-**Q21.64 [A] (Scenario)** You are governing architecture outcomes across an enterprise.
-
-- **Q21.64.1:** What would you standardize, and what would you leave to teams?
-- **Q21.64.2:** How would you handle regulated workloads?
-
-**Q21.65 [A] (Scenario)** You are governing platform strategy across an enterprise.
-
-- **Q21.65.1:** What governance would you put in place?
-- **Q21.65.2:** How would you measure effectiveness?
-
-**Q21.66 [A] (Scenario)** You are governing workload architecture across an enterprise.
-
-- **Q21.66.1:** What standards would you set?
-- **Q21.66.2:** How would you handle teams that resist?
-
-**Q21.67 [A] (Scenario)** You are governing resource usage across an enterprise.
-
-- **Q21.67.1:** What would you enforce, and what would you recommend?
-- **Q21.67.2:** How would you handle regulated workloads?
-
-**Q21.68 [A] (Scenario)** You are governing deployment across an enterprise.
-
-- **Q21.68.1:** What governance would you put in place?
-- **Q21.68.2:** How would you measure effectiveness?
-
-**Q21.69 [A] (Scenario)** You are governing platform metrics across an enterprise.
-
-- **Q21.69.1:** What standards would you set?
-- **Q21.69.2:** How would you handle teams that resist?
-
-**Q21.70 [A] (Scenario)** You are governing platform architecture across an enterprise.
-
-- **Q21.70.1:** What would you standardize?
-- **Q21.70.2:** How would you handle acquisitions?
-
-**Q21.71 [A] (Scenario)** You are governing cluster strategy across an enterprise.
-
-- **Q21.71.1:** What governance would you put in place?
-- **Q21.71.2:** How would you handle teams that resist?
-
-**Q21.72 [A] (Scenario)** You are governing repository architecture across an enterprise.
-
-- **Q21.72.1:** What standards would you set?
-- **Q21.72.2:** How would you measure effectiveness?
-
-**Q21.73 [A] (Scenario)** You are governing control-plane ownership across an enterprise.
-
-- **Q21.73.1:** What would you enforce, and what would you recommend?
-- **Q21.73.2:** How would you handle teams that resist?
-
-**Q21.74 [A] (Scenario)** You are governing security architecture across an enterprise.
-
-- **Q21.74.1:** What governance would you put in place?
-- **Q21.74.2:** How would you handle regulated workloads?
-
-**Q21.75 [A] (Scenario)** You are governing reliability architecture across an enterprise.
-
-- **Q21.75.1:** What standards would you set?
-- **Q21.75.2:** How would you measure effectiveness?
-
-**Q21.76 [A] (Scenario)** You are governing delivery across an enterprise.
-
-- **Q21.76.1:** What would you enforce, and what would you recommend?
-- **Q21.76.2:** How would you handle teams that resist?
-
-**Q21.77 [A] (Scenario)** You are governing cost across an enterprise.
-
-- **Q21.77.1:** What governance would you put in place?
-- **Q21.77.2:** How would you measure effectiveness?
-
-**Q21.78 [A] (Scenario)** You are governing migration across an enterprise.
-
-- **Q21.78.1:** What standards would you set?
-- **Q21.78.2:** How would you handle teams that cannot move at the same pace?
-
-**Q21.79 [A] (Scenario)** You are governing architecture outcomes across an enterprise.
-
-- **Q21.79.1:** What would you standardize, and what would you leave to teams?
-- **Q21.79.2:** How would you handle regulated workloads?
-
-**Q21.80 [A] (Scenario)** You are governing platform strategy across an enterprise.
-
-- **Q21.80.1:** What governance would you put in place?
-- **Q21.80.2:** How would you measure effectiveness?
-
-**Q21.81 [A] (Scenario)** You are governing workload architecture across an enterprise.
-
-- **Q21.81.1:** What standards would you set?
-- **Q21.81.2:** How would you handle teams that resist?
-
-**Q21.82 [A] (Scenario)** You are governing resource usage across an enterprise.
-
-- **Q21.82.1:** What would you enforce, and what would you recommend?
-- **Q21.82.2:** How would you handle regulated workloads?
-
-**Q21.83 [A] (Scenario)** You are governing deployment across an enterprise.
-
-- **Q21.83.1:** What governance would you put in place?
-- **Q21.83.2:** How would you measure effectiveness?
-
-**Q21.84 [A] (Scenario)** You are governing platform metrics across an enterprise.
-
-- **Q21.84.1:** What standards would you set?
-- **Q21.84.2:** How would you handle teams that resist?
+**Question:** What should be standardized across the enterprise, what should remain intentionally different, and how would you govern migration, exceptions, cost, risk, reliability, and developer experience over time?
 
 ---
 
 ## 22. Reliability, Performance & Disaster Recovery
 
-**Q22.1 [S]** What is failure-mode analysis, and how would you perform it?
+### Q22.1 [S] — Failure-Mode Analysis
+**How would you perform failure-mode analysis for a Kubernetes platform, and how would you prioritize scenarios by likelihood, impact, detectability, and recovery cost?**
 
-**Q22.2 [S]** What are zone and node disruptions, and how would you handle them?
+### Q22.2 [S] — Failure Domains
+**How do node, zone, region, control-plane, registry, Git, identity, DNS, and network failures affect workload availability and recovery?**
+- Identify hidden shared dependencies that can defeat an otherwise redundant design.
 
-**Q22.3 [S]** What is cluster upgrade behavior, and how does it work?
+### Q22.3 [S] — Upgrade Reliability
+**How would you sequence Kubernetes, node images, CNI/DNS/ingress add-ons, CRDs/operators, Helm charts, Flux, Terraform providers, and application upgrades?**
+- Consider version-skew support, compatibility matrices, maintenance windows, rollback limitations, and staged validation.
 
-**Q22.4 [S]** What is dependency degradation, and how would you handle it?
+### Q22.4 [S] — Registry & Git Outage
+**If Git or an OCI registry becomes unavailable while a cluster is healthy, what continues running and which deployment or recovery operations become impaired?**
+- Discuss already-running containers, cached images, source artifact availability, controller behavior, and the need to test recovery from the outage.
 
-**Q22.5 [S]** What is registry and Git outage, and how would you handle it?
+### Q22.5 [S] — Observability & SLOs
+**How would you choose platform and application SLIs/SLOs and correlate telemetry with image digest, chart version, Git revision, Terraform run, and reconciliation status?**
+- Balance diagnostic value against telemetry volume, cardinality, retention, and sensitive-data exposure.
 
-**Q22.6 [S]** What is reconciliation recovery, and how does it work?
+### Q22.6 [S] (Scenario) — Hidden Single Point of Failure
+**Scenario:** A multi-zone platform fails when one shared outbound network component or identity service becomes unavailable.
 
-**Q22.7 [S]** What are backup and restore exercises, and how would you perform them?
+**Question:** How would you identify hidden single points of failure and decide which dependencies need redundancy, fallback behavior, or reduced reliance?
 
-**Q22.8 [S]** What are game days, and how would you run them?
+### Q22.7 [S] (Scenario) — Slow Image Pulls
+**Scenario:** New Pods take several minutes to start because large images are pulled from a distant registry during a rollout.
 
-**Q22.9 [S] (Scenario)** A Multi-AZ cluster still fails because every component depends on one NAT Gateway.
+**Question:** How would you measure image-pull contribution to recovery time and improve image size, registry locality, caching, capacity buffer, and deployment pacing?
 
-- **Q22.9.1:** How would you find hidden single points of failure?
-- **Q22.9.2:** What would you fix?
+### Q22.8 [S] — Disaster Recovery Architecture
+**How would you combine Terraform rebuilds, Git/OCI configuration recovery, cluster bootstrap, secret/key recovery, persistent-data restore, and external dependency restoration into a tested disaster-recovery plan?**
+- Define recovery order and ownership as well as recovery time objective (RTO) and recovery point objective (RPO).
 
-**Q22.10 [S]** What are cluster and node metrics, workload metrics, Kubernetes events, application logs and traces, deployment revision metadata, reconciliation metrics, Terraform run audit, and user-journey service-level objectives?
+### Q22.9 [S] (Scenario) — Rebuild After Regional Loss
+**Scenario:** A region is unavailable, and the recovery region has infrastructure definitions but stale secrets, incomplete data backups, and unverified cluster bootstrap.
 
-**Q22.11 [S] (Scenario)** Cluster logs are available, but no deployment or image revision is attached.
+**Question:** How would you recover safely, verify data integrity, redirect traffic, and prove the target RTO/RPO?
 
-- **Q22.11.1:** Which metadata is needed for incident correlation?
-- **Q22.11.2:** What would you implement?
+### Q22.10 [L] (Scenario) — Reliability Test Program
+**Scenario:** The platform passes ordinary deployment tests but has never exercised node drain, zone loss, registry outage, secret rotation failure, or GitOps controller recovery.
 
-**Q22.12 [S]** What are requests based on measured usage, limits and throttling impact, Pod density, startup and image-pull time, Ingress and service latency, autoscaling lag, load testing before policy tuning, and capacity and quota planning?
+**Question:** How would you build a staged resilience-testing program, define abort criteria, and convert findings into owned remediation work?
 
-**Q22.13 [S] (Scenario)** An image takes several minutes to pull during rollout.
+### Q22.11 [A] (Scenario) — Enterprise Recovery Governance
+**Scenario:** Business services have different criticality, regulatory requirements, data durability needs, and recovery budgets.
 
-- **Q22.13.1:** How would image size, registry locality, and node caching affect recovery?
-- **Q22.13.2:** What would you change?
-
-**Q22.14 [S]** What is rebuilding cluster infrastructure from Terraform, restoring GitOps state from Git or OCI, persistent-data backup and restore, Terraform state backup, registry availability, secret and key recovery, recovery-order testing, and RTO and RPO?
-
-**Q22.15 [S] (Scenario)** A Git or OCI registry outage occurs while the cluster is healthy.
-
-- **Q22.15.1:** Which workloads continue, and which recovery operations are affected?
-- **Q22.15.2:** What would you change?
-
-**Q22.16 [L] (Scenario)** You are designing reliability engineering for a platform.
-
-- **Q22.16.1:** How would you handle failure modes, disruptions, and upgrades?
-- **Q22.16.2:** How would you test recovery?
-
-**Q22.17 [L] (Scenario)** You are designing observability for a platform.
-
-- **Q22.17.1:** What telemetry, metadata, and SLOs would you standardize?
-- **Q22.17.2:** How would you balance cost against diagnostic value?
-
-**Q22.18 [L] (Scenario)** You are designing performance and capacity for a platform.
-
-- **Q22.18.1:** How would you handle requests, limits, density, and autoscaling lag?
-- **Q22.18.2:** How would you test capacity?
-
-**Q22.19 [L] (Scenario)** You are designing disaster recovery for a platform.
-
-- **Q22.19.1:** How would you handle cluster rebuild, state restore, and data recovery?
-- **Q22.19.2:** How would you test recovery?
-
-**Q22.20 [L] (Scenario)** You are designing an upgrade strategy.
-
-- **Q22.20.1:** How would you handle Kubernetes, add-ons, CRDs, Helm, Flux, and Terraform upgrades?
-- **Q22.20.2:** How would you sequence validation?
-
-**Q22.21 [A] (Scenario)** You are governing reliability across an enterprise.
-
-- **Q22.21.1:** What governance would you put in place?
-- **Q22.21.2:** How would you measure effectiveness?
-
-**Q22.22 [A] (Scenario)** You are governing observability across an enterprise.
-
-- **Q22.22.1:** What standards would you set?
-- **Q22.22.2:** How would you handle regulated workloads?
-
-**Q22.23 [A] (Scenario)** You are governing performance across an enterprise.
-
-- **Q22.23.1:** What would you enforce, and what would you recommend?
-- **Q22.23.2:** How would you handle teams that resist?
-
-**Q22.24 [A] (Scenario)** You are governing disaster recovery across an enterprise.
-
-- **Q22.24.1:** What governance would you put in place?
-- **Q22.24.2:** How would you measure effectiveness?
-
-**Q22.25 [A] (Scenario)** You are governing upgrades across an enterprise.
-
-- **Q22.25.1:** What standards would you set?
-- **Q22.25.2:** How would you handle teams that resist?
+**Question:** How would you tier RTO/RPO requirements, establish evidence and testing cadence, manage exceptions, and measure actual recovery readiness?
 
 ---
 
 ## 23. Anti-Patterns & Common Failure States
 
-**Q23.1 [J]** What is a mutable `latest` image tag, and why is it problematic?
+### Q23.1 [J] — Mutable Image Tags
+**Why can deploying a mutable image tag such as `latest` reduce reproducibility, and when could a moving tag still be acceptable in a non-production workflow?**
 
-**Q23.2 [J]** What is a manual production change, and why is it an anti-pattern?
+### Q23.2 [M] — Unreviewed Production Changes
+**Why can a manual production `kubectl` change become an anti-pattern in a GitOps environment, and how should break-glass changes be handled instead?**
 
-**Q23.3 [M]** What is a secret committed to Git, and how would you prevent it?
+### Q23.3 [M] — Committed Secrets
+**Why is removing a secret from the latest Git commit insufficient after exposure, and what response should follow?**
 
-**Q23.4 [M]** What is a missing resource request, and what problems does it cause?
+### Q23.4 [M] — Missing Resource Requirements
+**What risks result from missing or unrealistic resource requests and limits, and why is the right policy workload-dependent rather than one universal CPU/memory ratio?**
 
-**Q23.5 [S]** What is a liveness probe used as readiness, and why is it dangerous?
+### Q23.5 [S] — Probe Misuse
+**Why can using a liveness probe as readiness, or using an expensive downstream check for liveness, worsen an incident?**
 
-**Q23.6 [S]** What is one giant Helm chart for unrelated systems, and what problems does it create?
+### Q23.6 [S] — Over-Generalized Charts & Modules
+**What warning signs indicate that a shared Helm chart or Terraform module has become too generic, tightly coupled, or hard to upgrade?**
 
-**Q23.7 [S] (Scenario)** Terraform and Flux manage the same resource.
+### Q23.7 [S] — Competing Reconcilers
+**What symptoms suggest that multiple tools own the same resource, and how would you safely remove conflicting ownership?**
 
-- **Q23.7.1:** How would you resolve it?
-- **Q23.7.2:** What would you change to prevent recurrence?
+### Q23.8 [S] — Coupled Delivery Pipelines
+**Why can coupling every application deployment to a full infrastructure apply increase risk or slow delivery, and when is an explicit infrastructure dependency necessary?**
 
-**Q23.8 [S]** What is coupling application deployments to infrastructure applies, and why is it an anti-pattern?
+### Q23.9 [S] — Unsafe Assumptions About Availability
+**Why are the absence of a PodDisruptionBudget, topology spread constraint, anti-affinity rule, health endpoint, or Terraform `prevent_destroy` setting not automatically defects in every workload?**
+- Ask what failure mode the control is meant to prevent, what other control already exists, and what evidence supports the decision.
 
-**Q23.9 [S]** What is `Pending`, `CrashLoopBackOff`, `ImagePullBackOff`, `ErrImagePull`, `OOMKilled`, a failed readiness probe, eviction, and an unschedulable Pod?
+### Q23.10 [L] (Scenario) — Prioritizing Anti-Pattern Remediation
+**Scenario:** An audit finds mutable tags, broad RBAC, missing resource requests, manual deployments, untested backups, and duplicated resource ownership across many teams.
 
-**Q23.10 [S] (Scenario)** A Pod remains Pending although cluster nodes appear healthy.
-
-- **Q23.10.1:** How would requests, affinity, taints, volume binding, and quotas explain it?
-- **Q23.10.2:** What would you change?
-
-**Q23.11 [L] (Scenario)** You are eliminating anti-patterns from a platform.
-
-- **Q23.11.1:** How would you prioritize what to fix?
-- **Q23.11.2:** How would you measure improvement?
-
-**Q23.12 [A] (Scenario)** You are governing against anti-patterns across an enterprise.
-
-- **Q23.12.1:** What governance would you put in place?
-- **Q23.12.2:** How would you handle teams that resist?
+**Question:** How would you prioritize remediation by exploitability, blast radius, business impact, change risk, and time to reduce exposure?
+- Define measurable exit criteria and avoid relying solely on a compliance checklist.
 
 ---
 
 ## 24. Code Reading & Debugging
 
-For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+For each snippet, ask the candidate to identify what can be concluded from the snippet, what depends on surrounding configuration, how to prove the issue, and what change would address the demonstrated risk. Do not assume an omitted field is automatically a defect if the snippet is intentionally incomplete.
 
-**Q24.1 [S] (Code)** What is wrong with this Pod spec?
+### Q24.1 [S] (Code) — Pod Resources & Image Identity
+**What operational risks exist in this Pod spec, and which are definite versus context-dependent?**
 
 ```yaml
 apiVersion: v1
 kind: Pod
+metadata:
+  name: sample
 spec:
   containers:
     - name: app
-      image: myapp:latest
-      # No resources
+      image: example.invalid/myapp:latest
 ```
 
-- **Q24.1.1:** What scheduling and quality-of-service risks exist?
+- Discuss mutable tag identity and missing resource requirements; explain the consequences without assuming the Pod must fail to schedule.
 
-**Q24.2 [S] (Code)** What is wrong with this image reference?
-
-```yaml
-image: myapp:latest
-```
-
-- **Q24.2.1:** What reproducibility and rollback risk exists?
-
-**Q24.3 [S] (Code)** What is wrong with this probe configuration?
+### Q24.2 [S] (Code) — Probe Semantics
+**What failure modes might result from this probe design, and what additional context is needed before changing it?**
 
 ```yaml
 livenessProbe:
   httpGet:
     path: /health
-    port: 80
-  initialDelaySeconds: 5
-# No readiness probe
-```
-
-- **Q24.3.1:** What failure mode does this create?
-
-**Q24.4 [S] (Code)** What is wrong with this probe configuration?
-
-```yaml
-livenessProbe:
-  httpGet:
-    path: /health
-    port: 80
+    port: http
   initialDelaySeconds: 5
   periodSeconds: 5
-# No startupProbe
 ```
 
-- **Q24.4.1:** What failure mode does this create?
+- Consider whether `/health` exists, application startup time, readiness requirements, and whether the endpoint detects a truly unrecoverable process condition.
 
-**Q24.5 [S] (Code)** What is wrong with this Secret?
+### Q24.3 [S] (Code) — Kubernetes Secret Encoding
+**What does this Secret manifest reveal, and what security protections cannot be inferred from it?**
 
 ```yaml
 apiVersion: v1
 kind: Secret
+metadata:
+  name: app-credentials
+type: Opaque
 data:
   password: c2VjcmV0MTIz
 ```
 
-- **Q24.5.1:** What access and lifecycle risk exists?
+- Discuss base64 encoding, Git exposure, RBAC, encryption-at-rest configuration, audit access, and rotation. Do not treat base64 as encryption.
 
-**Q24.6 [S] (Code)** What is missing from this Deployment?
-
-```yaml
-# No PodDisruptionBudget configured
-```
-
-- **Q24.6.1:** What availability risk exists?
-
-**Q24.7 [S] (Code)** What is missing from this Deployment?
-
-```yaml
-# No topologySpreadConstraints
-```
-
-- **Q24.7.1:** What failure-domain risk exists?
-
-**Q24.8 [S] (Code)** What is missing from this Deployment?
-
-```yaml
-# No podAntiAffinity
-```
-
-- **Q24.8.1:** What co-location risk exists?
-
-**Q24.9 [S] (Code)** What is missing from this namespace?
-
-```yaml
-# No NetworkPolicy configured
-```
-
-- **Q24.9.1:** What lateral-movement risk exists?
-
-**Q24.10 [S] (Code)** What is wrong with this security context?
+### Q24.4 [S] (Code) — Pod Security Context
+**Which security controls are unspecified here, and how would you choose suitable settings for the application?**
 
 ```yaml
 securityContext: {}
 ```
 
-- **Q24.10.1:** What privileges are left open?
+- Consider `runAsNonRoot`, `allowPrivilegeEscalation`, capabilities, seccomp, writable paths, and compatibility requirements.
 
-**Q24.11 [S] (Code)** What is wrong with this security context?
-
-```yaml
-securityContext:
-  readOnlyRootFilesystem: false
-```
-
-- **Q24.11.1:** What persistence risk exists?
-
-**Q24.12 [S] (Code)** What is wrong with this security context?
-
-```yaml
-securityContext:
-  runAsNonRoot: false
-```
-
-- **Q24.12.1:** What privilege risk exists?
-
-**Q24.13 [S] (Code)** What is wrong with this chart?
-
-```yaml
-# No values.schema.json
-```
-
-- **Q24.13.1:** What validation risk exists?
-
-**Q24.14 [S] (Code)** What is wrong with this chart?
-
-```yaml
-# values.yaml
-password: secret123
-```
-
-- **Q24.14.1:** Where is the secret exposed?
-
-**Q24.15 [S] (Code)** What is wrong with this chart?
+### Q24.5 [S] (Code) — Resource Requirements in Helm
+**What risks does this chart fragment leave unresolved, and how would a chart make resource requirements explicit without hard-coding one size for every workload?**
 
 ```yaml
 # templates/deployment.yaml
 resources: {}
 ```
 
-- **Q24.15.1:** What scheduling and runtime risk exists?
+- Consider safe defaults, schema validation, environment-specific values, and policy enforcement.
 
-**Q24.16 [S] (Code)** What is wrong with this Flux Kustomization?
+### Q24.6 [S] (Code) — Flux Pruning
+**What lifecycle behavior follows from this Flux configuration, and what else must be checked before changing it?**
 
 ```yaml
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
+metadata:
+  name: app
+  namespace: flux-system
 spec:
+  interval: 5m
+  path: ./clusters/prod/app
   prune: false
+  sourceRef:
+    kind: GitRepository
+    name: platform
 ```
 
-- **Q24.16.1:** What orphan-resource risk exists?
+- Explain orphan risk when resources are removed from the source; do not assume that enabling prune is always safe without checking inventory and ownership.
 
-**Q24.17 [S] (Code)** What is wrong with this Flux Kustomization?
-
-```yaml
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-spec:
-  # No healthChecks
-```
-
-- **Q24.17.1:** What dependency risk exists?
-
-**Q24.18 [S] (Code)** What is wrong with this Flux Kustomization?
-
-```yaml
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-spec:
-  # No dependsOn
-```
-
-- **Q24.18.1:** What ordering risk exists?
-
-**Q24.19 [S] (Code)** What is wrong with this Terraform backend?
-
-```hcl
-terraform {
-  backend "local" {}
-}
-```
-
-- **Q24.19.1:** What state-management risk exists?
-
-**Q24.20 [S] (Code)** What is wrong with this Terraform backend?
-
-```hcl
-terraform {
-  backend "azurerm" {}
-}
-# No state locking configuration
-```
-
-- **Q24.20.1:** What concurrency risk exists?
-
-**Q24.21 [S] (Code)** What is wrong with this resource?
+### Q24.7 [S] (Code) — Terraform Instance Identity
+**Why might this resource declaration lead to unexpected replacements when the input list changes, and what alternative could preserve stable identity?**
 
 ```hcl
 resource "aws_instance" "web" {
   count = length(var.instances)
-  # ...
+  # Instance arguments omitted for focus
 }
 ```
 
-- **Q24.21.1:** What replacement risk exists when order changes?
+- Discuss index-based addresses and when a map/set with stable `for_each` keys is preferable.
 
-**Q24.22 [S] (Code)** What is wrong with this provider configuration?
+### Q24.8 [S] (Code) — Provider Version Selection
+**What version-management information is missing from this configuration, and how would the pipeline make provider selection reproducible?**
 
 ```hcl
 terraform {
@@ -2138,74 +1350,47 @@ terraform {
 }
 ```
 
-- **Q24.22.1:** What upgrade risk exists?
+- Discuss version constraints and the committed dependency lock file; explain their different purposes.
 
-**Q24.23 [S] (Code)** What is wrong with this database resource?
-
-```hcl
-resource "aws_db_instance" "main" {
-  # No prevent_destroy
-}
-```
-
-- **Q24.23.1:** What deletion risk exists?
-
-**Q24.24 [S] (Code)** What is wrong with this output?
+### Q24.9 [S] (Code) — Terraform Sensitive Output
+**What does the output expose, and what would marking it sensitive change or fail to change?**
 
 ```hcl
 output "db_password" {
   value = aws_db_instance.main.password
 }
-# No sensitive = true
 ```
 
-- **Q24.24.1:** Where is the secret exposed?
+- Explain output redaction versus state/plan storage and access control. Prefer secret references or write-only/ephemeral mechanisms when supported by the resource and Terraform version.
 
-**Q24.25 [S] (Code)** What is wrong with this .NET startup?
-
-```csharp
-public static void Main(string[] args)
-{
-    var host = Host.CreateDefaultBuilder(args).Build();
-    host.Run();
-}
-```
-
-- **Q24.25.1:** What graceful-shutdown risk exists?
-
-**Q24.26 [S] (Code)** What is missing from this .NET application?
+### Q24.10 [S] (Code) — .NET HTTP Client Lifetime
+**What risk can arise from constructing an `HttpClient` per call, and what alternatives suit a long-running ASP.NET Core service?**
 
 ```csharp
-app.MapGet("/", () => "Hello");
-// No /health endpoint
-```
-
-- **Q24.26.1:** What orchestration risk exists?
-
-**Q24.27 [S] (Code)** What is wrong with this HTTP client usage?
-
-```csharp
-public async Task CallAsync()
+public async Task CallAsync(Uri uri)
 {
     using var client = new HttpClient();
-    await client.GetAsync(url);
+    using var response = await client.GetAsync(uri);
+    response.EnsureSuccessStatusCode();
 }
 ```
 
-- **Q24.27.1:** What connection risk exists?
+- Consider connection reuse, DNS refresh behavior, `IHttpClientFactory`, and whether a long-lived client with an appropriate handler lifetime is suitable.
 
-**Q24.28 [S] (Code)** What is wrong with this call?
+### Q24.11 [S] (Code) — Missing Cancellation
+**What lifecycle and resource-management consideration is omitted here, and how should the calling API expose cancellation?**
 
 ```csharp
-public async Task<Data> GetDataAsync()
+public Task<Data?> GetDataAsync(Uri uri)
 {
-    return await _httpClient.GetFromJsonAsync<Data>(url);
+    return _httpClient.GetFromJsonAsync<Data>(uri);
 }
 ```
 
-- **Q24.28.1:** What lifecycle control is missing?
+- Discuss `CancellationToken`, request timeouts, disposal of owned resources, and how a caller should handle non-success responses and deserialization failure.
 
-**Q24.29 [S] (Code)** What is wrong with this EF Core usage?
+### Q24.12 [S] (Code) — EF Core Migration at Startup
+**Why can migration logic in each application replica be risky, and how would you design schema changes for rolling deployments?**
 
 ```csharp
 public void Configure(IApplicationBuilder app)
@@ -2216,268 +1401,219 @@ public void Configure(IApplicationBuilder app)
 }
 ```
 
-- **Q24.29.1:** What deadlock risk exists across replicas?
+- Consider concurrent startup, permissions, migration locking, deployment ordering, expand/contract strategy, and controlled migration jobs.
 
-**Q24.30 [S] (Code)** What is wrong with this Data Protection setup?
+### Q24.13 [S] (Code) — Data Protection Persistence
+**What cross-replica behavior should be verified in this setup, and how would shared key storage be protected?**
 
 ```csharp
 services.AddDataProtection();
-// No persistence configured
 ```
 
-- **Q24.30.1:** What authentication risk exists across replicas?
+- Explain that actual key persistence depends on the hosting environment; test whether replicas share a durable key ring and compatible application identity.
+
+### Q24.14 [S] (Code) — Terraform Backend Assumptions
+**What should an interviewer ask before judging the backend configuration below as suitable or unsuitable?**
+
+```hcl
+terraform {
+  backend "local" {}
+}
+```
+
+- Discuss collaboration, durability, access control, automation, and locking needs. A local backend can be reasonable for isolated experimentation but is usually unsuitable for shared production state.
+
+### Q24.15 [S] (Code) — Missing Deletion Safeguard
+**What risk does this resource declaration present, and why is adding `prevent_destroy` alone not a complete safety strategy?**
+
+```hcl
+resource "aws_db_instance" "main" {
+  # Database settings omitted for focus
+}
+```
+
+- Discuss data classification, backups, restore evidence, protected plans, lifecycle constraints, and provider-specific deletion safeguards.
 
 ---
 
 ## 25. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+Use these as long-form 20–40 minute interview conversations. Ask the candidate to state assumptions, prioritize mitigation, explain evidence, compare alternatives, and identify how they would prove that the fix worked. Avoid expecting a single memorized answer where context matters.
 
-**Q25.1 [S] (Scenario)** A Pod is in `CrashLoopBackOff`.
+### Q25.1 [S] (Scenario) — Production Pod Crash Loop
+**Scenario:** A service enters `CrashLoopBackOff` shortly after a release. The current logs are inconclusive and the restart count is increasing.
 
-*Short alternative (optional):* "Tell me how you've debugged a Pod that keeps crashing."
+**Question:** Lead the diagnosis and mitigation from first evidence to verified recovery.
+- What would you inspect before restarting or deleting the Pod?
+- How would you distinguish an application crash, probe failure, OOM termination, bad configuration, missing dependency, and image/command issue?
+- What follow-up change would prevent recurrence without merely suppressing the symptom?
 
-- **Q25.1.1:** Which status, events, current logs, previous logs, command, and dependency evidence would you inspect?
-- **Q25.1.2:** What would you fix?
-- **Q25.1.3:** How would you prevent recurrence?
+### Q25.2 [S] (Scenario) — Pending Workload
+**Scenario:** A critical Pod remains Pending during a traffic increase, although nodes are Ready and average CPU utilization is low.
 
-**Q25.2 [S] (Scenario)** A Pod remains `Pending` although cluster nodes appear healthy.
+**Question:** Determine whether the blocker is scheduling constraints, capacity shape, quota, storage, or autoscaler behavior and choose a safe response.
+- Which events, requests, taints, affinity, topology constraints, PVC events, and allocatable values would you inspect?
+- How would you distinguish a genuine capacity shortage from a constraint that prevents an otherwise feasible placement?
 
-- **Q25.2.1:** How would requests, affinity, taints, volume binding, and quotas explain it?
-- **Q25.2.2:** What would you change?
-- **Q25.2.3:** How would you prevent recurrence?
+### Q25.3 [S] (Scenario) — Memory Incident
+**Scenario:** A .NET container is repeatedly OOMKilled despite dashboards showing normal average memory.
 
-**Q25.3 [S] (Scenario)** A container is repeatedly `OOMKilled` while average memory looks normal.
+**Question:** Build a diagnosis using peaks, GC/runtime behavior, container limits, node signals, and workload timing; then define a verification plan for the fix.
 
-- **Q25.3.1:** Which peak usage, limit, runtime, and workload behavior would you investigate?
-- **Q25.3.2:** What would you fix?
-- **Q25.3.3:** How would you prevent recurrence?
+### Q25.4 [S] (Scenario) — Service Returns 503
+**Scenario:** Pods appear Running, but users receive 503 responses through an Ingress or Gateway.
 
-**Q25.4 [S] (Scenario)** A deployment is running, but its Service has no endpoints.
+**Question:** Trace the request path and identify the evidence needed at each layer, from the public route through Service endpoints to application readiness and dependency health.
 
-- **Q25.4.1:** Which labels, selectors, readiness, and namespace assumptions would you verify?
-- **Q25.4.2:** What would you fix?
-- **Q25.4.3:** How would you prevent recurrence?
+### Q25.5 [S] (Scenario) — Rolling Update Stalls
+**Scenario:** A Deployment has old and new replicas, but rollout status never completes.
 
-**Q25.5 [S] (Scenario)** An application works through port forwarding but returns 503 through Ingress.
+**Question:** Diagnose readiness, surge/unavailable settings, resource quota, placement, image pull time, and application startup; recommend a safe mitigation and regression test.
 
-- **Q25.5.1:** Which Service port, target port, readiness, route, and controller logs would you inspect?
-- **Q25.5.2:** What would you fix?
-- **Q25.5.3:** How would you prevent recurrence?
+### Q25.6 [S] (Scenario) — Autoscaling Overloads the Database
+**Scenario:** HPA increases API replicas during a spike, causing connection exhaustion and a wider outage.
 
-**Q25.6 [S] (Scenario)** A rollout stalls with old and new Pods both present.
+**Question:** Redesign scaling and backpressure so additional compute does not overload the limiting downstream resource.
+- Include connection-pool sizing, concurrency limits, queueing, load shedding, and a load test that proves the change.
 
-- **Q25.6.1:** How would surge, unavailable capacity, readiness, quota, and scheduling constraints explain it?
-- **Q25.6.2:** What would you change?
-- **Q25.6.3:** How would you prevent recurrence?
+### Q25.7 [S] (Scenario) — Slow Image Delivery
+**Scenario:** A release is approved, but image pulls take several minutes and rollout capacity falls below the service's availability objective.
 
-**Q25.7 [S] (Scenario)** HPA creates more Pods, but a database connection limit causes a larger outage.
+**Question:** Quantify pull versus startup time, improve artifact size and registry locality, and define a capacity strategy that does not depend on an unverified cache assumption.
 
-- **Q25.7.1:** How would downstream-aware capacity limits change the policy?
-- **Q25.7.2:** What would you fix?
-- **Q25.7.3:** How would you prevent recurrence?
+### Q25.8 [S] (Scenario) — Helm Upgrade Breaks a Workload
+**Scenario:** A new chart renders valid manifests but changes an immutable field or a stateful workload property.
 
-**Q25.8 [S] (Scenario)** An image takes several minutes to pull during rollout.
+**Question:** Decide whether to revise the chart, stage a replacement, or migrate the workload; include data protection, Helm ownership, outage tolerance, and rollback constraints.
 
-- **Q25.8.1:** How would image size, registry locality, and node caching affect recovery?
-- **Q25.8.2:** What would you change?
-- **Q25.8.3:** How would you prevent recurrence?
+### Q25.9 [S] (Scenario) — Database Migration Blocks Rollback
+**Scenario:** A release's database migration completed, but the application release must be rolled back due to elevated errors.
 
-**Q25.9 [S] (Scenario)** A Helm upgrade renders valid YAML but fails because a Deployment field is immutable.
+**Question:** How would you recover service without assuming the schema can be reverted automatically?
+- Discuss compatibility windows, expand/contract migrations, feature flags, forward fixes, and criteria for a data-restoring rollback.
 
-- **Q25.9.1:** How would you identify and safely migrate the resource?
-- **Q25.9.2:** What would you fix?
-- **Q25.9.3:** How would you prevent recurrence?
+### Q25.10 [S] (Scenario) — Flux Reverts Incident Fix
+**Scenario:** An emergency `kubectl` change restores service, but Flux later reverts it and the incident returns.
 
-**Q25.10 [S] (Scenario)** A rollback restores Kubernetes manifests but cannot reverse a database migration.
+**Question:** Establish a break-glass workflow, make the desired-state correction auditable, and verify convergence without leaving reconciliation suspended indefinitely.
 
-- **Q25.10.1:** How should release and schema strategy change?
-- **Q25.10.2:** What would you change?
-- **Q25.10.3:** How would you prevent recurrence?
+### Q25.11 [S] (Scenario) — Flux Applies an Old Revision
+**Scenario:** The source reports Ready, but the application reconciliation reports an unexpected or stale revision.
 
-**Q25.11 [S] (Scenario)** An engineer fixes production with `kubectl`, but Flux immediately reverts the change.
+**Question:** Trace source artifact revision, path, interval, dependency state, controller status, and live object metadata to find the cause and prove that the intended commit is active.
 
-- **Q25.11.1:** What is the correct emergency-change workflow?
-- **Q25.11.2:** What would you change?
-- **Q25.11.3:** How would you prevent recurrence?
+### Q25.12 [S] (Scenario) — Unexpected GitOps Pruning
+**Scenario:** A source refactor unexpectedly deletes a production resource managed by Flux.
 
-**Q25.12 [S] (Scenario)** A `GitRepository` is ready, but its `Kustomization` applies an old revision.
+**Question:** Recover the resource if possible, reconstruct how it entered the prunable inventory, and introduce review and staged validation that reduce future accidental deletion.
 
-- **Q25.12.1:** Which artifact, path, interval, and dependency state would you inspect?
-- **Q25.12.2:** What would you fix?
-- **Q25.12.3:** How would you prevent recurrence?
+### Q25.13 [S] (Scenario) — HelmRelease Reconciliation Loop
+**Scenario:** A bad values change causes repeated HelmRelease failures and retries.
 
-**Q25.13 [S] (Scenario)** A Flux `Kustomization` prunes a production resource unexpectedly.
+**Question:** Choose between reverting Git, suspending reconciliation temporarily, changing remediation behavior, and recovering the Helm release; define the safe order and post-recovery checks.
 
-- **Q25.13.1:** How should ownership, path boundaries, and review prevent this?
-- **Q25.13.2:** What would you change?
-- **Q25.13.3:** How would you prevent recurrence?
+### Q25.14 [S] (Scenario) — Git Credential Expiry
+**Scenario:** A Flux source credential expires across several production clusters while existing workloads remain up.
 
-**Q25.14 [S] (Scenario)** A `HelmRelease` repeatedly fails and retries after a bad value change.
+**Question:** Restore source synchronization, assess the risk of stale desired state, and improve credential expiry alerting, rotation, and blast-radius controls.
 
-- **Q25.14.1:** How would remediation, suspend, rollback, and Git revert be used?
-- **Q25.14.2:** What would you fix?
-- **Q25.14.3:** How would you prevent recurrence?
+### Q25.15 [S] (Scenario) — Terraform Plans Database Recreation
+**Scenario:** A harmless-looking refactor causes Terraform to plan replacement of a production database.
 
-**Q25.15 [S] (Scenario)** A Git deploy key expires and all reconciliation stops.
+**Question:** Verify resource identity and provider diff behavior, use a safe address migration if appropriate, and establish the evidence required before any destructive change can proceed.
 
-- **Q25.15.1:** Which alerts, credential rotation, and source redundancy should exist?
-- **Q25.15.2:** What would you implement?
-- **Q25.15.3:** How would you prevent recurrence?
+### Q25.16 [S] (Scenario) — Terraform Partial Apply
+**Scenario:** A Terraform apply failed halfway through and a dependent system is only partially provisioned.
 
-**Q25.16 [S] (Scenario)** Terraform plans to recreate a production database after a resource rename.
+**Question:** Reconstruct actual versus recorded state, create the next safe plan, and determine whether manual recovery, import, replacement, or a controlled retry is required.
 
-- **Q25.16.1:** How would a moved block preserve identity?
-- **Q25.16.2:** What would you fix?
-- **Q25.16.3:** How would you prevent recurrence?
+### Q25.17 [S] (Scenario) — Suspected Stale Terraform Lock
+**Scenario:** A state lock remains after a pipeline crash, and a second pipeline is waiting to apply.
 
-**Q25.17 [S] (Scenario)** A state lock remains after a crashed process.
+**Question:** How would you prove whether the original writer has stopped, protect state, recover the lock safely if appropriate, and prevent a repeat?
 
-- **Q25.17.1:** What evidence is required before force-unlocking it?
-- **Q25.17.2:** What would you do?
-- **Q25.17.3:** How would you prevent recurrence?
+### Q25.18 [S] (Scenario) — Secret Exposure Across Tooling
+**Scenario:** A secret was deleted from Git but may persist in history, Flux artifacts, rendered manifests, Terraform state, saved plans, logs, and active workloads.
 
-**Q25.18 [S] (Scenario)** A partial apply creates some resources and then fails.
+**Question:** Prioritize containment and rotation, identify copies and consumers, and redesign secret delivery to avoid repeated exposure.
 
-- **Q25.18.1:** How would you inspect state, refresh reality, and produce the next safe plan?
-- **Q25.18.2:** What would you change?
-- **Q25.18.3:** How would you prevent recurrence?
+### Q25.19 [S] (Scenario) — Compromised Pod Egress
+**Scenario:** A compromised application Pod can contact arbitrary external hosts and reach a cloud metadata endpoint.
 
-**Q25.19 [S] (Scenario)** Terraform and Flux both manage one Kubernetes namespace and continuously overwrite each other.
+**Question:** Contain the incident while preserving evidence, then redesign egress, workload identity, metadata protections, RBAC, and runtime detection.
+- State which controls depend on the CNI/cloud implementation and how you would test that they really block the path.
 
-- **Q25.19.1:** How should ownership be separated?
-- **Q25.19.2:** What would you fix?
-- **Q25.19.3:** How would you prevent recurrence?
+### Q25.20 [S] (Scenario) — Mutable Image Tag After Approval
+**Scenario:** Production pulls different image bytes under a tag that passed testing earlier.
 
-**Q25.20 [S] (Scenario)** A secret is removed from Git history but remains in Flux artifacts and Terraform state.
+**Question:** Rebuild the release chain around immutable identity and verified provenance, and explain how the platform will reject an unapproved artifact at deployment time.
 
-- **Q25.20.1:** Which systems require rotation and cleanup?
-- **Q25.20.2:** What would you do?
-- **Q25.20.3:** How would you prevent recurrence?
+### Q25.21 [S] (Scenario) — Authentication Fails Across Replicas
+**Scenario:** ASP.NET Core authentication cookies fail intermittently after a scale-out or rolling deployment.
 
-**Q25.21 [S] (Scenario)** A compromised application reaches arbitrary external hosts and cloud metadata.
+**Question:** Investigate Data Protection key persistence, application discriminator, storage permissions, rollout timing, and key-ring recovery; define a regression test across replicas.
 
-- **Q25.21.1:** Which network, workload-identity, and egress controls would contain it?
-- **Q25.21.2:** What would you change?
-- **Q25.21.3:** How would you prevent recurrence?
+### Q25.22 [S] (Scenario) — Requests Dropped During Termination
+**Scenario:** Users report aborted requests and workers report duplicate messages during rollouts and node drains.
 
-**Q25.22 [S] (Scenario)** An image tag is mutated after approval, so production runs unreviewed code.
+**Question:** Coordinate readiness, endpoint draining, Kestrel/host shutdown, background cancellation, visibility leases, idempotency, and termination grace period, and verify behavior with an actual drain test.
 
-- **Q25.22.1:** How would digests, signing, and admission verification prevent this?
-- **Q25.22.2:** What would you implement?
-- **Q25.22.3:** How would you prevent recurrence?
+### Q25.23 [S] (Scenario) — Kubernetes Proposed for Portability
+**Scenario:** A small team proposes Kubernetes mainly to avoid vendor lock-in, without a clear need for orchestration features.
 
-**Q25.23 [S] (Scenario)** Data Protection keys are local to each replica, causing authentication-cookie failures.
+**Question:** Compare Kubernetes with managed hosting alternatives using measurable requirements, operational maturity, exit cost, reliability, security, and total cost; recommend a decision and revisit criteria.
 
-- **Q25.23.1:** Where should key material be persisted and protected?
-- **Q25.23.2:** What would you fix?
-- **Q25.23.3:** How would you prevent recurrence?
+### Q25.24 [S] (Scenario) — Shared Cluster for All Tenants
+**Scenario:** Development, production, and several tenants share one cluster, but one tenant's incident can affect everyone.
 
-**Q25.24 [S] (Scenario)** Kestrel drops requests when Pods terminate during rollout.
+**Question:** Select the appropriate boundaries—namespace, node pool, cluster, account, region—based on threat model, reliability, compliance, cost, and team operating capacity.
 
-- **Q25.24.1:** How should readiness removal, grace period, and application shutdown coordinate?
-- **Q25.24.2:** What would you fix?
-- **Q25.24.3:** How would you prevent recurrence?
+### Q25.25 [S] (Scenario) — Platform Team Is a Deployment Bottleneck
+**Scenario:** Infrastructure is automated but app teams still wait days for the platform team to deploy and make routine configuration changes.
 
-**Q25.25 [S] (Scenario)** An EF Core migration runs from every replica at startup and deadlocks deployment.
+**Question:** Design a self-service path with clear ownership, composable templates, automated checks, production promotion, and support boundaries; define metrics that show whether the bottleneck improved.
 
-- **Q25.25.1:** Why is a controlled migration Job safer?
-- **Q25.25.2:** What would you change?
-- **Q25.25.3:** How would you prevent recurrence?
+### Q25.26 [S] (Scenario) — Shared Baseline Causes Fleet-Wide Failure
+**Scenario:** A platform configuration change is reconciled across every cluster and breaks an important shared component.
 
-**Q25.26 [S] (Scenario)** A small team wants Kubernetes mainly for portability.
+**Question:** Design progressive fleet delivery, test clusters, rollout waves, health gates, pause/rollback decisions, and regional variance controls.
 
-- **Q25.26.1:** Which operational capabilities and simpler alternatives should be evaluated first?
-- **Q25.26.2:** What would you recommend?
-- **Q25.26.3:** What would you consider for the long term?
+### Q25.27 [S] (Scenario) — Stateful Migration by Default
+**Scenario:** Leadership mandates that all stateful services move into Kubernetes for platform consistency.
 
-**Q25.27 [S] (Scenario)** A platform uses one cluster for every environment and tenant.
+**Question:** Challenge the mandate using service-level objectives, operator maturity, backup/restore evidence, data durability, performance, team skills, managed alternatives, and migration cost; define a decision framework.
 
-- **Q25.27.1:** Which isolation, blast-radius, and cost factors determine whether to split it?
-- **Q25.27.2:** What would you recommend?
-- **Q25.27.3:** How would you sequence the change?
+### Q25.28 [S] (Scenario) — Universal Chart and Module
+**Scenario:** Leadership requests one Helm chart and one Terraform module for every application type to maximize standardization.
 
-**Q25.28 [S] (Scenario)** Application teams can edit Terraform, Helm, and production GitOps configuration without clear boundaries.
+**Question:** Define a useful common baseline without creating an abstraction that hides critical differences; explain compatibility, versioning, opt-outs, and exception retirement.
 
-- **Q25.28.1:** How would ownership and approvals be redesigned?
-- **Q25.28.2:** What would you do?
-- **Q25.28.3:** How would you measure progress?
+### Q25.29 [L] (Scenario) — Legacy Migration with Limited Downtime
+**Scenario:** A legacy service must move to the platform while remaining deployable and meeting a strict downtime budget.
 
-**Q25.29 [S] (Scenario)** A multi-cluster estate has copied configuration that drifts by region.
+**Question:** Plan discovery, rehost/replatform/refactor decisions, data migration, coexistence, traffic cutover, rollback, ownership transfer, and measurable readiness gates.
 
-- **Q25.29.1:** How would bases, overlays, policy, and staged promotion work?
-- **Q25.29.2:** What would you change?
-- **Q25.29.3:** How would you prevent recurrence?
+### Q25.30 [L] (Scenario) — Multi-Region Regulated Platform
+**Scenario:** A regulated enterprise needs multiple regions, tenant separation, data residency, shared baselines, and disaster recovery.
 
-**Q25.30 [S] (Scenario)** Terraform provisions infrastructure reliably, but application teams wait days for a central team to deploy.
+**Question:** Design fleet inventory, identity and secrets, policy, regional desired state, staged promotion, data recovery, evidence retention, and tested failover with explicit RTO/RPO targets.
 
-- **Q25.30.1:** Which self-service platform capabilities are missing?
-- **Q25.30.2:** What would you recommend?
-- **Q25.30.3:** How would you measure improvement?
+### Q25.31 [L] (Scenario) — Delivery Operating Model Across Teams
+**Scenario:** Teams disagree over who owns infrastructure, cluster add-ons, Helm charts, production GitOps manifests, application releases, and incident response.
 
-**Q25.31 [S] (Scenario)** Flux makes every cluster consistent, but a faulty shared baseline breaks all of them.
+**Question:** Define the control-plane ownership matrix, repository layout, promotion boundaries, review rules, break-glass process, and metrics for both control and developer autonomy.
 
-- **Q25.31.1:** How would fleet rollout waves limit blast radius?
-- **Q25.31.2:** What would you change?
-- **Q25.31.3:** How would you prevent recurrence?
+### Q25.32 [A] (Scenario) — Enterprise Platform Governance
+**Scenario:** An enterprise must govern Kubernetes, Helm, Flux, and Terraform across many teams, legacy systems, acquisitions, and regulatory obligations.
 
-**Q25.32 [S] (Scenario)** Stateful systems are being moved into Kubernetes by default.
+**Question:** What standards would you enforce, what would remain a recommendation, how would exceptions work, and how would you measure outcomes without creating a slow central approval bureaucracy?
 
-- **Q25.32.1:** Which data, recovery, operator, and managed-service trade-offs would you challenge?
-- **Q25.32.2:** What would you recommend?
-- **Q25.32.3:** How would you sequence adoption?
+### Q25.33 [A] (Scenario) — Choosing the Delivery Platform
+**Scenario:** An organization is choosing between Kubernetes-native delivery and simpler managed hosting for a new portfolio of workloads.
 
-**Q25.33 [S] (Scenario)** Leadership wants one universal Helm chart and Terraform module for all services.
+**Question:** Define the decision criteria and evidence, compare viable alternatives, sequence adoption, identify reversal/exit costs, and define metrics that will show whether the decision was successful.
 
-- **Q25.33.1:** How would you balance standardization against unusable abstraction?
-- **Q25.33.2:** What would you recommend?
-- **Q25.33.3:** How would you govern exceptions?
+### Q25.34 [A] (Scenario) — Global Combined Delivery Model
+**Scenario:** Terraform, Helm, Flux, and Kubernetes must support a global enterprise with multiple clouds, clusters, regions, and regulatory boundaries.
 
-**Q25.34 [S] (Scenario)** Leadership asks whether the platform succeeded.
-
-- **Q25.34.1:** Which delivery, reliability, security, cost, and developer-experience outcomes would you measure?
-- **Q25.34.2:** What would you recommend?
-- **Q25.34.3:** How would you report them?
-
-**Q25.35 [L] (Scenario)** A legacy application must move to Kubernetes without a long outage.
-
-- **Q25.35.1:** How would rehost, replatform, and incremental refactoring be sequenced?
-- **Q25.35.2:** How would you keep the system shippable throughout?
-- **Q25.35.3:** How would you measure progress?
-
-**Q25.36 [L] (Scenario)** You are designing a multi-cluster, multi-region platform for a regulated enterprise.
-
-- **Q25.36.1:** How would you handle fleet inventory, baselines, promotion, and blast radius?
-- **Q25.36.2:** How would you handle data residency and disaster recovery?
-- **Q25.36.3:** How would you measure success?
-
-**Q25.37 [L] (Scenario)** You are designing a platform operating model across many teams.
-
-- **Q25.37.1:** How would you define control-plane ownership, repository structure, and promotion boundaries?
-- **Q25.37.2:** How would you balance standardization against team autonomy?
-- **Q25.37.3:** How would you measure effectiveness?
-
-**Q25.38 [A] (Scenario)** You are governing Kubernetes, Helm, Flux, and Terraform across an enterprise with many teams, legacy systems, and regulatory obligations.
-
-- **Q25.38.1:** What would you standardize, and what would you leave to teams?
-- **Q25.38.2:** How would you handle regulated workloads?
-- **Q25.38.3:** How would you measure whether the standards are succeeding?
-- **Q25.38.4:** How would you evolve the standards over time without breaking teams?
-
-**Q25.39 [A] (Scenario)** You are choosing between Kubernetes-native platforms and simpler managed hosting for a new workload.
-
-- **Q25.39.1:** What evidence would you require?
-- **Q25.39.2:** What alternatives would you evaluate?
-- **Q25.39.3:** How would you sequence adoption if Kubernetes is chosen?
-- **Q25.39.4:** How would you measure whether the choice was right?
-
-**Q25.40 [A] (Scenario)** You are designing the combined delivery model across a global enterprise with multiple clouds, clusters, and regulatory boundaries.
-
-- **Q25.40.1:** How would you divide responsibility between Terraform, Helm, Flux, and Kubernetes?
-- **Q25.40.2:** How would you handle multi-region, multi-cloud, and data residency?
-- **Q25.40.3:** How would you handle failover, disaster recovery, and compliance?
-- **Q25.40.4:** How would you measure the model's effectiveness?
-
----
-
-*End of question bank.*
+**Question:** Design resource ownership, identity and secret boundaries, immutable artifact promotion, policy enforcement, controlled rollout, disaster recovery, auditability, and outcome measurement. Explain the trade-offs and how you would evolve the model safely.

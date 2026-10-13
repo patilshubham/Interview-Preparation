@@ -1,10 +1,8 @@
 # AWS for Web and Backend Developers — Interview Question Bank
 
-**Purpose:** A curated, interview-ready question bank covering AWS fundamentals, identity and access management, compute options, storage, databases, networking, messaging, observability, security, cost, deployment, and enterprise architecture for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+**Purpose:** A curated interview question bank covering AWS fundamentals, identity and access management, compute, storage, databases, networking, messaging, observability, security, cost, deployment, and enterprise architecture for software engineers, senior engineers, technical leads, and software architects. Questions progress from fundamentals to architecture-level reasoning and emphasize practical trade-offs, production diagnosis, and operational outcomes.
 
-**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on AWS for web and backend workloads; Azure, Docker, Kubernetes internals, CI/CD, and OS fundamentals have separate banks, though cross-references are noted where useful.
-
----
+**How to use:** Difficulty markers indicate the expected depth: [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Scenario questions test application and judgment; code questions test behavior, risks, and fixes. Use discussion bullets selectively as interviewer prompts rather than a mandatory checklist. Cross-cutting topics are kept in their primary sections to reduce repetition.
 
 ## Table of Contents
 
@@ -48,1644 +46,1258 @@
 
 ## 1. Cloud & AWS Fundamentals
 
-**Q1.1 [J]** What is HTTP, and what is HTTPS?
+### Q1.1 [J] — Core web protocols
+**What roles do DNS, HTTP/HTTPS, TLS, and IP addressing play when a browser calls a backend API?**
+- Trace the request from name resolution through connection establishment to the application response.
+- Explain what TLS protects and what it does not protect.
 
-**Q1.2 [J]** What is DNS, and how does DNS resolution work?
+### Q1.2 [J] — Cloud elasticity and availability
+**What is the difference between scalability, elasticity, high availability, and fault tolerance?**
+- Give an example where a system scales but is still not highly available.
+- Explain why adding instances does not automatically remove shared failure points.
 
-**Q1.3 [J]** What is TLS, and why does it matter?
+### Q1.3 [M] — Managed services and responsibility
+**How does the AWS Shared Responsibility Model change across a managed database, EC2, Lambda, and a container service?**
+- Distinguish security *of* the cloud from security *in* the cloud.
+- Identify application-team responsibilities that remain even when AWS manages the underlying infrastructure.
 
-**Q1.4 [J]** What is an IP address, and what is CIDR notation?
+### Q1.4 [M] — Consumption and commitments
+**How would you explain the difference between on-demand usage, commitment-based discounts, and interruptible capacity such as Spot Instances?**
+- Compare flexibility, interruption risk, utilization uncertainty, and financial commitment.
+- Explain why a discount is not necessarily a saving if it encourages unused capacity.
 
-**Q1.5 [M]** What is a REST API, and what makes an API RESTful?
+### Q1.5 [S] — Observability and IaC
+**Why are infrastructure as code and observability foundational to operating AWS workloads reliably?**
+- Distinguish logs, metrics, and traces, and explain what each is best at diagnosing.
+- Explain how version-controlled infrastructure and measured outcomes support repeatability and safer change.
 
-**Q1.6 [M]** What is a relational database, and what is a NoSQL database?
+### Q1.6 [S] (Scenario) — Managed versus self-managed services
+**Scenario:** A team is deciding whether to operate its own database and message broker on EC2 or adopt AWS managed services.
 
-**Q1.7 [M]** What is a container, and how does it differ from a virtual machine?
+**Question:** How would you make and validate the decision?
+- Compare operational burden, feature fit, control, portability, failure modes, support model, cost, and exit strategy.
+- Describe a migration path that limits risk and proves value before broad adoption.
 
-**Q1.8 [S]** What is OAuth 2.0, and what is OpenID Connect?
+### Q1.7 [A] (Scenario) — Cloud adoption governance
+**Scenario:** Multiple business units are adopting AWS with different security, delivery, and cost practices.
 
-**Q1.9 [S]** What is infrastructure as code, and why is it important?
-
-**Q1.10 [S]** What is observability, and what are logs, metrics, and traces?
-
-**Q1.11 [J]** What is elasticity, and what is scalability?
-
-**Q1.12 [J]** What is high availability, and what is fault tolerance?
-
-**Q1.13 [M]** What is a managed service, and what trade-offs does it introduce?
-
-**Q1.14 [M]** What is consumption-based pricing, and how does it differ from reserved capacity?
-
-**Q1.15 [S]** What is the AWS Shared Responsibility Model, and how does it apply to different service types?
-
-**Q1.16 [S] (Scenario)** A team expects AWS to handle all security automatically.
-
-- **Q1.16.1:** What misunderstanding exists?
-- **Q1.16.2:** How would you clarify responsibility boundaries between AWS and the application team?
-
-**Q1.17 [L] (Scenario)** You are evaluating managed versus self-managed services for a workload.
-
-- **Q1.17.1:** What factors drive the choice?
-- **Q1.17.2:** How would you sequence migration to a managed service if the choice is correct?
-
-**Q1.18 [A] (Scenario)** You are governing cloud adoption across an enterprise.
-
-- **Q1.18.1:** What governance would you put in place?
-- **Q1.18.2:** How would you balance standardization against team autonomy?
+**Question:** Design a governance model that provides safe defaults without turning the platform team into an approval bottleneck.
+- What should be mandatory guardrails versus recommended patterns?
+- How would you handle exceptions, ownership, and measurable outcomes?
 
 ---
 
 ## 2. AWS Global Infrastructure
 
-**Q2.1 [J]** What is an AWS Region, and what is an Availability Zone?
+### Q2.1 [J] — Regions and Availability Zones
+**What is an AWS Region, and how does an Availability Zone differ from a data center?**
+- Explain why multi-AZ deployment is generally a regional resilience strategy rather than a multi-region strategy.
 
-**Q2.2 [J]** What is an edge location, and how does it differ from a Region?
+### Q2.2 [M] — Regional and global services
+**How do regional and global AWS services differ, and why does the distinction matter operationally?**
+- Discuss resource scope, service endpoints, quotas, replication, and account-level configuration.
+- Give an example of a global control plane with regional workload resources.
 
-**Q2.3 [M]** What is a regional service, and what is a global service?
+### Q2.3 [M] — Edge locations
+**How can CloudFront edge locations improve user experience, and when will a CDN not materially reduce latency?**
+- Consider cacheability, dynamic requests, origin latency, cache keys, and geographic distribution.
 
-**Q2.4 [M]** What is a service quota, and how would you plan for it?
+### Q2.4 [S] (Scenario) — Availability target
+**Scenario:** A service has a 99.99% availability objective, but its API, database, and outbound dependency topology has not been measured.
 
-**Q2.5 [S] (Scenario)** A workload requires 99.99% availability.
+**Question:** How would you determine whether the target is achievable and design toward it?
+- Translate the objective into an error budget and user-journey availability model.
+- Identify regional, AZ, dependency, quota, and deployment failure modes; define verification tests.
 
-- **Q2.5.1:** Which regional and multi-AZ capabilities must exist?
-- **Q2.5.2:** How would you verify the target is achievable?
+### Q2.5 [L] (Scenario) — Region selection
+**Scenario:** A company needs low latency for global customers and must comply with data-residency obligations.
 
-**Q2.6 [S]** How do edge locations improve performance, and when would you use CloudFront?
-
-**Q2.7 [L] (Scenario)** You are choosing Regions for a multi-region deployment.
-
-- **Q2.7.1:** What factors matter beyond latency?
-- **Q2.7.2:** How would you handle data residency requirements?
-
-**Q2.8 [A] (Scenario)** You are governing regional strategy across an enterprise.
-
-- **Q2.8.1:** What would you standardize?
-- **Q2.8.2:** How would you handle teams that need unapproved Regions?
+**Question:** How would you select Regions and decide which data and services can be replicated across them?
+- Consider latency, service availability, resilience, legal requirements, data transfer, operating model, and recovery objectives.
+- Explain how you would verify service and feature availability in candidate Regions before committing.
 
 ---
 
 ## 3. AWS Account & Identity Basics
 
-**Q3.1 [J]** What is the AWS root user, and why should it not be used daily?
+### Q3.1 [J] — Root user and IAM identities
+**What is the AWS account root user, and how should it be protected?**
+- Explain why routine automation and daily administration should use controlled identities instead.
+- Identify the limited situations where root-user access may be required.
 
-**Q3.2 [J]** What is an IAM user, and what is an IAM group?
+### Q3.2 [J] — Users, groups, roles, and policies
+**How do IAM users, groups, roles, and policies differ?**
+- Explain why roles and temporary credentials are generally preferable for workloads to long-lived access keys.
 
-**Q3.3 [J]** What is an IAM role, and what is an IAM policy?
+### Q3.3 [M] — Temporary credentials and STS
+**What does AWS Security Token Service (STS) do, and how does role assumption produce temporary credentials?**
+- Explain credential expiration, session duration, trust policies, and permission policies.
 
-**Q3.4 [M]** What are principals, actions, resources, and conditions, and how do they combine in a policy?
+### Q3.4 [M] — MFA and workforce federation
+**How would you provide workforce access to AWS using federation and multi-factor authentication rather than creating a separate long-lived IAM user for every employee?**
+- Discuss IAM Identity Center, the external identity provider, access assignments, and auditing.
 
-**Q3.5 [M]** What is least privilege, and why is it important?
+### Q3.5 [S] (Scenario) — Eliminate long-lived keys
+**Scenario:** A backend service and its CI pipeline both use static AWS access keys stored in configuration.
 
-**Q3.6 [M]** What are temporary credentials, and what is AWS Security Token Service?
+**Question:** Design a migration to short-lived credentials with minimal disruption.
+- Identify the appropriate workload role or federated pipeline role for each environment.
+- Explain secret revocation, credential discovery, pipeline changes, and controls that prevent key reintroduction.
 
-**Q3.7 [S]** What is multi-factor authentication, and how would you enforce it?
+### Q3.6 [L] (Scenario) — Identity boundaries
+**Scenario:** A platform serves employees, external customers, and workloads across multiple AWS accounts.
 
-**Q3.8 [S] (Scenario)** An application uses long-lived access keys.
-
-- **Q3.8.1:** How would you migrate to IAM roles?
-- **Q3.8.2:** What would you change about the deployment pipeline?
-
-**Q3.9 [S]** What is workforce federation, IAM Identity Center, workload roles, cross-account access, break-glass access, and permission boundaries?
-
-**Q3.10 [S] (Scenario)** Security wants centralized controls while teams need deployment autonomy.
-
-- **Q3.10.1:** Which organization, account, policy, and platform boundaries provide both?
-- **Q3.10.2:** How would you design the model?
-
-**Q3.11 [L] (Scenario)** You are designing identity architecture for a workload.
-
-- **Q3.11.1:** How would you handle user identity, service identity, and workload identity separately?
-- **Q3.11.2:** How would you sequence adoption?
-
-**Q3.12 [L] (Scenario)** You are designing identity architecture across a platform.
-
-- **Q3.12.1:** What would you standardize across workforce, customer, and workload identity?
-- **Q3.12.2:** How would you handle multi-tenant requirements?
-
-**Q3.13 [A] (Scenario)** You are governing identity across an enterprise.
-
-- **Q3.13.1:** What governance would you put in place?
-- **Q3.13.2:** How would you measure effectiveness?
+**Question:** Design separate identity and authorization boundaries for workforce access, customer sign-in, and service-to-service access.
+- Clarify which identities belong in AWS IAM and which belong in an application identity system.
+- Discuss tenant isolation, role assumption, emergency access, auditing, and lifecycle ownership.
 
 ---
 
 ## 4. IAM Fundamentals & Policy Evaluation
 
-**Q4.1 [J]** What is an IAM policy, and what is an identity-based policy?
+### Q4.1 [J] — IAM policy structure
+**What are the principal, action, resource, effect, and condition elements of an IAM policy?**
+- Explain how resource ARNs and condition keys narrow a permission.
 
-**Q4.2 [J]** What is a resource-based policy, and how do they differ?
+### Q4.2 [M] — Policy evaluation
+**How does AWS evaluate identity-based policies, resource-based policies, permissions boundaries, session policies, and organization policies?**
+- Explain implicit deny and explicit deny.
+- Distinguish a permissions boundary or SCP, which limits permissions, from a policy that grants permissions.
+- Explain why service-specific policy behavior—especially for KMS and cross-account access—must be checked rather than inferred from one simplified rule.
 
-**Q4.3 [M]** How are IAM policies evaluated, and what is explicit deny?
+### Q4.3 [M] — Resource-based versus identity-based policies
+**When would you use an identity-based policy rather than a resource-based policy, or use both?**
+- Compare an application's role permissions with an S3 bucket policy or KMS key policy.
+- Explain the extra trust and authorization considerations for cross-account access.
 
-**Q4.4 [M]** What is a permissions boundary, and when would you use one?
+### Q4.4 [S] — Permission boundaries and organization controls
+**How do permissions boundaries and AWS Organizations Service Control Policies (SCPs) differ?**
+- Explain their scope, how each constrains effective permissions, and why neither grants permissions on its own.
+- Identify important scope exceptions, including the Organizations management account.
 
-**Q4.5 [S]** What is a Service Control Policy, and how does it apply across accounts?
+### Q4.5 [S] (Scenario) — Unexpected S3 access
+**Scenario:** An S3 object is accessible anonymously even though an application role has a restrictive identity policy.
 
-**Q4.6 [S]** What is cross-account role assumption, and how does it work?
+**Question:** How would you diagnose the effective access path and remove unintended public access?
+- Inspect bucket and access-point policies, Block Public Access, object ownership/ACL configuration where relevant, and access logs.
+- Explain why restricting one IAM role does not, by itself, make a resource private to every possible principal.
 
-**Q4.7 [S]** What is the risk of `iam:PassRole`, and how would you restrict it?
+### Q4.6 [S] (Scenario) — Restrict `iam:PassRole`
+**Scenario:** A deployment role can pass a powerful execution role to an AWS service.
 
-**Q4.8 [S] (Scenario)** An S3 bucket policy allows public access despite a restrictive identity policy.
-
-- **Q4.8.1:** How does effective authorization get evaluated?
-- **Q4.8.2:** What would you fix?
-
-**Q4.9 [L] (Scenario)** You are designing IAM for a multi-account organization.
-
-- **Q4.9.1:** How would you structure roles, policies, and boundaries?
-- **Q4.9.2:** How would you handle cross-account access?
-
-**Q4.10 [A] (Scenario)** You are governing IAM across an enterprise.
-
-- **Q4.10.1:** What governance would you put in place?
-- **Q4.10.2:** How would you measure compliance?
+**Question:** Explain the privilege-escalation path and redesign the permissions.
+- Scope `iam:PassRole` to the exact roles and services required.
+- Verify that the passed role's own permissions and the service's trust relationship do not create an unintended escalation path.
 
 ---
 
 ## 5. Advanced IAM & Multi-Account
 
-**Q5.1 [S]** What is an identity-based policy, and what is a resource-based policy?
+### Q5.1 [S] — Secure cross-account role assumption
+**How would you secure cross-account role assumption between a deployment account and a workload account?**
+- Discuss trust policy principals, `sts:ExternalId` where appropriate, source identity, session tags, MFA or federation requirements, and session duration.
+- Explain why `ExternalId` is not a universal substitute for a correctly scoped trust policy.
 
-**Q5.2 [S]** What is a permissions boundary, and how does it limit permissions?
+### Q5.2 [S] — Attribute-based access control
+**What is attribute-based access control (ABAC), and when is it preferable to maintaining many resource-specific policies?**
+- Discuss trusted tag creation, immutable or controlled attributes, naming conventions, and failure modes caused by missing or incorrect tags.
 
-**Q5.3 [S]** What is a session policy, and when would you use one?
+### Q5.3 [S] (Scenario) — Unexpected principal assumes a role
+**Scenario:** CloudTrail shows an unexpected principal assuming a cross-account deployment role.
 
-**Q5.4 [S]** What is a Service Control Policy, and how does it apply across accounts?
+**Question:** How would you contain the issue and establish how the trust relationship was abused?
+- Review the trust policy, caller identity, session context, external identity provider, CloudTrail events, and organization controls.
+- Describe credential/session containment, evidence preservation, and preventive regression tests.
 
-**Q5.5 [S]** What is explicit deny precedence, and why does it matter?
+### Q5.4 [L] (Scenario) — IAM model for an organization
+**Scenario:** A growing organization has many accounts, teams, deployment pipelines, and exceptions to its baseline IAM policies.
 
-**Q5.6 [S]** What is cross-account role assumption, and how would you secure it?
-
-**Q5.7 [S]** What is `iam:PassRole` risk, and how would you restrict it?
-
-**Q5.8 [S]** What is attribute-based access control, and how does it work?
-
-**Q5.9 [S] (Scenario)** An application role can call `iam:PassRole` for powerful roles.
-
-- **Q5.9.1:** What escalation path exists, and how would you restrict it?
-- **Q5.9.2:** What would you change?
-
-**Q5.10 [S] (Scenario)** A cross-account deployment role is assumed by an unintended principal.
-
-- **Q5.10.1:** Which trust-policy conditions should be reviewed?
-- **Q5.10.2:** What would you fix?
-
-**Q5.11 [L] (Scenario)** You are designing advanced IAM for an organization.
-
-- **Q5.11.1:** How would you structure policies, boundaries, and SCPs?
-- **Q5.11.2:** How would you handle exceptions?
-
-**Q5.12 [A] (Scenario)** You are governing IAM across an enterprise.
-
-- **Q5.12.1:** What governance would you put in place?
-- **Q5.12.2:** How would you measure effectiveness?
+**Question:** Design a scalable model for roles, permission boundaries, SCPs, centralized workforce access, and exception handling.
+- Separate preventive limits from workload-level grants and detective controls.
+- Explain ownership, break-glass review, policy testing, and how you would reduce standing privilege over time.
 
 ---
 
 ## 6. Compute Options & Selection
 
-**Q6.1 [J]** What is Amazon EC2, and what is AWS Lambda?
+### Q6.1 [J] — Compute choices
+**What are the core differences between EC2, ECS, Fargate, EKS, and Lambda?**
+- Distinguish a compute service, a container orchestrator, a managed container runtime, a Kubernetes control plane, and an event-driven function service.
 
-**Q6.2 [J]** What is Amazon ECS, and what is AWS Fargate?
+### Q6.2 [M] — Choose a compute model
+**How would you choose between EC2, ECS on Fargate, ECS on EC2, EKS, and Lambda for a web or background workload?**
+- Consider execution duration, traffic pattern, startup and latency needs, hardware or OS control, portability, scaling behavior, operational skills, and total cost.
+- Explain which measurable workload evidence would change your initial recommendation.
 
-**Q6.3 [M]** How do you choose between EC2, ECS/Fargate, and Lambda, and what factors matter?
+### Q6.3 [S] — Managed abstraction versus control
+**When is additional infrastructure control worth the management burden of self-managed compute?**
+- Discuss specialized networking, host-level agents, GPU or hardware needs, persistent workloads, compliance, operational maturity, and upgrade responsibility.
 
-**Q6.4 [M]** What is the operational control versus managed abstraction trade-off, and when would you accept more management overhead?
+### Q6.4 [S] (Scenario) — Avoid unnecessary platform complexity
+**Scenario:** A small team wants to introduce EKS to host a few stateless APIs, but it has no Kubernetes operating experience.
 
-**Q6.5 [S]** What workload characteristics favor Lambda, and what limitations exist?
+**Question:** Evaluate simpler alternatives and state what evidence would justify EKS.
+- Compare ECS/Fargate, ECS on EC2, Lambda, and EKS against actual requirements—not familiarity or fashion.
+- Include platform ownership, upgrades, incident response, deployment workflow, portability needs, and multi-team scale.
 
-**Q6.6 [S] (Scenario)** A small API team is considering EKS.
+### Q6.5 [L] (Scenario) — Compute portfolio
+**Scenario:** A product has latency-sensitive APIs, bursty event processing, and steady background workers.
 
-- **Q6.6.1:** Which simpler compute options should be evaluated first?
-- **Q6.6.2:** What evidence would justify EKS?
-
-**Q6.7 [S] (Scenario)** A workload has unpredictable traffic spikes.
-
-- **Q6.7.1:** Which compute options scale most efficiently?
-- **Q6.7.2:** What would you measure to compare them?
-
-**Q6.8 [L] (Scenario)** You are designing a compute strategy for a product.
-
-- **Q6.8.1:** How would you balance operational cost against capability?
-- **Q6.8.2:** How would you handle workloads that span multiple compute models?
-
-**Q6.9 [A] (Scenario)** You are governing compute choices across an enterprise.
-
-- **Q6.9.1:** What standards would you set?
-- **Q6.9.2:** How would you handle teams that resist?
+**Question:** Design a compute portfolio that uses more than one execution model without fragmenting operations unnecessarily.
+- Explain which capabilities should be shared, such as identity, telemetry, deployment controls, and secrets access.
+- Describe how you would compare cost per successful business operation, not just compute price.
 
 ---
 
 ## 7. EC2
 
-**Q7.1 [J]** What is an Amazon Machine Image, and what is an instance family?
+### Q7.1 [J] — AMIs and instance families
+**What are an Amazon Machine Image (AMI) and an EC2 instance family, and how do you choose an instance type?**
+- Relate CPU, memory, storage, network performance, architecture, and workload measurements to selection.
 
-**Q7.2 [J]** What is user data, and how is it used?
+### Q7.2 [J] — Instance initialization and roles
+**What is EC2 user data, and how does an instance profile provide AWS permissions to software running on an instance?**
+- Discuss boot-time configuration, idempotence, sensitive values, and why secrets should not be embedded in user data or an AMI.
 
-**Q7.3 [M]** What is a security group, and how does it differ from a Network ACL?
+### Q7.3 [M] — Security groups and network ACLs
+**How do security groups differ from network ACLs, and how do they affect traffic to an EC2 instance?**
+- Explain statefulness, rule direction, subnet-level versus resource-level controls, and return traffic.
 
-**Q7.4 [M]** What is Elastic Block Store, and what is an instance role?
+### Q7.4 [M] — Auto Scaling and load balancing
+**How do an Application Load Balancer and an EC2 Auto Scaling group work together?**
+- Explain health checks, scaling metrics, cooldown/warm-up behavior, replacement of unhealthy instances, and capacity limits.
 
-**Q7.5 [S]** What is an Application Load Balancer, and how does it route traffic?
+### Q7.5 [S] (Scenario) — EC2 API saturation
+**Scenario:** An ASP.NET Core API on EC2 returns intermittent 503s during traffic spikes, while average CPU remains moderate.
 
-**Q7.6 [S]** What is an Auto Scaling group, and how does it decide when to scale?
+**Question:** Diagnose the bottleneck before recommending a scaling or hosting change.
+- Inspect load-balancer target health, request rate and latency percentiles, thread-pool and connection pressure, memory, downstream latency, and Auto Scaling activity.
+- Explain how you would distinguish insufficient capacity from unhealthy targets or a saturated dependency.
 
-**Q7.7 [S] (Scenario)** An ASP.NET Core API on EC2 cannot keep up with traffic spikes.
+### Q7.6 [S] (Scenario) — Deployment reduces capacity
+**Scenario:** A rolling deployment takes too many instances out of service and increases errors.
 
-- **Q7.7.1:** How would you evaluate Auto Scaling, ECS/Fargate, and Lambda alternatives?
-- **Q7.7.2:** What would you change?
+**Question:** How would you revise the deployment and health strategy?
+- Evaluate minimum healthy capacity, instance warm-up, health-check grace, target deregistration delay, surge capacity, and rollback behavior.
+- State how you would prove that sufficient capacity remains during the worst part of deployment.
 
-**Q7.8 [S] (Scenario)** A rolling deployment reduces healthy capacity and causes errors.
+### Q7.7 [L] (Scenario) — EC2 production baseline
+**Scenario:** Several teams manage production EC2 fleets with inconsistent images, patching, scaling, and release practices.
 
-- **Q7.8.1:** How would minimum healthy percentage, health grace, and rollback change?
-- **Q7.8.2:** What would you change?
-
-**Q7.9 [L] (Scenario)** You are designing EC2 for a production workload.
-
-- **Q7.9.1:** What instance, scaling, and networking settings would you standardize?
-- **Q7.9.2:** How would you handle release strategy?
-
-**Q7.10 [A] (Scenario)** You are standardizing EC2 across an enterprise.
-
-- **Q7.10.1:** What would you enforce, and what would you recommend?
-- **Q7.10.2:** How would you handle teams with unusual needs?
+**Question:** Define a baseline that standardizes risk controls while allowing justified workload differences.
+- Cover image provenance, patching, instance roles, network exposure, scaling, backups, observability, and deployment strategy.
 
 ---
 
 ## 8. Lambda & Serverless
 
-**Q8.1 [J]** What is event-driven execution, and what is a stateless handler?
+### Q8.1 [J] — Lambda execution model
+**What happens during a Lambda invocation, and what does it mean for a handler to be stateless?**
+- Distinguish reusable execution-environment state from durable application state.
+- Explain memory, timeout, execution role, and temporary storage at a high level.
 
-**Q8.2 [J]** What is an execution role, and what is memory and timeout?
+### Q8.2 [M] — Invocation and event source mappings
+**How do synchronous invocation, asynchronous invocation, and event-source mappings differ in error handling and retry behavior?**
+- Compare caller-visible errors, service-managed retries, batch processing, partial batch failure handling, and dead-letter or failure destinations where supported.
 
-**Q8.3 [M]** What is concurrency, and how does it work?
+### Q8.3 [M] — Cold starts and concurrency
+**What causes Lambda cold starts, and how do concurrency limits and provisioned concurrency affect latency and scale?**
+- Distinguish reserved concurrency from provisioned concurrency.
+- Discuss initialization work, package size, runtime, memory allocation, VPC configuration, burst scaling, and cost.
 
-**Q8.4 [M]** What is a cold start, and how would you mitigate it?
+### Q8.4 [S] — Design for retries and backpressure
+**How do you design Lambda handlers and event-source consumers to remain correct under retries, duplicate events, and burst traffic?**
+- Explain idempotency keys, bounded concurrency, batch size, partial batch responses, retry policy, DLQs or destinations, and downstream protection.
+- Identify which guarantees depend on the invocation mode or event source.
 
-**Q8.5 [S]** What is synchronous invocation, and what is asynchronous invocation?
+### Q8.5 [S] (Scenario) — Lambda timeouts despite fast computation
+**Scenario:** A Lambda function's business logic executes quickly in tests, but production invocations frequently time out.
 
-**Q8.6 [S]** What is an event source mapping, and how does it work?
+**Question:** Diagnose the difference between compute time and total invocation time.
+- Investigate initialization, DNS, VPC routing, security groups, NAT or VPC endpoints, connection establishment, downstream latency, and SDK retry behavior.
+- Use traces and phase-level timing to verify the fix instead of simply increasing the timeout.
 
-**Q8.7 [S] (Scenario)** A Lambda function times out even though its own computation is fast.
+### Q8.6 [S] (Scenario) — Lambda exhausts database connections
+**Scenario:** A traffic burst increases Lambda concurrency and exhausts the connection limit on RDS.
 
-- **Q8.7.1:** How would you investigate downstream calls, DNS, VPC networking, and connection reuse?
-- **Q8.7.2:** What would you fix?
+**Question:** Protect the database while retaining acceptable throughput and latency.
+- Estimate possible concurrent connections and distinguish Lambda execution concurrency from connection-pool behavior.
+- Evaluate reserved concurrency, pooling, RDS Proxy, transaction pinning, queue buffering, and a different compute or data-access pattern.
 
-**Q8.8 [S] (Scenario)** Lambda concurrency spikes and exhausts the RDS connection limit.
+### Q8.7 [S] (Scenario) — Poor P99 cold-start latency
+**Scenario:** Warm invocations meet the latency target, but P99 latency is unacceptable during scale-out.
 
-- **Q8.8.1:** Which concurrency, pooling, RDS Proxy, and architecture controls would you use?
-- **Q8.8.2:** What would you change?
+**Question:** Identify the cold-start contributors and choose mitigations based on the workload's latency and cost objectives.
+- Compare initialization refactoring, package trimming, memory tuning, provisioned concurrency, and architectural alternatives.
+- Explain how you would measure cold and warm paths separately.
 
-**Q8.9 [S] (Scenario)** A Lambda deployment has acceptable warm latency but poor P99 cold starts.
+### Q8.8 [L] (Scenario) — Production serverless standards
+**Scenario:** Multiple teams are deploying event-driven workloads with inconsistent retry policies, concurrency limits, and failure handling.
 
-- **Q8.9.1:** How would package size, initialization, memory, and provisioned concurrency affect it?
-- **Q8.9.2:** What would you change?
-
-**Q8.10 [S]** What are regional concurrency quotas, burst scaling, downstream overload, event-source backpressure, batch size, parallelization, cold-start contributors, provisioned concurrency, and idempotency?
-
-**Q8.11 [S] (Scenario)** Lambda concurrency spikes and exhausts the RDS connection limit.
-
-- **Q8.11.1:** Which concurrency, pooling, RDS Proxy, and architecture controls would you use?
-- **Q8.11.2:** What would you change?
-
-**Q8.12 [L] (Scenario)** You are designing a Lambda application for production.
-
-- **Q8.12.1:** What concurrency, networking, and error-handling patterns would you standardize?
-- **Q8.12.2:** How would you handle long-running work?
-
-**Q8.13 [L] (Scenario)** You are designing serverless applications for scale.
-
-- **Q8.13.1:** How would you handle concurrency, backpressure, and downstream protection?
-- **Q8.13.2:** How would you test the design?
-
-**Q8.14 [A] (Scenario)** You are governing Lambda across an enterprise.
-
-- **Q8.14.1:** What governance would you put in place?
-- **Q8.14.2:** How would you measure effectiveness?
-
-**Q8.15 [A] (Scenario)** You are governing serverless across an enterprise.
-
-- **Q8.15.1:** What standards would you set?
-- **Q8.15.2:** How would you handle teams that resist?
+**Question:** Define reusable standards for serverless reliability without forcing every workload into the same shape.
+- Cover idempotency, observability, timeout budgets, downstream protection, long-running workflows, and failure recovery.
+- Define measurable rollout and operational outcomes.
 
 ---
 
 ## 9. Containers on AWS
 
-**Q9.1 [J]** What is Elastic Container Registry, and what is an ECS cluster?
+### Q9.1 [J] — ECS building blocks
+**What are an Amazon ECS task definition, task, service, and cluster?**
+- Explain how ECR fits into the image lifecycle and how a service maintains desired task count.
 
-**Q9.2 [J]** What is a task definition, a task, and a service?
+### Q9.2 [M] — Fargate versus EC2 launch type
+**How does ECS on Fargate differ from ECS on EC2?**
+- Compare host management, capacity control, placement, privileged or host-level needs, Spot options, and pricing.
 
-**Q9.3 [M]** What is the Fargate launch type, and how does it differ from EC2 launch type?
+### Q9.3 [S] — Task roles and networking
+**How do an ECS task execution role and task role differ, and how does `awsvpc` networking affect connectivity?**
+- Explain which permissions are used to pull images or publish logs versus those used by application code.
+- Discuss subnet routing, security groups, service discovery, and load-balancer target configuration.
 
-**Q9.4 [M]** What is a load-balanced service, and how does it work?
+### Q9.4 [S] (Scenario) — ECS health-check failure
+**Scenario:** ECS tasks start successfully but repeatedly fail the load balancer's health checks.
 
-**Q9.5 [S]** What is a task role, what is an execution role, and how do they differ?
+**Question:** Trace the failure from container startup through target registration.
+- Check application bind address and port, health path, readiness timing, container and target-group health checks, security groups, logs, and startup dependencies.
+- Explain why increasing the grace period alone may mask rather than fix the underlying issue.
 
-**Q9.6 [S]** What is task networking, and what is service discovery?
+### Q9.5 [S] (Scenario) — Graceful shutdown during deployment
+**Scenario:** An ASP.NET Core container receives a termination signal during deployment and drops in-flight requests.
 
-**Q9.7 [S] (Scenario)** New ECS tasks start but repeatedly fail the load balancer health check.
+**Question:** Design graceful shutdown and load-balancer draining behavior.
+- Discuss signal handling, host shutdown timeout, readiness, target deregistration delay, long-running requests, and idempotent client retries.
+- Explain how deployment settings and application behavior must be tested together.
 
-- **Q9.7.1:** Which container, port, path, timeout, and security-group settings would you inspect?
-- **Q9.7.2:** What would you fix?
+### Q9.6 [S] — Container production controls
+**What operational risks are affected by image size, CPU/memory settings, capacity-provider strategy, deployment circuit breakers, and task draining?**
+- Include image scanning, non-root execution, secret delivery, logging, Spot interruption handling, and sidecar overhead.
 
-**Q9.8 [S] (Scenario)** A rolling ECS deployment reduces healthy capacity and causes errors.
+### Q9.7 [L] (Scenario) — Container platform design
+**Scenario:** A product needs a secure container platform for several teams with varied traffic and availability needs.
 
-- **Q9.8.1:** How would minimum healthy percentage, health grace, and deployment rollback change?
-- **Q9.8.2:** What would you change?
-
-**Q9.9 [S] (Scenario)** An application works locally with access keys but gets `AccessDenied` in ECS.
-
-- **Q9.9.1:** Which task role and credential-chain issues would you inspect?
-- **Q9.9.2:** What would you fix?
-
-**Q9.10 [S]** What is image size, CPU and memory reservations, capacity-provider strategy, deployment circuit breaker, task-draining behavior, Spot capacity interruption, runtime security, and sidecar cost?
-
-**Q9.11 [S] (Scenario)** A container ignores the ECS shutdown signal and drops requests during deployments.
-
-- **Q9.11.1:** How should ASP.NET Core graceful shutdown and target draining work?
-- **Q9.11.2:** What would you fix?
-
-**Q9.12 [L] (Scenario)** You are designing container hosting for a workload.
-
-- **Q9.12.1:** Which launch type, scaling, and networking settings would you standardize?
-- **Q9.12.2:** How would you handle release strategy?
-
-**Q9.13 [L] (Scenario)** You are designing container operations for production.
-
-- **Q9.13.1:** What capacity, deployment, and runtime security settings would you standardize?
-- **Q9.13.2:** How would you handle Spot capacity?
-
-**Q9.14 [A] (Scenario)** You are governing container platforms across an enterprise.
-
-- **Q9.14.1:** What would you standardize?
-- **Q9.14.2:** How would you handle teams with different container needs?
-
-**Q9.15 [A] (Scenario)** You are governing container operations across an enterprise.
-
-- **Q9.15.1:** What governance would you put in place?
-- **Q9.15.2:** How would you measure effectiveness?
+**Question:** Design the ECS deployment, scaling, networking, runtime-security, and release standards.
+- State which defaults can be automated and which exceptions need a documented justification.
+- Include how you would test capacity and deployment failure modes.
 
 ---
 
 ## 10. Storage Services
 
-**Q10.1 [J]** What is Amazon S3, and what is Amazon EBS?
+### Q10.1 [J] — Object, block, and file storage
+**How do object storage, block storage, and file storage differ, and what are S3, EBS, and EFS designed for?**
+- Relate the storage model to access pattern, attachment, sharing, durability, and latency.
 
-**Q10.2 [J]** What is Amazon EFS, and how does it differ from EBS?
+### Q10.2 [M] — Choosing storage
+**How would you choose among S3, EBS, and EFS for uploads, database files, shared application files, and archived documents?**
+- Discuss throughput, IOPS, latency, concurrency, availability, lifecycle, backup, and total cost.
 
-**Q10.3 [M]** How do you choose between S3, EBS, and EFS, and what access patterns matter?
+### Q10.3 [S] (Scenario) — Shared file access
+**Scenario:** Several EC2 instances must read and write the same directory structure concurrently.
 
-**Q10.4 [M]** What is block storage, object storage, and file storage?
+**Question:** Evaluate EFS and alternatives against the application's file semantics and performance requirements.
+- Check NFS compatibility, locking behavior, throughput mode, access points, network security, and cost.
+- Explain when object storage with an explicit application-level access pattern may be a better fit.
 
-**Q10.5 [S] (Scenario)** A workload needs shared file access across multiple EC2 instances.
+### Q10.4 [L] (Scenario) — Storage portfolio
+**Scenario:** A web application stores user uploads, generated reports, transactional records, and audit archives.
 
-- **Q10.5.1:** Which storage service would you choose?
-- **Q10.5.2:** What would you consider about protocol, performance, and cost?
-
-**Q10.6 [L] (Scenario)** You are designing storage for a web application.
-
-- **Q10.6.1:** How would you choose between services for different data types?
-- **Q10.6.2:** How would you handle lifecycle and access control?
-
-**Q10.7 [A] (Scenario)** You are governing storage across an enterprise.
-
-- **Q10.7.1:** What governance would you put in place?
-- **Q10.7.2:** How would you measure compliance?
+**Question:** Assign each data type to an appropriate storage service and define lifecycle, access, and recovery controls.
+- Consider access frequency, retention, encryption, versioning, data classification, and recovery objectives.
 
 ---
 
 ## 11. S3
 
-**Q11.1 [J]** What is a bucket, an object, and a key?
+### Q11.1 [J] — Buckets, objects, and keys
+**What are an S3 bucket, object, and key, and how does an object key differ from a filesystem path?**
+- Explain prefixes, naming, object metadata, and why an application should not assume S3 is a conventional hierarchical filesystem.
 
-**Q11.2 [J]** What consistency model does S3 provide, and how does it affect applications?
+### Q11.2 [M] — Consistency and versioning
+**What consistency guarantees does S3 provide, and how do versioning and lifecycle policies support recovery and retention?**
+- Explain strong read-after-write consistency for object PUT and DELETE operations and the separate design concerns around concurrent writers and application workflows.
+- Discuss noncurrent-version retention and delete markers.
 
-**Q11.3 [M]** What is a storage class, and what is lifecycle management?
+### Q11.3 [M] — Presigned URLs and direct uploads
+**How does an S3 presigned URL work, and what controls should surround browser-based uploads and downloads?**
+- Explain that a presigned URL grants time-limited access to a specific operation rather than making the object public.
+- Consider expiration, object key scope, content-size/type validation, malware scanning, multipart upload, and incomplete-upload cleanup.
 
-**Q11.4 [M]** What is versioning, and how does it help recovery?
+### Q11.4 [S] — Encryption and public access
+**How do S3 Block Public Access, bucket policies, IAM policies, object ownership settings, and server-side encryption interact?**
+- Distinguish access control from encryption; encryption alone does not make an object private.
+- Explain when a customer-managed KMS key introduces additional authorization requirements.
 
-**Q11.5 [S]** What is a presigned URL, and how does it work?
+### Q11.5 [S] (Scenario) — Private files accessible externally
+**Scenario:** Users can retrieve supposedly private S3 content through URLs shared outside the application.
 
-**Q11.6 [S]** What is Block Public Access, and why is it important?
+**Question:** Determine whether the objects are public, the URLs are presigned, or an intermediary is serving them, then close the exposure.
+- Inspect public-access settings, bucket/access-point policies, relevant ACLs, CloudFront behavior and Origin Access Control (OAC), and access evidence.
+- Include containment, access-key or URL invalidation implications, and regression checks.
 
-**Q11.7 [S]** What is server-side encryption, and how does it work?
+### Q11.6 [S] (Scenario) — Offload browser uploads
+**Scenario:** Large uploads pass through the web API, consuming application bandwidth and causing timeouts.
 
-**Q11.8 [S] (Scenario)** Users can download private S3 objects by guessing a public URL.
+**Question:** Redesign the flow so the browser uploads directly to S3 without bypassing application authorization or validation.
+- Discuss short-lived presigned multipart uploads, upload completion, metadata persistence, size limits, malware/content checks, and abandoned multipart cleanup.
 
-- **Q11.8.1:** How should Block Public Access, policies, CloudFront, and presigned URLs work?
-- **Q11.8.2:** What would you change?
+### Q11.7 [L] (Scenario) — Enterprise S3 baseline
+**Scenario:** Many teams create buckets for customer data, logs, and artifacts with inconsistent controls.
 
-**Q11.9 [S] (Scenario)** Large browser uploads overload the web servers.
-
-- **Q11.9.1:** How would direct multipart upload to S3 change the request path?
-- **Q11.9.2:** What would you implement?
-
-**Q11.10 [L] (Scenario)** You are designing S3 for a web application.
-
-- **Q11.10.1:** What would you standardize for access, lifecycle, and upload patterns?
-- **Q11.10.2:** How would you handle sensitive data?
-
-**Q11.11 [A] (Scenario)** You are governing S3 across an enterprise.
-
-- **Q11.11.1:** What standards would you set?
-- **Q11.11.2:** How would you handle teams that resist?
+**Question:** Define a secure S3 baseline with appropriate flexibility for different data classes.
+- Cover public-access prevention, encryption, ownership, logging, lifecycle, retention, replication, recovery, and exception governance.
 
 ---
 
 ## 12. Database Options & Selection
 
-**Q12.1 [J]** What is Amazon RDS, and what is Amazon Aurora?
+### Q12.1 [J] — Database categories
+**What are the main differences among relational databases, key-value/document databases, and caches?**
+- Explain why a cache is not automatically a durable system of record.
 
-**Q12.2 [J]** What is Amazon DynamoDB, and what is Amazon ElastiCache?
+### Q12.2 [M] — Choose the database
+**How would you decide between RDS, Aurora, DynamoDB, and ElastiCache for a new backend feature?**
+- Start with access patterns, transactions, query flexibility, consistency, scale, latency, availability, operational skills, and cost.
+- Explain why a database should not be selected from throughput claims alone.
 
-**Q12.3 [M]** When would you choose a relational database, and when would you choose a key-value store?
+### Q12.3 [S] (Scenario) — Low-latency global data
+**Scenario:** A service needs low-latency reads across Regions but also has transactional updates and strict correctness requirements.
 
-**Q12.4 [S]** How do you choose between RDS, Aurora, and DynamoDB, and what workload characteristics matter?
+**Question:** Compare plausible data architectures and identify the consistency or write-ownership compromises each requires.
+- Consider regional replicas, cache placement, DynamoDB Global Tables, application-level partitioning, and a single-writer model.
+- Distinguish low-latency reads from globally consistent multi-region writes.
 
-**Q12.5 [S] (Scenario)** A workload needs global distribution with low latency.
+### Q12.4 [L] (Scenario) — Data strategy
+**Scenario:** A web application has relational transactions, high-volume lookup traffic, temporary session state, and analytical reporting.
 
-- **Q12.5.1:** Which database options would you evaluate?
-- **Q12.5.2:** What trade-offs would you explain?
-
-**Q12.6 [L] (Scenario)** You are designing a data strategy for a web application.
-
-- **Q12.6.1:** How would you assign data to the right store?
-- **Q12.6.2:** How would you handle consistency and operational concerns?
-
-**Q12.7 [A] (Scenario)** You are governing database choices across an enterprise.
-
-- **Q12.7.1:** What governance would you put in place?
-- **Q12.7.2:** How would you handle teams that resist?
+**Question:** Design a data-store strategy that avoids both a single-store bottleneck and unnecessary polyglot complexity.
+- Define ownership, sources of truth, consistency boundaries, retention, backup/restore, and operational responsibility.
 
 ---
 
 ## 13. RDS & Aurora
 
-**Q13.1 [J]** What is Multi-AZ deployment, and what is a read replica?
+### Q13.1 [J] — Multi-AZ and read replicas
+**How does an RDS Multi-AZ deployment differ from a read replica?**
+- Explain high availability/failover versus read scaling and replication lag.
+- Avoid assuming that a standby intended for availability is automatically a read-scaling endpoint; behavior varies by deployment option.
 
-**Q13.2 [M]** What is automated backup, and what is point-in-time recovery?
+### Q13.2 [M] — Backup and recovery
+**How do automated backups and point-in-time recovery work, and how would you establish that they meet a recovery objective?**
+- Discuss retention, recovery time, restoration into a separate environment, data validation, and application cutover.
 
-**Q13.3 [M]** What is a parameter group, and what is a maintenance window?
+### Q13.3 [M] — Connection pools and RDS Proxy
+**How do application connection pooling and RDS Proxy address connection pressure, and what problems do they not solve?**
+- Discuss connection limits, transaction duration, pooling across application instances, proxy overhead, and session/transaction pinning.
 
-**Q13.4 [S]** What is connection pooling, and what is RDS Proxy?
+### Q13.4 [S] (Scenario) — Connection exhaustion
+**Scenario:** Database CPU is low, but requests fail because the database has no available client connections.
 
-**Q13.5 [S]** What is IAM authentication, and how does it work?
+**Question:** Identify why connection usage is high and choose the right mitigation.
+- Inspect active/idle connections, pool sizes, transaction lifetime, leaks, application concurrency, and connection acquisition time.
+- Explain why raising the database connection limit alone may postpone rather than solve the problem.
 
-**Q13.6 [S] (Scenario)** RDS CPU is low, but requests fail because all connections are in use.
+### Q13.5 [S] (Scenario) — Read-after-write correctness
+**Scenario:** A user updates a record and immediately reads stale data from a read replica.
 
-- **Q13.6.1:** How would pooling, transaction lifetime, concurrency, and RDS Proxy help?
-- **Q13.6.2:** What would you change?
+**Question:** Design a read path that meets the required consistency without sending every query to the primary unnecessarily.
+- Discuss read-your-writes requirements, replica lag, endpoint selection, routing windows, and bounded fallback to the writer.
 
-**Q13.7 [S] (Scenario)** An RDS read replica returns stale data immediately after a write.
+### Q13.6 [S] (Scenario) — Failover and migrations
+**Scenario:** After a database failover, application errors continue; a separate schema release has also locked a large table.
 
-- **Q13.7.1:** Which consistency requirement should determine endpoint selection?
-- **Q13.7.2:** What would you fix?
+**Question:** Explain how connection handling and schema-evolution strategy should be improved.
+- Cover DNS re-resolution, pooled connection recovery, bounded retries, idempotency, transaction state, expand-and-contract changes, and online migration techniques.
+- Explain how to test failover and migration impact in a production-like environment.
 
-**Q13.8 [S] (Scenario)** A Multi-AZ database fails over and application errors continue for minutes.
+### Q13.7 [S] — Query and Aurora performance
+**How would you investigate a slow RDS or Aurora workload before increasing instance size?**
+- Consider query plans, indexes, lock contention, I/O, buffer/cache behavior, connection saturation, replica lag, and workload-specific metrics.
+- Explain when read replicas, Aurora endpoints, or a different schema/access pattern would help.
 
-- **Q13.8.1:** How should DNS, retries, connection pools, and transaction idempotency behave?
-- **Q13.8.2:** What would you change?
+### Q13.8 [L] (Scenario) — Production database standards
+**Scenario:** Several product teams run business-critical relational databases with inconsistent backup, failover, migration, and access practices.
 
-**Q13.9 [S] (Scenario)** A schema migration locks a large production table.
-
-- **Q13.9.1:** How would you use expand-and-contract deployment and online migration techniques?
-- **Q13.9.2:** What would you change?
-
-**Q13.10 [S]** What is RDS connection exhaustion, query plans and indexes, read-replica lag, failover behavior, Aurora endpoints, RDS Proxy transaction pinning, backup and restore testing, and online schema evolution?
-
-**Q13.11 [S] (Scenario)** RDS CPU is low, but requests fail because all connections are in use.
-
-- **Q13.11.1:** How would pooling, transaction lifetime, concurrency, and RDS Proxy help?
-- **Q13.11.2:** What would you change?
-
-**Q13.12 [L] (Scenario)** You are designing RDS for a production workload.
-
-- **Q13.12.1:** What Multi-AZ, backup, and scaling settings would you standardize?
-- **Q13.12.2:** How would you handle schema migration?
-
-**Q13.13 [L] (Scenario)** You are designing database performance for a workload.
-
-- **Q13.13.1:** How would you identify and remove bottlenecks?
-- **Q13.13.2:** How would you test performance?
-
-**Q13.14 [A] (Scenario)** You are governing RDS across an enterprise.
-
-- **Q13.14.1:** What governance would you put in place?
-- **Q13.14.2:** How would you measure compliance?
-
-**Q13.15 [A] (Scenario)** You are governing database performance across an enterprise.
-
-- **Q13.15.1:** What standards would you set?
-- **Q13.15.2:** How would you handle teams that resist?
+**Question:** Define a baseline that addresses recovery, availability, data security, performance, and safe change.
+- Include tested restores, Multi-AZ needs, patching, parameter changes, monitoring, migration gates, and clearly owned exceptions.
 
 ---
 
 ## 14. DynamoDB
 
-**Q14.1 [J]** What is a partition key, and what is a sort key?
+### Q14.1 [J] — Tables and keys
+**What are a DynamoDB table, item, partition key, and sort key?**
+- Explain how key design determines the efficient query patterns available to an application.
 
-**Q14.2 [J]** What is an item, and what is a table?
+### Q14.2 [M] — Query, Scan, and indexes
+**How do `Query` and `Scan` differ, and how do global secondary indexes support access patterns?**
+- Discuss read cost, filtering versus key conditions, index projection, write amplification, and index consistency characteristics.
 
-**Q14.3 [M]** What is a Query, what is a Scan, and how do they differ?
+### Q14.3 [M] — Capacity and conditional writes
+**How do on-demand and provisioned capacity differ, and how can conditional writes prevent lost updates?**
+- Explain throttling, optimistic concurrency, and the relationship between capacity planning and access-pattern design.
 
-**Q14.4 [M]** What is a global secondary index, and when would you use one?
+### Q14.4 [S] (Scenario) — Throttling with unused table capacity
+**Scenario:** A DynamoDB table throttles certain requests even though overall table capacity appears underused.
 
-**Q14.5 [S]** What is on-demand capacity, and what is provisioned capacity?
+**Question:** Diagnose partition-key skew and determine whether the issue is a hot key, index, or another throughput constraint.
+- Inspect throttling reasons, consumed capacity, key distribution, item size, and index access patterns.
+- Evaluate key redesign, write sharding, caching, adaptive capacity behavior, and the impact on query simplicity.
 
-**Q14.6 [S]** What is a conditional write, and how does it support concurrency?
+### Q14.5 [S] (Scenario) — Scan becomes costly
+**Scenario:** A table-wide Scan is acceptable in a small test but becomes expensive and slow as the dataset grows.
 
-**Q14.7 [S]** What is a hot partition, and how would you identify and fix it?
+**Question:** Redesign the access pattern so routine requests do not depend on scanning the table.
+- Consider partition/sort key design, a GSI, materialized views, streams, pagination, and whether the request belongs in an analytical store.
 
-**Q14.8 [S] (Scenario)** A DynamoDB table throttles despite unused total capacity.
+### Q14.6 [S] (Scenario) — Concurrent updates
+**Scenario:** Two workers read the same item and overwrite each other's changes.
 
-- **Q14.8.1:** How would you identify a hot partition and redesign the key?
-- **Q14.8.2:** What would you fix?
+**Question:** Design an update protocol that prevents lost updates and handles a failed conditional write.
+- Discuss version attributes, condition expressions, atomic update expressions, idempotency, and retry limits.
 
-**Q14.9 [S] (Scenario)** A DynamoDB Scan works in testing but becomes slow and expensive in production.
+### Q14.7 [S] — Advanced data modeling
+**How would you decide whether to use single-table design, multiple tables, sparse indexes, streams, or Global Tables?**
+- Tie the choice to query patterns, entity relationships, operational complexity, write distribution, replication semantics, and item/transaction limits.
+- Explain why single-table design is a tool rather than a universal requirement.
 
-- **Q14.9.1:** Which access pattern and index should replace it?
-- **Q14.9.2:** What would you change?
+### Q14.8 [L] (Scenario) — Production DynamoDB design
+**Scenario:** A multi-tenant API has skewed tenant sizes, strict latency objectives, and unpredictable growth.
 
-**Q14.10 [S] (Scenario)** Concurrent workers overwrite each other's DynamoDB updates.
-
-- **Q14.10.1:** How would conditional writes or optimistic concurrency prevent lost updates?
-- **Q14.10.2:** What would you implement?
-
-**Q14.11 [S]** What are composite key patterns, single-table design, sparse indexes, write sharding, optimistic concurrency, atomic counters, stream processing, Global Tables, adaptive capacity limits, and item-size and transaction limits?
-
-**Q14.12 [S] (Scenario)** A DynamoDB table throttles despite unused total capacity.
-
-- **Q14.12.1:** How would you identify a hot partition and redesign the key?
-- **Q14.12.2:** What would you fix?
-
-**Q14.13 [L] (Scenario)** You are designing DynamoDB for a production workload.
-
-- **Q14.13.1:** How would you choose keys, indexes, and capacity?
-- **Q14.13.2:** How would you handle hot partitions and cost?
-
-**Q14.14 [L] (Scenario)** You are designing DynamoDB for advanced use cases.
-
-- **Q14.14.1:** How would you handle single-table design, streams, and Global Tables?
-- **Q14.14.2:** How would you test the design?
-
-**Q14.15 [A] (Scenario)** You are governing DynamoDB across an enterprise.
-
-- **Q14.15.1:** What governance would you put in place?
-- **Q14.15.2:** How would you measure compliance?
+**Question:** Design keys, indexes, capacity, isolation, and cost controls that can evolve with the workload.
+- Address noisy neighbors, hot tenants, tenant-specific access patterns, backup/restore, and load testing using realistic key distributions.
 
 ---
 
 ## 15. ElastiCache & Caching
 
-**Q15.1 [J]** What is a cache, and why is caching important?
+### Q15.1 [J] — Cache fundamentals
+**What problems does caching solve, and what new correctness and operational risks does it introduce?**
+- Discuss latency, throughput, stale values, eviction, memory limits, and cache failure behavior.
 
-**Q15.2 [M]** What is the cache-aside pattern, and how does it work?
+### Q15.2 [M] — Cache-aside and invalidation
+**How does cache-aside work, and how would you handle TTL, explicit invalidation, and concurrent updates?**
+- Explain the consistency window and why invalidation is often harder than cache lookup.
 
-**Q15.3 [M]** What is time-to-live, and what is invalidation?
+### Q15.3 [S] — Cache stampede and hot keys
+**What are cache stampedes and hot keys, and how would you reduce their impact?**
+- Discuss request coalescing, jittered TTLs, stale-while-revalidate, rate limiting, and selective replication where supported.
 
-**Q15.4 [S]** What is a cache stampede, and how would you prevent it?
+### Q15.4 [S] (Scenario) — Cache-backed sessions fail over
+**Scenario:** Users are logged out after a cache node failure, and application instances do not share local session state.
 
-**Q15.5 [S]** What is session storage, and what are the trade-offs of using ElastiCache for sessions?
+**Question:** Decide whether sessions should remain in a distributed cache, move to a different state model, or tolerate reauthentication.
+- Define which data is authoritative, expected durability, failure behavior, encryption, and session-expiration requirements.
 
-**Q15.6 [S] (Scenario)** A cache is used for session state but sessions are lost during failover.
+### Q15.5 [L] (Scenario) — Cache strategy
+**Scenario:** A web application caches customer data, authorization decisions, and expensive reference lookups.
 
-- **Q15.6.1:** How would you redesign session management?
-- **Q15.6.2:** What would you change?
-
-**Q15.7 [L] (Scenario)** You are designing caching for a web application.
-
-- **Q15.7.1:** What would you cache, and what would you keep out of cache?
-- **Q15.7.2:** How would you handle invalidation?
-
-**Q15.8 [A] (Scenario)** You are governing caching across an enterprise.
-
-- **Q15.8.1:** What standards would you set?
-- **Q15.8.2:** How would you handle teams that resist?
+**Question:** Define what should and should not be cached and how the design remains correct during updates and cache outages.
+- Discuss sensitive data, tenant-specific cache keys, invalidation, fail-open versus fail-closed behavior for authorization data, and measurable hit-rate/latency goals.
 
 ---
 
 ## 16. Networking Fundamentals
 
-**Q16.1 [J]** What is a Virtual Private Cloud, and what is a subnet?
+### Q16.1 [J] — VPCs and subnets
+**What is a VPC, what is a subnet, and how do route tables and an Internet Gateway affect reachability?**
+- Explain why a subnet is not public solely because it has a public IP address range.
 
-**Q16.2 [J]** What is a route table, and what is an Internet Gateway?
+### Q16.2 [M] — Public and private subnets
+**What makes a subnet public or private in AWS, and what role does a NAT Gateway play?**
+- Distinguish inbound reachability from outbound access and describe the route, address, and security requirements.
 
-**Q16.3 [M]** What is a NAT Gateway, and what is a security group?
+### Q16.3 [M] — Security groups and NACLs
+**How do security groups and network ACLs differ when a connection traverses a VPC?**
+- Trace both directions of a TCP flow and identify where stateless rules or ephemeral ports can cause problems.
 
-**Q16.4 [M]** What is a Network ACL, and how does it differ from a security group?
+### Q16.4 [S] (Scenario) — Private workload cannot reach a dependency
+**Scenario:** A service in a private subnet cannot download an external package or call a public API.
 
-**Q16.5 [S]** What makes a subnet public, and what makes it private?
+**Question:** Trace the network path and determine whether the failure is caused by routing, DNS, security controls, or the destination.
+- Inspect route tables, NAT placement/state, security groups, NACLs, DNS resolution, and relevant flow logs.
+- State what evidence would distinguish a timeout from a name-resolution or authorization failure.
 
-**Q16.6 [S]** What is a public IP address, and what is a private IP address?
+### Q16.5 [S] (Scenario) — AWS service calls incur NAT cost
+**Scenario:** Private workloads use a NAT Gateway to access S3 and other AWS APIs, creating cost and dependency concerns.
 
-**Q16.7 [S] (Scenario)** A service in a private subnet cannot download an external dependency.
+**Question:** Identify which traffic can use VPC endpoints and explain the security and routing changes required.
+- Distinguish gateway endpoints from interface endpoints and account for endpoint policies, private DNS, and service/Region support.
 
-- **Q16.7.1:** How would route tables, NAT, DNS, and security controls explain it?
-- **Q16.7.2:** What would you change?
+### Q16.6 [L] (Scenario) — Web application network design
+**Scenario:** A production API needs public ingress, private application and database tiers, and connectivity to a corporate network.
 
-**Q16.8 [S] (Scenario)** An application can reach AWS services only through an expensive NAT Gateway.
-
-- **Q16.8.1:** Which VPC endpoints could remove that path?
-- **Q16.8.2:** What would you change?
-
-**Q16.9 [S] (Scenario)** Two security groups appear to allow traffic, but connections still time out.
-
-- **Q16.9.1:** How would you trace routes, NACLs, target listeners, and return paths?
-- **Q16.9.2:** What would you fix?
-
-**Q16.10 [L] (Scenario)** You are designing networking for a web application.
-
-- **Q16.10.1:** What topology, security, and DNS design would you standardize?
-- **Q16.10.2:** How would you handle hybrid connectivity?
-
-**Q16.11 [A] (Scenario)** You are governing networking across an enterprise.
-
-- **Q16.11.1:** What governance would you put in place?
-- **Q16.11.2:** How would you handle teams with unusual networking needs?
+**Question:** Design subnet placement, routes, DNS, security groups, egress, and hybrid connectivity.
+- Explain segmentation, AZ resilience, IP planning, inspection requirements, and how the design will be tested.
 
 ---
 
 ## 17. Advanced VPC Networking
 
-**Q17.1 [S]** What is CIDR planning, and why is it important?
+### Q17.1 [S] — CIDR and address planning
+**How would you plan VPC and subnet CIDRs for a growing organization with many accounts and hybrid connectivity?**
+- Consider overlap with on-premises networks, peering limitations, future Regions, IPv6, subnet growth, and IP demand from task/pod-per-task networking.
 
-**Q17.2 [S]** What is a VPC endpoint, what is a gateway endpoint, and what is an interface endpoint?
+### Q17.2 [S] — Peering, Transit Gateway, and PrivateLink
+**When would you choose VPC peering, Transit Gateway, or AWS PrivateLink?**
+- Compare transitive routing, consumer/provider boundaries, scale, route management, address overlap, and cost.
+- Explain why these services solve different connectivity problems rather than being interchangeable.
 
-**Q17.3 [S]** What is VPC peering, and what limitations exist?
+### Q17.3 [S] — Endpoints, DNS, and centralized egress
+**How do gateway/interface VPC endpoints, private DNS, and centralized egress change the network path and security model?**
+- Discuss endpoint policy, DNS conflicts, cross-AZ data transfer, inspection, availability, and troubleshooting visibility.
 
-**Q17.4 [S]** What is Transit Gateway, and when would you use it?
+### Q17.4 [S] (Scenario) — Unexpected NAT cost
+**Scenario:** NAT Gateway cost and processed bytes rise after a large increase in container tasks.
 
-**Q17.5 [S]** What is PrivateLink, and how does it work?
+**Question:** Attribute the traffic and reduce unnecessary egress without weakening security or availability.
+- Correlate flow logs, NAT metrics, application dependencies, image pulls, telemetry export, and endpoint access.
+- Compare endpoints, caching, egress consolidation, and per-AZ topology using total cost and failure impact.
 
-**Q17.6 [S]** What is centralized egress, and why is it important?
+### Q17.5 [L] (Scenario) — Multi-VPC and hybrid network
+**Scenario:** An organization needs controlled connectivity among many VPCs, shared services, and on-premises networks.
 
-**Q17.7 [S]** What is private DNS, and how does it work?
-
-**Q17.8 [S]** What is IPv4 address exhaustion, and how would you plan for it?
-
-**Q17.9 [S]** What are network flow logs, and how would you use them?
-
-**Q17.10 [S] (Scenario)** NAT Gateway costs increase sharply after container scaling.
-
-- **Q17.10.1:** How would you attribute traffic and redesign endpoints, caching, or egress?
-- **Q17.10.2:** What would you change?
-
-**Q17.11 [S] (Scenario)** A regional outage affects a critical API.
-
-- **Q17.11.1:** How would RTO, RPO, data replication, traffic failover, and recovery testing determine the response?
-- **Q17.11.2:** What would you do?
-
-**Q17.12 [L] (Scenario)** You are designing advanced VPC architecture.
-
-- **Q17.12.1:** How would you handle VPC peering, Transit Gateway, PrivateLink, and centralized egress?
-- **Q17.12.2:** How would you test the design?
-
-**Q17.13 [A] (Scenario)** You are governing VPC architecture across an enterprise.
-
-- **Q17.13.1:** What governance would you put in place?
-- **Q17.13.2:** How would you measure compliance?
+**Question:** Design the routing and security architecture and explain the criteria for centralization.
+- Consider Transit Gateway, Direct Connect/VPN, route propagation, segmentation, inspection, overlapping CIDRs, DNS resolution, and failure domains.
 
 ---
 
 ## 18. Traffic & Content Delivery
 
-**Q18.1 [J]** What is Route 53, and what is CloudFront?
+### Q18.1 [J] — Route 53, CloudFront, and ALB
+**What roles do Route 53, CloudFront, and an Application Load Balancer play in serving a web application?**
+- Trace DNS routing, edge caching, TLS termination, and request forwarding.
 
-**Q18.2 [J]** What is an Application Load Balancer, and what is API Gateway?
+### Q18.2 [M] — DNS records and certificates
+**How do Route 53 alias records and routing policies work, and how does AWS Certificate Manager fit into TLS configuration?**
+- Discuss DNS TTL, certificate validation/renewal, health checks, and the difference between routing decisions and application health.
 
-**Q18.3 [M]** What is AWS Certificate Manager, and how does it work?
+### Q18.3 [S] — CDN cache design
+**How would you define CloudFront cache behaviors, cache keys, origin selection, and invalidation for a web application and API?**
+- Discuss cache-control headers, query strings/cookies/headers, immutable asset names, personalized content, and origin protection.
 
-**Q18.4 [M]** What is an alias record, and what is a routing policy?
+### Q18.4 [S] (Scenario) — Stale assets after a release
+**Scenario:** Users receive an old JavaScript bundle after deployment even though the application servers run the new release.
 
-**Q18.5 [S]** What is a CDN origin, and what is a cache behavior?
+**Question:** Diagnose the cache path and redesign asset versioning and release behavior.
+- Explain immutable content-hashed assets, HTML/document caching, invalidation scope, and safe rollback behavior.
 
-**Q18.6 [S]** What is Origin Access Control, and why is it important?
+### Q18.5 [S] (Scenario) — Wrong host or client IP
+**Scenario:** An API behind CloudFront and an ALB records incorrect scheme, host, or client IP information.
 
-**Q18.7 [S]** What is cache invalidation, and how does it work?
+**Question:** Determine which proxy headers are forwarded and which hops the application is configured to trust.
+- Discuss forwarded-header processing, origin restrictions, header spoofing, and why arbitrary client-supplied headers must not be trusted as authoritative.
 
-**Q18.8 [S] (Scenario)** Users receive intermittent DNS failures after a regional migration.
+### Q18.6 [L] (Scenario) — Global traffic strategy
+**Scenario:** A web application must serve global users and survive a regional failure, but its database cannot support unrestricted multi-region writes.
 
-- **Q18.8.1:** How would TTL, health checks, routing policy, and resolver behavior affect diagnosis?
-- **Q18.8.2:** What would you change?
-
-**Q18.9 [S] (Scenario)** CloudFront serves stale JavaScript after a release.
-
-- **Q18.9.1:** How would immutable asset names, cache policies, and invalidations fix the deployment model?
-- **Q18.9.2:** What would you change?
-
-**Q18.10 [S] (Scenario)** An API behind CloudFront receives the wrong host or client IP.
-
-- **Q18.10.1:** Which forwarded headers and trust configuration would you inspect?
-- **Q18.10.2:** What would you fix?
-
-**Q18.11 [L] (Scenario)** You are designing traffic routing for a web application.
-
-- **Q18.11.1:** How would you choose between Route 53, CloudFront, and ALB?
-- **Q18.11.2:** How would you handle multi-region routing?
-
-**Q18.12 [A] (Scenario)** You are governing edge services across an enterprise.
-
-- **Q18.12.1:** What standards would you set?
-- **Q18.12.2:** How would you handle teams that resist?
+**Question:** Design edge delivery, health-based routing, regional failover, and data ownership.
+- Explain what Route 53 or Global Accelerator can and cannot fail over, and how recovery objectives and failback would be tested.
 
 ---
 
 ## 19. API Gateway
 
-**Q19.1 [J]** What is an HTTP API, and what is a REST API?
+### Q19.1 [J] — API Gateway API types
+**How do API Gateway HTTP APIs and REST APIs differ, and how should you choose between them?**
+- Compare required features, integrations, authorization options, request/response processing, observability, and cost; avoid treating the labels as interchangeable generic API styles.
 
-**Q19.2 [M]** What is a route, and what is an integration?
+### Q19.2 [M] — Routes and integrations
+**What are API Gateway routes and integrations, and how does Lambda proxy integration shape the request and response contract?**
+- Discuss payload formats, error mapping, timeouts, and what happens when the backend returns an unexpected response.
 
-**Q19.3 [M]** What is Lambda proxy integration, and how does it work?
+### Q19.3 [S] — API security and traffic controls
+**How do authentication, authorization, API keys, throttling, quotas, request validation, and CORS differ?**
+- Explain why an API key is not, by itself, proof of end-user identity.
+- Discuss authorization placement and protection against abusive clients and oversized or invalid requests.
 
-**Q19.4 [S]** What is request validation, and how would you configure it?
+### Q19.4 [S] (Scenario) — API key mistaken for identity
+**Scenario:** A service treats an API Gateway subscription key as end-user authentication and authorization.
 
-**Q19.5 [S]** What is authentication and authorization, and what is a Lambda authorizer?
+**Question:** Identify the missing security controls and propose a correct authorization design.
+- Discuss a suitable authorizer or identity provider, token validation, per-user/per-tenant authorization, secret handling, and throttling.
 
-**Q19.6 [S]** What is throttling, and what is a quota?
+### Q19.5 [L] (Scenario) — API platform standards
+**Scenario:** Multiple teams expose public APIs with different authentication, domain, lifecycle, throttling, and observability practices.
 
-**Q19.7 [S]** What is a custom domain, and how does it work?
-
-**Q19.8 [S]** What is CORS, and how would you configure it?
-
-**Q19.9 [S] (Scenario)** An API Gateway subscription key is treated as end-user authentication.
-
-- **Q19.9.1:** What security boundary is missing?
-- **Q19.9.2:** What would you change?
-
-**Q19.10 [L] (Scenario)** You are designing API Gateway for a platform.
-
-- **Q19.10.1:** What routes, integrations, and security settings would you standardize?
-- **Q19.10.2:** How would you handle teams that need different policies?
-
-**Q19.11 [A] (Scenario)** You are governing APIs across an enterprise.
-
-- **Q19.11.1:** What governance would you put in place?
-- **Q19.11.2:** How would you measure compliance?
+**Question:** Define API platform standards that preserve teams' ability to meet legitimate service-specific requirements.
+- Separate mandatory security controls from design conventions and define exception ownership and review.
 
 ---
 
 ## 20. Messaging & Events
 
-**Q20.1 [J]** What is Amazon SQS, and what is Amazon SNS?
+### Q20.1 [J] — Queue versus publish-subscribe
+**How does a queue differ from publish-subscribe messaging, and what are SQS, SNS, EventBridge, and Kinesis intended to do?**
+- Describe the consumer model, routing model, ordering, replay, retention, and throughput characteristics at a high level.
 
-**Q20.2 [J]** What is Amazon EventBridge, and what is a queue versus publish-subscribe?
+### Q20.2 [M] — Asynchronous decoupling
+**What reliability and operational problems can asynchronous messaging solve, and which new problems does it introduce?**
+- Discuss eventual consistency, duplicate delivery, ordering, poison messages, backlog growth, and consumer lag.
 
-**Q20.3 [M]** What is asynchronous decoupling, and why is it important?
+### Q20.3 [S] — Select a messaging service
+**How would you choose among SQS, SNS, EventBridge, and Kinesis for a particular event flow?**
+- Start with delivery semantics, fan-out, filtering, replay, event retention, ordering scope, throughput, and consumer independence.
+- Explain when combining services adds value and when it only adds operational complexity.
 
-**Q20.4 [S]** How do you choose between SQS, SNS, EventBridge, and Kinesis, and what delivery, ordering, and replay needs matter?
+### Q20.4 [S] (Scenario) — Ordering requirement
+**Scenario:** Business events must be processed in order for each customer, but different customers can be processed concurrently.
 
-**Q20.5 [S] (Scenario)** A workload needs ordered message processing.
+**Question:** Choose an appropriate messaging design and define its ordering boundary.
+- Compare SQS FIFO message groups and Kinesis partition keys, including throughput, hot-key, replay, and consumer-scaling implications.
 
-- **Q20.5.1:** Which service and features would you use?
-- **Q20.5.2:** What trade-offs would you explain?
+### Q20.5 [L] (Scenario) — Event-driven architecture
+**Scenario:** A business transaction must notify several independently owned services, some of which may be unavailable for hours.
 
-**Q20.6 [L] (Scenario)** You are designing messaging for a distributed application.
-
-- **Q20.6.1:** How would you choose services and patterns?
-- **Q20.6.2:** How would you handle reliability?
-
-**Q20.7 [A] (Scenario)** You are governing messaging across an enterprise.
-
-- **Q20.7.1:** What standards would you set?
-- **Q20.7.2:** How would you handle teams that resist?
+**Question:** Design event publication, fan-out, retries, replay, schema evolution, and consumer recovery.
+- Address transactional outbox, duplicate processing, event versioning, DLQs, ownership, and end-to-end observability.
 
 ---
 
 ## 21. SQS
 
-**Q21.1 [J]** What is a Standard queue, and what is a FIFO queue?
+### Q21.1 [J] — Standard and FIFO queues
+**How do SQS Standard and FIFO queues differ in ordering and delivery behavior?**
+- Explain the practical meaning of at-least-once delivery and the need for idempotent consumers.
 
-**Q21.2 [M]** What is at-least-once delivery, and what does it imply for consumers?
+### Q21.2 [M] — Visibility timeout and polling
+**What are visibility timeout and long polling, and how do they affect queue processing?**
+- Explain what happens when processing exceeds the visibility timeout and how a consumer should extend visibility safely.
 
-**Q21.3 [M]** What is visibility timeout, and what happens when it expires?
+### Q21.3 [M] — Dead-letter queues and redrive
+**How do a dead-letter queue, redrive policy, message retention, and redrive-to-source workflow fit together?**
+- Discuss poison messages, retry budgets, diagnosis before replay, and protection against replaying harmful side effects.
 
-**Q21.4 [S]** What is long polling, and why use it?
+### Q21.4 [S] (Scenario) — Duplicate payment processing
+**Scenario:** An SQS consumer creates a payment, times out before deleting the message, and later processes it again.
 
-**Q21.5 [S]** What is a dead-letter queue, and when does a message go there?
+**Question:** Design the processing flow so redelivery cannot create a second charge.
+- Explain durable idempotency at the business side-effect boundary, provider idempotency keys where available, transaction handling, and acknowledgment/deletion order.
+- Distinguish idempotency from simply increasing the visibility timeout.
 
-**Q21.6 [S]** What is redrive, and how does it work?
+### Q21.5 [S] (Scenario) — Growing DLQ
+**Scenario:** A dead-letter queue has accumulated failed messages for hours without an alert.
 
-**Q21.7 [S]** What is message retention, and how would you configure it?
+**Question:** Design detection, triage, safe redrive, and ownership.
+- Include queue age/depth metrics, alarms, failure classification, replay limits, and a documented operator workflow.
 
-**Q21.8 [S] (Scenario)** An SQS consumer processes the same payment message twice.
+### Q21.6 [L] (Scenario) — Queue production baseline
+**Scenario:** Several teams use queues for business-critical work but handle retries, partial failures, and message deletion differently.
 
-- **Q21.8.1:** How would idempotency and visibility timeout address different causes?
-- **Q21.8.2:** What would you fix?
-
-**Q21.9 [S] (Scenario)** Messages reappear while a slow consumer is still working.
-
-- **Q21.9.1:** How should visibility extension and processing duration be coordinated?
-- **Q21.9.2:** What would you change?
-
-**Q21.10 [S] (Scenario)** A dead-letter queue grows for hours without an alert.
-
-- **Q21.10.1:** What telemetry, redrive, and operator workflow should exist?
-- **Q21.10.2:** What would you implement?
-
-**Q21.11 [L] (Scenario)** You are designing SQS for a production workload.
-
-- **Q21.11.1:** What queue, DLQ, and error-handling patterns would you standardize?
-- **Q21.11.2:** How would you handle poison messages?
-
-**Q21.12 [A] (Scenario)** You are governing SQS across an enterprise.
-
-- **Q21.12.1:** What governance would you put in place?
-- **Q21.12.2:** How would you measure effectiveness?
+**Question:** Define standards for queue configuration and consumers without assuming every message has the same business semantics.
+- Cover idempotency, visibility, batch behavior, DLQs, encryption, least privilege, metrics, and poison-message policy.
 
 ---
 
 ## 22. SNS, EventBridge & Kinesis
 
-**Q22.1 [J]** What is SNS fan-out, and what is an EventBridge rule?
+### Q22.1 [J] — SNS fan-out and EventBridge routing
+**How do SNS topic fan-out and EventBridge rule-based routing differ?**
+- Discuss subscriber types, event filtering, source/target integration, retry behavior, and when message durability needs a queue between producer and consumer.
 
-**Q22.2 [M]** What is an event bus, and what is an archive?
+### Q22.2 [M] — EventBridge archives and replay
+**What are EventBridge event buses, archives, and replay, and what do they enable operationally?**
+- Consider event retention, replaying against changed consumers, idempotency, schema evolution, and replay volume controls.
 
-**Q22.3 [M]** What is Kinesis Data Streams, and what is a shard?
+### Q22.3 [M] — Kinesis Data Streams
+**What are shards and partition keys in Kinesis Data Streams, and how do they affect ordering and throughput?**
+- Explain why events with the same partition key are grouped into a shard and how skew creates hot-shard behavior.
 
-**Q22.4 [S]** What is rule-based routing, and how does it work?
+### Q22.4 [S] (Scenario) — Unavailable fan-out subscriber
+**Scenario:** One SNS subscriber is unavailable while other subscribers continue processing.
 
-**Q22.5 [S]** What is ordered high-throughput streaming, and when would you use Kinesis?
+**Question:** How would you make delivery durable for the affected consumer and recover without coupling all subscribers to its outage?
+- Evaluate SQS subscription, subscription delivery policies, redrive support and limits for the endpoint type, and consumer-specific monitoring.
 
-**Q22.6 [S] (Scenario)** An SNS fan-out subscriber is unavailable.
+### Q22.5 [S] (Scenario) — Out-of-order events and hot shard
+**Scenario:** An event-driven application sees out-of-order updates, while one Kinesis shard is overloaded by a large customer.
 
-- **Q22.6.1:** How do retry, queue subscription, and delivery durability affect the design?
-- **Q22.6.2:** What would you change?
+**Question:** Decide which ordering guarantee the business requires and redesign partitioning or processing accordingly.
+- Compare EventBridge routing with FIFO queues and ordered streaming; include per-entity ordering, key distribution, resharding, and downstream concurrency.
 
-**Q22.7 [S] (Scenario)** EventBridge delivers events out of order.
+### Q22.6 [L] (Scenario) — Enterprise event strategy
+**Scenario:** Many teams publish domain events with inconsistent schemas, retention, ownership, and failure recovery.
 
-- **Q22.7.1:** When is unordered routing acceptable, and when should SQS FIFO or Kinesis be used?
-- **Q22.7.2:** What would you recommend?
-
-**Q22.8 [S] (Scenario)** A Kinesis shard becomes hot because one customer generates most events.
-
-- **Q22.8.1:** How would partition keys and shard capacity change?
-- **Q22.8.2:** What would you fix?
-
-**Q22.9 [L] (Scenario)** You are designing event-driven architecture.
-
-- **Q22.9.1:** How would you choose between SNS, EventBridge, and Kinesis?
-- **Q22.9.2:** How would you handle reliability and ordering?
-
-**Q22.10 [A] (Scenario)** You are governing events across an enterprise.
-
-- **Q22.10.1:** What standards would you set?
-- **Q22.10.2:** How would you handle teams that resist?
+**Question:** Design an event platform and governance model that supports independent teams without claiming global ordering or exactly-once business effects by default.
+- Cover schema compatibility, producer/consumer ownership, replay rules, observability, sensitive payloads, and operational service levels.
 
 ---
 
 ## 23. Step Functions
 
-**Q23.1 [J]** What is a state machine, and what is a workflow?
+### Q23.1 [J] — Workflow orchestration
+**What is a Step Functions state machine, and how do task, choice, parallel, retry, and catch states fit together?**
+- Explain the difference between workflow coordination and business logic that belongs inside a service.
 
-**Q23.2 [M]** What is a task state, what is a retry, and what is a catch?
+### Q23.2 [M] — Standard versus Express workflows
+**How do Standard and Express Step Functions workflows differ, and what execution characteristics determine the choice?**
+- Consider duration, invocation pattern, execution history, throughput, pricing, and delivery/error behavior.
 
-**Q23.3 [M]** What is a parallel state, and what is a choice state?
+### Q23.3 [S] — Idempotency across retries
+**How should an orchestration handle retries when a task might have completed its external side effect before returning an error?**
+- Discuss durable idempotency, compensating actions, timeout ambiguity, retry classification, and state-machine error handling.
 
-**Q23.4 [S]** What is a long-running orchestration, and how does it work?
+### Q23.4 [S] (Scenario) — Duplicate side effect
+**Scenario:** A Step Functions retry invokes a Lambda that creates a shipment; the first invocation may have succeeded even though the workflow recorded a timeout.
 
-**Q23.5 [S]** What is a Standard workflow, and what is an Express workflow?
+**Question:** Redesign the task contract and workflow so retries do not create duplicate shipments.
+- Identify the durable idempotency key and the system that owns it.
+- Explain when a compensation is appropriate and how operators recover a workflow that cannot safely retry automatically.
 
-**Q23.6 [S] (Scenario)** A Step Functions workflow retries a non-idempotent Lambda and duplicates a side effect.
+### Q23.5 [L] (Scenario) — Production orchestration
+**Scenario:** A business process spans several services and may run for hours or days, with human review and recoverable failures.
 
-- **Q23.6.1:** Where should idempotency be enforced?
-- **Q23.6.2:** What would you change?
-
-**Q23.7 [S]** How would you avoid orchestration logic in Lambda chains?
-
-**Q23.8 [L] (Scenario)** You are designing Step Functions for a production workload.
-
-- **Q23.8.1:** What workflow patterns would you standardize?
-- **Q23.8.2:** How would you handle idempotency and failure?
-
-**Q23.9 [A] (Scenario)** You are governing Step Functions across an enterprise.
-
-- **Q23.9.1:** What governance would you put in place?
-- **Q23.9.2:** How would you measure effectiveness?
+**Question:** Design the workflow boundaries, state storage, timeout/retry policy, audit trail, and recovery process.
+- Identify what belongs in Step Functions versus a domain service or durable event/message store.
 
 ---
 
 ## 24. Configuration & Secrets
 
-**Q24.1 [J]** What is an environment variable, and what is Systems Manager Parameter Store?
+### Q24.1 [J] — Configuration versus secrets
+**How do ordinary configuration, sensitive secrets, and encryption keys differ, and which AWS services commonly manage them?**
+- Compare environment variables, Systems Manager Parameter Store, Secrets Manager, and AWS KMS.
 
-**Q24.2 [J]** What is Secrets Manager, and what is AWS Key Management Service?
+### Q24.2 [M] — Rotation and envelope encryption
+**How does secret rotation work, and how does envelope encryption protect data?**
+- Explain the relationship among plaintext data, data keys, and KMS-protected key material.
+- Discuss rotation impact on applications that cache credentials or hold long-lived connections.
 
-**Q24.3 [M]** What is a secret, and what is a key?
+### Q24.3 [S] — KMS authorization
+**How do a KMS key policy, IAM policy, and KMS grant interact when an application needs to decrypt data?**
+- Explain why correct S3 permissions may be insufficient for an object encrypted with a customer-managed KMS key.
+- Discuss key lifecycle, cross-account use, and auditability.
 
-**Q24.4 [M]** What is secret rotation, and how would you automate it?
+### Q24.4 [S] (Scenario) — Overbroad secret access
+**Scenario:** A container needs one database password but can list and retrieve many production secrets.
 
-**Q24.5 [S]** What is envelope encryption, and how does it work?
+**Question:** Reduce the access scope and establish a maintainable rotation approach.
+- Use workload-specific roles and resource-scoped permissions; avoid relying on naming conventions as the only barrier.
+- Discuss rollout, overlapping credentials, cache refresh, and rotation failure alerts.
 
-**Q24.6 [S]** What is a KMS key policy, and how does it interact with IAM policies?
+### Q24.5 [S] (Scenario) — Exposed access key
+**Scenario:** An AWS access key is committed to a public repository.
 
-**Q24.7 [S] (Scenario)** A container needs one secret but receives permission to list every production secret.
+**Question:** Describe the containment and investigation sequence, then remove the systemic cause.
+- Revoke or deactivate the credential promptly, investigate CloudTrail activity and potential persistence, and rotate any affected secrets.
+- Explain why deleting the commit alone is not containment and how scanning/pre-commit/CI controls prevent recurrence.
 
-- **Q24.7.1:** How would resource-scoped access and rotation improve this?
-- **Q24.7.2:** What would you change?
+### Q24.6 [L] (Scenario) — Enterprise secret lifecycle
+**Scenario:** Teams use different approaches to retrieve, cache, rotate, and audit secrets.
 
-**Q24.8 [S] (Scenario)** A developer accidentally commits an AWS access key to a public repository.
-
-- **Q24.8.1:** What immediate containment and investigation steps are required?
-- **Q24.8.2:** What would you do?
-
-**Q24.9 [L] (Scenario)** You are designing configuration and secret management.
-
-- **Q24.9.1:** What would you standardize for configuration, secrets, and rotation?
-- **Q24.9.2:** How would you handle teams with different approaches?
-
-**Q24.10 [A] (Scenario)** You are governing secrets across an enterprise.
-
-- **Q24.10.1:** What governance would you put in place?
-- **Q24.10.2:** How would you handle regulated workloads?
+**Question:** Define common standards for secret ownership, least privilege, rotation, incident response, and regulated workloads.
+- Include evidence of rotation effectiveness, application adoption, and exception expiry.
 
 ---
 
 ## 25. Monitoring & Observability
 
-**Q25.1 [J]** What is CloudWatch, and what is CloudTrail?
+### Q25.1 [J] — CloudWatch and CloudTrail
+**How do CloudWatch and CloudTrail differ, and when would you use each during an incident?**
+- Distinguish workload/operational telemetry from records of AWS API activity and account changes.
 
-**Q25.2 [J]** What is a metric, and what is a log?
+### Q25.2 [M] — Metrics, logs, alarms, and traces
+**What do metrics, logs, and distributed traces reveal, and how would you connect them to a single request or operation?**
+- Explain correlation/trace identifiers, percentile latency, dimensions, and why average latency can conceal tail problems.
 
-**Q25.3 [M]** What is an alarm, and how does it work?
+### Q25.3 [S] — SLOs and alerting
+**How would you define a service-level indicator (SLI), service-level objective (SLO), and actionable alert for a backend API?**
+- Choose user-relevant indicators and alert on symptoms or error-budget risk rather than every low-level anomaly.
+- Explain cardinality, sampling, retention, and alert fatigue trade-offs.
 
-**Q25.4 [M]** What is a dashboard, and what is a metric filter?
+### Q25.4 [S] (Scenario) — Tail latency with normal averages
+**Scenario:** Users report intermittent slowness, but average CPU and average request duration appear normal.
 
-**Q25.5 [S]** What is distributed tracing, and how does it work?
+**Question:** Build a diagnostic approach that exposes tail latency and identifies where requests spend their time.
+- Inspect P95/P99 metrics, trace spans, dependency latency, connection pools, throttling, queue age, and request cohorts.
+- Explain how to validate that an intervention improves the user journey instead of shifting latency elsewhere.
 
-**Q25.6 [S]** What is OpenTelemetry, and how does it integrate with AWS?
+### Q25.5 [S] (Scenario) — Observability bill rises
+**Scenario:** CloudWatch costs grow faster than traffic after teams increase log detail, metric dimensions, and trace retention.
 
-**Q25.7 [S]** What is a correlation identifier, and why is it important?
+**Question:** Reduce cost while keeping sufficient diagnostic and compliance evidence.
+- Investigate ingestion, custom metrics, high-cardinality dimensions, retention, sampling, and archive requirements.
+- Separate routine telemetry from security/audit records with different retention and access controls.
 
-**Q25.8 [S] (Scenario)** API latency rises, but average CPU and request duration look normal.
+### Q25.6 [L] (Scenario) — Cross-account observability
+**Scenario:** A platform has many workload accounts, inconsistent dashboards, and alerts that responders routinely ignore.
 
-- **Q25.8.1:** How would traces and percentile metrics expose tail latency?
-- **Q25.8.2:** What would you investigate?
-
-**Q25.9 [S] (Scenario)** CloudWatch costs grow faster than traffic.
-
-- **Q25.9.1:** How would log volume, retention, dimensions, and trace sampling be optimized?
-- **Q25.9.2:** What would you change?
-
-**Q25.10 [S] (Scenario)** An alarm fires during every deployment and is routinely ignored.
-
-- **Q25.10.1:** How would you redesign thresholds, deployment correlation, and runbooks?
-- **Q25.10.2:** What would you change?
-
-**Q25.11 [S]** What is a service-level indicator, a service-level objective, high-cardinality controls, trace sampling, embedded metrics, log retention and archival, cross-account observability, deployment correlation, and alarm fatigue prevention?
-
-**Q25.12 [S] (Scenario)** API latency rises, but average CPU and request duration look normal.
-
-- **Q25.12.1:** How would traces and percentile metrics expose tail latency?
-- **Q25.12.2:** What would you investigate?
-
-**Q25.13 [L] (Scenario)** You are designing observability for a web application.
-
-- **Q25.13.1:** What telemetry, sampling, and alerting would you standardize?
-- **Q25.13.2:** How would you balance cost against diagnostic value?
-
-**Q25.14 [L] (Scenario)** You are designing observability at scale.
-
-- **Q25.14.1:** How would you handle cross-account observability, sampling, and cost?
-- **Q25.14.2:** How would you prevent alarm fatigue?
-
-**Q25.15 [A] (Scenario)** You are governing observability across an enterprise.
-
-- **Q25.15.1:** What governance would you put in place?
-- **Q25.15.2:** How would you handle regulated workloads?
+**Question:** Design an observability baseline that supports central visibility and local ownership.
+- Cover service-level objectives, standard dimensions, trace propagation, alert ownership, runbooks, deployment correlation, and cost accountability.
 
 ---
 
 ## 26. Deployment & Infrastructure as Code
 
-**Q26.1 [J]** What is an immutable artifact, and why is immutability important?
+### Q26.1 [J] — Immutable artifacts
+**What is an immutable build artifact, and why should the same tested artifact be promoted through environments?**
+- Explain provenance, reproducibility, versioning, and why rebuilding separately for production weakens confidence.
 
-**Q26.2 [J]** What is a container image, and how is it versioned?
+### Q26.2 [M] — Deployment strategies
+**How do rolling, blue-green, and canary deployments differ, and what conditions make each unsafe?**
+- Discuss capacity, database compatibility, session/state behavior, observation windows, rollback, and whether traffic can actually be shifted independently.
 
-**Q26.3 [M]** What is a rolling deployment, and what is blue-green?
+### Q26.3 [M] — Infrastructure as code choices
+**How do CloudFormation, AWS CDK, and Terraform differ at a practical level?**
+- Compare abstraction, state management, drift handling, reviewability, provider/resource coverage, and team expertise rather than treating one tool as universally best.
 
-**Q26.4 [M]** What is infrastructure as code, and why is it important?
+### Q26.4 [S] — Drift and controlled change
+**What are infrastructure drift and CloudFormation change sets, and how should they fit into production change control?**
+- Explain how to detect unexpected changes and why a preview is not a substitute for assessing application-level impact.
 
-**Q26.5 [S]** What is CloudFormation, what is AWS CDK, and what is Terraform?
+### Q26.5 [S] (Scenario) — Healthy checks but failed release
+**Scenario:** A blue-green deployment passes target health checks but breaks a critical customer journey after promotion.
 
-**Q26.6 [S]** What is a change set, and how does it work?
+**Question:** Improve release gates and rollback criteria so they test business behavior as well as process health.
+- Include synthetic transactions, dependency readiness, error rates and latency, data compatibility, and the limits of automatic rollback after irreversible side effects.
 
-**Q26.7 [S]** What is drift detection, and why is it important?
+### Q26.6 [L] (Scenario) — Delivery platform baseline
+**Scenario:** Teams have inconsistent artifact promotion, IaC review, security scanning, release gates, and emergency change processes.
 
-**Q26.8 [S]** What is a canary release, and how would you implement it?
-
-**Q26.9 [S]** How do application and database deployments remain backward compatible?
-
-**Q26.10 [S]** What is progressive delivery, weighted routing, feature flags, backward-compatible API changes, backward-compatible schema changes, automated health evaluation, infrastructure rollback limits, and disaster-recovery deployment parity?
-
-**Q26.11 [S] (Scenario)** A blue-green release passes health checks but fails real business operations.
-
-- **Q26.11.1:** Which readiness and synthetic checks should control promotion?
-- **Q26.11.2:** What would you change?
-
-**Q26.12 [L] (Scenario)** You are designing a deployment strategy.
-
-- **Q26.12.1:** What would you standardize for artifacts, IaC, and health gates?
-- **Q26.12.2:** How would you handle regulated workloads?
-
-**Q26.13 [L] (Scenario)** You are designing advanced deployment for a workload.
-
-- **Q26.13.1:** How would you handle progressive delivery, weighted routing, and automated health evaluation?
-- **Q26.13.2:** How would you test the design?
-
-**Q26.14 [A] (Scenario)** You are governing deployments across an enterprise.
-
-- **Q26.14.1:** What governance would you put in place?
-- **Q26.14.2:** How would you measure effectiveness?
+**Question:** Design a delivery baseline that is auditable and safe without requiring manual approval for every low-risk change.
+- Cover automated evidence, protected deployment roles, policy checks, separation of duties where required, progressive delivery, and exception expiry.
 
 ---
 
 ## 27. .NET on AWS
 
-**Q27.1 [J]** What is the AWS SDK for .NET, and what is the default credential provider chain?
+### Q27.1 [J] — AWS SDK credential chain
+**How does the AWS SDK for .NET resolve credentials, and how can the same application code run locally, in CI, and in AWS without embedding access keys?**
+- Discuss local profiles or federation, CI role assumption, ECS task roles, and Lambda execution roles.
 
-**Q27.2 [M]** How do you run ASP.NET Core on ECS/Fargate, and how do you run it on Lambda?
+### Q27.2 [M] — Hosting ASP.NET Core
+**How would you choose between hosting ASP.NET Core on ECS/Fargate and adapting a workload to Lambda?**
+- Consider request model, long-running work, startup and latency, connection lifecycle, scaling, deployment, and cost.
 
-**Q27.3 [M]** How should configuration be retrieved from Parameter Store or Secrets Manager?
+### Q27.3 [M] — SDK clients and database pooling
+**How should AWS SDK clients and database connections be reused in a .NET service?**
+- Explain client lifetime, thread safety of typical SDK clients, `HttpClient` lifetime management, and database connection pooling.
+- Distinguish reuse of a client/pool from keeping a database connection or transaction open indefinitely.
 
-**Q27.4 [S]** How should AWS SDK clients be reused, and why does it matter?
+### Q27.4 [S] (Scenario) — ECS `AccessDenied`
+**Scenario:** A .NET service works locally using developer credentials but receives `AccessDenied` in ECS.
 
-**Q27.5 [S]** How should EF Core connection pooling interact with RDS Proxy?
+**Question:** Diagnose the identity actually used by the running task and determine which permission is missing.
+- Inspect the task role versus execution role, credential provider behavior, target resource policy, KMS permissions if applicable, and relevant CloudTrail evidence.
+- Avoid fixing the issue by copying developer credentials into the container.
 
-**Q27.6 [S]** How should a .NET SQS consumer handle duplicate delivery?
+### Q27.5 [S] (Scenario) — Database update and SNS publish
+**Scenario:** A .NET handler commits an RDS transaction and then publishes an SNS event; a crash between the two operations can leave the database updated but the event missing.
 
-**Q27.7 [S] (Scenario)** An ASP.NET Core service creates a new AWS SDK client per request.
+**Question:** Design reliable event publication and idempotent consumer behavior.
+- Discuss the transactional outbox, relay retries, event identifiers, deduplication, and the limit of a database transaction spanning an unrelated messaging service.
 
-- **Q27.7.1:** What connection and resource issues can client reuse prevent?
-- **Q27.7.2:** What would you change?
+### Q27.6 [S] (Scenario) — SQS worker semantics
+**Scenario:** A background .NET worker deletes an SQS message after a handler throws, or stops processing without making the message visible again.
 
-**Q27.8 [S] (Scenario)** EF Core transient retries repeat an operation that also publishes an SNS message.
+**Question:** Correct the lifecycle around processing, cancellation, deletion, visibility, and partial batch failures.
+- Include graceful shutdown, poison-message handling, idempotency, and visibility extension for long-running work.
 
-- **Q27.8.1:** How would transaction and idempotency boundaries change?
-- **Q27.8.2:** What would you fix?
+### Q27.7 [S] (Scenario) — Static state in Lambda
+**Scenario:** A .NET Lambda caches an SDK client, configuration values, and user-specific data in static fields.
 
-**Q27.9 [S] (Scenario)** A .NET Lambda keeps configuration and database clients in static fields.
+**Question:** Which values are safe to reuse across warm invocations, and how do you avoid leaking stale or cross-request state?
+- Distinguish reusable clients and immutable configuration from invocation-specific/user-specific mutable data.
+- Discuss configuration refresh, credential handling, concurrency safety, and connection reuse.
 
-- **Q27.9.1:** Which state is safe to reuse across invocations?
-- **Q27.9.2:** What would you change?
+### Q27.8 [S] — Production .NET conventions
+**What .NET-specific patterns would you standardize for retries, timeouts, cancellation, logging, health checks, and graceful shutdown on AWS?**
+- Discuss bounded retries with jitter, idempotency, structured redaction, correlation/trace propagation, and distinguishing liveness from readiness.
 
-**Q27.10 [S] (Scenario)** A container ignores the ECS shutdown signal and drops requests during deployments.
+### Q27.9 [L] (Scenario) — .NET reference platform
+**Scenario:** Multiple teams build APIs and workers on AWS using different SDK, identity, telemetry, and resilience patterns.
 
-- **Q27.10.1:** How should ASP.NET Core graceful shutdown and target draining work?
-- **Q27.10.2:** What would you fix?
-
-**Q27.11 [S] (Scenario)** Local development, CI, and production each use different credential mechanisms.
-
-- **Q27.11.1:** How should the default credential chain preserve one code path?
-- **Q27.11.2:** What would you change?
-
-**Q27.12 [S] (Scenario)** A background .NET worker polls SQS but loses messages after exceptions.
-
-- **Q27.12.1:** How should deletion, visibility, cancellation, and partial failures work?
-- **Q27.12.2:** What would you fix?
-
-**Q27.13 [S] (Scenario)** A service logs full AWS request objects containing secrets or personal data.
-
-- **Q27.13.1:** How would structured logging and redaction change?
-- **Q27.13.2:** What would you implement?
-
-**Q27.14 [S] (Scenario)** An ASP.NET Core API must choose between ECS/Fargate and Lambda.
-
-- **Q27.14.1:** Which traffic, latency, execution, deployment, and cost characteristics decide?
-- **Q27.14.2:** What would you recommend?
-
-**Q27.15 [L] (Scenario)** You are designing a .NET application for AWS.
-
-- **Q27.15.1:** What SDK, identity, resilience, and telemetry patterns would you standardize?
-- **Q27.15.2:** How would you handle the mix of ECS/Fargate and Lambda?
-
-**Q27.16 [A] (Scenario)** You are standardizing .NET on AWS across an enterprise.
-
-- **Q27.16.1:** What would you enforce, and what would you recommend?
-- **Q27.16.2:** How would you handle teams that resist?
+**Question:** Define a reusable .NET reference platform while preserving room for workload-specific behavior.
+- Explain which shared libraries or templates reduce risk and which abstractions would only hide AWS-specific semantics.
 
 ---
 
 ## 28. Reliability, Multi-Region & Resilience
 
-**Q28.1 [S]** What is a timeout budget, and how would you set one?
+### Q28.1 [S] — Timeout and retry budgets
+**How do timeout budgets, retries with exponential backoff and jitter, circuit breakers, bulkheads, rate limits, and load shedding work together?**
+- Explain how retries can amplify overload and why each layer should not independently consume the full end-to-end timeout.
+- Discuss idempotency and retrying only failures that are plausibly transient.
 
-**Q28.2 [S]** What is retry with exponential backoff and jitter, and why is jitter important?
+### Q28.2 [S] — Multi-AZ design
+**What failure modes does Multi-AZ design mitigate, and what shared dependencies can still cause an outage?**
+- Examine NAT, DNS, identity, caches, deployment pipelines, quotas, external services, and regional control-plane dependencies.
 
-**Q28.3 [S]** What is a circuit breaker, and how does it work?
+### Q28.3 [S] — RTO and RPO
+**What are recovery time objective (RTO) and recovery point objective (RPO), and how do they drive backup and disaster-recovery choices?**
+- Compare backup-and-restore, pilot light, warm standby, and active-active in terms of cost, recovery steps, data loss, and validation.
 
-**Q28.4 [S]** What is bulkhead isolation, and when would you use it?
+### Q28.4 [S] (Scenario) — Hidden single point of failure
+**Scenario:** An application spans multiple AZs, but all instances depend on one NAT Gateway and one cache node.
 
-**Q28.5 [S]** What is rate limiting, and what is load shedding?
+**Question:** Identify the hidden failure domains and redesign the dependencies in proportion to the availability target.
+- Include AZ-specific routes, cache failover, endpoint alternatives, degradation behavior, and failure-injection tests.
 
-**Q28.6 [S]** What is queue-based load leveling, and how does it work?
+### Q28.5 [S] (Scenario) — Active-active pressure
+**Scenario:** Product leadership wants active-active writes in every Region, but the data model contains transactions and conflicting updates.
 
-**Q28.7 [S]** What is graceful degradation, and how would you design it?
+**Question:** Challenge the requirement and recommend the simplest architecture that meets the actual business objective.
+- Compare single-writer with regional read replicas, asynchronous replication, conflict resolution, and service-specific multi-region capabilities.
+- Include the operational cost of split-brain prevention, failover, failback, and recovery tests.
 
-**Q28.8 [S]** What is Multi-AZ design, and how does it improve resilience?
+### Q28.6 [L] (Scenario) — Resilience engineering
+**Scenario:** A critical service has availability targets but no dependency inventory, tested recovery plan, or failure-mode analysis.
 
-**Q28.9 [S] (Scenario)** A Multi-AZ architecture still fails because every component depends on one NAT Gateway or cache node.
+**Question:** Create a resilience improvement plan that prioritizes risk and proves recovery capability.
+- Cover dependency criticality, blast radius, quotas/capacity, graceful degradation, game days, runbooks, and measurable recovery tests.
 
-- **Q28.9.1:** How would you find hidden single points of failure?
-- **Q28.9.2:** What would you fix?
+### Q28.7 [A] (Scenario) — Enterprise recovery strategy
+**Scenario:** A regulated enterprise has workloads with different business criticality, regional restrictions, and recovery budgets.
 
-**Q28.10 [S]** What is backup and restore, pilot light, warm standby, active-passive, and active-active?
-
-**Q28.11 [S]** What is Route 53 failover, and what is Global Accelerator?
-
-**Q28.12 [S]** What is data replication, and what is conflict handling?
-
-**Q28.13 [S]** What are RTO and RPO, and how do they drive design?
-
-**Q28.14 [S] (Scenario)** A regional outage affects a critical API.
-
-- **Q28.14.1:** How would RTO, RPO, data replication, traffic failover, and recovery testing determine the response?
-- **Q28.14.2:** What would you do?
-
-**Q28.15 [S] (Scenario)** An organization wants active-active multi-region writes for all services.
-
-- **Q28.15.1:** Which workloads actually justify the conflict and operational complexity?
-- **Q28.15.2:** What would you recommend?
-
-**Q28.16 [S]** What is failure-mode analysis, dependency criticality, cell and blast-radius design, static stability, graceful degradation, recovery testing, quota and capacity planning, and runbooks and game days?
-
-**Q28.17 [L] (Scenario)** You are designing resilient distributed systems.
-
-- **Q28.17.1:** What resilience patterns would you standardize?
-- **Q28.17.2:** How would you test them?
-
-**Q28.18 [L] (Scenario)** You are designing a multi-region architecture.
-
-- **Q28.18.1:** How would you balance availability, consistency, and cost?
-- **Q28.18.2:** How would you handle data replication and conflict?
-
-**Q28.19 [L] (Scenario)** You are designing reliability engineering.
-
-- **Q28.19.1:** How would you handle failure-mode analysis and dependency criticality?
-- **Q28.19.2:** How would you test the design?
-
-**Q28.20 [A] (Scenario)** You are governing resilience across an enterprise.
-
-- **Q28.20.1:** What governance would you put in place?
-- **Q28.20.2:** How would you measure effectiveness?
-
-**Q28.21 [A] (Scenario)** You are governing multi-region strategy across an enterprise.
-
-- **Q28.21.1:** What standards would you set?
-- **Q28.21.2:** How would you handle teams that resist?
-
-**Q28.22 [A] (Scenario)** You are governing multi-region architecture across an enterprise.
-
-- **Q28.22.1:** What would you standardize?
-- **Q28.22.2:** How would you handle regulated workloads?
+**Question:** Define a tiered recovery strategy and enterprise standards without imposing active-active multi-region on every workload.
+- Explain how tiers are assigned, tested, funded, audited, and updated as business impact changes.
 
 ---
 
 ## 29. Security Architecture & Supply Chain
 
-**Q29.1 [S]** What is workload identity, and how does it work?
+### Q29.1 [S] — Workload identity and data protection
+**How should workloads obtain AWS permissions, and how do KMS, secret management, and encryption controls fit into a defense-in-depth design?**
+- Include temporary credentials, least privilege, key policies, rotation, and separation of duties.
 
-**Q29.2 [S]** What is KMS envelope encryption, and how does it work?
+### Q29.2 [S] — Detection and edge protection
+**What do AWS WAF, AWS Shield, GuardDuty, and Security Hub do, and how do their responsibilities differ?**
+- Discuss preventive filtering versus threat detection and finding aggregation.
+- Explain why enabling a security service does not automatically eliminate the need for response ownership and tuning.
 
-**Q29.3 [S]** What are key policies and grants, and how do they interact?
+### Q29.3 [S] — Egress and private service access
+**How would you constrain workload egress and private access to AWS services without preventing legitimate operations?**
+- Discuss VPC endpoints, DNS controls, firewall/proxy options, service allowlists, flow logs, and the difficulty of safely allowing arbitrary public endpoints.
 
-**Q29.4 [S]** What is secret rotation, and how would you implement it?
+### Q29.4 [S] — Software supply-chain controls
+**How would you secure source dependencies, build pipelines, container images, artifacts, and deployment identities?**
+- Cover dependency/image scanning, pinned action versions, build isolation, provenance/attestation, artifact signatures, SBOMs, and promotion of the same artifact.
+- Explain what each control detects or prevents—and what it cannot guarantee.
 
-**Q29.5 [S]** What are WAF managed and custom rules, and how would you use them?
+### Q29.5 [S] (Scenario) — Compromised pipeline dependency
+**Scenario:** A widely used third-party pipeline action is compromised and could access build secrets and deployment credentials.
 
-**Q29.6 [S]** What is Shield, and what does it protect?
+**Question:** Contain exposure and redesign the build-to-deploy trust chain.
+- Discuss credential scope and lifetime, immutable version pinning, runner isolation, provenance verification, secret access, and audit evidence.
 
-**Q29.7 [S]** What is GuardDuty, and what does it detect?
+### Q29.6 [L] (Scenario) — Security architecture with team autonomy
+**Scenario:** Security wants centrally enforced controls while product teams need independent deployment schedules and ownership.
 
-**Q29.8 [S]** What is Security Hub, and how does it aggregate findings?
+**Question:** Design preventive, detective, and responsive controls across AWS Organizations, accounts, network boundaries, workload roles, and the delivery platform.
+- Separate central policy ownership from application risk ownership; define the exception path and response metrics.
 
-**Q29.9 [S]** What are VPC egress restrictions, and why are they important?
+### Q29.7 [A] (Scenario) — Regulated enterprise security
+**Scenario:** An enterprise must demonstrate consistent security controls across many AWS accounts while supporting data-specific regulatory obligations.
 
-**Q29.10 [S]** What is private service access, and how does it work?
-
-**Q29.11 [S] (Scenario)** A compromised workload makes calls to unexpected external hosts.
-
-- **Q29.11.1:** Which egress controls and network evidence would help contain it?
-- **Q29.11.2:** What would you do?
-
-**Q29.12 [S]** What is ECR image scanning, dependency scanning, signed images and artifacts, build-role least privilege, protected deployment roles, immutable artifact promotion, and a software bill of materials?
-
-**Q29.13 [S] (Scenario)** A popular third-party pipeline action is compromised.
-
-- **Q29.13.1:** How would version pinning, provenance, and runner isolation reduce exposure?
-- **Q29.13.2:** What would you change?
-
-**Q29.14 [S]** What is identity-first access, multi-account isolation, least-privilege roles, central detection with local ownership, data classification, key and secret lifecycle, threat modeling, and incident containment?
-
-**Q29.15 [S] (Scenario)** Security wants centralized controls while teams need deployment autonomy.
-
-- **Q29.15.1:** Which organization, account, policy, and platform boundaries provide both?
-- **Q29.15.2:** What would you design?
-
-**Q29.16 [L] (Scenario)** You are designing security architecture for a web application.
-
-- **Q29.16.1:** What network, identity, and platform controls would you standardize?
-- **Q29.16.2:** How would you test them?
-
-**Q29.17 [L] (Scenario)** You are designing supply-chain security.
-
-- **Q29.17.1:** What controls would you standardize?
-- **Q29.17.2:** How would you measure effectiveness?
-
-**Q29.18 [L] (Scenario)** You are engineering security.
-
-- **Q29.18.1:** How would you handle identity, detection, and lifecycle?
-- **Q29.18.2:** How would you measure effectiveness?
-
-**Q29.19 [A] (Scenario)** You are governing security across an enterprise.
-
-- **Q29.19.1:** What governance would you put in place?
-- **Q29.19.2:** How would you handle regulated workloads?
-
-**Q29.20 [A] (Scenario)** You are governing supply-chain security across an enterprise.
-
-- **Q29.20.1:** What standards would you set?
-- **Q29.20.2:** How would you handle teams that resist?
-
-**Q29.21 [A] (Scenario)** You are governing security architecture across an enterprise.
-
-- **Q29.21.1:** What would you enforce, and what would you recommend?
-- **Q29.21.2:** How would you measure effectiveness?
+**Question:** Define an evidence-based security operating model.
+- Cover data classification, identity lifecycle, encryption/key ownership, centralized detection, incident access, supply-chain assurance, and control validation.
+- Describe how evidence stays current and exceptions are time-bounded.
 
 ---
 
 ## 30. Cost & Performance Optimization
 
-**Q30.1 [S]** What are cost allocation tags, and how would you use them?
+### Q30.1 [S] — Cost allocation and budgets
+**How would you use cost allocation tags, Cost Explorer, budgets, and cost-anomaly detection to attribute cloud spend to products and teams?**
+- Explain the limits of untagged shared costs and how you would allocate platform costs transparently.
 
-**Q30.2 [S]** What is Cost Explorer, and what are budgets?
+### Q30.2 [S] — Compute commitments and Spot
+**How do Savings Plans, Reserved Instances, and Spot capacity differ, and how would you decide what portion of a workload to commit?**
+- Consider workload stability, eligible usage, commitment flexibility, interruption tolerance, and commitment utilization.
 
-**Q30.3 [S]** What are Compute Savings Plans, Reserved Instances, and Spot capacity?
+### Q30.3 [S] — Network, storage, and telemetry cost
+**Which design choices commonly drive NAT, cross-AZ transfer, S3, database, and logging costs?**
+- Explain how to verify cost drivers with usage evidence before optimizing.
+- Include the risk of reducing observability, durability, or resilience to achieve a short-term bill reduction.
 
-**Q30.4 [S]** What is S3 lifecycle optimization, and how does it reduce cost?
+### Q30.4 [S] (Scenario) — Cost doubles after launch
+**Scenario:** Monthly AWS cost doubles after a new feature is released, but request volume has risen only modestly.
 
-**Q30.5 [S]** What is DynamoDB capacity mode, and how does it affect cost?
+**Question:** Establish the cost attribution and unit economics needed to identify the cause.
+- Correlate billing data with deployment timelines, resource utilization, data transfer, logs, retries, storage growth, and request-level usage.
+- Prioritize changes by expected savings, engineering effort, performance impact, and risk.
 
-**Q30.6 [S]** What is NAT Gateway data-processing cost, and how would you reduce it?
+### Q30.5 [S] (Scenario) — High tail latency
+**Scenario:** An API has poor P99 latency despite acceptable average response time and average resource utilization.
 
-**Q30.7 [S]** What is cross-AZ data transfer cost, and how would you reduce it?
+**Question:** Diagnose the tail and evaluate performance-cost trade-offs using measurement rather than guesswork.
+- Consider queuing, saturation, connection reuse, dependency latency, cache misses, cold starts, GC, and load shape.
+- Define load tests and before/after success criteria.
 
-**Q30.8 [S]** What is log ingestion and retention cost, and how would you control it?
+### Q30.6 [L] (Scenario) — FinOps operating model
+**Scenario:** Teams receive monthly cost reports but have no ownership of unit cost, idle capacity, or commitment decisions.
 
-**Q30.9 [S] (Scenario)** Monthly cost doubles after a new feature launch.
-
-- **Q30.9.1:** How would tags, Cost Explorer, service metrics, and unit economics isolate the cause?
-- **Q30.9.2:** What would you optimize?
-
-**Q30.10 [S] (Scenario)** Reserved capacity reduces cost but usage is changing rapidly.
-
-- **Q30.10.1:** How would you balance commitment coverage against flexibility?
-- **Q30.10.2:** What would you recommend?
-
-**Q30.11 [S]** What is an end-to-end latency budget, edge caching, compression, connection reuse, asynchronous offloading, data locality, load testing, quota testing, and tail-latency analysis?
-
-**Q30.12 [S] (Scenario)** An API has high tail latency.
-
-- **Q30.12.1:** How would you investigate?
-- **Q30.12.2:** What would you change?
-
-**Q30.13 [S]** What is unit economics, cost attribution, architecture cost drivers, commitment utilization, waste elimination, performance-cost trade-offs, and cost anomaly response?
-
-**Q30.14 [L] (Scenario)** You are designing cost optimization for a workload.
-
-- **Q30.14.1:** How would you identify the biggest cost drivers?
-- **Q30.14.2:** What would you change?
-
-**Q30.15 [L] (Scenario)** You are designing for performance.
-
-- **Q30.15.1:** How would you identify and remove bottlenecks?
-- **Q30.15.2:** How would you measure improvement?
-
-**Q30.16 [L] (Scenario)** You are collaborating with FinOps.
-
-- **Q30.16.1:** How would you use unit economics and cost attribution?
-- **Q30.16.2:** How would you measure effectiveness?
-
-**Q30.17 [A] (Scenario)** You are governing cost across an enterprise.
-
-- **Q30.17.1:** What governance would you put in place?
-- **Q30.17.2:** How would you handle teams that resist?
-
-**Q30.18 [A] (Scenario)** You are governing performance across an enterprise.
-
-- **Q30.18.1:** What standards would you set?
-- **Q30.18.2:** How would you measure effectiveness?
+**Question:** Design a FinOps feedback loop that connects architecture decisions to business outcomes.
+- Use cost per transaction/customer/job, allocation quality, commitment utilization, anomaly response time, and reliability/performance guardrails as measures.
 
 ---
 
 ## 31. Troubleshooting & Incident Leadership
 
-**Q31.1 [S]** How would you trace a request from DNS to application?
+### Q31.1 [S] — Trace a request end to end
+**How would you trace a failing request from DNS and TLS through edge services, load balancing, compute, AWS APIs, and the database?**
+- Explain what each layer's logs, metrics, traces, and configuration evidence can confirm or rule out.
 
-**Q31.2 [S]** What is CloudTrail used for?
+### Q31.2 [S] — Diagnose `AccessDenied`
+**What systematic steps would you take to diagnose an AWS `AccessDenied` error?**
+- Verify the caller identity and exact action/resource; inspect identity/resource policies, trust policies, SCPs/RCPs, boundaries, session policies, conditions, and KMS-specific controls.
+- Include CloudTrail and service-specific error context instead of broadening permissions blindly.
 
-**Q31.3 [S]** How would you use CloudWatch to diagnose an issue?
+### Q31.3 [S] — Change and quota correlation
+**How would you distinguish a code regression from configuration drift, quota exhaustion, throttling, or an AWS service event?**
+- Correlate deployment and IaC changes with health metrics, service quotas, CloudTrail, regional health signals, and dependency telemetry.
 
-**Q31.4 [S]** What are VPC Flow Logs, and how would you use them?
+### Q31.4 [S] (Scenario) — Deployment succeeds but users see errors
+**Scenario:** A deployment pipeline reports success, but a subset of customers receives errors in production.
 
-**Q31.5 [S]** How would you check service quotas and throttling?
+**Question:** Lead a diagnosis that limits customer impact while preserving evidence.
+- Identify affected user journeys and cohorts, compare versions and dependencies, and choose containment or rollback using observed risk.
+- Explain how to validate recovery and capture corrective actions.
 
-**Q31.6 [S]** How would you check recent deployments and configuration drift?
+### Q31.5 [S] (Scenario) — Multi-service incident
+**Scenario:** A production incident affects the API, message consumers, and database, and several teams have competing root-cause theories.
 
-**Q31.7 [S]** How would you check dependency health and regional events?
+**Question:** Organize the incident response and decide when to mitigate before root cause is certain.
+- Define incident command, communication cadence, workstreams, decision logging, customer updates, and evidence preservation.
+- Separate immediate recovery from follow-up root-cause analysis and systemic prevention.
 
-**Q31.8 [S]** How would you diagnose an `AccessDenied` error?
-
-**Q31.9 [S] (Scenario)** A deployment succeeds but users report errors.
-
-- **Q31.9.1:** How would you investigate?
-- **Q31.9.2:** What would you change?
-
-**Q31.10 [S]** What is containment before diagnosis completeness, evidence preservation, cross-service correlation, AWS Support escalation, customer communication, post-incident corrective actions, and systemic prevention?
-
-**Q31.11 [S] (Scenario)** A production incident affects multiple services.
-
-- **Q31.11.1:** How would you lead the response?
-- **Q31.11.2:** How would you prevent recurrence?
-
-**Q31.12 [L] (Scenario)** You are troubleshooting a complex AWS issue.
-
-- **Q31.12.1:** How would you organize the investigation?
-- **Q31.12.2:** How would you prevent recurrence?
-
-**Q31.13 [L] (Scenario)** You are leading an incident.
-
-- **Q31.13.1:** How would you handle containment, communication, and root cause?
-- **Q31.13.2:** How would you improve the response for next time?
-
-**Q31.14 [A] (Scenario)** You are governing troubleshooting across an enterprise.
-
-- **Q31.14.1:** What governance would you put in place?
-- **Q31.14.2:** How would you measure effectiveness?
-
-**Q31.15 [A] (Scenario)** You are governing incident response across an enterprise.
-
-- **Q31.15.1:** What standards would you set?
-- **Q31.15.2:** How would you handle teams that resist?
+### Q31.6 [L] — Incident learning
+**How would you turn repeated AWS incidents into measurable reliability improvements rather than a list of action items?**
+- Prioritize systemic fixes, assign clear owners, define due dates and verification evidence, and track recurrence, detection time, recovery time, and error-budget impact.
 
 ---
 
 ## 32. Platform Engineering & Multi-Account Architecture
 
-**Q32.1 [S]** What is account vending, and what are network and identity foundations?
+### Q32.1 [S] — AWS Organizations foundations
+**How do AWS Organizations, organizational units, workload accounts, and shared-service accounts support isolation and governance?**
+- Discuss environment/account separation, blast radius, billing, access boundaries, delegated administration, and why OU design should reflect enforceable policy differences.
 
-**Q32.2 [S]** What are approved infrastructure modules?
+### Q32.2 [S] — Landing zone controls
+**What foundation capabilities should exist before many teams deploy independently into AWS?**
+- Consider account vending, identity federation, organization-wide audit logs, security detection, network/DNS foundations, cost allocation, and baseline guardrails.
 
-**Q32.3 [S]** What are deployment templates?
+### Q32.3 [S] — Platform modules and escape hatches
+**What should an internal cloud platform provide as approved modules, deployment templates, observability defaults, and self-service APIs?**
+- Explain how to provide a safe default path without creating a bespoke platform abstraction for every AWS feature.
+- Define how teams request, document, and retire exceptions.
 
-**Q32.4 [S]** What are observability defaults?
+### Q32.4 [S] (Scenario) — Platform becomes a bottleneck
+**Scenario:** A central platform team approves every infrastructure change, delaying delivery and encouraging teams to bypass it.
 
-**Q32.5 [S]** What are security guardrails?
+**Question:** Redesign ownership and self-service while maintaining required guardrails.
+- Separate automated policy enforcement from human architectural consultation.
+- Measure lead time, change failure rate, adoption, exception volume, and platform satisfaction.
 
-**Q32.6 [S]** What is developer self-service, and what are escape hatches?
+### Q32.5 [L] (Scenario) — Multi-account adoption
+**Scenario:** A company operates from one AWS account and must introduce account isolation for production, non-production, security, logs, and shared services.
 
-**Q32.7 [S] (Scenario)** Teams provision separate NAT Gateways, databases, and observability stacks with little governance.
+**Question:** Design and sequence the transition without disrupting critical workloads.
+- Address account boundaries, organization policies, centralized audit, cross-account roles, network connectivity, and migration dependencies.
 
-- **Q32.7.1:** What should a platform standardize?
-- **Q32.7.2:** What would you change?
+### Q32.6 [A] (Scenario) — Platform governance across teams
+**Scenario:** A large enterprise needs standard foundations, but acquisitions and business units have different maturity levels and regulatory needs.
 
-**Q32.8 [S] (Scenario)** A central platform team is a bottleneck for all deployments.
-
-- **Q32.8.1:** How would you redesign ownership and self-service?
-- **Q32.8.2:** What would you change?
-
-**Q32.9 [S]** What is AWS Organizations, what are organizational units, and what are workload and environment accounts?
-
-**Q32.10 [S]** What are shared services, security and log-archive accounts, Service Control Policies, and delegated administration?
-
-**Q32.11 [S] (Scenario)** A company has no multi-account strategy.
-
-- **Q32.11.1:** How would you design one?
-- **Q32.11.2:** How would you sequence adoption?
-
-**Q32.12 [L] (Scenario)** You are building a platform on AWS.
-
-- **Q32.12.1:** What would the platform provide, and what would it require?
-- **Q32.12.2:** How would you balance standardization against team autonomy?
-
-**Q32.13 [L] (Scenario)** You are designing multi-account architecture.
-
-- **Q32.13.1:** How would you handle organizational units, accounts, and SCPs?
-- **Q32.13.2:** How would you sequence adoption?
-
-**Q32.14 [A] (Scenario)** You are governing platform engineering across an enterprise.
-
-- **Q32.14.1:** What governance would you put in place?
-- **Q32.14.2:** How would you measure effectiveness?
-
-**Q32.15 [A] (Scenario)** You are governing multi-account architecture across an organization.
-
-- **Q32.15.1:** What standards would you set?
-- **Q32.15.2:** How would you handle acquisitions?
+**Question:** Define platform governance and a migration path that allows controlled variation.
+- State which guardrails are non-negotiable, how policy is tested, who owns exceptions, and how platform value is measured.
 
 ---
 
 ## 33. Modernization & Enterprise Architecture
 
-**Q33.1 [S]** What is rehost, replatform, refactor, repurchase, retain, and retire?
+### Q33.1 [S] — Migration strategies
+**How would you choose among rehost, replatform, refactor, repurchase, retain, and retire for a legacy application portfolio?**
+- Tie the choice to business value, dependency constraints, technical debt, skills, risk, time, and ongoing operating cost.
 
-**Q33.2 [S]** What is a strangler migration?
+### Q33.2 [S] (Scenario) — Migrate with a short outage window
+**Scenario:** A legacy application must move to AWS with minimal downtime and cannot be rewritten before migration.
 
-**Q33.3 [S]** What is database migration and validation?
+**Question:** Plan a phased migration that keeps the system shippable and defines safe cutover and rollback points.
+- Consider dependency mapping, data replication, compatibility, rehearsal, validation, DNS/traffic switching, and rollback limits after writes occur in the new environment.
 
-**Q33.4 [S]** What is dual-run and rollback?
+### Q33.3 [S] — Data platform choices
+**How would you separate operational transactions from analytical and streaming workloads while maintaining clear data ownership?**
+- Compare event/CDC, batch and streaming ingestion, data cataloging, governance, lineage, retention, encryption, and residency requirements.
 
-**Q33.5 [S]** What is managed-service adoption?
+### Q33.4 [S] (Scenario) — Real-time analytics
+**Scenario:** A business wants near-real-time analytics from operational data but cannot allow analytical queries to degrade the transactional service.
 
-**Q33.6 [S] (Scenario)** A legacy application must migrate to AWS without a long outage.
+**Question:** Design the ingestion and analytical platform and define its consistency and governance contracts.
+- Evaluate CDC or domain events, streaming/batch processing, analytical storage, replay, schema evolution, and data-quality controls.
 
-- **Q33.6.1:** How would rehost, replatform, and incremental refactoring be sequenced?
-- **Q33.6.2:** What would you do?
+### Q33.5 [S] (Scenario) — Multi-tenant noisy neighbors
+**Scenario:** A SaaS platform has a few very large tenants and thousands of small tenants with uneven traffic and storage growth.
 
-**Q33.7 [S]** What are preventive, detective, and responsive controls?
+**Question:** Design isolation and fairness controls that scale without creating a separate account for every tenant by default.
+- Consider tenant-aware partitioning, queues, rate limits, resource quotas, cells, dedicated resources for exceptional tenants, and tenant lifecycle operations.
 
-**Q33.8 [S]** What is organization-wide CloudTrail, central security findings, KMS and secret ownership, data perimeter, workload and tenant isolation, supply-chain trust, and incident-response access?
+### Q33.6 [S] — Well-Architected review
+**What is the AWS Well-Architected Framework, and how would you use its six pillars to evaluate an existing workload?**
+- Connect Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, and Sustainability to evidence and prioritized improvements.
+- Explain how business context determines trade-offs rather than treating a review as a binary compliance checklist.
 
-**Q33.9 [S] (Scenario)** A regulated system requires approvals, but releases must remain frequent.
+### Q33.7 [S] (Scenario) — Availability requirement and regional database
+**Scenario:** A service has a 99.99% availability objective, but its only database writer is in one Region.
 
-- **Q33.9.1:** How would you automate evidence and use risk-based gates?
-- **Q33.9.2:** What would you recommend?
+**Question:** Determine which failure modes prevent the target from being met and recommend an appropriately scoped recovery design.
+- Separate AZ failover from regional disaster recovery; define RTO/RPO, data-loss tolerance, writer ownership, and failback procedure.
+- Challenge the availability number if it is not tied to a user journey and measurable failure budget.
 
-**Q33.10 [S]** What are operational workloads and analytical workloads, data ownership and sharing, streaming and batch ingestion, governance and cataloging, encryption and retention, data residency, and backup isolation?
+### Q33.8 [S] — Architecture outcomes
+**How would you measure whether an architecture is improving availability, security, developer productivity, recovery, performance, and cost?**
+- Use outcome measures such as SLO attainment, change lead time/failure rate, recovery-test results, security finding age, unit cost, and service ownership.
+- Explain why counting AWS services or completed design reviews is not enough.
 
-**Q33.11 [S] (Scenario)** A company needs real-time analytics on operational data.
+### Q33.9 [L] (Scenario) — Enterprise modernization roadmap
+**Scenario:** A large organization must modernize legacy systems, introduce managed services, improve resilience, and preserve frequent delivery.
 
-- **Q33.11.1:** How would you design the data platform?
-- **Q33.11.2:** How would you handle governance?
+**Question:** Build a phased roadmap with technical guardrails, architecture decisions, and measurable exit criteria.
+- Prioritize by business risk and dependencies, keep changes reversible where possible, and define how the system remains releasable during migration.
 
-**Q33.12 [S]** What are availability targets by user journey, failure domains, bulkheads and cells, queue buffering, dependency degradation, regional evacuation, and disaster-recovery validation?
+### Q33.10 [A] (Scenario) — Enterprise architecture decisions
+**Scenario:** Teams disagree about AWS-native managed services versus self-managed platforms, centralized governance versus autonomy, and single-region versus multi-region designs.
 
-**Q33.13 [S] (Scenario)** A Multi-AZ architecture still fails because every component depends on one NAT Gateway or cache node.
-
-- **Q33.13.1:** How would you find hidden single points of failure?
-- **Q33.13.2:** What would you fix?
-
-**Q33.14 [S]** What is an AWS Well-Architected review, and how would you lead one?
-
-**Q33.15 [S]** What is Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, and Sustainability in the Well-Architected Framework?
-
-**Q33.16 [S] (Scenario)** A workload requires high availability but has a limited budget.
-
-- **Q33.16.1:** How would you apply the Well-Architected pillars?
-- **Q33.16.2:** What would you recommend?
-
-**Q33.17 [S]** What is data ownership, consistency requirements, polyglot persistence, read scaling and caching, partition strategy, retention and archival, cross-region data protection, and restore validation?
-
-**Q33.18 [S] (Scenario)** A SaaS platform has a few very large tenants and thousands of small tenants.
-
-- **Q33.18.1:** How would accounts, data partitions, queues, and cells limit noisy neighbors?
-- **Q33.18.2:** What would you design?
-
-**Q33.19 [S] (Scenario)** A workload requires 99.99% availability, but its database is single-region.
-
-- **Q33.19.1:** Which failure modes and costs must be addressed?
-- **Q33.19.2:** What would you recommend?
-
-**Q33.20 [S] (Scenario)** An organization wants active-active multi-region writes for all services.
-
-- **Q33.20.1:** Which workloads actually justify the conflict and operational complexity?
-- **Q33.20.2:** What would you recommend?
-
-**Q33.21 [S]** What is infrastructure modules and policies, tagging and ownership, service and region restrictions, security and cost guardrails, architecture decision records, Well-Architected reviews, and exception ownership and expiration?
-
-**Q33.22 [S] (Scenario)** A central team approves every resource deployment.
-
-- **Q33.22.1:** How would you move to guardrails?
-- **Q33.22.2:** What would you change?
-
-**Q33.23 [S]** What is availability, security, performance, deployment autonomy, recovery capability, developer productivity, cost efficiency, and operational complexity?
-
-**Q33.24 [S]** How would you measure architecture outcomes?
-
-**Q33.25 [L] (Scenario)** You are planning a modernization for a large enterprise.
-
-- **Q33.25.1:** How would you sequence the phases?
-- **Q33.25.2:** How would you keep the system shippable throughout?
-
-**Q33.26 [L] (Scenario)** You are designing a web platform.
-
-- **Q33.26.1:** How would you handle edge, compute, data, and observability?
-- **Q33.26.2:** How would you sequence adoption?
-
-**Q33.27 [L] (Scenario)** You are designing multi-region architecture.
-
-- **Q33.27.1:** How would you handle failover, failback, and data replication?
-- **Q33.27.2:** How would you test the design?
-
-**Q33.28 [L] (Scenario)** You are designing security architecture.
-
-- **Q33.28.1:** How would you handle preventive, detective, and responsive controls?
-- **Q33.28.2:** How would you measure effectiveness?
-
-**Q33.29 [L] (Scenario)** You are designing a data platform.
-
-- **Q33.29.1:** How would you handle operational, analytical, and streaming data?
-- **Q33.29.2:** How would you measure effectiveness?
-
-**Q33.30 [L] (Scenario)** You are designing reliability architecture.
-
-- **Q33.30.1:** How would you handle availability targets, failure domains, and disaster recovery?
-- **Q33.30.2:** How would you test the design?
-
-**Q33.31 [L] (Scenario)** You are designing governance.
-
-- **Q33.31.1:** What guardrails, policy, and exception ownership would you standardize?
-- **Q33.31.2:** How would you move from manual gates to guardrails?
-
-**Q33.32 [L] (Scenario)** You are designing for architecture outcomes.
-
-- **Q33.32.1:** How would you measure availability, security, performance, and cost?
-- **Q33.32.2:** How would you handle teams that resist?
-
-**Q33.33 [A] (Scenario)** You are governing modernization across an enterprise.
-
-- **Q33.33.1:** What governance would you put in place?
-- **Q33.33.2:** How would you measure effectiveness?
-
-**Q33.34 [A] (Scenario)** You are governing multi-account architecture across an organization.
-
-- **Q33.34.1:** What governance would you put in place?
-- **Q33.34.2:** How would you handle teams that resist?
-
-**Q33.35 [A] (Scenario)** You are governing identity across an enterprise.
-
-- **Q33.35.1:** What standards would you set?
-- **Q33.35.2:** How would you handle regulated workloads?
-
-**Q33.36 [A] (Scenario)** You are governing network architecture across an enterprise.
-
-- **Q33.36.1:** What would you standardize?
-- **Q33.36.2:** How would you handle teams that resist?
-
-**Q33.37 [A] (Scenario)** You are governing web platform architecture across an enterprise.
-
-- **Q33.37.1:** What governance would you put in place?
-- **Q33.37.2:** How would you measure effectiveness?
-
-**Q33.38 [A] (Scenario)** You are governing multi-region architecture across an enterprise.
-
-- **Q33.38.1:** What would you standardize?
-- **Q33.38.2:** How would you handle regulated workloads?
-
-**Q33.39 [A] (Scenario)** You are governing security architecture across an enterprise.
-
-- **Q33.39.1:** What would you enforce, and what would you recommend?
-- **Q33.39.2:** How would you handle teams that resist?
-
-**Q33.40 [A] (Scenario)** You are governing data architecture across an enterprise.
-
-- **Q33.40.1:** What standards would you set?
-- **Q33.40.2:** How would you handle regulated workloads?
-
-**Q33.41 [A] (Scenario)** You are governing reliability across an enterprise.
-
-- **Q33.41.1:** What would you standardize?
-- **Q33.41.2:** How would you handle teams that resist?
-
-**Q33.42 [A] (Scenario)** You are governing across an enterprise.
-
-- **Q33.42.1:** What governance would you put in place?
-- **Q33.42.2:** How would you measure effectiveness?
-
-**Q33.43 [A] (Scenario)** You are governing architecture outcomes across an enterprise.
-
-- **Q33.43.1:** What would you standardize, and what would you leave to teams?
-- **Q33.43.2:** How would you handle regulated workloads?
+**Question:** Establish a decision framework that resolves these debates based on evidence and business constraints.
+- Require explicit assumptions, alternatives, operational ownership, security and regulatory constraints, lifecycle/exit costs, and measurable success criteria.
+- Explain how architecture decision records, time-bounded exceptions, and periodic reviews keep decisions current.
 
 ---
 
 ## 34. Code Reading & Debugging
 
-For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+For each snippet, ask the candidate to explain the behavior, identify only defects that follow from the supplied context, state assumptions, and propose a safe correction. Do not assume that a pattern is incorrect merely because an alternative exists.
 
-**Q34.1 [S] (Code)** What is wrong with this credential usage?
+### Q34.1 [S] (Code) — Static AWS credentials
+**What is risky about constructing an AWS client with static access keys, and how would you replace it for local development and an AWS-hosted workload?**
 
 ```csharp
 var credentials = new BasicAWSCredentials(accessKey, secretKey);
 var client = new AmazonS3Client(credentials);
 ```
 
-- **Q34.1.1:** What would you use instead in AWS?
+- Discuss the SDK credential provider chain, workload roles, temporary credentials, and secret revocation.
 
-**Q34.2 [S] (Code)** What is wrong with this S3 client usage?
+### Q34.2 [S] (Code) — AWS client lifetime
+**What would you review about the lifetime and configuration of this S3 client in a high-throughput service?**
 
 ```csharp
-public async Task UploadAsync(string key, Stream data)
+public async Task UploadAsync(string bucket, string key, Stream data)
 {
     using var client = new AmazonS3Client();
-    await client.PutObjectAsync(new PutObjectRequest { BucketName = "mybucket", Key = key, InputStream = data });
+    await client.PutObjectAsync(new PutObjectRequest
+    {
+        BucketName = bucket,
+        Key = key,
+        InputStream = data
+    });
 }
 ```
 
-- **Q34.2.1:** What resource issue does this cause?
+- Explain why repeatedly creating and disposing clients can waste reusable resources, and when client lifetime should be managed by dependency injection.
+- Also review stream ownership, cancellation, error handling, and upload size/multipart requirements.
 
-**Q34.3 [S] (Code)** What is wrong with this configuration?
+### Q34.3 [S] (Code) — Secrets in configuration
+**What is the security risk in this configuration, and how should the application obtain credentials instead?**
 
 ```json
 {
@@ -1696,41 +1308,47 @@ public async Task UploadAsync(string key, Stream data)
 }
 ```
 
-- **Q34.3.1:** What would you use instead?
+- Discuss secret scanning, credential revocation if exposed, role-based credentials, and handling non-AWS local development.
 
-**Q34.4 [S] (Code)** What is wrong with this call?
+### Q34.4 [S] (Code) — HTTP response handling
+**What behavior does this code guarantee, and what production concerns must be handled around it?**
 
 ```csharp
-var response = await httpClient.GetAsync(url);
+using var response = await httpClient.GetAsync(url, cancellationToken);
 response.EnsureSuccessStatusCode();
 ```
 
-- **Q34.4.1:** What resilience pattern is missing?
+- Discuss timeout/cancellation, status-specific handling, response-body ownership, bounded retries for transient failures, and idempotency.
+- Do not assume every HTTP call should be retried.
 
-**Q34.5 [S] (Code)** What is wrong with this method?
+### Q34.5 [S] (Code) — Nullable response and failure contract
+**How should this method define and handle a missing, unsuccessful, or invalid response?**
 
 ```csharp
-public async Task<Data> GetDataAsync()
+public async Task<Data?> GetDataAsync(CancellationToken cancellationToken)
 {
-    return await _httpClient.GetFromJsonAsync<Data>(url);
+    return await _httpClient.GetFromJsonAsync<Data>(url, cancellationToken);
 }
 ```
 
-- **Q34.5.1:** What is missing?
+- Discuss nullable return semantics, deserialization errors, HTTP exceptions, validation, and whether callers need a domain-specific result.
 
-**Q34.6 [S] (Code)** What is wrong with this handler?
+### Q34.6 [S] (Code) — Database write plus event publish
+**What failure window exists between the database write and event publication, and how would you make the operation reliable?**
 
 ```csharp
-public async Task ProcessMessageAsync(SQSMessage message)
+public async Task ProcessMessageAsync(SqsMessage message)
 {
     await _db.SaveAsync(message.Body);
     await _sns.PublishAsync(newEvent);
 }
 ```
 
-- **Q34.6.1:** What failure window exists?
+- Discuss crash timing, duplicate message delivery, transaction boundaries, an outbox, and idempotent side effects.
+- Explain why wrapping these two independent calls in ordinary application code does not create a distributed transaction.
 
-**Q34.7 [S] (Code)** What is wrong with this startup?
+### Q34.7 [S] (Code) — Host lifetime
+**What does this host startup code already handle, and what else would you verify for graceful shutdown of a worker?**
 
 ```csharp
 public static void Main(string[] args)
@@ -1740,412 +1358,326 @@ public static void Main(string[] args)
 }
 ```
 
-- **Q34.7.1:** What is missing for graceful shutdown?
+- Recognize that the generic host supports shutdown signals and hosted-service lifecycle; do not label this code defective without additional context.
+- Discuss cancellation propagation, stopping message intake, finishing or releasing in-flight work, and shutdown timeouts.
 
-**Q34.8 [S] (Code)** What is wrong with this HTTP client usage?
+### Q34.8 [S] (Code) — HTTP client lifetime
+**What problems can arise from creating an `HttpClient` per operation, and what lifetime strategy would you choose?**
 
 ```csharp
-public class MyService
+public async Task CallAsync(CancellationToken cancellationToken)
 {
-    public async Task CallAsync()
-    {
-        using var client = new HttpClient();
-        await client.GetAsync(url);
-    }
+    using var client = new HttpClient();
+    using var response = await client.GetAsync(url, cancellationToken);
+    response.EnsureSuccessStatusCode();
 }
 ```
 
-- **Q34.8.1:** What failure mode does this cause?
+- Discuss connection reuse, socket exhaustion, DNS refresh considerations, `IHttpClientFactory`, and long-lived clients with an appropriate handler lifetime.
 
-**Q34.9 [S] (Code)** What is wrong with this connection handling?
+### Q34.9 [S] (Code) — Database connection disposal
+**What is missing from this connection-creation method, and how does ADO.NET connection pooling affect the diagnosis?**
 
 ```csharp
-public SqlConnection GetConnection()
+public SqlConnection CreateConnection()
 {
     return new SqlConnection(connectionString);
 }
 ```
 
-- **Q34.9.1:** What RDS risk exists?
+- Explain that creating a `SqlConnection` is not inherently wrong because pooling is normally handled by the provider; callers must reliably dispose opened connections.
+- Discuss connection-string consistency, pool exhaustion, and limits under serverless concurrency.
 
-**Q34.10 [S] (Code)** What is wrong with this configuration retrieval?
+### Q34.10 [S] (Code) — Configuration retrieval
+**What concerns should be addressed when retrieving configuration from Parameter Store on the request path?**
 
 ```csharp
-public async Task<Config> GetConfigAsync()
+public async Task<string> GetParameterAsync(CancellationToken cancellationToken)
 {
-    return await _parameterStore.GetParameterAsync("config");
+    var response = await _ssm.GetParameterAsync(
+        new GetParameterRequest { Name = "/app/setting", WithDecryption = true },
+        cancellationToken);
+    return response.Parameter.Value;
 }
 ```
 
-- **Q34.10.1:** What is missing?
+- Discuss least-privilege access, decryption authorization, caching and refresh, throttling, startup failure behavior, and whether a given value is configuration or a secret.
 
-**Q34.11 [S] (Code)** What is missing from this application?
+### Q34.11 [S] (Code) — Health checks
+**What operational questions should determine which health endpoints this API exposes?**
 
 ```csharp
 app.MapGet("/", () => "Hello");
-// No health endpoint
+// No explicit readiness or liveness endpoint is configured.
 ```
 
-- **Q34.11.1:** What operational risk exists?
+- Discuss liveness versus readiness, load-balancer/orchestrator integration, dependency checks, and avoiding restart loops caused by checking every dependency in liveness.
 
-**Q34.12 [S] (Code)** What is wrong with this operation?
+### Q34.12 [S] (Code) — Async database access
+**What risks arise from synchronously blocking on asynchronous database work in an ASP.NET Core request path?**
 
 ```csharp
-public async Task<Order> GetOrderAsync(int id)
+public Order? GetOrder(int id)
 {
-    return await _db.Orders.FindAsync(id);
+    return _db.Orders.FindAsync(id).GetAwaiter().GetResult();
 }
 ```
 
-- **Q34.12.1:** What observability is missing?
+- Discuss thread starvation, scalability, exception behavior, cancellation, and the benefits of async all the way through.
 
-**Q34.13 [S] (Code)** What is wrong with this call?
+### Q34.13 [S] (Code) — Unbounded retry loop
+**What makes this retry loop unsafe, and how would you redesign it?**
 
 ```csharp
-public Order GetOrder(int id)
+for (var i = 0; i < 10; i++)
 {
-    return _db.Orders.FindAsync(id).Result;
+    try
+    {
+        return await _client.CallAsync(cancellationToken);
+    }
+    catch (Exception)
+    {
+        // ignored
+    }
 }
+
+throw new InvalidOperationException("Call failed after retries.");
 ```
 
-- **Q34.13.1:** What risk does this introduce?
+- Discuss exception classification, backoff with jitter, an end-to-end timeout budget, cancellation, logging, and retry amplification.
+- Explain why retries are dangerous for non-idempotent operations unless the operation has a deduplication contract.
 
-**Q34.14 [S] (Code)** What is missing from this call?
+### Q34.14 [S] (Code) — SQL credentials
+**What is risky about embedding database credentials in source code, and what other protections are needed after moving them to a secret store?**
 
 ```csharp
-var response = await _httpClient.GetAsync(url);
+var connectionString = "Server=mydb.example;User Id=admin;Password=secret123;";
 ```
 
-- **Q34.14.1:** What resilience pattern is missing?
+- Discuss credential rotation, least-privilege database users, TLS, secret redaction, and IAM database authentication where supported and appropriate.
 
-**Q34.15 [S] (Code)** What is wrong with this retry loop?
-
-```csharp
-for (int i = 0; i < 10; i++)
-{
-    try { return await _client.CallAsync(); }
-    catch { }
-}
-```
-
-- **Q34.15.1:** What amplification risk does this create?
-
-**Q34.16 [S] (Code)** What is wrong with this connection string?
+### Q34.15 [S] (Code) — DynamoDB lost update
+**How can concurrent calls overwrite each other's changes in this read-modify-write flow, and how would you prevent it?**
 
 ```csharp
-var connectionString = "Server=mydb...;User Id=admin;Password=secret123;";
-```
-
-- **Q34.16.1:** What would you use instead?
-
-**Q34.17 [S] (Code)** What is wrong with this DynamoDB update?
-
-```csharp
-var item = await _dynamoDb.GetItemAsync(id, key);
+var item = await repository.GetAsync(id, cancellationToken);
 item.Name = "updated";
-await _dynamoDb.PutItemAsync(item);
+await repository.PutAsync(item, cancellationToken);
 ```
 
-- **Q34.17.1:** What concurrency problem is present?
+- Discuss conditional writes, version attributes, update expressions, and whether the repository API preserves concurrency conditions.
 
-**Q34.18 [S] (Code)** What is wrong with this DynamoDB insert?
+### Q34.16 [S] (Code) — DynamoDB duplicate create
+**What correctness requirement determines whether this insert needs a condition or idempotency key?**
 
 ```csharp
-await _dynamoDb.PutItemAsync(new Item { Id = Guid.NewGuid().ToString() });
+await repository.PutAsync(
+    new Item { Id = Guid.NewGuid().ToString() },
+    cancellationToken);
 ```
 
-- **Q34.18.1:** What is missing from the design?
+- Explain that a random identifier does not by itself make a retried business operation idempotent; connect the idempotency key to the caller's logical operation.
 
-**Q34.19 [S] (Code)** What is wrong with this session handling?
+### Q34.17 [S] (Code) — In-process session state
+**Why is this in-memory session store unsafe for a scaled-out or restarted service, and when might local memory still be appropriate?**
 
 ```csharp
-public class CartService
+public sealed class CartService
 {
-    private static Dictionary<string, Cart> _carts = new();
+    private static readonly Dictionary<string, Cart> Carts = new();
 }
 ```
 
-- **Q34.19.1:** What risk exists in scaled-out hosting?
+- Discuss per-process state, thread safety, eviction, durability, tenant/user isolation, and a shared store or stateless design.
 
-**Q34.20 [S] (Code)** What is wrong with this configuration?
-
-```xml
-<appSettings>
-    <add key="Secret" value="hardcoded-secret" />
-</appSettings>
-```
-
-- **Q34.20.1:** What should be used instead?
-
-**Q34.21 [S] (Code)** What is wrong with this SQL connection?
-
-```csharp
-var connectionString = "Server=...;User Id=admin;Password=secret123;";
-```
-
-- **Q34.21.1:** What would you use instead?
-
-**Q34.22 [S] (Code)** What is wrong with this logging?
+### Q34.18 [S] (Code) — Correlation and sensitive logging
+**What telemetry is useful here, and how would you add it without leaking customer data or secrets?**
 
 ```csharp
 _logger.LogInformation("Processing order");
-// No correlation ID
 ```
 
-- **Q34.22.1:** What observability is missing?
+- Discuss structured fields, trace/correlation identifiers, order identifiers with appropriate data handling, log levels, redaction, and cardinality.
 
-**Q34.23 [S] (Code)** What is missing from this SQL call?
+### Q34.19 [S] (Code) — Database retry safety
+**What must be known before adding retries around this SQL operation?**
 
 ```csharp
-var result = await _sqlClient.ExecuteAsync(query);
+var result = await _sqlClient.ExecuteAsync(query, cancellationToken);
 ```
 
-- **Q34.23.1:** What resilience pattern is missing?
+- Discuss transient-error classification, command timeout, transaction state, idempotency, connection recovery, and the risk of retrying a write whose outcome is unknown.
 
-**Q34.24 [S] (Code)** What is missing from this external call?
+### Q34.20 [S] (Code) — Dependency isolation
+**How would you protect the application when an external dependency becomes slow or unavailable?**
 
 ```csharp
-public async Task CallExternalAsync()
+public async Task CallExternalAsync(CancellationToken cancellationToken)
 {
-    await _httpClient.GetAsync(externalUrl);
+    using var response = await _httpClient.GetAsync(externalUrl, cancellationToken);
+    response.EnsureSuccessStatusCode();
 }
 ```
 
-- **Q34.24.1:** What isolation pattern is missing?
+- Discuss timeouts, bounded retries, circuit breaking, bulkheads, concurrency limits, fallback behavior, and whether the operation can safely be degraded.
 
 ---
 
 ## 35. Scenario-Based Interviews
 
-Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+Use these for 20–40 minute discussions. Ask the candidate to clarify assumptions, prioritize containment, explain the evidence they would gather, compare options, and define measurable verification. Avoid repeating the same scenario in multiple service sections; use this section to assess end-to-end reasoning across boundaries.
 
-**Q35.1 [S] (Scenario)** An EC2 API returns 503 during traffic spikes.
+### Q35.1 [S] (Scenario) — API returns 503 under load
+**Scenario:** An EC2-hosted API returns intermittent 503 responses during traffic spikes. CPU averages look normal, but target health fluctuates.
 
-*Short alternative (optional):* "Tell me how you've debugged intermittent 503s on EC2."
+**Question:** Lead the investigation from ingress to downstream dependencies and recommend the smallest safe mitigation.
+- Which load-balancer, instance, application, and dependency signals would you correlate?
+- How would you distinguish capacity shortage, failed health checks, connection exhaustion, and a dependency outage?
+- What test would demonstrate that the issue is resolved?
 
-- **Q35.1.1:** How would you investigate?
-- **Q35.1.2:** What would you fix?
-- **Q35.1.3:** How would you prevent recurrence?
+### Q35.2 [S] (Scenario) — Serverless scale overwhelms a database
+**Scenario:** A Lambda-based API scales rapidly and exhausts its RDS connections, producing timeouts across otherwise healthy requests.
 
-**Q35.2 [S] (Scenario)** New ECS tasks start but fail the load balancer health check.
+**Question:** Restore service and redesign the capacity relationship between the API and database.
+- Estimate concurrency and connection demand; inspect connection reuse, transaction duration, and RDS Proxy behavior.
+- Compare reserved concurrency, queue buffering, pooling, query optimization, and alternative compute patterns.
+- Define a load test and alarm thresholds for preventing recurrence.
 
-- **Q35.2.1:** How would you diagnose?
-- **Q35.2.2:** What would you fix?
-- **Q35.2.3:** How would you prevent recurrence?
+### Q35.3 [S] (Scenario) — ECS deployment drops in-flight requests
+**Scenario:** New ECS tasks become healthy, but users see errors during rollout because old tasks stop while requests are still running.
 
-**Q35.3 [S] (Scenario)** A Lambda function times out even though its computation is quick.
+**Question:** Correct the deployment lifecycle across the application, ECS, and load balancer.
+- Discuss readiness, signal handling, target deregistration delay, service deployment configuration, and request duration.
+- Explain how you would test rollback and shutdown under realistic load.
 
-- **Q35.3.1:** How would you diagnose?
-- **Q35.3.2:** What would you fix?
-- **Q35.3.3:** How would you prevent recurrence?
+### Q35.4 [S] (Scenario) — Private S3 data exposure
+**Scenario:** Sensitive objects in S3 are reachable outside the intended application flow, and logs show requests from unexpected sources.
 
-**Q35.4 [S] (Scenario)** Lambda concurrency exhausts RDS connections.
+**Question:** Contain the exposure, establish the access path, and prevent recurrence.
+- Check policies, Block Public Access, ACLs where relevant, presigned URLs, CloudFront OAC, KMS permissions, and access logs.
+- Describe evidence collection, key/URL invalidation decisions, notification, and regression tests.
 
-- **Q35.4.1:** How would you investigate?
-- **Q35.4.2:** What would you change?
-- **Q35.4.3:** How would you prevent recurrence?
+### Q35.5 [S] (Scenario) — Duplicate payment from SQS
+**Scenario:** A consumer processes an SQS message, successfully charges a customer, and crashes before deleting the message. Redelivery triggers another attempt.
 
-**Q35.5 [S] (Scenario)** A Lambda has poor P99 cold starts.
+**Question:** Make the business operation safe under duplicate delivery and uncertain outcomes.
+- Identify the durable idempotency boundary, payment-provider support, message acknowledgment order, and reconciliation needs.
+- Explain why FIFO ordering or a longer visibility timeout alone does not guarantee exactly-once business effects.
 
-- **Q35.5.1:** How would you investigate?
-- **Q35.5.2:** What would you change?
-- **Q35.5.3:** How would you measure improvement?
+### Q35.6 [S] (Scenario) — Database commits but event is missing
+**Scenario:** An order commits in RDS, but downstream services never receive the SNS event after a process crash.
 
-**Q35.6 [S] (Scenario)** An application works locally but gets `AccessDenied` in ECS.
+**Question:** Redesign event publication and recovery while preserving transactional correctness.
+- Discuss outbox persistence, relay retries, event identity, consumer deduplication, and replay.
+- State how you would monitor and reconcile stuck unpublished events.
 
-- **Q35.6.1:** How would you diagnose?
-- **Q35.6.2:** What would you fix?
-- **Q35.6.3:** How would you prevent recurrence?
+### Q35.7 [S] (Scenario) — AWS credentials compromised
+**Scenario:** A long-lived AWS access key was committed to a public repository and may have been used by an unknown party.
 
-**Q35.7 [S] (Scenario)** NAT Gateway costs increase sharply after container scaling.
+**Question:** Lead containment, investigation, recovery, and prevention.
+- Explain revocation/deactivation, CloudTrail analysis, resource/persistence checks, affected secret rotation, and stakeholder communication.
+- Replace the underlying credential model with workload roles or short-lived federation and test the controls.
 
-- **Q35.7.1:** How would you investigate?
-- **Q35.7.2:** What would you change?
-- **Q35.7.3:** How would you prevent recurrence?
+### Q35.8 [S] (Scenario) — KMS denial despite S3 access
+**Scenario:** An application can read an S3 object according to its S3 policy but receives `AccessDenied` for an object encrypted with a customer-managed KMS key.
 
-**Q35.8 [S] (Scenario)** A DynamoDB table throttles despite unused capacity.
+**Question:** Diagnose the combined authorization path and restore only the required access.
+- Inspect the caller identity, KMS key policy, IAM permissions, grants, encryption context where relevant, and cross-account configuration.
+- Explain how to test both allowed and denied cases without granting broad decrypt access.
 
-- **Q35.8.1:** How would you diagnose?
-- **Q35.8.2:** What would you fix?
-- **Q35.8.3:** How would you prevent recurrence?
+### Q35.9 [S] (Scenario) — AWS cost anomaly
+**Scenario:** A new application release is followed by a large increase in monthly AWS cost, although user traffic changed only slightly.
 
-**Q35.9 [S] (Scenario)** Private S3 objects are publicly accessible by URL guessing.
+**Question:** Find the cost driver and choose optimizations without undermining reliability or observability.
+- Correlate cost categories with deployment changes, data transfer, NAT bytes, logs/metrics, retries, storage, and database usage.
+- Define a unit-cost measure and how you would guard it with alerts or budgets.
 
-- **Q35.9.1:** How would you contain?
-- **Q35.9.2:** What would you fix?
-- **Q35.9.3:** How would you prevent recurrence?
+### Q35.10 [S] (Scenario) — Regional outage and recovery
+**Scenario:** A regional outage affects a critical API. The application tier can be recreated elsewhere, but database replication is asynchronous and failover is untested.
 
-**Q35.10 [S] (Scenario)** An SQS consumer processes the same payment twice.
+**Question:** Lead the recovery decision and propose changes after the incident.
+- Use RTO, RPO, data integrity, dependency availability, DNS/traffic shift, write ownership, and business impact to choose the response.
+- Explain how to prevent split-brain, validate recovery, and rehearse failback safely.
 
-- **Q35.10.1:** How would you diagnose?
-- **Q35.10.2:** What would you fix?
-- **Q35.10.3:** How would you prevent recurrence?
+### Q35.11 [S] (Scenario) — EKS versus simpler compute
+**Scenario:** A startup wants to adopt EKS for a small group of APIs because Kubernetes is common in the market, but it has no team to operate the platform.
 
-**Q35.11 [S] (Scenario)** A dead-letter queue grows for hours without an alert.
+**Question:** Evaluate whether the operational and technical benefits justify the platform cost.
+- Compare ECS/Fargate, ECS on EC2, Lambda, and EKS using required capabilities, staffing, scaling, deployment, security, and exit costs.
+- Define evidence that would justify migration later.
 
-- **Q35.11.1:** How would you detect?
-- **Q35.11.2:** What would you implement?
-- **Q35.11.3:** How would you prevent recurrence?
+### Q35.12 [S] (Scenario) — Multi-cloud portability
+**Scenario:** An organization requires portability across cloud providers, while its product team wants to use AWS-native managed services for faster delivery.
 
-**Q35.12 [S] (Scenario)** An RDS commit succeeds but the SNS event is never sent.
+**Question:** Clarify which portability requirements are real and choose a defensible boundary between portable code and provider-specific services.
+- Compare application/API portability, data portability, operational portability, and exit cost.
+- Explain why recreating a common denominator across clouds can create complexity without delivering practical portability.
 
-- **Q35.12.1:** How would you diagnose?
-- **Q35.12.2:** What would you implement?
-- **Q35.12.3:** How would you prevent recurrence?
+### Q35.13 [S] (Scenario) — Large and small SaaS tenants
+**Scenario:** A SaaS platform serves a few very large customers and thousands of small customers. Large tenants cause queue backlogs and uneven database load.
 
-**Q35.13 [S] (Scenario)** An AWS access key is committed to a public repository.
+**Question:** Design tenancy controls that preserve fairness and isolate exceptional workloads without unnecessary per-tenant infrastructure.
+- Consider tenant-aware limits, queue partitioning, storage keys, noisy-neighbor monitoring, cells, dedicated tiers, onboarding, and offboarding.
+- Define how tenant isolation and cost are measured.
 
-- **Q35.13.1:** How would you contain?
-- **Q35.13.2:** What would you rotate?
-- **Q35.13.3:** How would you prevent recurrence?
+### Q35.14 [S] (Scenario) — Multi-AZ but not resilient
+**Scenario:** A service is deployed across multiple AZs, yet an outage occurs when a shared cache or outbound dependency fails.
 
-**Q35.14 [S] (Scenario)** A KMS-encrypted object produces `AccessDenied` despite correct S3 permissions.
+**Question:** Find the unmodeled dependencies and design proportionate resilience improvements.
+- Construct a dependency/failure-domain map and separate essential from optional dependencies.
+- Discuss multi-AZ placement, graceful degradation, connection behavior, quotas, and failure-injection tests.
 
-- **Q35.14.1:** How would you diagnose?
-- **Q35.14.2:** What would you fix?
-- **Q35.14.3:** How would you prevent recurrence?
+### Q35.15 [L] (Scenario) — Connect many VPCs and on-premises
+**Scenario:** An enterprise needs connectivity among multiple application VPCs, shared services, and on-premises networks, including some environments with overlapping IP ranges.
 
-**Q35.15 [S] (Scenario)** CloudWatch costs grow faster than traffic.
+**Question:** Design the routing, segmentation, DNS, and inspection model.
+- Compare Transit Gateway, VPC peering, PrivateLink, VPN/Direct Connect, and alternatives for overlapping CIDRs.
+- Explain blast radius, centralized versus distributed egress, ownership, and how failover is tested.
 
-- **Q35.15.1:** How would you investigate?
-- **Q35.15.2:** What would you optimize?
-- **Q35.15.3:** How would you prevent recurrence?
+### Q35.16 [L] (Scenario) — Global web application
+**Scenario:** A web application must deliver low latency to users in several continents, maintain availability through a regional outage, and keep regulated data within approved locations.
 
-**Q35.16 [S] (Scenario)** A Multi-AZ application fails because of a single NAT Gateway.
+**Question:** Propose an edge, traffic-routing, compute, and data architecture that meets those constraints.
+- Distinguish edge caching from moving dynamic computation closer to users.
+- Explain data residency, write ownership, regional failover/failback, and the measurements required to validate the design.
 
-- **Q35.16.1:** How would you diagnose?
-- **Q35.16.2:** What would you fix?
-- **Q35.16.3:** How would you prevent recurrence?
+### Q35.17 [L] (Scenario) — Real-time data platform
+**Scenario:** Operational systems need to expose near-real-time data for analytics without putting reporting load on transactional databases.
 
-**Q35.17 [S] (Scenario)** A regional outage affects a critical API.
+**Question:** Design data ingestion, processing, analytical storage, governance, and recovery.
+- Compare CDC/domain events, batch versus streaming, replay, schema evolution, data quality, access controls, and retention.
+- Define freshness, completeness, and cost objectives.
 
-- **Q35.17.1:** How would you respond?
-- **Q35.17.2:** What would you change?
-- **Q35.17.3:** How would you prepare for next time?
+### Q35.18 [L] (Scenario) — Platform engineering bottleneck
+**Scenario:** Every AWS infrastructure change requires a central platform ticket, so teams create unmanaged resources to meet delivery deadlines.
 
-**Q35.18 [S] (Scenario)** An ASP.NET Core service creates a new AWS SDK client per request.
+**Question:** Redesign the platform as a product with self-service and enforceable guardrails.
+- Identify golden paths, reusable modules, automated policy checks, account vending, documentation, support boundaries, and escape hatches.
+- Measure developer lead time, change safety, adoption, drift, security exceptions, and unit cost.
 
-- **Q35.18.1:** How would you diagnose?
-- **Q35.18.2:** What would you fix?
-- **Q35.18.3:** How would you prevent recurrence?
+### Q35.19 [L] (Scenario) — Legacy modernization with continuous delivery
+**Scenario:** A legacy application must move to AWS in stages, has a database with tight consistency requirements, and cannot tolerate a long outage.
 
-**Q35.19 [S] (Scenario)** A container drops requests during ECS deployment.
+**Question:** Propose a migration sequence that keeps the product releasable and limits irreversible cutover risk.
+- Cover dependency mapping, rehost/replatform/refactor choices, data synchronization, compatibility, rehearsals, cutover checks, rollback boundaries, and post-migration optimization.
 
-- **Q35.19.1:** How would you diagnose?
-- **Q35.19.2:** What would you fix?
-- **Q35.19.3:** How would you prevent recurrence?
+### Q35.20 [A] (Scenario) — Enterprise AWS architecture strategy
+**Scenario:** A regulated enterprise has many teams, acquisitions, legacy systems, uneven AWS maturity, and pressure to reduce cost while improving reliability.
 
-**Q35.20 [S] (Scenario)** A startup wants EKS for a small API estate.
+**Question:** Design an enterprise operating and architecture model that establishes strong security and reliability controls while preserving team ownership.
+- Define account and identity foundations, shared networking and observability, approved compute/data patterns, delivery guardrails, and exception governance.
+- Explain how you would phase adoption, handle acquisitions and regulated workloads, and measure real outcomes.
 
-- **Q35.20.1:** How would you evaluate?
-- **Q35.20.2:** What would you recommend?
-- **Q35.20.3:** What would you consider?
+### Q35.21 [A] (Scenario) — Decide between managed and self-managed platforms
+**Scenario:** A strategic workload could use AWS-native managed services or self-managed software on EC2/containers. The business values delivery speed but is concerned about lock-in and long-term operating cost.
 
-**Q35.21 [S] (Scenario)** An organization wants active-active multi-region writes for all services.
+**Question:** Lead a decision process that makes assumptions, alternatives, risks, and exit costs explicit.
+- Evaluate required capabilities, reliability model, staffing, security, data portability, failure recovery, cost over time, and vendor-specific dependencies.
+- Define a limited proof of concept, adoption sequence, and objective measures for revisiting the decision.
 
-- **Q35.21.1:** How would you evaluate?
-- **Q35.21.2:** What would you recommend?
-- **Q35.21.3:** What would you consider?
+### Q35.22 [A] (Scenario) — Multi-account, multi-region regulated workload
+**Scenario:** A regulated enterprise needs multiple AWS accounts, regional resiliency, centralized security evidence, and restrictions on where customer data can be stored or replicated.
 
-**Q35.22 [S] (Scenario)** A legacy application must migrate to AWS without a long outage.
-
-- **Q35.22.1:** How would you plan?
-- **Q35.22.2:** What would you do first?
-- **Q35.22.3:** How would you measure success?
-
-**Q35.23 [S] (Scenario)** An ASP.NET Core API must choose between ECS/Fargate and Lambda.
-
-- **Q35.23.1:** Which traffic, latency, execution, deployment, and cost characteristics decide?
-- **Q35.23.2:** What would you recommend?
-- **Q35.23.3:** What would you consider for the long term?
-
-**Q35.24 [S] (Scenario)** A company requires portability across clouds.
-
-- **Q35.24.1:** Which AWS managed-service benefits and exit costs would you make explicit?
-- **Q35.24.2:** What would you recommend?
-- **Q35.24.3:** How would you sequence the choice?
-
-**Q35.25 [S] (Scenario)** A SaaS platform has a few very large tenants and thousands of small tenants.
-
-- **Q35.25.1:** How would accounts, data partitions, queues, and cells limit noisy neighbors?
-- **Q35.25.2:** What would you design?
-- **Q35.25.3:** How would you handle onboarding and offboarding tenants?
-
-**Q35.26 [S] (Scenario)** A workload requires 99.99% availability, but its database is single-region.
-
-- **Q35.26.1:** Which failure modes and costs must be addressed?
-- **Q35.26.2:** What would you recommend?
-- **Q35.26.3:** How would you sequence the change?
-
-**Q35.27 [S] (Scenario)** Teams provision separate NAT Gateways, databases, and observability stacks with little governance.
-
-- **Q35.27.1:** What should a platform standardize?
-- **Q35.27.2:** What would you change?
-- **Q35.27.3:** How would you sequence adoption?
-
-**Q35.28 [S] (Scenario)** A central platform team is a bottleneck for all deployments.
-
-- **Q35.28.1:** How would you redesign ownership and self-service?
-- **Q35.28.2:** What would you change?
-- **Q35.28.3:** How would you measure progress?
-
-**Q35.29 [S] (Scenario)** Security wants centralized controls while teams need deployment autonomy.
-
-- **Q35.29.1:** Which organization, account, policy, and platform boundaries provide both?
-- **Q35.29.2:** What would you design?
-- **Q35.29.3:** How would you measure whether the balance is working?
-
-**Q35.30 [L] (Scenario)** A workload requires 99.99% availability, but its database is single-region.
-
-- **Q35.30.1:** Which failure modes and costs must be addressed?
-- **Q35.30.2:** What would you recommend?
-- **Q35.30.3:** How would you sequence the change?
-
-**Q35.31 [L] (Scenario)** A company must connect multiple VPCs and on-premises.
-
-- **Q35.31.1:** How would you design the network?
-- **Q35.31.2:** What would you change?
-- **Q35.31.3:** How would you measure effectiveness?
-
-**Q35.32 [L] (Scenario)** A web application must serve global users with low latency.
-
-- **Q35.32.1:** How would you design the architecture?
-- **Q35.32.2:** What would you change?
-- **Q35.32.3:** How would you measure effectiveness?
-
-**Q35.33 [L] (Scenario)** A company needs real-time analytics on operational data.
-
-- **Q35.33.1:** How would you design the data platform?
-- **Q35.33.2:** How would you handle governance?
-- **Q35.33.3:** How would you measure effectiveness?
-
-**Q35.34 [L] (Scenario)** A Multi-AZ architecture still fails because every component depends on one NAT Gateway or cache node.
-
-- **Q35.34.1:** How would you find hidden single points of failure?
-- **Q35.34.2:** What would you fix?
-- **Q35.34.3:** How would you prevent recurrence?
-
-**Q35.35 [A] (Scenario)** You are governing AWS for web and backend workloads across an enterprise with many teams, legacy systems, and regulatory obligations.
-
-- **Q35.35.1:** What would you standardize, and what would you leave to teams?
-- **Q35.35.2:** How would you handle regulated workloads?
-- **Q35.35.3:** How would you measure whether the standards are succeeding?
-- **Q35.35.4:** How would you evolve the standards over time without breaking teams?
-
-**Q35.36 [A] (Scenario)** You are choosing between AWS-native managed services and self-managed platforms for a new workload.
-
-- **Q35.36.1:** What evidence would you require?
-- **Q35.36.2:** What alternatives would you evaluate?
-- **Q35.36.3:** How would you sequence adoption if managed services are chosen?
-- **Q35.36.4:** How would you measure whether the choice was right?
-
-**Q35.37 [A] (Scenario)** You are designing a multi-account, multi-region AWS architecture for a regulated enterprise.
-
-- **Q35.37.1:** How would you handle organization hierarchy, network, identity, and observability?
-- **Q35.37.2:** How would you handle data residency and cross-region replication?
-- **Q35.37.3:** How would you handle failover and disaster recovery?
-- **Q35.37.4:** How would you measure success?
-
----
-
-*End of question bank.*
+**Question:** Design the architecture and operating model, including recovery and control validation.
+- Address organization hierarchy, workload identity, network and DNS, logging/monitoring, key ownership, data residency, replication boundaries, and emergency access.
+- Define RTO/RPO and test evidence; explain what happens when an approved Region or shared service is unavailable.
