@@ -1,1653 +1,1622 @@
-# Azure for Web and Backend Developers — Complete Interview Questions
+# Azure for Web and Backend Developers — Interview Question Bank
 
-Practical questions only. No repetition. Levels: **J** Junior · **M** Mid · **S** Senior · **L** Lead · **A** Architect. Follow-ups indented where they naturally occur in a real interview.
+**Purpose:** A curated, interview-ready question bank covering Azure fundamentals, identity and governance, compute options, data services, networking, messaging, observability, security, cost, deployment, and enterprise architecture for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+
+**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on Azure for web and backend workloads; Docker, Kubernetes internals, CI/CD, and OS fundamentals have separate banks, though cross-references are noted where useful.
 
 ---
 
-## 1. Prerequisites & Fundamentals
+## Table of Contents
 
-- **(J)** What is HTTP?
-  - What is HTTPS?
-- **(J)** What is DNS?
-  - How does DNS resolution work?
-- **(J)** What is TLS?
-  - Why does it matter?
-- **(J)** What is an IP address?
-  - What is CIDR notation?
-- **(M)** What is a REST API?
-  - What makes an API RESTful?
-- **(M)** What is a relational database?
-  - What is a NoSQL database?
-- **(M)** What is a container?
-  - How does it differ from a virtual machine?
-- **(S)** What is OAuth 2.0?
-  - What is OpenID Connect?
-- **(S)** What is infrastructure as code?
-  - Why is it important?
-- **(S)** What is observability?
-  - What are logs, metrics, and traces?
+1. [Cloud & Azure Fundamentals](#1-cloud--azure-fundamentals)
+2. [Azure Global Infrastructure](#2-azure-global-infrastructure)
+3. [Resource Hierarchy & Governance](#3-resource-hierarchy--governance)
+4. [Identity & Access Fundamentals](#4-identity--access-fundamentals)
+5. [Compute Options & Selection](#5-compute-options--selection)
+6. [App Service](#6-app-service)
+7. [Azure Functions](#7-azure-functions)
+8. [Containers on Azure](#8-containers-on-azure)
+9. [Azure Kubernetes Service](#9-azure-kubernetes-service)
+10. [Storage Services](#10-storage-services)
+11. [Blob Storage](#11-blob-storage)
+12. [Database Options & Selection](#12-database-options--selection)
+13. [Azure SQL Database](#13-azure-sql-database)
+14. [Azure Database for PostgreSQL](#14-azure-database-for-postgresql)
+15. [Azure Cosmos DB](#15-azure-cosmos-db)
+16. [Azure Managed Redis & Caching](#16-azure-managed-redis--caching)
+17. [Networking Fundamentals](#17-networking-fundamentals)
+18. [Traffic & Edge Services](#18-traffic--edge-services)
+19. [API Management](#19-api-management)
+20. [Messaging & Events](#20-messaging--events)
+21. [Service Bus](#21-service-bus)
+22. [Event Grid & Event Hubs](#22-event-grid--event-hubs)
+23. [Configuration & Secrets](#23-configuration--secrets)
+24. [Monitoring & Observability](#24-monitoring--observability)
+25. [Deployment & Infrastructure as Code](#25-deployment--infrastructure-as-code)
+26. [.NET on Azure](#26-net-on-azure)
+27. [Resilience & Multi-Region Architecture](#27-resilience--multi-region-architecture)
+28. [Security Architecture](#28-security-architecture)
+29. [Cost & Performance Optimization](#29-cost--performance-optimization)
+30. [Troubleshooting & Diagnostics](#30-troubleshooting--diagnostics)
+31. [Advanced Networking & Platform Services](#31-advanced-networking--platform-services)
+32. [Platform Engineering & Landing Zones](#32-platform-engineering--landing-zones)
+33. [Modernization & Enterprise Architecture](#33-modernization--enterprise-architecture)
+34. [Code Reading & Debugging](#34-code-reading--debugging)
+35. [Scenario-Based Interviews](#35-scenario-based-interviews)
+
+---
+
+## 1. Cloud & Azure Fundamentals
+
+**Q1.1 [J]** What is HTTP, and what is HTTPS?
+
+**Q1.2 [J]** What is DNS, and how does DNS resolution work?
+
+**Q1.3 [J]** What is TLS, and why does it matter?
+
+**Q1.4 [J]** What is an IP address, and what is CIDR notation?
+
+**Q1.5 [M]** What is a REST API, and what makes an API RESTful?
+
+**Q1.6 [M]** What is a relational database, and what is a NoSQL database?
+
+**Q1.7 [M]** What is a container, and how does it differ from a virtual machine?
+
+**Q1.8 [S]** What is OAuth 2.0, and what is OpenID Connect?
+
+**Q1.9 [S]** What is infrastructure as code, and why is it important?
+
+**Q1.10 [S]** What is observability, and what are logs, metrics, and traces?
+
+**Q1.11 [J]** What is elasticity, and what is scalability?
+
+**Q1.12 [J]** What is high availability, and what is fault tolerance?
+
+**Q1.13 [M]** What is a managed service, and what trade-offs does it introduce?
+
+**Q1.14 [M]** What is consumption-based pricing, and how does it differ from reserved capacity?
+
+**Q1.15 [S]** What is the Shared Responsibility Model, and how does it apply to different service types?
+
+**Q1.16 [S] (Scenario)** A team expects Azure to handle all security automatically.
+
+- **Q1.16.1:** What misunderstanding exists?
+- **Q1.16.2:** How would you clarify responsibility boundaries between Azure and the application team?
+
+**Q1.17 [L] (Scenario)** You are evaluating managed versus self-managed services for a workload.
+
+- **Q1.17.1:** What factors drive the choice?
+- **Q1.17.2:** How would you sequence migration to a managed service if the choice is correct?
+
+**Q1.18 [A] (Scenario)** You are governing cloud adoption across an enterprise.
+
+- **Q1.18.1:** What governance would you put in place?
+- **Q1.18.2:** How would you balance standardization against team autonomy?
 
 ---
 
 ## 2. Azure Global Infrastructure
 
-- **(J)** What is an Azure region?
-  - What is a geography?
-- **(J)** What is an Availability Zone?
-  - Why does it matter?
-- **(M)** What is a region pair?
-  - How does it affect disaster recovery?
-- **(M)** What is a regional service?
-  - What is a global service?
-- **(S)** How do service limits and quotas affect architecture?
-  - How would you plan for them?
-- **(S)** A workload requires 99.99% availability.
-  - Which regional and zonal capabilities must exist?
-- **(L)** How would you choose regions for a multi-region deployment?
-- **(A)** How would you govern regional strategy across an enterprise?
+**Q2.1 [J]** What is an Azure region, and what is a geography?
+
+**Q2.2 [J]** What is an Availability Zone, and why does it matter?
+
+**Q2.3 [M]** What is a region pair, and how does it affect disaster recovery?
+
+**Q2.4 [M]** What is a regional service, and what is a global service?
+
+**Q2.5 [S]** How do service limits and quotas affect architecture, and how would you plan for them?
+
+**Q2.6 [S] (Scenario)** A workload requires 99.99% availability.
+
+- **Q2.6.1:** Which regional and zonal capabilities must exist?
+- **Q2.6.2:** How would you verify the target is achievable?
+
+**Q2.7 [L] (Scenario)** You are choosing regions for a multi-region deployment.
+
+- **Q2.7.1:** What factors matter beyond latency?
+- **Q2.7.2:** How would you handle data residency?
+
+**Q2.8 [A] (Scenario)** You are governing regional strategy across an enterprise.
+
+- **Q2.8.1:** What would you standardize?
+- **Q2.8.2:** How would you handle teams that need unapproved regions?
 
 ---
 
 ## 3. Resource Hierarchy & Governance
 
-- **(J)** What is a Microsoft Entra tenant?
-  - What is a subscription?
-- **(J)** What is a resource group?
-  - What is a resource?
-- **(M)** What is a management group?
-  - How does policy inheritance work?
-- **(M)** What are tags?
-  - How would you use them?
-- **(S)** How do you organize subscriptions for a workload?
-  - What factors matter?
-- **(S)** A company has one subscription for everything.
-  - What risks exist?
-- **(S)** A team cannot identify who owns a resource.
-  - How would tagging and naming standards help?
-- **(L)** How would you design resource hierarchy for an enterprise?
-- **(A)** How would you govern resource organization across an enterprise?
+**Q3.1 [J]** What is a Microsoft Entra tenant, and what is a subscription?
 
----
+**Q3.2 [J]** What is a resource group, and what is a resource?
 
-## 4. Core Cloud Concepts
-
-- **(J)** What is elasticity?
-  - What is scalability?
-- **(J)** What is high availability?
-  - What is fault tolerance?
-- **(M)** What is a managed service?
-  - What trade-offs does it introduce?
-- **(M)** What is consumption-based pricing?
-  - How does it differ from reserved capacity?
-- **(S)** What is the Shared Responsibility Model?
-  - How does it apply to different service types?
-- **(S)** A team expects Azure to handle all security.
-  - What misunderstanding exists?
-- **(L)** How would you evaluate managed versus self-managed services?
-- **(A)** How would you govern cloud adoption across an enterprise?
+**Q3.3 [M]** What is a management group, and how does policy inheritance work?
 
----
+**Q3.4 [M]** What are tags, and how would you use them?
 
-## 5. Identity & Access Fundamentals
-
-- **(J)** What is Microsoft Entra ID?
-  - How does it differ from on-premises Active Directory?
-- **(J)** What is a user?
-  - What is a group?
-- **(J)** What is a service principal?
-  - What is a managed identity?
-- **(M)** What is Azure RBAC?
-  - What is a role assignment?
-- **(M)** What is a scope?
-  - How does inheritance work?
-- **(M)** What is least privilege?
-  - Why is it important?
-- **(S)** How do system-assigned and user-assigned managed identities differ?
-  - When would you use each?
-- **(S)** What is multi-factor authentication?
-  - How would you enforce it?
-- **(S)** An application uses a client secret to access Azure resources.
-  - How would you migrate to managed identity?
-- **(L)** How would you design identity architecture for a workload?
-- **(A)** How would you govern identity across an enterprise?
+**Q3.5 [S] (Scenario)** A company has one subscription for everything.
 
----
+- **Q3.5.1:** What risks exist?
+- **Q3.5.2:** How would you restructure subscriptions?
 
-## 6. Compute Options Overview
-
-- **(J)** What is Azure App Service?
-  - What is Azure Functions?
-- **(J)** What is Azure Container Apps?
-  - What is Azure Kubernetes Service?
-- **(J)** What is a virtual machine?
-  - When would you use one?
-- **(M)** How do you choose between App Service and Container Apps?
-  - What factors matter?
-- **(M)** How do you choose between Functions and Container Apps?
-  - What workload characteristics matter?
-- **(S)** What requirements justify AKS?
-  - What operational complexity does it introduce?
-- **(S)** A small API team is considering AKS.
-  - What alternatives should be evaluated first?
-- **(S)** A workload has unpredictable traffic spikes.
-  - Which compute options scale most efficiently?
-- **(L)** How would you design a compute strategy for a product?
-- **(A)** How would you govern compute choices across an enterprise?
+**Q3.6 [S] (Scenario)** A team cannot identify who owns a resource.
 
----
+- **Q3.6.1:** How would tagging and naming standards help?
+- **Q3.6.2:** How would you enforce them?
 
-## 7. App Service Fundamentals
-
-- **(J)** What is an App Service plan?
-  - What is a Web App?
-- **(J)** What is a runtime stack?
-  - What is an application setting?
-- **(M)** What is a deployment slot?
-  - How does a slot swap work?
-- **(M)** What is scale up?
-  - What is scale out?
-- **(S)** What is Always On?
-  - Why does it matter?
-- **(S)** What is a Health Check?
-  - How does it work?
-- **(S)** An App Service returns intermittent 503 responses during traffic spikes.
-  - How would you inspect plan capacity, autoscale, health, and downstream limits?
-- **(S)** A deployment-slot swap moves a production connection string into staging.
-  - Which slot-setting and release controls were missing?
-- **(L)** How would you design App Service for a production workload?
-- **(A)** How would you standardize App Service across an enterprise?
+**Q3.7 [S]** How do you organize subscriptions for a workload, and what factors matter?
 
----
+**Q3.8 [L] (Scenario)** You are designing resource hierarchy for an enterprise.
 
-## 8. Azure Functions Fundamentals
-
-- **(J)** What is a trigger?
-  - What is a binding?
-- **(J)** What is a Function App?
-  - What is a hosting plan?
-- **(M)** What is stateless execution?
-  - Why does it matter?
-- **(M)** What is an execution timeout?
-  - How would you handle long-running work?
-- **(S)** What is a cold start?
-  - How would you mitigate it?
-- **(S)** How does scaling work for Functions?
-  - What limits exist?
-- **(S)** A Function times out even though its own computation is quick.
-  - How would you investigate trigger behavior, dependencies, networking, and connection reuse?
-- **(S)** Function scaling opens too many Azure SQL connections.
-  - Which host concurrency, pooling, and architectural controls would you apply?
-- **(L)** How would you design a Function App for production?
-- **(A)** How would you govern Functions across an enterprise?
+- **Q3.8.1:** How would you structure tenants, management groups, and subscriptions?
+- **Q3.8.2:** How would you handle acquisitions?
 
----
+**Q3.9 [A] (Scenario)** You are governing resource organization across an enterprise.
 
-## 9. Container Fundamentals on Azure
-
-- **(J)** What is Azure Container Registry?
-  - What is a container image?
-- **(J)** What is a Container App?
-  - What is a revision?
-- **(M)** What is a Container Apps environment?
-  - What is ingress?
-- **(M)** What is a scale rule?
-  - How does scale to zero work?
-- **(S)** What is the difference between a revision and a deployment slot?
-- **(S)** How does traffic splitting work in Container Apps?
-- **(S)** A Container App revision starts successfully but receives no traffic.
-  - Which ingress, target port, health probe, and traffic-weight settings would you inspect?
-- **(S)** A Container App scales to zero and its first request violates the latency target.
-  - Would minimum replicas, prewarming, or another hosting model fit better?
-- **(L)** How would you design container hosting for a workload?
-- **(A)** How would you govern container platforms across an enterprise?
+- **Q3.9.1:** What governance would you put in place?
+- **Q3.9.2:** How would you measure compliance?
 
 ---
 
-## 10. Azure Kubernetes Service Overview
-
-- **(J)** What is Kubernetes?
-  - What is a pod?
-- **(M)** What is a node pool?
-  - What is a cluster?
-- **(M)** What is a deployment in Kubernetes?
-  - What is a service?
-- **(S)** What is ingress?
-  - How does it work in AKS?
-- **(S)** What is a namespace?
-  - How would you use them?
-- **(S)** An AKS proposal adds substantial operational work for a small API estate.
-  - Which App Service or Container Apps requirements should be evaluated first?
-- **(L)** When would you recommend AKS over managed alternatives?
-- **(A)** How would you govern Kubernetes adoption across an enterprise?
+## 4. Identity & Access Fundamentals
 
----
+**Q4.1 [J]** What is Microsoft Entra ID, and how does it differ from on-premises Active Directory?
 
-## 11. Storage Services
-
-- **(J)** What is a storage account?
-  - What is Blob Storage?
-- **(J)** What is Azure Files?
-  - What is Queue Storage?
-- **(M)** What is Table Storage?
-  - What is a managed disk?
-- **(M)** How do you choose between Blob, Files, and Disks?
-  - What access patterns matter?
-- **(S)** What are block blobs?
-  - What are append blobs?
-  - What are page blobs?
-- **(S)** A workload needs shared file access across multiple VMs.
-  - Which storage service would you choose?
-- **(L)** How would you design storage for a web application?
-- **(A)** How would you govern storage across an enterprise?
+**Q4.2 [J]** What is a user, and what is a group?
 
----
+**Q4.3 [J]** What is a service principal, and what is a managed identity?
 
-## 12. Blob Storage Fundamentals
-
-- **(J)** What is a container?
-  - What is a blob?
-- **(J)** What is a virtual directory?
-  - How does it differ from a real directory?
-- **(M)** What is an access tier?
-  - What is lifecycle management?
-- **(M)** What is versioning?
-  - What is soft delete?
-- **(S)** What is a Shared Access Signature?
-  - How does it work?
-- **(S)** What is a User Delegation SAS?
-  - How does it differ from an account SAS?
-- **(S)** What is public-access prevention?
-  - Why is it important?
-- **(S)** Users can download private blobs after a long-lived SAS leaks.
-  - How would user-delegation SAS, short expiry, scope, and revocation improve the design?
-- **(S)** Large browser uploads overwhelm the web application.
-  - How would direct block-blob upload change the request path?
-- **(L)** How would you design Blob Storage for a web application?
-- **(A)** How would you govern Blob Storage across an enterprise?
+**Q4.4 [M]** What is Azure RBAC, and what is a role assignment?
 
----
+**Q4.5 [M]** What is a scope, and how does inheritance work?
 
-## 13. Database Options Overview
-
-- **(J)** What is Azure SQL Database?
-  - What is Azure Database for PostgreSQL?
-- **(J)** What is Azure Cosmos DB?
-  - What is Azure Managed Redis?
-- **(M)** When would you choose a relational database?
-  - When would you choose a document database?
-- **(M)** What is a key-value store?
-  - When would you use one?
-- **(S)** How do you choose between Azure SQL and Cosmos DB?
-  - What workload characteristics matter?
-- **(S)** A workload needs global distribution with low latency.
-  - Which database options would you evaluate?
-- **(L)** How would you design a data strategy for a web application?
-- **(A)** How would you govern database choices across an enterprise?
+**Q4.6 [M]** What is least privilege, and why is it important?
 
----
+**Q4.7 [S]** How do system-assigned and user-assigned managed identities differ, and when would you use each?
 
-## 14. Azure SQL Database
-
-- **(J)** What is a service tier?
-  - What is a compute tier?
-- **(M)** What is zone redundancy?
-  - Why does it matter?
-- **(M)** What is point-in-time restore?
-  - How does it work?
-- **(S)** What is geo-replication?
-  - What is a failover group?
-- **(S)** What is connection pooling?
-  - Why is it important?
-- **(S)** Azure SQL CPU is low, but requests fail because the connection pool is exhausted.
-  - Which transaction, pooling, and application patterns would you inspect?
-- **(S)** A geo-replicated Azure SQL secondary returns stale data after a write.
-  - Which consistency requirement should determine the read endpoint?
-- **(S)** A failover group switches regions, but application errors continue.
-  - How should DNS, retries, pools, and idempotency behave?
-- **(S)** A schema migration locks a large production table.
-  - How would expand-and-contract deployment reduce the risk?
-- **(L)** How would you design Azure SQL for a production workload?
-- **(A)** How would you govern Azure SQL across an enterprise?
+**Q4.8 [S]** What is multi-factor authentication, and how would you enforce it?
 
----
+**Q4.9 [S] (Scenario)** An application uses a client secret to access Azure resources.
 
-## 15. Azure Database for PostgreSQL
-
-- **(J)** What is a flexible server?
-  - What is a single server?
-- **(M)** What is high availability?
-  - How does it work?
-- **(M)** What is read replica?
-  - When would you use one?
-- **(S)** What is connection pooling?
-  - How does PgBouncer help?
-- **(S)** A PostgreSQL workload has high read traffic.
-  - How would you scale reads?
-- **(S)** A migration from on-premises PostgreSQL is planned.
-  - What compatibility and operational factors matter?
-- **(L)** How would you design PostgreSQL for a production workload?
-- **(A)** How would you govern PostgreSQL across an enterprise?
+- **Q4.9.1:** How would you migrate to managed identity?
+- **Q4.9.2:** What would you change about the deployment pipeline?
 
----
+**Q4.10 [S]** What is workforce federation, customer identity, managed workload identity, cross-tenant access, Privileged Identity Management, and break-glass access?
 
-## 16. Azure Cosmos DB
-
-- **(J)** What is a container?
-  - What is an item?
-- **(J)** What is a partition key?
-  - Why is it important?
-- **(M)** What is a Request Unit?
-  - How is it consumed?
-- **(M)** What is a consistency level?
-  - How do they differ?
-- **(S)** What is a logical partition?
-  - What is a physical partition?
-- **(S)** What is a point read?
-  - Why is it more efficient than a query?
-- **(S)** What is an indexing policy?
-  - How would you customize it?
-- **(S)** What is optimistic concurrency?
-  - How do ETags support it?
-- **(S)** Cosmos DB returns frequent 429 responses despite low average usage.
-  - How would partition keys, hot partitions, and Request Units explain it?
-- **(S)** A Cosmos DB cross-partition query works in testing but becomes expensive in production.
-  - How would access patterns and partition design change?
-- **(S)** Concurrent Cosmos DB updates overwrite each other.
-  - How would ETags and conditional writes prevent lost updates?
-- **(L)** How would you design Cosmos DB for a production workload?
-- **(A)** How would you govern Cosmos DB across an enterprise?
+**Q4.11 [S] (Scenario)** Security wants centralized controls while teams need deployment autonomy.
 
----
+- **Q4.11.1:** Which tenant, subscription, policy, identity, and platform boundaries provide both?
+- **Q4.11.2:** How would you design the model?
 
-## 17. Azure Managed Redis
-
-- **(J)** What is a cache?
-  - Why is caching important?
-- **(M)** What is the cache-aside pattern?
-  - How does it work?
-- **(M)** What is expiration?
-  - What is invalidation?
-- **(S)** What is a cache stampede?
-  - How would you prevent it?
-- **(S)** What is session state?
-  - What are the trade-offs of storing it in cache?
-- **(S)** A cache is used for session state but sessions are lost during failover.
-  - How would you redesign session management?
-- **(L)** How would you design caching for a web application?
-- **(A)** How would you govern caching across an enterprise?
+**Q4.12 [L] (Scenario)** You are designing identity architecture for a workload.
 
----
+- **Q4.12.1:** How would you handle user identity, service identity, and workload identity separately?
+- **Q4.12.2:** How would you sequence adoption?
 
-## 18. Networking Fundamentals
-
-- **(J)** What is a Virtual Network?
-  - What is a subnet?
-- **(J)** What is a Network Security Group?
-  - What is a route table?
-- **(M)** What is a public IP address?
-  - What is a NAT Gateway?
-- **(M)** What is a Private Endpoint?
-  - How does it differ from a Service Endpoint?
-- **(S)** What is VNet peering?
-  - How does it work?
-- **(S)** What is a Private DNS zone?
-  - Why is it important?
-- **(S)** An App Service with VNet Integration cannot be reached privately from the VNet.
-  - What misunderstanding exists between outbound integration and inbound Private Endpoint?
-- **(S)** A service resolves a Private Endpoint to its public address.
-  - Which Private DNS link and name-resolution path would you inspect?
-- **(S)** An application in a subnet cannot reach the internet after forced tunneling.
-  - How would routes, firewall policy, NAT, and DNS explain it?
-- **(S)** Cloud clients intermittently exhaust outbound connections.
-  - How would SNAT ports, connection reuse, NAT Gateway, and private endpoints affect the diagnosis?
-- **(L)** How would you design networking for a web application?
-- **(A)** How would you govern networking across an enterprise?
+**Q4.13 [L] (Scenario)** You are designing identity architecture across a platform.
 
----
+- **Q4.13.1:** What would you standardize across workforce, customer, and workload identity?
+- **Q4.13.2:** How would you handle multi-tenant requirements?
+
+**Q4.14 [A] (Scenario)** You are governing identity across an enterprise.
 
-## 19. Traffic & API Services
-
-- **(J)** What is Azure Front Door?
-  - What is Application Gateway?
-- **(J)** What is Azure Load Balancer?
-  - What is API Management?
-- **(M)** What is Azure DNS?
-  - How does it work?
-- **(M)** How do you choose between Front Door and Application Gateway?
-  - What factors matter?
-- **(S)** What is a Web Application Firewall?
-  - When is it needed?
-- **(S)** What is TLS termination?
-  - Where should it occur?
-- **(S)** Front Door marks an origin unhealthy while direct requests succeed.
-  - Which host header, certificate, path, and probe behavior would you verify?
-- **(S)** Application Gateway returns 502 for healthy application instances.
-  - Which backend protocol, probe, DNS, and timeout evidence would you inspect?
-- **(S)** Front Door serves stale static assets after deployment.
-  - How would immutable asset names and cache policy change the release model?
-- **(L)** How would you design traffic routing for a web application?
-- **(A)** How would you govern edge services across an enterprise?
+- **Q4.14.1:** What governance would you put in place?
+- **Q4.14.2:** How would you measure effectiveness?
 
 ---
 
-## 20. API Management
-
-- **(J)** What is an API?
-  - What is an operation?
-- **(M)** What is a product?
-  - What is a subscription?
-- **(M)** What is a policy?
-  - How does it work?
-- **(S)** What is JWT validation?
-  - How would you configure it?
-- **(S)** What is rate limiting?
-  - What is a quota?
-- **(S)** What is request transformation?
-  - When would you use it?
-- **(S)** What is caching in API Management?
-  - How does it work?
-- **(S)** An API Management subscription key is treated as end-user authentication.
-  - What security boundary is missing?
-- **(L)** How would you design API Management for a platform?
-- **(A)** How would you govern APIs across an enterprise?
+## 5. Compute Options & Selection
 
----
+**Q5.1 [J]** What is Azure App Service, and what is Azure Functions?
 
-## 21. Messaging & Events Overview
-
-- **(J)** What is Service Bus?
-  - What is Event Grid?
-- **(J)** What is Event Hubs?
-  - What is Queue Storage?
-- **(M)** What is a queue?
-  - What is publish-subscribe?
-- **(M)** What is an event stream?
-  - How does it differ from a queue?
-- **(S)** How do you choose between Service Bus, Event Grid, Event Hubs, and Queue Storage?
-  - What delivery, ordering, and replay needs matter?
-- **(S)** A workload needs ordered message processing.
-  - Which service and features would you use?
-- **(L)** How would you design messaging for a distributed application?
-- **(A)** How would you govern messaging across an enterprise?
+**Q5.2 [J]** What is Azure Container Apps, and what is Azure Kubernetes Service?
 
----
+**Q5.3 [J]** What is a virtual machine, and when would you use one?
 
-## 22. Service Bus
-
-- **(J)** What is a queue?
-  - What is a topic?
-- **(J)** What is a subscription?
-  - How does it differ from a queue?
-- **(M)** What is peek-lock receive mode?
-  - How does it work?
-- **(M)** What is a dead-letter queue?
-  - When does a message go there?
-- **(S)** What is lock duration?
-  - What happens when a lock expires?
-- **(S)** What is duplicate detection?
-  - How does it differ from consumer idempotency?
-- **(S)** What are sessions?
-  - When would you use them?
-- **(S)** A Service Bus consumer processes the same payment message twice.
-  - How would idempotency and lock duration address different causes?
-- **(S)** A message lock expires during slow processing and another instance receives the message.
-  - How should renewal and handler duration be designed?
-- **(S)** A dead-letter queue grows for hours without an alert.
-  - What telemetry, replay, and operator workflow should exist?
-- **(L)** How would you design Service Bus for a production workload?
-- **(A)** How would you govern Service Bus across an enterprise?
+**Q5.4 [M]** How do you choose between App Service and Container Apps, and what factors matter?
 
----
+**Q5.5 [M]** How do you choose between Functions and Container Apps, and what workload characteristics matter?
 
-## 23. Event Grid & Event Hubs
-
-- **(J)** What is an event?
-  - What is a publisher?
-  - What is a subscriber?
-- **(M)** What is an event subscription?
-  - What is filtering?
-- **(M)** What is a partition?
-  - What is a consumer group?
-- **(S)** What is checkpointing?
-  - How does it work?
-- **(S)** What is Capture?
-  - When would you use it?
-- **(S)** Event Grid delivers duplicate or out-of-order notifications.
-  - What assumptions must the handler avoid?
-- **(S)** One Event Hubs partition is overloaded because a single customer produces most events.
-  - How would partition-key design change?
-- **(L)** How would you design event-driven architecture?
-- **(A)** How would you govern events across an enterprise?
+**Q5.6 [S]** What requirements justify AKS, and what operational complexity does it introduce?
 
----
+**Q5.7 [S] (Scenario)** A small API team is considering AKS.
 
-## 24. Configuration & Secrets
-
-- **(J)** What is an application setting?
-  - What is a connection string?
-- **(J)** What is Azure Key Vault?
-  - What is Azure App Configuration?
-- **(M)** What is a secret?
-  - What is a key?
-  - What is a certificate?
-- **(M)** What is a Key Vault reference?
-  - How does it work?
-- **(S)** What is a managed identity?
-  - How does it access Key Vault?
-- **(S)** What is secret rotation?
-  - How would you automate it?
-- **(S)** An application has secrets in source code.
-  - How would you remediate?
-- **(S)** A Key Vault firewall change blocks production during secret refresh.
-  - How would caching, private access, and rollout controls reduce impact?
-- **(L)** How would you design configuration and secret management?
-- **(A)** How would you govern secrets across an enterprise?
+- **Q5.7.1:** What alternatives should be evaluated first?
+- **Q5.7.2:** What evidence would justify AKS?
 
----
+**Q5.8 [S] (Scenario)** A workload has unpredictable traffic spikes.
 
-## 25. Monitoring & Observability
-
-- **(J)** What is Azure Monitor?
-  - What is Application Insights?
-- **(J)** What is a Log Analytics workspace?
-  - What is an alert?
-- **(M)** What is the Activity Log?
-  - How does it differ from application logs?
-- **(M)** What is a metric?
-  - What is a trace?
-- **(S)** What is distributed tracing?
-  - How does it work?
-- **(S)** What is KQL?
-  - How would you use it?
-- **(S)** What is sampling?
-  - How does adaptive sampling work?
-- **(S)** API latency rises, but average response time remains normal.
-  - How would Application Insights percentiles and dependency traces reveal tail latency?
-- **(S)** Adaptive sampling hides rare critical failures.
-  - Which telemetry should remain unsampled or use separate metrics?
-- **(S)** Log Analytics cost doubles after a release.
-  - How would table volume, verbosity, retention, and data-collection rules identify the cause?
-- **(S)** An alert fires during every deployment and responders ignore it.
-  - How would thresholds, deployment annotations, and runbooks improve it?
-- **(L)** How would you design observability for a web application?
-- **(A)** How would you govern observability across an enterprise?
+- **Q5.8.1:** Which compute options scale most efficiently?
+- **Q5.8.2:** What would you measure to compare them?
 
----
+**Q5.9 [S] (Scenario)** A team wants AKS mainly because it is considered the enterprise standard.
 
-## 26. Deployment Fundamentals
-
-- **(J)** What is an immutable artifact?
-  - Why is immutability important?
-- **(J)** What is a container image?
-  - How is it versioned?
-- **(M)** What is a deployment slot?
-  - What is a revision?
-- **(M)** What is infrastructure as code?
-  - Why is it important?
-- **(S)** What is Bicep?
-  - What is an ARM template?
-  - What is Terraform?
-- **(S)** What is a what-if deployment?
-  - How does it work?
-- **(S)** What is blue-green deployment?
-  - What is canary deployment?
-- **(S)** How do application and database deployments remain backward compatible?
-- **(L)** How would you design a deployment strategy?
-- **(A)** How would you govern deployments across an enterprise?
+- **Q5.9.1:** Which requirements justify its operational complexity?
+- **Q5.9.2:** What would you recommend?
 
----
+**Q5.10 [L] (Scenario)** You are designing a compute strategy for a product.
 
-## 27. .NET on Azure
-
-- **(J)** What is the Azure SDK for .NET?
-  - What is `Azure.Identity`?
-- **(M)** What is `DefaultAzureCredential`?
-  - How does it find a credential?
-- **(M)** How do you deploy ASP.NET Core to App Service?
-  - How do you deploy to Container Apps?
-- **(S)** How should Azure SDK clients be reused?
-  - Why does it matter?
-- **(S)** How should EF Core connection pooling interact with Azure SQL limits?
-- **(S)** How should a .NET Service Bus consumer handle duplicate delivery?
-- **(S)** An ASP.NET Core service creates a new `BlobServiceClient` for every request.
-  - What connection and resource issues can client reuse prevent?
-- **(S)** `DefaultAzureCredential` selects an unexpected developer credential locally.
-  - How would you make local identity behavior explicit without changing production code?
-- **(S)** EF Core transient retries repeat an operation that also sends a Service Bus message.
-  - How would transaction and idempotency boundaries change?
-- **(S)** A .NET isolated Function stores database and SDK clients in reusable services.
-  - Which state is safe across invocations?
-- **(S)** A Container App ignores its termination signal and drops requests during revision rollout.
-  - How should ASP.NET Core graceful shutdown work?
-- **(S)** A Service Bus processor abandons messages after cancellation and repeatedly redelivers them.
-  - How should settlement, lock renewal, and shutdown coordinate?
-- **(S)** App Configuration refresh causes a burst of Key Vault requests.
-  - How should caching and refresh intervals be designed?
-- **(L)** How would you design a .NET application for Azure?
-- **(A)** How would you standardize .NET on Azure across an enterprise?
+- **Q5.10.1:** How would you balance operational cost against capability?
+- **Q5.10.2:** How would you handle workloads that span multiple compute models?
 
----
+**Q5.11 [A] (Scenario)** You are governing compute choices across an enterprise.
 
-## 28. Caching Strategies
-
-- **(J)** What is caching?
-  - Why is it important?
-- **(M)** What is cache-aside?
-  - What is write-through?
-- **(M)** What is expiration?
-  - What is sliding expiration?
-- **(S)** What is cache invalidation?
-  - How would you handle it?
-- **(S)** What is a cache stampede?
-  - How would you prevent it?
-- **(S)** A cache is used for session state but sessions are lost during failover.
-  - How would you redesign session management?
-- **(L)** How would you design caching for a web application?
-- **(A)** How would you govern caching across an enterprise?
+- **Q5.11.1:** What standards would you set?
+- **Q5.11.2:** How would you handle teams that resist?
 
 ---
 
-## 29. Resilience Patterns
-
-- **(J)** What is a retry?
-  - Why is it important?
-- **(M)** What is exponential backoff?
-  - What is jitter?
-- **(M)** What is a circuit breaker?
-  - How does it work?
-- **(S)** What is a timeout?
-  - How would you set one?
-- **(S)** What is bulkhead isolation?
-  - When would you use it?
-- **(S)** What is rate limiting?
-  - What is load shedding?
-- **(S)** A downstream service is slow but not failing.
-  - How would timeout, retry, and circuit breaker policies interact?
-- **(S)** Retries make an outage worse.
-  - How would you prevent retry storms?
-- **(L)** How would you design resilience for a distributed application?
-- **(A)** How would you govern resilience across an enterprise?
+## 6. App Service
 
----
+**Q6.1 [J]** What is an App Service plan, and what is a Web App?
 
-## 30. Multi-Region Architecture
-
-- **(J)** What is a multi-region deployment?
-  - Why would you use one?
-- **(M)** What is active-passive?
-  - What is active-active?
-- **(M)** What is RTO?
-  - What is RPO?
-- **(S)** What is data replication?
-  - How does it work?
-- **(S)** What is conflict resolution?
-  - When is it needed?
-- **(S)** A workload requires 99.99% availability, but its data tier is single-region.
-  - Which failure modes and costs must be addressed?
-- **(S)** An organization wants active-active multi-region writes for every service.
-  - Which workloads justify the conflict and operational complexity?
-- **(S)** A regional outage affects a critical API.
-  - How would RTO, RPO, data replication, and Front Door failover determine the response?
-- **(L)** How would you design a multi-region architecture?
-- **(A)** How would you govern multi-region strategy across an enterprise?
+**Q6.2 [J]** What is a runtime stack, and what is an application setting?
 
----
+**Q6.3 [M]** What is a deployment slot, and how does a slot swap work?
 
-## 31. Security Architecture
-
-- **(J)** What is a firewall?
-  - What is a Web Application Firewall?
-- **(M)** What is DDoS Protection?
-  - How does it work?
-- **(M)** What is Defender for Cloud?
-  - What does it provide?
-- **(S)** What is Microsoft Sentinel?
-  - How does it integrate?
-- **(S)** What is a private endpoint?
-  - Why is it more secure than a public endpoint?
-- **(S)** What is egress restriction?
-  - Why is it important?
-- **(S)** A storage account is reachable publicly despite Private Endpoints.
-  - Which public network and firewall settings remain relevant?
-- **(S)** A leaked service-principal secret is used from an unexpected location.
-  - How would you contain it and migrate to workload federation?
-- **(S)** A CI pipeline can assign itself broader Azure roles.
-  - Which deployment identity and role-assignment permissions should be restricted?
-- **(L)** How would you design security architecture for a web application?
-- **(A)** How would you govern security across an enterprise?
+**Q6.4 [M]** What is scale up, and what is scale out?
 
----
+**Q6.5 [S]** What is Always On, and why does it matter?
 
-## 32. Cost Optimization
-
-- **(J)** What is consumption-based pricing?
-  - What is a reservation?
-- **(M)** What is Azure Savings Plan?
-  - How does it differ from a reservation?
-- **(M)** What is Cost Management?
-  - How would you use it?
-- **(S)** What are common cost drivers for web applications?
-  - How would you optimize them?
-- **(S)** What is data egress?
-  - How can it become expensive?
-- **(S)** What is Log Analytics ingestion cost?
-  - How would you control it?
-- **(S)** Cosmos DB and Application Insights dominate the monthly bill.
-  - Which usage and unit-cost metrics would you inspect first?
-- **(S)** A workload is over-provisioned but under-utilized.
-  - How would you rightsize it?
-- **(L)** How would you design cost optimization for a workload?
-- **(A)** How would you govern cost across an enterprise?
+**Q6.6 [S]** What is a Health Check, and how does it work?
 
----
+**Q6.7 [S] (Scenario)** An ASP.NET Core API on App Service returns intermittent 503 responses during traffic spikes.
 
-## 33. Performance Optimization
-
-- **(J)** What is latency?
-  - What is throughput?
-- **(M)** What is a latency budget?
-  - How would you use one?
-- **(M)** What is compression?
-  - When would you use it?
-- **(S)** What is connection reuse?
-  - Why is it important?
-- **(S)** What is asynchronous offloading?
-  - When would you use it?
-- **(S)** What is data locality?
-  - How does it affect performance?
-- **(S)** A web application has high tail latency.
-  - How would you investigate?
-- **(L)** How would you design for performance?
-- **(A)** How would you govern performance across an enterprise?
+- **Q6.7.1:** How would you inspect plan capacity, autoscale, health, and downstream limits?
+- **Q6.7.2:** What would you change?
 
----
+**Q6.8 [S] (Scenario)** A deployment-slot swap moves a production connection string into staging.
 
-## 34. Troubleshooting Method
-
-- **(S)** How would you trace a request from DNS to application?
-- **(S)** What is the Activity Log used for?
-- **(S)** How would you use Application Insights to diagnose an issue?
-- **(S)** What is Network Watcher?
-  - How would you use it?
-- **(S)** What is Resource Health?
-  - What is Service Health?
-- **(S)** How would you diagnose a 403 response?
-- **(S)** How would you diagnose a 503 response?
-- **(S)** How would you diagnose a timeout?
-- **(S)** A deployment succeeds but users report errors.
-  - How would you investigate?
-- **(L)** How would you troubleshoot a complex Azure issue?
-- **(A)** How would you govern troubleshooting across an enterprise?
+- **Q6.8.1:** Which slot-setting and release controls were missing?
+- **Q6.8.2:** What would you fix?
 
----
+**Q6.9 [S]** What is instance warm-up, and why does it matter?
 
-## 35. Advanced Networking
-
-- **(S)** What is hub-and-spoke topology?
-  - Why is it used?
-- **(S)** What is Virtual WAN?
-  - How does it differ from hub-and-spoke?
-- **(S)** What is centralized egress?
-  - Why is it important?
-- **(S)** What is Azure Firewall?
-  - How does it work?
-- **(S)** What is Private Link?
-  - How does it work?
-- **(S)** What is Private DNS resolution?
-  - How does it work across VNets?
-- **(S)** What is NSG flow logging?
-  - How would you use it?
-- **(S)** What is hybrid connectivity?
-  - How would you design it?
-- **(S)** What causes SNAT port exhaustion?
-  - How would you prevent it?
-- **(L)** How would you design network architecture for a web application?
-- **(A)** How would you govern network architecture across an enterprise?
+**Q6.10 [S]** How do you choose an autoscale signal, and what factors matter?
 
----
+**Q6.11 [S]** What is per-app scaling, and how does it differ from plan-level scaling?
 
-## 36. Advanced App Service & Container Apps
-
-- **(S)** What is instance warm-up?
-  - Why does it matter?
-- **(S)** How do you choose an autoscale signal?
-  - What factors matter?
-- **(S)** What is per-app scaling?
-  - How does it differ from plan-level scaling?
-- **(S)** What is KEDA-based scaling in Container Apps?
-  - How does it work?
-- **(S)** How does revision traffic and rollback work?
-- **(S)** How would you protect downstream capacity?
-- **(S)** What is zone-redundant hosting?
-  - How does it work?
-- **(S)** A Container App scales to zero and its first request violates the latency target.
-  - Would minimum replicas, prewarming, or another hosting model fit better?
-- **(L)** How would you design scalable hosting for a workload?
-- **(A)** How would you govern hosting across an enterprise?
+**Q6.12 [S]** What is zone-redundant hosting, and how does it work?
 
----
+**Q6.13 [L] (Scenario)** You are designing App Service for a production workload.
 
-## 37. Advanced Functions & Event-Driven Reliability
-
-- **(S)** What are trigger-specific delivery semantics?
-- **(S)** How does host instance scaling work?
-- **(S)** What are concurrency controls?
-- **(S)** What is batch processing?
-- **(S)** What is partial failure behavior?
-- **(S)** What is duplicate invocation?
-- **(S)** What is Durable Functions orchestration determinism?
-- **(S)** What are storage-provider dependencies?
-- **(S)** What is idempotent activity design?
-- **(S)** A Durable Functions orchestration behaves differently during replay.
-  - Which nondeterministic code should move into activities?
-- **(L)** How would you design reliable event-driven processing?
-- **(A)** How would you govern event-driven architecture across an enterprise?
+- **Q6.13.1:** What plan, slots, scaling, and health settings would you standardize?
+- **Q6.13.2:** How would you handle release strategy?
 
----
+**Q6.14 [A] (Scenario)** You are standardizing App Service across an enterprise.
 
-## 38. Advanced Azure SQL Performance & Resilience
-
-- **(S)** What is a connection limit?
-  - What is a worker limit?
-- **(S)** What is Query Store?
-  - How would you use it?
-- **(S)** What is an execution plan?
-  - How would you analyze it?
-- **(S)** What is read scale-out?
-  - When would you use it?
-- **(S)** What is an elastic pool?
-  - When would you use one?
-- **(S)** What is geo-replication lag?
-  - How would you monitor it?
-- **(S)** What is online schema evolution?
-- **(S)** What are retry and transaction boundaries?
-- **(S)** What is restore testing?
-  - Why is it important?
-- **(S)** A schema migration locks a large production table.
-  - How would expand-and-contract deployment reduce the risk?
-- **(L)** How would you design Azure SQL for high performance?
-- **(A)** How would you govern database performance across an enterprise?
+- **Q6.14.1:** What would you enforce, and what would you recommend?
+- **Q6.14.2:** How would you handle teams with unusual needs?
 
 ---
 
-## 39. Advanced Cosmos DB Design
-
-- **(S)** What are hierarchical partition keys?
-- **(S)** What are synthetic partition keys?
-- **(S)** How do you estimate Request Units?
-- **(S)** What is autoscale throughput?
-- **(S)** What is query fan-out?
-- **(S)** What are global secondary indexing alternatives?
-- **(S)** What is multi-region writes?
-- **(S)** What is conflict resolution?
-- **(S)** What is session-token propagation?
-- **(S)** What is Change Feed Processor?
-- **(S)** What is integrated cache?
-  - What are the trade-offs?
-- **(S)** A Cosmos DB cross-partition query works in testing but becomes expensive in production.
-  - How would access patterns and partition design change?
-- **(L)** How would you design Cosmos DB for global scale?
-- **(A)** How would you govern Cosmos DB across an enterprise?
+## 7. Azure Functions
 
----
+**Q7.1 [J]** What is a trigger, and what is a binding?
 
-## 40. Advanced Event-Driven Reliability
-
-- **(S)** What is at-least-once delivery?
-- **(S)** What is an idempotency key?
-- **(S)** What is the Transactional Outbox pattern?
-- **(S)** What are Service Bus transactions?
-- **(S)** What is message ordering scope?
-- **(S)** What is lock-loss recovery?
-- **(S)** What is poison-message quarantine?
-- **(S)** What is schema evolution?
-- **(S)** What is replay and repair?
-- **(S)** What is eventual-consistency observability?
-- **(S)** A database transaction commits, but its Service Bus event is never sent.
-  - How would a Transactional Outbox close the dual-write gap?
-- **(L)** How would you design reliable event-driven integration?
-- **(A)** How would you govern event-driven reliability across an enterprise?
+**Q7.2 [J]** What is a Function App, and what is a hosting plan?
 
----
+**Q7.3 [M]** What is stateless execution, and why does it matter?
 
-## 41. Advanced Resilience Patterns
-
-- **(S)** What is a timeout budget?
-- **(S)** What is retry with exponential backoff and jitter?
-- **(S)** What is a circuit breaker?
-- **(S)** What is bulkhead isolation?
-- **(S)** What is rate limiting?
-- **(S)** What is load shedding?
-- **(S)** What is queue-based load leveling?
-- **(S)** What is graceful degradation?
-- **(S)** What is zone-redundant design?
-- **(S)** A zone-redundant application still fails because every request depends on one non-zonal component.
-  - How would you find the hidden failure domain?
-- **(S)** A queue buffers an outage but creates a massive recovery backlog.
-  - How would consumer scaling and downstream protection balance recovery speed?
-- **(L)** How would you design resilient distributed systems?
-- **(A)** How would you govern resilience across an enterprise?
+**Q7.4 [M]** What is an execution timeout, and how would you handle long-running work?
 
----
+**Q7.5 [S]** What is a cold start, and how would you mitigate it?
 
-## 42. Advanced Security Architecture
-
-- **(S)** What is a managed identity?
-  - What is workload federation?
-- **(S)** What is Key Vault key lifecycle?
-  - What is secret lifecycle?
-- **(S)** What are customer-managed keys?
-  - When would you use them?
-- **(S)** What is Private Link?
-  - How does it secure access?
-- **(S)** What are WAF policies?
-  - How would you configure them?
-- **(S)** What is DDoS Protection?
-  - How does it work?
-- **(S)** What is Defender for Cloud?
-  - What does it provide?
-- **(S)** What is Microsoft Sentinel?
-  - How would you integrate it?
-- **(S)** What are egress restrictions?
-- **(S)** What is just-in-time privileged access?
-- **(S)** A regulated system requires approvals, but releases must remain frequent.
-  - How would you automate evidence and use risk-based gates?
-- **(L)** How would you design security architecture for a regulated workload?
-- **(A)** How would you govern security across an enterprise?
+**Q7.6 [S]** How does scaling work for Functions, and what limits exist?
 
----
+**Q7.7 [S] (Scenario)** A Function times out even though its own computation is quick.
 
-## 43. Supply-Chain Security
-
-- **(S)** What is container registry scanning?
-- **(S)** What is dependency scanning?
-- **(S)** What are signed images?
-- **(S)** What is a federated CI/CD identity?
-- **(S)** What are protected deployment environments?
-- **(S)** What is immutable artifact promotion?
-- **(S)** What is a software bill of materials?
-- **(S)** A popular third-party pipeline action is compromised.
-  - How would version pinning, provenance, and runner isolation reduce exposure?
-- **(L)** How would you design supply-chain security?
-- **(A)** How would you govern supply-chain security across an enterprise?
+- **Q7.7.1:** How would you investigate trigger behavior, dependencies, networking, and connection reuse?
+- **Q7.7.2:** What would you fix?
 
----
+**Q7.8 [S] (Scenario)** Function scaling opens too many Azure SQL connections.
 
-## 44. Observability at Scale
-
-- **(S)** What is a service-level indicator?
-  - What is a service-level objective?
-- **(S)** What is sampling?
-  - What is adaptive sampling?
-- **(S)** What are high-cardinality controls?
-- **(S)** What are Log Analytics table plans?
-  - What is retention?
-- **(S)** What is workspace topology?
-- **(S)** What is cross-resource correlation?
-- **(S)** What are deployment markers?
-- **(S)** How would you prevent alert fatigue?
-- **(S)** API latency rises, but average response time remains normal.
-  - How would Application Insights percentiles and dependency traces reveal tail latency?
-- **(L)** How would you design observability at scale?
-- **(A)** How would you govern observability across an enterprise?
+- **Q7.8.1:** Which host concurrency, pooling, and architectural controls would you apply?
+- **Q7.8.2:** What would you change?
 
----
+**Q7.9 [S]** What are trigger-specific delivery semantics, host instance scaling, concurrency controls, and batch processing?
 
-## 45. Advanced Deployment
-
-- **(S)** What is a slot swap?
-  - What is warm-up?
-- **(S)** What is Container Apps revision traffic?
-- **(S)** What are Front Door weighted origins?
-- **(S)** What are feature flags?
-- **(S)** What are backward-compatible API changes?
-- **(S)** What are backward-compatible schema changes?
-- **(S)** What is automated health evaluation?
-- **(S)** What are infrastructure rollback limits?
-- **(S)** What is disaster-recovery deployment parity?
-- **(S)** A deployment-slot swap moves a production connection string into staging.
-  - Which slot-setting and release controls were missing?
-- **(L)** How would you design advanced deployment for a workload?
-- **(A)** How would you govern deployment across an enterprise?
+**Q7.10 [S]** What is partial-failure behavior, duplicate invocation, Durable Functions orchestration determinism, storage-provider dependencies, and idempotent activity design?
 
----
+**Q7.11 [S] (Scenario)** A Durable Functions orchestration behaves differently during replay.
 
-## 46. Platform Engineering on Azure
-
-- **(S)** What is an internal developer platform?
-- **(S)** What is a landing zone?
-  - What is subscription vending?
-- **(S)** What are approved Bicep or Terraform modules?
-- **(S)** What are deployment templates?
-- **(S)** What are observability defaults?
-- **(S)** What are security and cost guardrails?
-- **(S)** What is developer self-service?
-- **(S)** What are escape hatches?
-- **(S)** Teams create separate networks, gateways, identities, and logging without common controls.
-  - What should a landing zone and platform standardize?
-- **(S)** A central platform team is a bottleneck for all deployments.
-  - How would you redesign ownership and self-service?
-- **(L)** How would you build a platform on Azure?
-- **(A)** How would you govern platform engineering across an enterprise?
+- **Q7.11.1:** Which nondeterministic code should move into activities?
+- **Q7.11.2:** What would you fix?
 
----
+**Q7.12 [L] (Scenario)** You are designing a Function App for production.
 
-## 47. Production Readiness
-
-- **(S)** What are service-level objectives?
-- **(S)** What is capacity planning?
-  - What is quota review?
-- **(S)** What is dependency failure behavior?
-- **(S)** What is backup and restore evidence?
-- **(S)** What is a security review?
-- **(S)** What is a cost forecast?
-- **(S)** What is operational ownership?
-- **(S)** What is a rollback plan?
-  - What is a recovery plan?
-- **(S)** A workload is about to go to production.
-  - What readiness checks would you require?
-- **(L)** How would you design production readiness?
-- **(A)** How would you govern production readiness across an enterprise?
+- **Q7.12.1:** What hosting plan, concurrency, networking, and connection settings would you standardize?
+- **Q7.12.2:** How would you handle long-running work?
 
----
+**Q7.13 [L] (Scenario)** You are designing reliable event-driven processing.
 
-## 48. Incident Leadership
-
-- **(S)** What is containment?
-- **(S)** What is evidence preservation?
-- **(S)** What is cross-service correlation?
-- **(S)** What is Azure support escalation?
-- **(S)** What is customer communication?
-- **(S)** What are post-incident corrective actions?
-- **(S)** What is systemic prevention?
-- **(S)** A production incident affects multiple services.
-  - How would you lead the response?
-- **(L)** How would you lead an incident?
-- **(A)** How would you govern incident response across an enterprise?
+- **Q7.13.1:** What patterns would you standardize for idempotency and retries?
+- **Q7.13.2:** How would you test reliability?
 
----
+**Q7.14 [A] (Scenario)** You are governing Functions across an enterprise.
 
-## 49. FinOps Collaboration
-
-- **(S)** What is unit economics?
-- **(S)** What is cost attribution?
-- **(S)** What are architecture cost drivers?
-- **(S)** What is commitment utilization?
-- **(S)** What is waste elimination?
-- **(S)** What are performance-cost trade-offs?
-- **(S)** What is cost anomaly response?
-- **(S)** Cosmos DB and Application Insights dominate the monthly bill.
-  - Which usage and unit-cost metrics would you inspect first?
-- **(L)** How would you collaborate with FinOps?
-- **(A)** How would you govern cost across an enterprise?
+- **Q7.14.1:** What governance would you put in place?
+- **Q7.14.2:** How would you measure effectiveness?
 
----
+**Q7.15 [A] (Scenario)** You are governing event-driven architecture across an enterprise.
 
-## 50. Modernization
-
-- **(S)** What is rehost?
-  - What is refactor?
-  - What is rearchitect?
-  - What is rebuild?
-  - What is replace?
-- **(S)** What is a strangler migration?
-- **(S)** What is Azure Migrate?
-- **(S)** What is database migration?
-- **(S)** What is dual-run?
-- **(S)** What is rollback?
-- **(S)** What is managed-service adoption?
-- **(S)** A legacy application must move to Azure without a long outage.
-  - How would rehost, managed-service adoption, and incremental refactoring be sequenced?
-- **(L)** How would you plan a modernization?
-- **(A)** How would you govern modernization across an enterprise?
+- **Q7.15.1:** What standards would you set?
+- **Q7.15.2:** How would you handle teams that resist?
 
 ---
 
-## 51. Enterprise Hierarchy & Landing Zones
-
-- **(S)** What is an Entra tenant strategy?
-- **(S)** What are management groups?
-- **(S)** What are subscriptions by workload and environment?
-- **(S)** What is resource-group ownership?
-- **(S)** What is Azure Policy inheritance?
-- **(S)** What are central platform subscriptions?
-- **(S)** What are security and log-archive boundaries?
-- **(S)** A company has no landing zone.
-  - How would you design one?
-- **(L)** How would you design enterprise hierarchy?
-- **(A)** How would you govern enterprise hierarchy across an organization?
+## 8. Containers on Azure
 
----
+**Q8.1 [J]** What is Azure Container Registry, and what is a container image?
 
-## 52. Identity Architecture
-
-- **(S)** What is workforce federation?
-- **(S)** What is customer identity?
-- **(S)** What are managed workload identities?
-- **(S)** What is cross-tenant access?
-- **(S)** What is Privileged Identity Management?
-- **(S)** What is break-glass access?
-- **(S)** What is central policy with subscription isolation?
-- **(S)** Security wants centralized controls while teams need deployment autonomy.
-  - Which tenant, subscription, policy, identity, and platform boundaries provide both?
-- **(L)** How would you design identity architecture?
-- **(A)** How would you govern identity across an enterprise?
+**Q8.2 [J]** What is a Container App, and what is a revision?
 
----
+**Q8.3 [M]** What is a Container Apps environment, and what is ingress?
 
-## 53. Network Architecture
-
-- **(S)** What is hub-and-spoke?
-  - What is Virtual WAN?
-- **(S)** What is Private Link service exposure?
-- **(S)** What is centralized egress?
-  - What is distributed egress?
-- **(S)** What are Azure Firewall and WAF boundaries?
-- **(S)** What is Private DNS architecture?
-- **(S)** What is hybrid connectivity?
-- **(S)** What is network segmentation?
-- **(S)** What is DDoS protection?
-- **(S)** A company must connect multiple VNets and on-premises.
-  - How would you design the network?
-- **(L)** How would you design network architecture?
-- **(A)** How would you govern network architecture across an enterprise?
+**Q8.4 [M]** What is a scale rule, and how does scale to zero work?
 
----
+**Q8.5 [S]** What is the difference between a revision and a deployment slot?
 
-## 54. Web Platform Architecture
-
-- **(S)** What is a Front Door edge tier?
-- **(S)** What is API Management?
-- **(S)** What are App Service, Container Apps, and Functions?
-- **(S)** What are domain-aligned data stores?
-- **(S)** What is asynchronous integration?
-- **(S)** What is shared observability?
-- **(S)** What is self-service delivery?
-- **(S)** A web application must serve global users with low latency.
-  - How would you design the architecture?
-- **(L)** How would you design a web platform?
-- **(A)** How would you govern web platform architecture across an enterprise?
+**Q8.6 [S]** How does traffic splitting work in Container Apps?
 
----
+**Q8.7 [S] (Scenario)** A Container App revision starts successfully but receives no traffic.
 
-## 55. Multi-Region Architecture (Advanced)
-
-- **(S)** What are business RTO and RPO?
-- **(S)** What are regional service capabilities?
-- **(S)** What is Front Door traffic routing?
-- **(S)** What is stateless compute replication?
-- **(S)** What is data replication?
-- **(S)** What is a conflict strategy?
-- **(S)** What is failover orchestration?
-- **(S)** What is failback?
-- **(S)** A workload requires 99.99% availability, but its data tier is single-region.
-  - Which failure modes and costs must be addressed?
-- **(S)** An organization wants active-active multi-region writes for every service.
-  - Which workloads justify the conflict and operational complexity?
-- **(L)** How would you design multi-region architecture?
-- **(A)** How would you govern multi-region architecture across an enterprise?
+- **Q8.7.1:** Which ingress, target port, health probe, and traffic-weight settings would you inspect?
+- **Q8.7.2:** What would you change?
 
+**Q8.8 [S] (Scenario)** A Container App scales to zero and its first request violates the latency target.
+
+- **Q8.8.1:** Would minimum replicas, prewarming, or another hosting model fit better?
+- **Q8.8.2:** What would you recommend?
+
+**Q8.9 [S]** What is KEDA-based scaling in Container Apps, and how does it work?
+
+**Q8.10 [S]** How does revision traffic and rollback work?
+
+**Q8.11 [S]** How would you protect downstream capacity?
+
+**Q8.12 [L] (Scenario)** You are designing container hosting for a workload.
+
+- **Q8.12.1:** Which host, scaling, and ingress settings would you standardize?
+- **Q8.12.2:** How would you handle cold start?
+
+**Q8.13 [A] (Scenario)** You are governing container platforms across an enterprise.
+
+- **Q8.13.1:** What would you standardize?
+- **Q8.13.2:** How would you handle teams with different container needs?
+
 ---
+
+## 9. Azure Kubernetes Service
+
+**Q9.1 [J]** What is Kubernetes, and what is a pod?
+
+**Q9.2 [M]** What is a node pool, and what is a cluster?
+
+**Q9.3 [M]** What is a deployment in Kubernetes, and what is a service?
+
+**Q9.4 [S]** What is ingress, and how does it work in AKS?
+
+**Q9.5 [S]** What is a namespace, and how would you use them?
+
+**Q9.6 [S] (Scenario)** An AKS proposal adds substantial operational work for a small API estate.
 
-## 56. Security Architecture (Advanced)
-
-- **(S)** What are preventive controls?
-  - What are detective controls?
-  - What are responsive controls?
-- **(S)** What are organization-wide activity and diagnostic logs?
-- **(S)** What are Defender for Cloud and Sentinel?
-- **(S)** What is Key Vault ownership?
-- **(S)** What is a data perimeter?
-- **(S)** What is workload and tenant isolation?
-- **(S)** What is supply-chain trust?
-- **(S)** What is incident-response access?
-- **(S)** A regulated system requires approvals, but releases must remain frequent.
-  - How would you automate evidence and use risk-based gates?
-- **(L)** How would you design security architecture?
-- **(A)** How would you govern security architecture across an enterprise?
+- **Q9.6.1:** Which App Service or Container Apps requirements should be evaluated first?
+- **Q9.6.2:** What would you recommend?
 
+**Q9.7 [L] (Scenario)** You are deciding when to recommend AKS over managed alternatives.
+
+- **Q9.7.1:** What requirements justify AKS?
+- **Q9.7.2:** How would you sequence adoption?
+
+**Q9.8 [A] (Scenario)** You are governing Kubernetes adoption across an enterprise.
+
+- **Q9.8.1:** What governance would you put in place?
+- **Q9.8.2:** How would you handle teams that resist?
+
 ---
+
+## 10. Storage Services
+
+**Q10.1 [J]** What is a storage account, and what is Blob Storage?
+
+**Q10.2 [J]** What is Azure Files, and what is Queue Storage?
+
+**Q10.3 [M]** What is Table Storage, and what is a managed disk?
 
-## 57. Data Platform Architecture
-
-- **(S)** What are operational workloads?
-  - What are analytical workloads?
-- **(S)** What is data ownership?
-  - What is data sharing?
-- **(S)** What is streaming ingestion?
-  - What is batch ingestion?
-- **(S)** What is governance?
-  - What is cataloging?
-- **(S)** What is encryption?
-  - What is retention?
-- **(S)** What is data residency?
-- **(S)** What is backup isolation?
-- **(S)** A company needs real-time analytics on operational data.
-  - How would you design the data platform?
-- **(L)** How would you design a data platform?
-- **(A)** How would you govern data architecture across an enterprise?
+**Q10.4 [M]** How do you choose between Blob, Files, and Disks, and what access patterns matter?
 
+**Q10.5 [S]** What are block blobs, append blobs, and page blobs?
+
+**Q10.6 [S] (Scenario)** A workload needs shared file access across multiple VMs.
+
+- **Q10.6.1:** Which storage service would you choose?
+- **Q10.6.2:** What would you consider about protocol, performance, and cost?
+
+**Q10.7 [L] (Scenario)** You are designing storage for a web application.
+
+- **Q10.7.1:** How would you choose between services for different data types?
+- **Q10.7.2:** How would you handle lifecycle and access control?
+
+**Q10.8 [A] (Scenario)** You are governing storage across an enterprise.
+
+- **Q10.8.1:** What governance would you put in place?
+- **Q10.8.2:** How would you measure compliance?
+
 ---
+
+## 11. Blob Storage
 
-## 58. Reliability Architecture
-
-- **(S)** What are availability targets by user journey?
-- **(S)** What are failure domains?
-- **(S)** What are bulkheads?
-  - What are cells?
-- **(S)** What is queue buffering?
-- **(S)** What is dependency degradation?
-- **(S)** What is regional evacuation?
-- **(S)** What is disaster-recovery validation?
-- **(S)** A zone-redundant application still fails because every request depends on one non-zonal component.
-  - How would you find the hidden failure domain?
-- **(L)** How would you design reliability architecture?
-- **(A)** How would you govern reliability across an enterprise?
+**Q11.1 [J]** What is a container, and what is a blob?
 
+**Q11.2 [J]** What is a virtual directory, and how does it differ from a real directory?
+
+**Q11.3 [M]** What is an access tier, and what is lifecycle management?
+
+**Q11.4 [M]** What is versioning, and what is soft delete?
+
+**Q11.5 [S]** What is a Shared Access Signature, and how does it work?
+
+**Q11.6 [S]** What is a User Delegation SAS, and how does it differ from an account SAS?
+
+**Q11.7 [S]** What is public-access prevention, and why is it important?
+
+**Q11.8 [S] (Scenario)** Users can download private blobs after a long-lived SAS leaks.
+
+- **Q11.8.1:** How would user-delegation SAS, short expiry, scope, and revocation improve the design?
+- **Q11.8.2:** What would you change?
+
+**Q11.9 [S] (Scenario)** Large browser uploads overwhelm the web application.
+
+- **Q11.9.1:** How would direct block-blob upload change the request path?
+- **Q11.9.2:** What would you implement?
+
+**Q11.10 [L] (Scenario)** You are designing Blob Storage for a web application.
+
+- **Q11.10.1:** What would you standardize for access, lifecycle, and upload patterns?
+- **Q11.10.2:** How would you handle sensitive data?
+
+**Q11.11 [A] (Scenario)** You are governing Blob Storage across an enterprise.
+
+- **Q11.11.1:** What standards would you set?
+- **Q11.11.2:** How would you handle teams that resist?
+
 ---
+
+## 12. Database Options & Selection
+
+**Q12.1 [J]** What is Azure SQL Database, and what is Azure Database for PostgreSQL?
 
-## 59. Governance
-
-- **(S)** What is Azure Policy?
-- **(S)** What are infrastructure modules?
-- **(S)** What is tagging?
-  - What is ownership?
-- **(S)** What are service and region restrictions?
-- **(S)** What are security and cost guardrails?
-- **(S)** What are architecture decision records?
-- **(S)** What are Well-Architected reviews?
-- **(S)** What is exception ownership?
-  - What is exception expiration?
-- **(S)** A central team approves every resource deployment.
-  - How would you move to guardrails?
-- **(L)** How would you design governance?
-- **(A)** How would you govern across an enterprise?
+**Q12.2 [J]** What is Azure Cosmos DB, and what is Azure Managed Redis?
 
+**Q12.3 [M]** When would you choose a relational database, and when would you choose a document database?
+
+**Q12.4 [M]** What is a key-value store, and when would you use one?
+
+**Q12.5 [S]** How do you choose between Azure SQL and Cosmos DB, and what workload characteristics matter?
+
+**Q12.6 [S] (Scenario)** A workload needs global distribution with low latency.
+
+- **Q12.6.1:** Which database options would you evaluate?
+- **Q12.6.2:** What trade-offs would you explain?
+
+**Q12.7 [L] (Scenario)** You are designing a data strategy for a web application.
+
+- **Q12.7.1:** How would you assign data to the right store?
+- **Q12.7.2:** How would you handle consistency and operational concerns?
+
+**Q12.8 [A] (Scenario)** You are governing database choices across an enterprise.
+
+- **Q12.8.1:** What governance would you put in place?
+- **Q12.8.2:** How would you handle teams that resist?
+
 ---
+
+## 13. Azure SQL Database
+
+**Q13.1 [J]** What is a service tier, and what is a compute tier?
+
+**Q13.2 [M]** What is zone redundancy, and why does it matter?
+
+**Q13.3 [M]** What is point-in-time restore, and how does it work?
+
+**Q13.4 [S]** What is geo-replication, and what is a failover group?
+
+**Q13.5 [S]** What is connection pooling, and why is it important?
+
+**Q13.6 [S] (Scenario)** Azure SQL CPU is low, but requests fail because the connection pool is exhausted.
+
+- **Q13.6.1:** Which transaction, pooling, and application patterns would you inspect?
+- **Q13.6.2:** What would you change?
+
+**Q13.7 [S] (Scenario)** A geo-replicated Azure SQL secondary returns stale data after a write.
+
+- **Q13.7.1:** Which consistency requirement should determine the read endpoint?
+- **Q13.7.2:** What would you change?
+
+**Q13.8 [S] (Scenario)** A failover group switches regions, but application errors continue.
+
+- **Q13.8.1:** How should DNS, retries, pools, and idempotency behave?
+- **Q13.8.2:** What would you fix?
+
+**Q13.9 [S] (Scenario)** A schema migration locks a large production table.
+
+- **Q13.9.1:** How would expand-and-contract deployment reduce the risk?
+- **Q13.9.2:** What would you change?
+
+**Q13.10 [S]** What is a connection limit, a worker limit, Query Store, an execution plan, and read scale-out?
+
+**Q13.11 [S]** What is an elastic pool, and when would you use one?
+
+**Q13.12 [S]** What is geo-replication lag, and how would you monitor it?
+
+**Q13.13 [S]** What is online schema evolution, retry and transaction boundaries, and restore testing?
+
+**Q13.14 [L] (Scenario)** You are designing Azure SQL for a production workload.
+
+- **Q13.14.1:** What tier, HA, and scaling settings would you standardize?
+- **Q13.14.2:** How would you handle schema migration?
+
+**Q13.15 [L] (Scenario)** You are designing Azure SQL for high performance.
+
+- **Q13.15.1:** How would you identify and remove bottlenecks?
+- **Q13.15.2:** How would you test performance?
+
+**Q13.16 [A] (Scenario)** You are governing Azure SQL across an enterprise.
 
-## 60. Architecture Outcomes
-
-- **(S)** What is availability?
-- **(S)** What is security?
-- **(S)** What is performance?
-- **(S)** What is deployment autonomy?
-- **(S)** What is recovery capability?
-- **(S)** What is developer productivity?
-- **(S)** What is cost efficiency?
-- **(S)** What is operational complexity?
-- **(S)** How would you measure architecture outcomes?
-- **(L)** How would you design for architecture outcomes?
-- **(A)** How would you govern architecture outcomes across an enterprise?
+- **Q13.16.1:** What governance would you put in place?
+- **Q13.16.2:** How would you measure compliance?
 
+**Q13.17 [A] (Scenario)** You are governing database performance across an enterprise.
+
+- **Q13.17.1:** What standards would you set?
+- **Q13.17.2:** How would you handle teams that resist?
+
 ---
+
+## 14. Azure Database for PostgreSQL
+
+**Q14.1 [J]** What is a flexible server, and what is a single server?
+
+**Q14.2 [M]** What is high availability, and how does it work?
+
+**Q14.3 [M]** What is a read replica, and when would you use one?
+
+**Q14.4 [S]** What is connection pooling, and how does PgBouncer help?
+
+**Q14.5 [S] (Scenario)** A PostgreSQL workload has high read traffic.
 
-## 61. Scenario-Based Questions — Compute & Deployment Failures
-
-**S1. App Service 503s During Traffic Spikes**
-An ASP.NET Core API on App Service returns intermittent 503 responses during traffic spikes.
-- How would you inspect plan capacity, autoscale, health, and downstream limits?
-- What would you change?
-
-**S2. Slot Swap Moves Connection String**
-A deployment-slot swap moves a production connection string into staging.
-- Which slot-setting and release controls were missing?
-- What would you fix?
-
-**S3. Container App Revision Receives No Traffic**
-A Container App revision starts successfully but receives no traffic.
-- Which ingress, target port, health probe, and traffic-weight settings would you inspect?
-- What would you change?
-
-**S4. Container App Cold Start Latency**
-A Container App scales to zero and its first request violates the latency target.
-- Would minimum replicas, prewarming, or another hosting model fit better?
-- What would you recommend?
-
-**S5. Function Timeout Despite Fast Computation**
-A Function times out even though its own computation is quick.
-- How would you investigate trigger behavior, dependencies, networking, and connection reuse?
-- What would you fix?
-
-**S6. Function Scaling Exhausts SQL Connections**
-Function scaling opens too many Azure SQL connections.
-- Which host concurrency, pooling, and architectural controls would you apply?
-- What would you change?
-
-**S7. Durable Functions Replay Nondeterminism**
-A Durable Functions orchestration behaves differently during replay.
-- Which nondeterministic code should move into activities?
-- What would you fix?
-
-**S8. AKS for Small API Estate**
-An AKS proposal adds substantial operational work for a small API estate.
-- Which App Service or Container Apps requirements should be evaluated first?
-- What would you recommend?
+- **Q14.5.1:** How would you scale reads?
+- **Q14.5.2:** What consistency trade-offs arise?
 
+**Q14.6 [S] (Scenario)** A migration from on-premises PostgreSQL is planned.
+
+- **Q14.6.1:** What compatibility and operational factors matter?
+- **Q14.6.2:** How would you sequence the migration?
+
+**Q14.7 [L] (Scenario)** You are designing PostgreSQL for a production workload.
+
+- **Q14.7.1:** What HA, scaling, and pooling settings would you standardize?
+- **Q14.7.2:** How would you test the design?
+
+**Q14.8 [A] (Scenario)** You are governing PostgreSQL across an enterprise.
+
+- **Q14.8.1:** What governance would you put in place?
+- **Q14.8.2:** How would you handle teams that resist?
+
 ---
+
+## 15. Azure Cosmos DB
+
+**Q15.1 [J]** What is a container, and what is an item?
+
+**Q15.2 [J]** What is a partition key, and why is it important?
+
+**Q15.3 [M]** What is a Request Unit, and how is it consumed?
+
+**Q15.4 [M]** What is a consistency level, and how do they differ?
+
+**Q15.5 [S]** What is a logical partition, and what is a physical partition?
+
+**Q15.6 [S]** What is a point read, and why is it more efficient than a query?
+
+**Q15.7 [S]** What is an indexing policy, and how would you customize it?
+
+**Q15.8 [S]** What is optimistic concurrency, and how do ETags support it?
+
+**Q15.9 [S] (Scenario)** Cosmos DB returns frequent 429 responses despite low average usage.
+
+- **Q15.9.1:** How would partition keys, hot partitions, and Request Units explain it?
+- **Q15.9.2:** What would you fix?
+
+**Q15.10 [S] (Scenario)** A Cosmos DB cross-partition query works in testing but becomes expensive in production.
+
+- **Q15.10.1:** How would access patterns and partition design change?
+- **Q15.10.2:** What would you change?
+
+**Q15.11 [S] (Scenario)** Concurrent Cosmos DB updates overwrite each other.
+
+- **Q15.11.1:** How would ETags and conditional writes prevent lost updates?
+- **Q15.11.2:** What would you implement?
+
+**Q15.12 [S]** What are hierarchical partition keys, synthetic partition keys, autoscale throughput, query fan-out, global secondary indexing alternatives, multi-region writes, conflict resolution, session-token propagation, Change Feed Processor, and integrated cache?
+
+**Q15.13 [L] (Scenario)** You are designing Cosmos DB for a production workload.
+
+- **Q15.13.1:** How would you choose partition keys and consistency?
+- **Q15.13.2:** How would you handle hot partitions and cost?
 
-## 62. Scenario-Based Questions — Networking & Request-Path Troubleshooting
-
-**S9. VNet Integration vs Private Endpoint Confusion**
-An App Service with VNet Integration cannot be reached privately from the VNet.
-- What misunderstanding exists between outbound integration and inbound Private Endpoint?
-- What would you change?
-
-**S10. Private Endpoint Resolves to Public Address**
-A service resolves a Private Endpoint to its public address.
-- Which Private DNS link and name-resolution path would you inspect?
-- What would you fix?
-
-**S11. Forced Tunneling Blocks Internet**
-An application in a subnet cannot reach the internet after forced tunneling.
-- How would routes, firewall policy, NAT, and DNS explain it?
-- What would you change?
-
-**S12. Front Door Origin Unhealthy**
-Front Door marks an origin unhealthy while direct requests succeed.
-- Which host header, certificate, path, and probe behavior would you verify?
-- What would you fix?
-
-**S13. Application Gateway 502**
-Application Gateway returns 502 for healthy application instances.
-- Which backend protocol, probe, DNS, and timeout evidence would you inspect?
-- What would you change?
-
-**S14. SNAT Port Exhaustion**
-Cloud clients intermittently exhaust outbound connections.
-- How would SNAT ports, connection reuse, NAT Gateway, and private endpoints affect the diagnosis?
-- What would you change?
-
-**S15. NSG Allows Flow But Traffic Blocked**
-Network Security Groups allow a flow, but traffic is still blocked.
-- Which routes, application listeners, firewall rules, and return path would you trace?
-- What would you fix?
-
-**S16. Front Door Serves Stale Assets**
-Front Door serves stale static assets after deployment.
-- How would immutable asset names and cache policy change the release model?
-- What would you change?
+**Q15.14 [L] (Scenario)** You are designing Cosmos DB for global scale.
 
+- **Q15.14.1:** How would you handle multi-region writes and conflicts?
+- **Q15.14.2:** How would you test the design?
+
+**Q15.15 [A] (Scenario)** You are governing Cosmos DB across an enterprise.
+
+- **Q15.15.1:** What governance would you put in place?
+- **Q15.15.2:** How would you measure compliance?
+
 ---
+
+## 16. Azure Managed Redis & Caching
+
+**Q16.1 [J]** What is a cache, and why is caching important?
+
+**Q16.2 [M]** What is the cache-aside pattern, and how does it work?
+
+**Q16.3 [M]** What is expiration, and what is invalidation?
+
+**Q16.4 [S]** What is a cache stampede, and how would you prevent it?
 
-## 63. Scenario-Based Questions — Data & Storage Problems
-
-**S17. SQL Connection Pool Exhaustion**
-Azure SQL CPU is low, but requests fail because the connection pool is exhausted.
-- Which transaction, pooling, and application patterns would you inspect?
-- What would you change?
-
-**S18. Geo-Replicated SQL Stale Read**
-A geo-replicated Azure SQL secondary returns stale data after a write.
-- Which consistency requirement should determine the read endpoint?
-- What would you fix?
-
-**S19. Failover Group Switch Errors**
-A failover group switches regions, but application errors continue.
-- How should DNS, retries, pools, and idempotency behave?
-- What would you change?
-
-**S20. Schema Migration Locks Table**
-A schema migration locks a large production table.
-- How would expand-and-contract deployment reduce the risk?
-- What would you change?
-
-**S21. Cosmos DB 429s Despite Low Usage**
-Cosmos DB returns frequent 429 responses despite low average usage.
-- How would partition keys, hot partitions, and Request Units explain it?
-- What would you fix?
-
-**S22. Cosmos DB Cross-Partition Query Expensive**
-A Cosmos DB cross-partition query works in testing but becomes expensive in production.
-- How would access patterns and partition design change?
-- What would you change?
-
-**S23. Cosmos DB Lost Updates**
-Concurrent Cosmos DB updates overwrite each other.
-- How would ETags and conditional writes prevent lost updates?
-- What would you implement?
-
-**S24. Long-Lived SAS Leak**
-Users can download private blobs after a long-lived SAS leaks.
-- How would user-delegation SAS, short expiry, scope, and revocation improve the design?
-- What would you change?
-
-**S25. Browser Uploads Overwhelm Web App**
-Large browser uploads overwhelm the web application.
-- How would direct block-blob upload change the request path?
-- What would you implement?
+**Q16.5 [S]** What is session state, and what are the trade-offs of storing it in cache?
 
+**Q16.6 [S] (Scenario)** A cache is used for session state but sessions are lost during failover.
+
+- **Q16.6.1:** How would you redesign session management?
+- **Q16.6.2:** What would you change?
+
+**Q16.7 [L] (Scenario)** You are designing caching for a web application.
+
+- **Q16.7.1:** What would you cache, and what would you keep out of cache?
+- **Q16.7.2:** How would you handle invalidation?
+
+**Q16.8 [A] (Scenario)** You are governing caching across an enterprise.
+
+- **Q16.8.1:** What standards would you set?
+- **Q16.8.2:** How would you handle teams that resist?
+
 ---
+
+## 17. Networking Fundamentals
+
+**Q17.1 [J]** What is a Virtual Network, and what is a subnet?
+
+**Q17.2 [J]** What is a Network Security Group, and what is a route table?
+
+**Q17.3 [M]** What is a public IP address, and what is a NAT Gateway?
+
+**Q17.4 [M]** What is a Private Endpoint, and how does it differ from a Service Endpoint?
+
+**Q17.5 [S]** What is VNet peering, and how does it work?
+
+**Q17.6 [S]** What is a Private DNS zone, and why is it important?
+
+**Q17.7 [S] (Scenario)** An App Service with VNet Integration cannot be reached privately from the VNet.
+
+- **Q17.7.1:** What misunderstanding exists between outbound integration and inbound Private Endpoint?
+- **Q17.7.2:** What would you change?
+
+**Q17.8 [S] (Scenario)** A service resolves a Private Endpoint to its public address.
+
+- **Q17.8.1:** Which Private DNS link and name-resolution path would you inspect?
+- **Q17.8.2:** What would you fix?
+
+**Q17.9 [S] (Scenario)** An application in a subnet cannot reach the internet after forced tunneling.
+
+- **Q17.9.1:** How would routes, firewall policy, NAT, and DNS explain it?
+- **Q17.9.2:** What would you change?
+
+**Q17.10 [S] (Scenario)** Cloud clients intermittently exhaust outbound connections.
+
+- **Q17.10.1:** How would SNAT ports, connection reuse, NAT Gateway, and private endpoints affect the diagnosis?
+- **Q17.10.2:** What would you change?
+
+**Q17.11 [L] (Scenario)** You are designing networking for a web application.
+
+- **Q17.11.1:** What topology, security, and DNS design would you standardize?
+- **Q17.11.2:** How would you handle on-premises connectivity?
+
+**Q17.12 [A] (Scenario)** You are governing networking across an enterprise.
 
-## 64. Scenario-Based Questions — Messaging & Distributed Failures
-
-**S26. Duplicate Payment Processing**
-A Service Bus consumer processes the same payment message twice.
-- How would idempotency and lock duration address different causes?
-- What would you fix?
-
-**S27. Lock Expires During Slow Processing**
-A message lock expires during slow processing and another instance receives the message.
-- How should renewal and handler duration be designed?
-- What would you change?
-
-**S28. Dead-Letter Queue Grows Unnoticed**
-A dead-letter queue grows for hours without an alert.
-- What telemetry, replay, and operator workflow should exist?
-- What would you implement?
-
-**S29. Topic Subscribers Need Independent Retries**
-Topic subscribers need independent retries and filters.
-- How should subscriptions be configured?
-- What would you change?
-
-**S30. Event Grid Duplicate or Out-of-Order**
-Event Grid delivers duplicate or out-of-order notifications.
-- What assumptions must the handler avoid?
-- What would you change?
-
-**S31. Event Hubs Hot Partition**
-One Event Hubs partition is overloaded because a single customer produces most events.
-- How would partition-key design change?
-- What would you fix?
-
-**S32. Database Commits But Event Never Sent**
-A database transaction commits, but its Service Bus event is never sent.
-- How would a Transactional Outbox close the dual-write gap?
-- What would you implement?
-
-**S33. Function Retries Non-Idempotent Side Effect**
-A Function retries a non-idempotent side effect after an ambiguous timeout.
-- Where should idempotency be enforced?
-- What would you change?
+- **Q17.12.1:** What governance would you put in place?
+- **Q17.12.2:** How would you handle teams with unusual networking needs?
 
 ---
 
-## 65. Scenario-Based Questions — Identity & Security Failures
-
-**S34. DefaultAzureCredential 403 in Production**
-Local development works with `DefaultAzureCredential`, but production receives 403.
-- Which credential source, managed identity, scope, and role assignment would you inspect?
-- What would you fix?
-
-**S35. Contributor Cannot Read Key Vault Secrets**
-An application has a Contributor role but cannot read Key Vault secrets.
-- How do control-plane and data-plane permissions differ?
-- What would you change?
-
-**S36. System-Assigned Identity Lost on Recreation**
-A system-assigned managed identity is lost when a resource is recreated.
-- When would a user-assigned identity be safer?
-- What would you recommend?
-
-**S37. Storage Account Publicly Reachable**
-A storage account is reachable publicly despite Private Endpoints.
-- Which public network and firewall settings remain relevant?
-- What would you fix?
-
-**S38. Leaked Service Principal Secret**
-A leaked service-principal secret is used from an unexpected location.
-- How would you contain it and migrate to workload federation?
-- What would you do?
-
-**S39. API Management Key as Authentication**
-An API Management subscription key is treated as end-user authentication.
-- What security boundary is missing?
-- What would you change?
-
-**S40. Key Vault Firewall Blocks Production**
-A Key Vault firewall change blocks production during secret refresh.
-- How would caching, private access, and rollout controls reduce impact?
-- What would you fix?
-
-**S41. CI Pipeline Can Escalate Roles**
-A CI pipeline can assign itself broader Azure roles.
-- Which deployment identity and role-assignment permissions should be restricted?
-- What would you change?
+## 18. Traffic & Edge Services
 
+**Q18.1 [J]** What is Azure Front Door, and what is Application Gateway?
+
+**Q18.2 [J]** What is Azure Load Balancer, and what is API Management?
+
+**Q18.3 [M]** What is Azure DNS, and how does it work?
+
+**Q18.4 [M]** How do you choose between Front Door and Application Gateway, and what factors matter?
+
+**Q18.5 [S]** What is a Web Application Firewall, and when is it needed?
+
+**Q18.6 [S]** What is TLS termination, and where should it occur?
+
+**Q18.7 [S] (Scenario)** Front Door marks an origin unhealthy while direct requests succeed.
+
+- **Q18.7.1:** Which host header, certificate, path, and probe behavior would you verify?
+- **Q18.7.2:** What would you fix?
+
+**Q18.8 [S] (Scenario)** Application Gateway returns 502 for healthy application instances.
+
+- **Q18.8.1:** Which backend protocol, probe, DNS, and timeout evidence would you inspect?
+- **Q18.8.2:** What would you change?
+
+**Q18.9 [S] (Scenario)** Front Door serves stale static assets after deployment.
+
+- **Q18.9.1:** How would immutable asset names and cache policy change the release model?
+- **Q18.9.2:** What would you change?
+
+**Q18.10 [L] (Scenario)** You are designing traffic routing for a web application.
+
+- **Q18.10.1:** How would you choose between Front Door, Application Gateway, and Load Balancer?
+- **Q18.10.2:** How would you handle multi-region routing?
+
+**Q18.11 [A] (Scenario)** You are governing edge services across an enterprise.
+
+- **Q18.11.1:** What standards would you set?
+- **Q18.11.2:** How would you handle teams that resist?
+
 ---
 
-## 66. Scenario-Based Questions — Observability, Reliability & Cost
-
-**S42. Tail Latency Hidden by Averages**
-API latency rises, but average response time remains normal.
-- How would Application Insights percentiles and dependency traces reveal tail latency?
-- What would you investigate?
-
-**S43. Sampling Hides Critical Failures**
-Adaptive sampling hides rare critical failures.
-- Which telemetry should remain unsampled or use separate metrics?
-- What would you change?
-
-**S44. Log Analytics Cost Doubles**
-Log Analytics cost doubles after a release.
-- How would table volume, verbosity, retention, and data-collection rules identify the cause?
-- What would you change?
-
-**S45. Alert Fatigue During Deployments**
-An alert fires during every deployment and responders ignore it.
-- How would thresholds, deployment annotations, and runbooks improve it?
-- What would you change?
-
-**S46. Hidden Single Point of Failure**
-A zone-redundant application still fails because every request depends on one non-zonal component.
-- How would you find the hidden failure domain?
-- What would you fix?
-
-**S47. Recovery Backlog After Outage**
-A queue buffers an outage but creates a massive recovery backlog.
-- How would consumer scaling and downstream protection balance recovery speed?
-- What would you change?
-
-**S48. Regional Outage Affects Critical API**
-A regional outage affects a critical API.
-- How would RTO, RPO, data replication, and Front Door failover determine the response?
-- What would you do?
-
-**S49. Cosmos DB and App Insights Cost Spike**
-Cosmos DB and Application Insights dominate the monthly bill.
-- Which usage and unit-cost metrics would you inspect first?
-- What would you optimize?
+## 19. API Management
 
+**Q19.1 [J]** What is an API, and what is an operation?
+
+**Q19.2 [M]** What is a product, and what is a subscription?
+
+**Q19.3 [M]** What is a policy, and how does it work?
+
+**Q19.4 [S]** What is JWT validation, and how would you configure it?
+
+**Q19.5 [S]** What is rate limiting, and what is a quota?
+
+**Q19.6 [S]** What is request transformation, and when would you use it?
+
+**Q19.7 [S]** What is caching in API Management, and how does it work?
+
+**Q19.8 [S] (Scenario)** An API Management subscription key is treated as end-user authentication.
+
+- **Q19.8.1:** What security boundary is missing?
+- **Q19.8.2:** What would you change?
+
+**Q19.9 [L] (Scenario)** You are designing API Management for a platform.
+
+- **Q19.9.1:** What policies, products, and security settings would you standardize?
+- **Q19.9.2:** How would you handle teams that need different policies?
+
+**Q19.10 [A] (Scenario)** You are governing APIs across an enterprise.
+
+- **Q19.10.1:** What governance would you put in place?
+- **Q19.10.2:** How would you measure compliance?
+
 ---
+
+## 20. Messaging & Events
+
+**Q20.1 [J]** What is Service Bus, and what is Event Grid?
+
+**Q20.2 [J]** What is Event Hubs, and what is Queue Storage?
 
-## 67. Scenario-Based Questions — .NET Implementation Decisions
-
-**S50. New BlobServiceClient Per Request**
-An ASP.NET Core service creates a new `BlobServiceClient` for every request.
-- What connection and resource issues can client reuse prevent?
-- What would you change?
-
-**S51. DefaultAzureCredential Unexpected Local Credential**
-`DefaultAzureCredential` selects an unexpected developer credential locally.
-- How would you make local identity behavior explicit without changing production code?
-- What would you change?
-
-**S52. EF Core Retry Duplicates Service Bus Message**
-EF Core transient retries repeat an operation that also sends a Service Bus message.
-- How would transaction and idempotency boundaries change?
-- What would you fix?
-
-**S53. .NET Isolated Function Static Clients**
-A .NET isolated Function stores database and SDK clients in reusable services.
-- Which state is safe across invocations?
-- What would you change?
-
-**S54. Container App Ignores Termination Signal**
-A Container App ignores its termination signal and drops requests during revision rollout.
-- How should ASP.NET Core graceful shutdown work?
-- What would you fix?
-
-**S55. Service Bus Processor Abandons After Cancellation**
-A Service Bus processor abandons messages after cancellation and repeatedly redelivers them.
-- How should settlement, lock renewal, and shutdown coordinate?
-- What would you change?
-
-**S56. App Configuration Refresh Bursts Key Vault**
-App Configuration refresh causes a burst of Key Vault requests.
-- How should caching and refresh intervals be designed?
-- What would you change?
-
-**S57. Choosing Between App Service, Container Apps, and Functions**
-An ASP.NET Core API must choose between App Service, Container Apps, and Functions.
-- Which workload and operational characteristics decide?
-- What would you recommend?
+**Q20.3 [M]** What is a queue, and what is publish-subscribe?
 
+**Q20.4 [M]** What is an event stream, and how does it differ from a queue?
+
+**Q20.5 [S]** How do you choose between Service Bus, Event Grid, Event Hubs, and Queue Storage, and what delivery, ordering, and replay needs matter?
+
+**Q20.6 [S] (Scenario)** A workload needs ordered message processing.
+
+- **Q20.6.1:** Which service and features would you use?
+- **Q20.6.2:** What trade-offs would you explain?
+
+**Q20.7 [L] (Scenario)** You are designing messaging for a distributed application.
+
+- **Q20.7.1:** How would you choose services and patterns?
+- **Q20.7.2:** How would you handle reliability?
+
+**Q20.8 [A] (Scenario)** You are governing messaging across an enterprise.
+
+- **Q20.8.1:** What standards would you set?
+- **Q20.8.2:** How would you handle teams that resist?
+
 ---
+
+## 21. Service Bus
+
+**Q21.1 [J]** What is a queue, and what is a topic?
+
+**Q21.2 [J]** What is a subscription, and how does it differ from a queue?
+
+**Q21.3 [M]** What is peek-lock receive mode, and how does it work?
+
+**Q21.4 [M]** What is a dead-letter queue, and when does a message go there?
+
+**Q21.5 [S]** What is lock duration, and what happens when a lock expires?
+
+**Q21.6 [S]** What is duplicate detection, and how does it differ from consumer idempotency?
+
+**Q21.7 [S]** What are sessions, and when would you use them?
 
-## 68. Scenario-Based Questions — Senior & Architect Decisions
-
-**S58. AKS as Enterprise Standard**
-A team wants AKS mainly because it is considered the enterprise standard.
-- Which requirements justify its operational complexity?
-- What would you recommend?
-
-**S59. Cloud Portability Requirement**
-A company requires cloud portability.
-- Which Azure managed-service benefits and migration costs would you make explicit?
-- What would you recommend?
-
-**S60. SaaS with Mixed Tenant Sizes**
-A SaaS platform has a few very large tenants and thousands of small tenants.
-- How would subscriptions, compute cells, data partitions, and queues limit noisy neighbors?
-- What would you design?
-
-**S61. 99.99% Availability with Single-Region Data**
-A workload requires 99.99% availability, but its data tier is single-region.
-- Which failure modes and costs must be addressed?
-- What would you recommend?
-
-**S62. Fragmented Networks, Identities, and Logging**
-Teams create separate networks, gateways, identities, and logging without common controls.
-- What should a landing zone and platform standardize?
-- What would you change?
-
-**S63. Active-Active Multi-Region for Every Service**
-An organization wants active-active multi-region writes for every service.
-- Which workloads justify the conflict and operational complexity?
-- What would you recommend?
-
-**S64. Legacy Migration Without Long Outage**
-A legacy application must move to Azure without a long outage.
-- How would rehost, managed-service adoption, and incremental refactoring be sequenced?
-- What would you do?
-
-**S65. Centralized Security vs Team Autonomy**
-Security wants centralized controls while teams need deployment autonomy.
-- Which tenant, subscription, policy, identity, and platform boundaries provide both?
-- What would you design?
+**Q21.8 [S] (Scenario)** A Service Bus consumer processes the same payment message twice.
 
+- **Q21.8.1:** How would idempotency and lock duration address different causes?
+- **Q21.8.2:** What would you fix?
+
+**Q21.9 [S] (Scenario)** A message lock expires during slow processing and another instance receives the message.
+
+- **Q21.9.1:** How should renewal and handler duration be designed?
+- **Q21.9.2:** What would you change?
+
+**Q21.10 [S] (Scenario)** A dead-letter queue grows for hours without an alert.
+
+- **Q21.10.1:** What telemetry, replay, and operator workflow should exist?
+- **Q21.10.2:** What would you implement?
+
+**Q21.11 [L] (Scenario)** You are designing Service Bus for a production workload.
+
+- **Q21.11.1:** What queue, topic, session, and error-handling patterns would you standardize?
+- **Q21.11.2:** How would you handle poison messages?
+
+**Q21.12 [A] (Scenario)** You are governing Service Bus across an enterprise.
+
+- **Q21.12.1:** What governance would you put in place?
+- **Q21.12.2:** How would you measure effectiveness?
+
 ---
+
+## 22. Event Grid & Event Hubs
+
+**Q22.1 [J]** What is an event, a publisher, and a subscriber?
+
+**Q22.2 [M]** What is an event subscription, and what is filtering?
+
+**Q22.3 [M]** What is a partition, and what is a consumer group?
+
+**Q22.4 [S]** What is checkpointing, and how does it work?
+
+**Q22.5 [S]** What is Capture, and when would you use it?
+
+**Q22.6 [S] (Scenario)** Event Grid delivers duplicate or out-of-order notifications.
+
+- **Q22.6.1:** What assumptions must the handler avoid?
+- **Q22.6.2:** What would you change?
+
+**Q22.7 [S] (Scenario)** One Event Hubs partition is overloaded because a single customer produces most events.
+
+- **Q22.7.1:** How would partition-key design change?
+- **Q22.7.2:** What would you fix?
+
+**Q22.8 [L] (Scenario)** You are designing event-driven architecture.
+
+- **Q22.8.1:** How would you choose between Event Grid and Event Hubs?
+- **Q22.8.2:** How would you handle reliability and ordering?
+
+**Q22.9 [A] (Scenario)** You are governing events across an enterprise.
+
+- **Q22.9.1:** What standards would you set?
+- **Q22.9.2:** How would you handle teams that resist?
+
+---
+
+## 23. Configuration & Secrets
+
+**Q23.1 [J]** What is an application setting, and what is a connection string?
+
+**Q23.2 [J]** What is Azure Key Vault, and what is Azure App Configuration?
+
+**Q23.3 [M]** What is a secret, a key, and a certificate?
+
+**Q23.4 [M]** What is a Key Vault reference, and how does it work?
+
+**Q23.5 [S]** What is a managed identity, and how does it access Key Vault?
+
+**Q23.6 [S]** What is secret rotation, and how would you automate it?
+
+**Q23.7 [S] (Scenario)** An application has secrets in source code.
+
+- **Q23.7.1:** How would you remediate?
+- **Q23.7.2:** How would you prevent recurrence?
+
+**Q23.8 [S] (Scenario)** A Key Vault firewall change blocks production during secret refresh.
+
+- **Q23.8.1:** How would caching, private access, and rollout controls reduce impact?
+- **Q23.8.2:** What would you fix?
+
+**Q23.9 [L] (Scenario)** You are designing configuration and secret management.
+
+- **Q23.9.1:** What would you standardize for configuration, secrets, and rotation?
+- **Q23.9.2:** How would you handle teams with different approaches?
+
+**Q23.10 [A] (Scenario)** You are governing secrets across an enterprise.
+
+- **Q23.10.1:** What governance would you put in place?
+- **Q23.10.2:** How would you handle regulated workloads?
+
+---
+
+## 24. Monitoring & Observability
+
+**Q24.1 [J]** What is Azure Monitor, and what is Application Insights?
+
+**Q24.2 [J]** What is a Log Analytics workspace, and what is an alert?
+
+**Q24.3 [M]** What is the Activity Log, and how does it differ from application logs?
+
+**Q24.4 [M]** What is a metric, and what is a trace?
+
+**Q24.5 [S]** What is distributed tracing, and how does it work?
+
+**Q24.6 [S]** What is KQL, and how would you use it?
+
+**Q24.7 [S]** What is sampling, and how does adaptive sampling work?
+
+**Q24.8 [S] (Scenario)** API latency rises, but average response time remains normal.
+
+- **Q24.8.1:** How would Application Insights percentiles and dependency traces reveal tail latency?
+- **Q24.8.2:** What would you investigate?
+
+**Q24.9 [S] (Scenario)** Adaptive sampling hides rare critical failures.
+
+- **Q24.9.1:** Which telemetry should remain unsampled or use separate metrics?
+- **Q24.9.2:** What would you change?
+
+**Q24.10 [S] (Scenario)** Log Analytics cost doubles after a release.
+
+- **Q24.10.1:** How would table volume, verbosity, retention, and data-collection rules identify the cause?
+- **Q24.10.2:** What would you change?
+
+**Q24.11 [S] (Scenario)** An alert fires during every deployment and responders ignore it.
+
+- **Q24.11.1:** How would thresholds, deployment annotations, and runbooks improve it?
+- **Q24.11.2:** What would you change?
+
+**Q24.12 [S]** What is a service-level indicator, a service-level objective, high-cardinality controls, Log Analytics table plans, retention, workspace topology, cross-resource correlation, and deployment markers?
+
+**Q24.13 [L] (Scenario)** You are designing observability for a web application.
+
+- **Q24.13.1:** What telemetry, sampling, and alerting would you standardize?
+- **Q24.13.2:** How would you balance cost against diagnostic value?
+
+**Q24.14 [L] (Scenario)** You are designing observability at scale.
+
+- **Q24.14.1:** How would you handle workspace topology, sampling, and cost?
+- **Q24.14.2:** How would you avoid alert fatigue?
+
+**Q24.15 [A] (Scenario)** You are governing observability across an enterprise.
+
+- **Q24.15.1:** What governance would you put in place?
+- **Q24.15.2:** How would you handle regulated workloads?
+
+---
+
+## 25. Deployment & Infrastructure as Code
+
+**Q25.1 [J]** What is an immutable artifact, and why is immutability important?
+
+**Q25.2 [J]** What is a container image, and how is it versioned?
+
+**Q25.3 [M]** What is a deployment slot, and what is a revision?
+
+**Q25.4 [M]** What is infrastructure as code, and why is it important?
+
+**Q25.5 [S]** What is Bicep, what is an ARM template, and what is Terraform?
+
+**Q25.6 [S]** What is a what-if deployment, and how does it work?
+
+**Q25.7 [S]** What is blue-green deployment, and what is canary deployment?
+
+**Q25.8 [S]** How do application and database deployments remain backward compatible?
+
+**Q25.9 [S]** What is a slot swap, and what is warm-up?
+
+**Q25.10 [S]** What is Container Apps revision traffic, and what are Front Door weighted origins?
+
+**Q25.11 [S]** What are feature flags, backward-compatible API changes, backward-compatible schema changes, automated health evaluation, infrastructure rollback limits, and disaster-recovery deployment parity?
+
+**Q25.12 [S] (Scenario)** A deployment-slot swap moves a production connection string into staging.
+
+- **Q25.12.1:** Which slot-setting and release controls were missing?
+- **Q25.12.2:** What would you fix?
+
+**Q25.13 [L] (Scenario)** You are designing a deployment strategy.
+
+- **Q25.13.1:** What would you standardize for artifacts, slots, IaC, and health gates?
+- **Q25.13.2:** How would you handle regulated workloads?
+
+**Q25.14 [L] (Scenario)** You are designing advanced deployment for a workload.
+
+- **Q25.14.1:** How would you handle slot swap, warm-up, feature flags, and health evaluation?
+- **Q25.14.2:** How would you test the design?
+
+**Q25.15 [A] (Scenario)** You are governing deployments across an enterprise.
+
+- **Q25.15.1:** What governance would you put in place?
+- **Q25.15.2:** How would you measure effectiveness?
+
+---
+
+## 26. .NET on Azure
+
+**Q26.1 [J]** What is the Azure SDK for .NET, and what is `Azure.Identity`?
+
+**Q26.2 [M]** What is `DefaultAzureCredential`, and how does it find a credential?
+
+**Q26.3 [M]** How do you deploy ASP.NET Core to App Service, and how do you deploy to Container Apps?
+
+**Q26.4 [S]** How should Azure SDK clients be reused, and why does it matter?
+
+**Q26.5 [S]** How should EF Core connection pooling interact with Azure SQL limits?
+
+**Q26.6 [S]** How should a .NET Service Bus consumer handle duplicate delivery?
+
+**Q26.7 [S] (Scenario)** An ASP.NET Core service creates a new `BlobServiceClient` for every request.
+
+- **Q26.7.1:** What connection and resource issues can client reuse prevent?
+- **Q26.7.2:** What would you change?
+
+**Q26.8 [S] (Scenario)** `DefaultAzureCredential` selects an unexpected developer credential locally.
+
+- **Q26.8.1:** How would you make local identity behavior explicit without changing production code?
+- **Q26.8.2:** What would you change?
+
+**Q26.9 [S] (Scenario)** EF Core transient retries repeat an operation that also sends a Service Bus message.
+
+- **Q26.9.1:** How would transaction and idempotency boundaries change?
+- **Q26.9.2:** What would you fix?
+
+**Q26.10 [S] (Scenario)** A .NET isolated Function stores database and SDK clients in reusable services.
+
+- **Q26.10.1:** Which state is safe across invocations?
+- **Q26.10.2:** What would you change?
+
+**Q26.11 [S] (Scenario)** A Container App ignores its termination signal and drops requests during revision rollout.
+
+- **Q26.11.1:** How should ASP.NET Core graceful shutdown work?
+- **Q26.11.2:** What would you fix?
+
+**Q26.12 [S] (Scenario)** A Service Bus processor abandons messages after cancellation and repeatedly redelivers them.
+
+- **Q26.12.1:** How should settlement, lock renewal, and shutdown coordinate?
+- **Q26.12.2:** What would you change?
+
+**Q26.13 [S] (Scenario)** App Configuration refresh causes a burst of Key Vault requests.
+
+- **Q26.13.1:** How should caching and refresh intervals be designed?
+- **Q26.13.2:** What would you change?
+
+**Q26.14 [S] (Scenario)** An ASP.NET Core API must choose between App Service, Container Apps, and Functions.
+
+- **Q26.14.1:** Which workload and operational characteristics decide?
+- **Q26.14.2:** What would you recommend?
+
+**Q26.15 [L] (Scenario)** You are designing a .NET application for Azure.
+
+- **Q26.15.1:** What SDK, identity, resilience, and telemetry patterns would you standardize?
+- **Q26.15.2:** How would you handle the mix of App Service, Container Apps, and Functions?
+
+**Q26.16 [A] (Scenario)** You are standardizing .NET on Azure across an enterprise.
+
+- **Q26.16.1:** What would you enforce, and what would you recommend?
+- **Q26.16.2:** How would you handle teams that resist?
+
+---
+
+## 27. Resilience & Multi-Region Architecture
+
+**Q27.1 [J]** What is a retry, and why is it important?
+
+**Q27.2 [M]** What is exponential backoff, and what is jitter?
+
+**Q27.3 [M]** What is a circuit breaker, and how does it work?
+
+**Q27.4 [S]** What is a timeout, and how would you set one?
+
+**Q27.5 [S]** What is bulkhead isolation, and when would you use it?
+
+**Q27.6 [S]** What is rate limiting, and what is load shedding?
+
+**Q27.7 [S] (Scenario)** A downstream service is slow but not failing.
+
+- **Q27.7.1:** How would timeout, retry, and circuit breaker policies interact?
+- **Q27.7.2:** What would you change?
+
+**Q27.8 [S] (Scenario)** Retries make an outage worse.
+
+- **Q27.8.1:** How would you prevent retry storms?
+- **Q27.8.2:** What would you change?
+
+**Q27.9 [S]** What is a timeout budget, retry with exponential backoff and jitter, bulkhead isolation, queue-based load leveling, graceful degradation, and zone-redundant design?
+
+**Q27.10 [S] (Scenario)** A zone-redundant application still fails because every request depends on one non-zonal component.
+
+- **Q27.10.1:** How would you find the hidden failure domain?
+- **Q27.10.2:** What would you fix?
+
+**Q27.11 [S] (Scenario)** A queue buffers an outage but creates a massive recovery backlog.
+
+- **Q27.11.1:** How would consumer scaling and downstream protection balance recovery speed?
+- **Q27.11.2:** What would you change?
+
+**Q27.12 [J]** What is a multi-region deployment, and why would you use one?
+
+**Q27.13 [M]** What is active-passive, and what is active-active?
+
+**Q27.14 [M]** What is RTO, and what is RPO?
+
+**Q27.15 [S]** What is data replication, and how does it work?
+
+**Q27.16 [S]** What is conflict resolution, and when is it needed?
+
+**Q27.17 [S] (Scenario)** A workload requires 99.99% availability, but its data tier is single-region.
+
+- **Q27.17.1:** Which failure modes and costs must be addressed?
+- **Q27.17.2:** What would you recommend?
+
+**Q27.18 [S] (Scenario)** An organization wants active-active multi-region writes for every service.
+
+- **Q27.18.1:** Which workloads justify the conflict and operational complexity?
+- **Q27.18.2:** What would you recommend?
+
+**Q27.19 [S] (Scenario)** A regional outage affects a critical API.
+
+- **Q27.19.1:** How would RTO, RPO, data replication, and Front Door failover determine the response?
+- **Q27.19.2:** What would you do?
+
+**Q27.20 [L] (Scenario)** You are designing a multi-region architecture.
+
+- **Q27.20.1:** How would you balance availability, consistency, and cost?
+- **Q27.20.2:** How would you handle data replication and conflict?
+
+**Q27.21 [L] (Scenario)** You are designing resilient distributed systems across a platform.
+
+- **Q27.21.1:** What resilience patterns would you standardize?
+- **Q27.21.2:** How would you test them?
+
+**Q27.22 [L] (Scenario)** You are designing multi-region architecture across a platform.
+
+- **Q27.22.1:** How would you handle failover, failback, and data replication?
+- **Q27.22.2:** How would you test the design?
+
+**Q27.23 [A] (Scenario)** You are governing resilience across an enterprise.
+
+- **Q27.23.1:** What governance would you put in place?
+- **Q27.23.2:** How would you measure effectiveness?
+
+**Q27.24 [A] (Scenario)** You are governing multi-region strategy across an enterprise.
+
+- **Q27.24.1:** What standards would you set?
+- **Q27.24.2:** How would you handle teams that resist?
+
+**Q27.25 [A] (Scenario)** You are governing multi-region architecture across an enterprise.
+
+- **Q27.25.1:** What would you standardize?
+- **Q27.25.2:** How would you handle regulated workloads?
+
+---
+
+## 28. Security Architecture
+
+**Q28.1 [J]** What is a firewall, and what is a Web Application Firewall?
+
+**Q28.2 [M]** What is DDoS Protection, and how does it work?
+
+**Q28.3 [M]** What is Defender for Cloud, and what does it provide?
+
+**Q28.4 [S]** What is Microsoft Sentinel, and how does it integrate?
+
+**Q28.5 [S]** What is a private endpoint, and why is it more secure than a public endpoint?
+
+**Q28.6 [S]** What is egress restriction, and why is it important?
+
+**Q28.7 [S] (Scenario)** A storage account is reachable publicly despite Private Endpoints.
+
+- **Q28.7.1:** Which public network and firewall settings remain relevant?
+- **Q28.7.2:** What would you fix?
+
+**Q28.8 [S] (Scenario)** A leaked service-principal secret is used from an unexpected location.
+
+- **Q28.8.1:** How would you contain it and migrate to workload federation?
+- **Q28.8.2:** What would you do?
+
+**Q28.9 [S] (Scenario)** A CI pipeline can assign itself broader Azure roles.
+
+- **Q28.9.1:** Which deployment identity and role-assignment permissions should be restricted?
+- **Q28.9.2:** What would you change?
+
+**Q28.10 [S]** What is a managed identity, workload federation, Key Vault key and secret lifecycle, customer-managed keys, Private Link, WAF policies, Defender for Cloud, Microsoft Sentinel, egress restrictions, and just-in-time privileged access?
+
+**Q28.11 [S] (Scenario)** A regulated system requires approvals, but releases must remain frequent.
+
+- **Q28.11.1:** How would you automate evidence and use risk-based gates?
+- **Q28.11.2:** What would you recommend?
+
+**Q28.12 [S]** What is container registry scanning, dependency scanning, signed images, federated CI/CD identity, protected deployment environments, immutable artifact promotion, and a Software Bill of Materials?
+
+**Q28.13 [S] (Scenario)** A popular third-party pipeline action is compromised.
+
+- **Q28.13.1:** How would version pinning, provenance, and runner isolation reduce exposure?
+- **Q28.13.2:** What would you change?
+
+**Q28.14 [L] (Scenario)** You are designing security architecture for a web application.
+
+- **Q28.14.1:** What network, identity, and platform controls would you standardize?
+- **Q28.14.2:** How would you test them?
+
+**Q28.15 [L] (Scenario)** You are designing security architecture for a regulated workload.
+
+- **Q28.15.1:** How would you handle approvals, evidence, and encryption?
+- **Q28.15.2:** How would you sequence adoption?
+
+**Q28.16 [L] (Scenario)** You are designing supply-chain security.
+
+- **Q28.16.1:** What controls would you standardize?
+- **Q28.16.2:** How would you measure effectiveness?
+
+**Q28.17 [A] (Scenario)** You are governing security across an enterprise.
+
+- **Q28.17.1:** What governance would you put in place?
+- **Q28.17.2:** How would you handle regulated workloads?
+
+**Q28.18 [A] (Scenario)** You are governing supply-chain security across an enterprise.
+
+- **Q28.18.1:** What standards would you set?
+- **Q28.18.2:** How would you handle teams that resist?
+
+**Q28.19 [A] (Scenario)** You are governing security architecture across an enterprise.
+
+- **Q28.19.1:** What would you enforce, and what would you recommend?
+- **Q28.19.2:** How would you measure effectiveness?
+
+---
+
+## 29. Cost & Performance Optimization
+
+**Q29.1 [J]** What is consumption-based pricing, and what is a reservation?
+
+**Q29.2 [M]** What is Azure Savings Plan, and how does it differ from a reservation?
+
+**Q29.3 [M]** What is Cost Management, and how would you use it?
+
+**Q29.4 [S]** What are common cost drivers for web applications, and how would you optimize them?
+
+**Q29.5 [S]** What is data egress, and how can it become expensive?
+
+**Q29.6 [S]** What is Log Analytics ingestion cost, and how would you control it?
+
+**Q29.7 [S] (Scenario)** Cosmos DB and Application Insights dominate the monthly bill.
+
+- **Q29.7.1:** Which usage and unit-cost metrics would you inspect first?
+- **Q29.7.2:** What would you optimize?
+
+**Q29.8 [S] (Scenario)** A workload is over-provisioned but under-utilized.
+
+- **Q29.8.1:** How would you rightsize it?
+- **Q29.8.2:** What would you measure?
+
+**Q29.9 [J]** What is latency, and what is throughput?
+
+**Q29.10 [M]** What is a latency budget, and how would you use one?
+
+**Q29.11 [M]** What is compression, and when would you use it?
+
+**Q29.12 [S]** What is connection reuse, and why is it important?
+
+**Q29.13 [S]** What is asynchronous offloading, and when would you use it?
+
+**Q29.14 [S]** What is data locality, and how does it affect performance?
+
+**Q29.15 [S] (Scenario)** A web application has high tail latency.
+
+- **Q29.15.1:** How would you investigate?
+- **Q29.15.2:** What would you change?
+
+**Q29.16 [S]** What is unit economics, cost attribution, architecture cost drivers, commitment utilization, waste elimination, performance-cost trade-offs, and cost anomaly response?
+
+**Q29.17 [L] (Scenario)** You are designing cost optimization for a workload.
+
+- **Q29.17.1:** How would you identify the biggest cost drivers?
+- **Q29.17.2:** What would you change?
+
+**Q29.18 [L] (Scenario)** You are designing for performance.
+
+- **Q29.18.1:** How would you identify and remove bottlenecks?
+- **Q29.18.2:** How would you measure improvement?
+
+**Q29.19 [L] (Scenario)** You are collaborating with FinOps.
+
+- **Q29.19.1:** How would you use unit economics and cost attribution?
+- **Q29.19.2:** How would you measure effectiveness?
+
+**Q29.20 [A] (Scenario)** You are governing cost across an enterprise.
+
+- **Q29.20.1:** What governance would you put in place?
+- **Q29.20.2:** How would you handle teams that resist?
+
+**Q29.21 [A] (Scenario)** You are governing performance across an enterprise.
+
+- **Q29.21.1:** What standards would you set?
+- **Q29.21.2:** How would you measure effectiveness?
+
+**Q29.22 [A] (Scenario)** You are governing cost across an enterprise.
+
+- **Q29.22.1:** What would you standardize?
+- **Q29.22.2:** How would you handle teams that resist?
+
+---
+
+## 30. Troubleshooting & Diagnostics
+
+**Q30.1 [S]** How would you trace a request from DNS to application?
+
+**Q30.2 [S]** What is the Activity Log used for?
+
+**Q30.3 [S]** How would you use Application Insights to diagnose an issue?
+
+**Q30.4 [S]** What is Network Watcher, and how would you use it?
+
+**Q30.5 [S]** What is Resource Health, and what is Service Health?
+
+**Q30.6 [S]** How would you diagnose a 403 response?
+
+**Q30.7 [S]** How would you diagnose a 503 response?
+
+**Q30.8 [S]** How would you diagnose a timeout?
+
+**Q30.9 [S] (Scenario)** A deployment succeeds but users report errors.
+
+- **Q30.9.1:** How would you investigate?
+- **Q30.9.2:** What would you change?
+
+**Q30.10 [S]** What is containment, evidence preservation, cross-service correlation, Azure support escalation, customer communication, post-incident corrective actions, and systemic prevention?
+
+**Q30.11 [S] (Scenario)** A production incident affects multiple services.
+
+- **Q30.11.1:** How would you lead the response?
+- **Q30.11.2:** How would you prevent recurrence?
+
+**Q30.12 [L] (Scenario)** You are troubleshooting a complex Azure issue.
+
+- **Q30.12.1:** How would you organize the investigation?
+- **Q30.12.2:** How would you prevent recurrence?
+
+**Q30.13 [L] (Scenario)** You are leading an incident.
+
+- **Q30.13.1:** How would you handle containment, communication, and root cause?
+- **Q30.13.2:** How would you improve the response for next time?
+
+**Q30.14 [A] (Scenario)** You are governing troubleshooting across an enterprise.
+
+- **Q30.14.1:** What governance would you put in place?
+- **Q30.14.2:** How would you measure effectiveness?
+
+**Q30.15 [A] (Scenario)** You are governing incident response across an enterprise.
+
+- **Q30.15.1:** What standards would you set?
+- **Q30.15.2:** How would you handle teams that resist?
+
+---
+
+## 31. Advanced Networking & Platform Services
+
+**Q31.1 [S]** What is hub-and-spoke topology, and why is it used?
+
+**Q31.2 [S]** What is Virtual WAN, and how does it differ from hub-and-spoke?
+
+**Q31.3 [S]** What is centralized egress, and why is it important?
+
+**Q31.4 [S]** What is Azure Firewall, and how does it work?
+
+**Q31.5 [S]** What is Private Link, and how does it work?
+
+**Q31.6 [S]** What is Private DNS resolution, and how does it work across VNets?
+
+**Q31.7 [S]** What is NSG flow logging, and how would you use it?
+
+**Q31.8 [S]** What is hybrid connectivity, and how would you design it?
+
+**Q31.9 [S] (Scenario)** What causes SNAT port exhaustion?
+
+- **Q31.9.1:** How would you prevent it?
+- **Q31.9.2:** What would you measure?
+
+**Q31.10 [S]** What is a hub-and-spoke vs Virtual WAN decision, Private Link service exposure, centralized vs distributed egress, Azure Firewall and WAF boundaries, Private DNS architecture, hybrid connectivity, network segmentation, and DDoS protection?
+
+**Q31.11 [L] (Scenario)** You are designing network architecture for a web application.
+
+- **Q31.11.1:** What topology, security, and DNS design would you standardize?
+- **Q31.11.2:** How would you handle hybrid connectivity?
+
+**Q31.12 [L] (Scenario)** You are designing network architecture across a platform.
+
+- **Q31.12.1:** How would you handle hub-and-spoke or Virtual WAN, Private Link, and egress?
+- **Q31.12.2:** How would you test the design?
+
+**Q31.13 [A] (Scenario)** You are governing network architecture across an enterprise.
+
+- **Q31.13.1:** What governance would you put in place?
+- **Q31.13.2:** How would you measure compliance?
+
+**Q31.14 [A] (Scenario)** You are governing network architecture across an enterprise.
+
+- **Q31.14.1:** What would you standardize?
+- **Q31.14.2:** How would you handle teams that resist?
+
+---
+
+## 32. Platform Engineering & Landing Zones
+
+**Q32.1 [S]** What is an internal developer platform?
+
+**Q32.2 [S]** What is a landing zone, and what is subscription vending?
+
+**Q32.3 [S]** What are approved Bicep or Terraform modules?
+
+**Q32.4 [S]** What are deployment templates?
+
+**Q32.5 [S]** What are observability defaults?
+
+**Q32.6 [S]** What are security and cost guardrails?
+
+**Q32.7 [S]** What is developer self-service, and what are escape hatches?
+
+**Q32.8 [S] (Scenario)** Teams create separate networks, gateways, identities, and logging without common controls.
+
+- **Q32.8.1:** What should a landing zone and platform standardize?
+- **Q32.8.2:** What would you change?
+
+**Q32.9 [S] (Scenario)** A central platform team is a bottleneck for all deployments.
+
+- **Q32.9.1:** How would you redesign ownership and self-service?
+- **Q32.9.2:** What would you change?
+
+**Q32.10 [L] (Scenario)** You are building a platform on Azure.
+
+- **Q32.10.1:** What would the platform provide, and what would it require?
+- **Q32.10.2:** How would you balance standardization against team autonomy?
+
+**Q32.11 [L] (Scenario)** You are designing a landing zone across a platform.
+
+- **Q32.11.1:** How would you handle hierarchy, network, identity, and logging?
+- **Q32.11.2:** How would you sequence adoption?
+
+**Q32.12 [A] (Scenario)** You are governing platform engineering across an enterprise.
+
+- **Q32.12.1:** What governance would you put in place?
+- **Q32.12.2:** How would you measure effectiveness?
+
+---
+
+## 33. Modernization & Enterprise Architecture
+
+**Q33.1 [S]** What is rehost, refactor, rearchitect, rebuild, and replace?
+
+**Q33.2 [S]** What is a strangler migration?
+
+**Q33.3 [S]** What is Azure Migrate?
+
+**Q33.4 [S]** What is database migration?
+
+**Q33.5 [S]** What is dual-run, rollback, and managed-service adoption?
+
+**Q33.6 [S] (Scenario)** A legacy application must move to Azure without a long outage.
+
+- **Q33.6.1:** How would rehost, managed-service adoption, and incremental refactoring be sequenced?
+- **Q33.6.2:** What would you do?
+
+**Q33.7 [S]** What is an Entra tenant strategy, management groups, subscriptions by workload and environment, resource-group ownership, Azure Policy inheritance, central platform subscriptions, and security and log-archive boundaries?
+
+**Q33.8 [S] (Scenario)** A company has no landing zone.
+
+- **Q33.8.1:** How would you design one?
+- **Q33.8.2:** How would you sequence adoption?
+
+**Q33.9 [S]** What are preventive, detective, and responsive controls?
+
+**Q33.10 [S]** What are organization-wide activity and diagnostic logs, Defender for Cloud, Sentinel, Key Vault ownership, data perimeter, workload and tenant isolation, supply-chain trust, and incident-response access?
+
+**Q33.11 [S] (Scenario)** A regulated system requires approvals, but releases must remain frequent.
+
+- **Q33.11.1:** How would you automate evidence and use risk-based gates?
+- **Q33.11.2:** What would you recommend?
+
+**Q33.12 [S]** What are operational workloads and analytical workloads, data ownership, data sharing, streaming and batch ingestion, governance, cataloging, encryption, retention, data residency, and backup isolation?
+
+**Q33.13 [S] (Scenario)** A company needs real-time analytics on operational data.
+
+- **Q33.13.1:** How would you design the data platform?
+- **Q33.13.2:** How would you handle governance?
+
+**Q33.14 [L] (Scenario)** You are planning a modernization for a large enterprise.
+
+- **Q33.14.1:** How would you sequence the phases?
+- **Q33.14.2:** How would you keep the system shippable throughout?
+
+**Q33.15 [L] (Scenario)** You are designing enterprise hierarchy.
+
+- **Q33.15.1:** How would you handle tenants, management groups, subscriptions, and resource groups?
+- **Q33.15.2:** How would you handle acquisitions?
+
+**Q33.16 [L] (Scenario)** You are designing a data platform.
+
+- **Q33.16.1:** How would you handle operational, analytical, and streaming data?
+- **Q33.16.2:** How would you measure effectiveness?
+
+**Q33.17 [L] (Scenario)** You are designing reliability architecture.
+
+- **Q33.17.1:** How would you handle availability targets, failure domains, and disaster recovery?
+- **Q33.17.2:** How would you test the design?
+
+**Q33.18 [L] (Scenario)** You are designing governance.
+
+- **Q33.18.1:** What guardrails, policy, and exception ownership would you standardize?
+- **Q33.18.2:** How would you move from manual gates to guardrails?
+
+**Q33.19 [L] (Scenario)** You are designing for architecture outcomes.
+
+- **Q33.19.1:** How would you measure availability, security, performance, and cost?
+- **Q33.19.2:** How would you handle teams that resist?
+
+**Q33.20 [A] (Scenario)** You are governing modernization across an enterprise.
+
+- **Q33.20.1:** What governance would you put in place?
+- **Q33.20.2:** How would you measure effectiveness?
+
+**Q33.21 [A] (Scenario)** You are governing enterprise hierarchy across an organization.
+
+- **Q33.21.1:** What governance would you put in place?
+- **Q33.21.2:** How would you handle teams that resist?
+
+**Q33.22 [A] (Scenario)** You are governing data architecture across an enterprise.
+
+- **Q33.22.1:** What standards would you set?
+- **Q33.22.2:** How would you handle regulated workloads?
+
+**Q33.23 [A] (Scenario)** You are governing reliability across an enterprise.
+
+- **Q33.23.1:** What would you standardize?
+- **Q33.23.2:** How would you handle teams that resist?
+
+**Q33.24 [A] (Scenario)** You are governing across an enterprise.
+
+- **Q33.24.1:** What governance would you put in place?
+- **Q33.24.2:** How would you measure effectiveness?
+
+**Q33.25 [A] (Scenario)** You are governing architecture outcomes across an enterprise.
+
+- **Q33.25.1:** What would you standardize, and what would you leave to teams?
+- **Q33.25.2:** How would you handle regulated workloads?
+
+---
+
+## 34. Code Reading & Debugging
 
-## 69. Code Reading & Debugging
+For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
 
-Read each snippet. What is wrong, and how would you fix it?
+**Q34.1 [S] (Code)** What is wrong with this credential usage?
 
-**(S)** No managed identity
 ```csharp
 var credential = new ClientSecretCredential(tenantId, clientId, clientSecret);
 ```
 
-**(S)** New client per request
+- **Q34.1.1:** What would you use instead in Azure?
+
+**Q34.2 [S] (Code)** What is wrong with this blob client usage?
+
 ```csharp
 public async Task<BlobClient> GetBlobAsync(string name)
 {
@@ -1656,7 +1625,10 @@ public async Task<BlobClient> GetBlobAsync(string name)
 }
 ```
 
-**(S)** Secret in configuration
+- **Q34.2.1:** What resource issue does this cause?
+
+**Q34.3 [S] (Code)** What is wrong with this configuration?
+
 ```json
 {
   "ConnectionStrings": {
@@ -1665,13 +1637,19 @@ public async Task<BlobClient> GetBlobAsync(string name)
 }
 ```
 
-**(S)** No retry policy
+- **Q34.3.1:** What would you use instead?
+
+**Q34.4 [S] (Code)** What is wrong with this call?
+
 ```csharp
 var response = await httpClient.GetAsync(url);
 response.EnsureSuccessStatusCode();
 ```
 
-**(S)** No cancellation token
+- **Q34.4.1:** What resilience pattern is missing?
+
+**Q34.5 [S] (Code)** What is wrong with this method?
+
 ```csharp
 public async Task<Data> GetDataAsync()
 {
@@ -1679,7 +1657,10 @@ public async Task<Data> GetDataAsync()
 }
 ```
 
-**(S)** No idempotency
+- **Q34.5.1:** What is missing?
+
+**Q34.6 [S] (Code)** What is wrong with this handler?
+
 ```csharp
 public async Task ProcessMessageAsync(ServiceBusReceivedMessage message)
 {
@@ -1688,7 +1669,10 @@ public async Task ProcessMessageAsync(ServiceBusReceivedMessage message)
 }
 ```
 
-**(S)** No graceful shutdown
+- **Q34.6.1:** What failure window exists?
+
+**Q34.7 [S] (Code)** What is wrong with this startup?
+
 ```csharp
 public static void Main(string[] args)
 {
@@ -1697,7 +1681,10 @@ public static void Main(string[] args)
 }
 ```
 
-**(S)** Static HttpClient misuse
+- **Q34.7.1:** What is missing for graceful shutdown?
+
+**Q34.8 [S] (Code)** What is wrong with this HTTP client usage?
+
 ```csharp
 public class MyService
 {
@@ -1709,7 +1696,10 @@ public class MyService
 }
 ```
 
-**(S)** No connection pooling
+- **Q34.8.1:** What failure mode does this cause?
+
+**Q34.9 [S] (Code)** What is wrong with this connection handling?
+
 ```csharp
 public SqlConnection GetConnection()
 {
@@ -1717,7 +1707,10 @@ public SqlConnection GetConnection()
 }
 ```
 
-**(S)** No cache
+- **Q34.9.1:** What Azure SQL risk exists?
+
+**Q34.10 [S] (Code)** What is wrong with this configuration retrieval?
+
 ```csharp
 public async Task<Config> GetConfigAsync()
 {
@@ -1725,13 +1718,19 @@ public async Task<Config> GetConfigAsync()
 }
 ```
 
-**(S)** No health check
+- **Q34.10.1:** What is missing?
+
+**Q34.11 [S] (Code)** What is missing from this application?
+
 ```csharp
 app.MapGet("/", () => "Hello");
 // No health endpoint
 ```
 
-**(S)** No telemetry
+- **Q34.11.1:** What operational risk exists?
+
+**Q34.12 [S] (Code)** What is wrong with this operation?
+
 ```csharp
 public async Task<Order> GetOrderAsync(int id)
 {
@@ -1739,7 +1738,10 @@ public async Task<Order> GetOrderAsync(int id)
 }
 ```
 
-**(S)** Blocking async
+- **Q34.12.1:** What observability is missing?
+
+**Q34.13 [S] (Code)** What is wrong with this call?
+
 ```csharp
 public Order GetOrder(int id)
 {
@@ -1747,12 +1749,18 @@ public Order GetOrder(int id)
 }
 ```
 
-**(S)** No timeout
+- **Q34.13.1:** What risk does this introduce?
+
+**Q34.14 [S] (Code)** What is missing from this call?
+
 ```csharp
 var response = await _httpClient.GetAsync(url);
 ```
 
-**(S)** No circuit breaker
+- **Q34.14.1:** What resilience pattern is missing?
+
+**Q34.15 [S] (Code)** What is wrong with this retry loop?
+
 ```csharp
 for (int i = 0; i < 10; i++)
 {
@@ -1761,24 +1769,36 @@ for (int i = 0; i < 10; i++)
 }
 ```
 
-**(S)** Connection string in code
+- **Q34.15.1:** What amplification risk does this create?
+
+**Q34.16 [S] (Code)** What is wrong with this connection string?
+
 ```csharp
 var connectionString = "Server=tcp:myserver.database.windows.net;...";
 ```
 
-**(S)** No ETag concurrency
+- **Q34.16.1:** What would you use instead?
+
+**Q34.17 [S] (Code)** What is wrong with this Cosmos DB update?
+
 ```csharp
 var item = await container.ReadItemAsync<Item>(id, partitionKey);
 item.Resource.Name = "updated";
 await container.ReplaceItemAsync(item.Resource, id, partitionKey);
 ```
 
-**(S)** No partition key strategy
+- **Q34.17.1:** What concurrency problem is present?
+
+**Q34.18 [S] (Code)** What is wrong with this Cosmos DB insert?
+
 ```csharp
 await container.CreateItemAsync(new Item { Id = Guid.NewGuid().ToString() });
 ```
 
-**(S)** No session handling
+- **Q34.18.1:** What is missing from the design?
+
+**Q34.19 [S] (Code)** What is wrong with this session handling?
+
 ```csharp
 public class CartService
 {
@@ -1786,30 +1806,45 @@ public class CartService
 }
 ```
 
-**(S)** No Key Vault reference
+- **Q34.19.1:** What risk exists in scaled-out hosting?
+
+**Q34.20 [S] (Code)** What is wrong with this configuration?
+
 ```xml
 <appSettings>
     <add key="Secret" value="hardcoded-secret" />
 </appSettings>
 ```
 
-**(S)** No managed identity for SQL
+- **Q34.20.1:** What should be used instead?
+
+**Q34.21 [S] (Code)** What is wrong with this SQL connection?
+
 ```csharp
 var connectionString = "Server=...;User Id=admin;Password=secret123;";
 ```
 
-**(S)** No distributed tracing
+- **Q34.21.1:** What would you use instead?
+
+**Q34.22 [S] (Code)** What is wrong with this logging?
+
 ```csharp
 _logger.LogInformation("Processing order");
 // No correlation ID
 ```
 
-**(S)** No retry on transient failure
+- **Q34.22.1:** What observability is missing?
+
+**Q34.23 [S] (Code)** What is missing from this SQL call?
+
 ```csharp
 var result = await _sqlClient.ExecuteAsync(query);
 ```
 
-**(S)** No bulkhead isolation
+- **Q34.23.1:** What resilience pattern is missing?
+
+**Q34.24 [S] (Code)** What is missing from this external call?
+
 ```csharp
 public async Task CallExternalAsync()
 {
@@ -1817,156 +1852,222 @@ public async Task CallExternalAsync()
 }
 ```
 
+- **Q34.24.1:** What isolation pattern is missing?
+
 ---
 
-## 70. Real-World Scenario Scripts
+## 35. Scenario-Based Interviews
 
-**S66. The Intermittent 503**
-An App Service API returns 503 during traffic spikes.
-- How would you investigate?
-- What would you fix?
-- How would you prevent recurrence?
+Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
 
-**S67. The Slot Swap Disaster**
-A slot swap moves a production connection string into staging.
-- How would you recover?
-- What would you change?
-- How would you prevent recurrence?
+**Q35.1 [S] (Scenario)** An App Service API returns 503 during traffic spikes.
 
-**S68. The Container App No Traffic**
-A Container App revision starts but receives no traffic.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+*Short alternative (optional):* "Tell me how you've debugged intermittent 503s on App Service."
 
-**S69. The Cold Start Violation**
-A Container App scales to zero and the first request is too slow.
-- How would you investigate?
-- What would you change?
-- How would you measure improvement?
+- **Q35.1.1:** How would you investigate?
+- **Q35.1.2:** What would you fix?
+- **Q35.1.3:** How would you prevent recurrence?
 
-**S70. The Function Timeout**
-A Function times out even though its computation is quick.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+**Q35.2 [S] (Scenario)** A slot swap moves a production connection string into staging.
 
-**S71. The SQL Connection Exhaustion**
-Function scaling exhausts Azure SQL connections.
-- How would you investigate?
-- What would you change?
-- How would you prevent recurrence?
+- **Q35.2.1:** How would you recover?
+- **Q35.2.2:** What would you change?
+- **Q35.2.3:** How would you prevent recurrence?
 
-**S72. The Private Endpoint DNS Failure**
-A service resolves a Private Endpoint to its public address.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+**Q35.3 [S] (Scenario)** A Container App revision starts but receives no traffic.
 
-**S73. The SNAT Exhaustion**
-Cloud clients intermittently exhaust outbound connections.
-- How would you investigate?
-- What would you change?
-- How would you prevent recurrence?
+- **Q35.3.1:** How would you diagnose?
+- **Q35.3.2:** What would you fix?
+- **Q35.3.3:** How would you prevent recurrence?
 
-**S74. The Cosmos DB 429 Storm**
-Cosmos DB returns frequent 429 responses despite low usage.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+**Q35.4 [S] (Scenario)** A Container App scales to zero and the first request is too slow.
 
-**S75. The Lost Update**
-Concurrent Cosmos DB updates overwrite each other.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+- **Q35.4.1:** How would you investigate?
+- **Q35.4.2:** What would you change?
+- **Q35.4.3:** How would you measure improvement?
 
-**S76. The SAS Leak**
-A long-lived SAS leaks and private blobs are downloaded.
-- How would you contain?
-- What would you rotate?
-- How would you prevent recurrence?
+**Q35.5 [S] (Scenario)** A Function times out even though its computation is quick.
 
-**S77. The Duplicate Payment**
-A Service Bus consumer processes the same payment twice.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+- **Q35.5.1:** How would you diagnose?
+- **Q35.5.2:** What would you fix?
+- **Q35.5.3:** How would you prevent recurrence?
 
-**S78. The Dead-Letter Queue Blind Spot**
-A dead-letter queue grows for hours without an alert.
-- How would you detect?
-- What would you implement?
-- How would you prevent recurrence?
+**Q35.6 [S] (Scenario)** Function scaling exhausts Azure SQL connections.
 
-**S79. The Dual-Write Gap**
-A database commits but its Service Bus event is never sent.
-- How would you diagnose?
-- What would you implement?
-- How would you prevent recurrence?
+- **Q35.6.1:** How would you investigate?
+- **Q35.6.2:** What would you change?
+- **Q35.6.3:** How would you prevent recurrence?
 
-**S80. The 403 in Production**
-Local development works but production receives 403.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+**Q35.7 [S] (Scenario)** A service resolves a Private Endpoint to its public address.
 
-**S81. The Leaked Service Principal**
-A service-principal secret is leaked and used from an unexpected location.
-- How would you contain?
-- What would you rotate?
-- How would you prevent recurrence?
+- **Q35.7.1:** How would you diagnose?
+- **Q35.7.2:** What would you fix?
+- **Q35.7.3:** How would you prevent recurrence?
 
-**S82. The Public Storage Account**
-A storage account is publicly reachable despite Private Endpoints.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+**Q35.8 [S] (Scenario)** Cloud clients intermittently exhaust outbound connections.
 
-**S83. The Log Cost Spike**
-Log Analytics cost doubles after a release.
-- How would you investigate?
-- What would you optimize?
-- How would you prevent recurrence?
+- **Q35.8.1:** How would you investigate?
+- **Q35.8.2:** What would you change?
+- **Q35.8.3:** How would you prevent recurrence?
 
-**S84. The Hidden Failure Domain**
-A zone-redundant application fails because of a non-zonal dependency.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+**Q35.9 [S] (Scenario)** Cosmos DB returns frequent 429 responses despite low usage.
 
-**S85. The Regional Outage**
-A regional outage affects a critical API.
-- How would you respond?
-- What would you change?
-- How would you prepare for next time?
+- **Q35.9.1:** How would you diagnose?
+- **Q35.9.2:** What would you fix?
+- **Q35.9.3:** How would you prevent recurrence?
 
-**S86. The .NET Client Reuse Issue**
-An ASP.NET Core service creates a new `BlobServiceClient` per request.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+**Q35.10 [S] (Scenario)** Concurrent Cosmos DB updates overwrite each other.
 
-**S87. The Graceful Shutdown Failure**
-A Container App drops requests during revision rollout.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
+- **Q35.10.1:** How would you diagnose?
+- **Q35.10.2:** What would you fix?
+- **Q35.10.3:** How would you prevent recurrence?
 
-**S88. The AKS Decision**
-A team wants AKS for a small API estate.
-- How would you evaluate?
-- What would you recommend?
-- What would you consider?
+**Q35.11 [S] (Scenario)** A long-lived SAS leaks and private blobs are downloaded.
 
-**S89. The Multi-Region Trade-Off**
-An organization wants active-active multi-region writes for every service.
-- How would you evaluate?
-- What would you recommend?
-- What would you consider?
+- **Q35.11.1:** How would you contain?
+- **Q35.11.2:** What would you rotate?
+- **Q35.11.3:** How would you prevent recurrence?
 
-**S90. The Legacy Migration**
-A legacy application must move to Azure without a long outage.
-- How would you plan?
-- What would you do first?
-- How would you measure success?
+**Q35.12 [S] (Scenario)** A Service Bus consumer processes the same payment twice.
+
+- **Q35.12.1:** How would you diagnose?
+- **Q35.12.2:** What would you fix?
+- **Q35.12.3:** How would you prevent recurrence?
+
+**Q35.13 [S] (Scenario)** A dead-letter queue grows for hours without an alert.
+
+- **Q35.13.1:** How would you detect?
+- **Q35.13.2:** What would you implement?
+- **Q35.13.3:** How would you prevent recurrence?
+
+**Q35.14 [S] (Scenario)** A database commits but its Service Bus event is never sent.
+
+- **Q35.14.1:** How would you diagnose?
+- **Q35.14.2:** What would you implement?
+- **Q35.14.3:** How would you prevent recurrence?
+
+**Q35.15 [S] (Scenario)** Local development works but production receives 403.
+
+- **Q35.15.1:** How would you diagnose?
+- **Q35.15.2:** What would you fix?
+- **Q35.15.3:** How would you prevent recurrence?
+
+**Q35.16 [S] (Scenario)** A service-principal secret is leaked and used from an unexpected location.
+
+- **Q35.16.1:** How would you contain?
+- **Q35.16.2:** What would you rotate?
+- **Q35.16.3:** How would you prevent recurrence?
+
+**Q35.17 [S] (Scenario)** A storage account is publicly reachable despite Private Endpoints.
+
+- **Q35.17.1:** How would you diagnose?
+- **Q35.17.2:** What would you fix?
+- **Q35.17.3:** How would you prevent recurrence?
+
+**Q35.18 [S] (Scenario)** Log Analytics cost doubles after a release.
+
+- **Q35.18.1:** How would you investigate?
+- **Q35.18.2:** What would you optimize?
+- **Q35.18.3:** How would you prevent recurrence?
+
+**Q35.19 [S] (Scenario)** A zone-redundant application fails because of a non-zonal dependency.
+
+- **Q35.19.1:** How would you diagnose?
+- **Q35.19.2:** What would you fix?
+- **Q35.19.3:** How would you prevent recurrence?
+
+**Q35.20 [S] (Scenario)** A regional outage affects a critical API.
+
+- **Q35.20.1:** How would you respond?
+- **Q35.20.2:** What would you change?
+- **Q35.20.3:** How would you prepare for next time?
+
+**Q35.21 [S] (Scenario)** An ASP.NET Core service creates a new `BlobServiceClient` per request.
+
+- **Q35.21.1:** How would you diagnose?
+- **Q35.21.2:** What would you fix?
+- **Q35.21.3:** How would you prevent recurrence?
+
+**Q35.22 [S] (Scenario)** A Container App drops requests during revision rollout.
+
+- **Q35.22.1:** How would you diagnose?
+- **Q35.22.2:** What would you fix?
+- **Q35.22.3:** How would you prevent recurrence?
+
+**Q35.23 [S] (Scenario)** A team wants AKS for a small API estate.
+
+- **Q35.23.1:** How would you evaluate?
+- **Q35.23.2:** What would you recommend?
+- **Q35.23.3:** What would you consider?
+
+**Q35.24 [S] (Scenario)** An organization wants active-active multi-region writes for every service.
+
+- **Q35.24.1:** How would you evaluate?
+- **Q35.24.2:** What would you recommend?
+- **Q35.24.3:** What would you consider?
+
+**Q35.25 [S] (Scenario)** A legacy application must move to Azure without a long outage.
+
+- **Q35.25.1:** How would you plan?
+- **Q35.25.2:** What would you do first?
+- **Q35.25.3:** How would you measure success?
+
+**Q35.26 [S] (Scenario)** An ASP.NET Core API must choose between App Service, Container Apps, and Functions.
+
+- **Q35.26.1:** Which workload and operational characteristics decide?
+- **Q35.26.2:** What would you recommend?
+- **Q35.26.3:** What would you consider for the long term?
+
+**Q35.27 [S] (Scenario)** A company requires cloud portability across providers.
+
+- **Q35.27.1:** Which Azure managed-service benefits and migration costs would you make explicit?
+- **Q35.27.2:** What would you recommend?
+- **Q35.27.3:** How would you sequence the choice?
+
+**Q35.28 [S] (Scenario)** A SaaS platform has a few very large tenants and thousands of small tenants.
+
+- **Q35.28.1:** How would subscriptions, compute cells, data partitions, and queues limit noisy neighbors?
+- **Q35.28.2:** What would you design?
+- **Q35.28.3:** How would you handle onboarding and offboarding tenants?
+
+**Q35.29 [L] (Scenario)** A workload requires 99.99% availability, but its data tier is single-region.
+
+- **Q35.29.1:** Which failure modes and costs must be addressed?
+- **Q35.29.2:** What would you recommend?
+- **Q35.29.3:** How would you sequence the change?
+
+**Q35.30 [L] (Scenario)** Teams create separate networks, gateways, identities, and logging without common controls.
+
+- **Q35.30.1:** What should a landing zone and platform standardize?
+- **Q35.30.2:** What would you change?
+- **Q35.30.3:** How would you sequence adoption?
+
+**Q35.31 [L] (Scenario)** A central platform team is a bottleneck for all deployments.
+
+- **Q35.31.1:** How would you redesign ownership and self-service?
+- **Q35.31.2:** What would you change?
+- **Q35.31.3:** How would you measure progress?
+
+**Q35.32 [L] (Scenario)** Security wants centralized controls while teams need deployment autonomy.
+
+- **Q35.32.1:** Which tenant, subscription, policy, identity, and platform boundaries provide both?
+- **Q35.32.2:** What would you design?
+- **Q35.32.3:** How would you measure whether the balance is working?
+
+**Q35.33 [A] (Scenario)** You are governing Azure for web and backend workloads across an enterprise with many teams, legacy systems, and regulatory obligations.
+
+- **Q35.33.1:** What would you standardize, and what would you leave to teams?
+- **Q35.33.2:** How would you handle regulated workloads?
+- **Q35.33.3:** How would you measure whether the standards are succeeding?
+- **Q35.33.4:** How would you evolve the standards over time without breaking teams?
+
+**Q35.34 [A] (Scenario)** You are choosing between Azure-native managed services and self-managed platforms for a new workload.
+
+- **Q35.34.1:** What evidence would you require?
+- **Q35.34.2:** What alternatives would you evaluate?
+- **Q35.34.3:** How would you sequence adoption if managed services are chosen?
+- **Q35.34.4:** How would you measure whether the choice was right?
+
+---
+
+*End of question bank.*

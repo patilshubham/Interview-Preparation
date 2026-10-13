@@ -1,1242 +1,1126 @@
-# Docker — Complete Interview Questions
+# Docker — Interview Question Bank
 
-Practical questions only. No repetition. Levels: **J** Junior · **M** Mid · **S** Senior · **L** Lead · **A** Architect. Follow-ups indented where they naturally occur in a real interview.
+**Purpose:** A curated, interview-ready question bank covering Linux fundamentals, container concepts, Docker architecture, image building, networking, storage, security, and production operations for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
 
----
-
-## 1. Prerequisites & Linux Fundamentals
-
-- **(J)** What is a process?
-  - What is a signal?
-- **(J)** What are users and groups?
-  - How do file permissions work?
-- **(M)** What is a filesystem?
-  - What is a path?
-  - What is an environment variable?
-- **(M)** What is an IP address?
-  - What is a port?
-  - What is DNS?
-- **(M)** What is TCP?
-  - What is TLS?
-- **(S)** What is YAML?
-  - Why is it used for configuration?
-- **(S)** What is a .NET build?
-  - What does `dotnet restore`, `build`, and `publish` do?
-- **(L)** How would you explain Linux process isolation to a developer new to containers?
-  - What assumptions would you correct?
+**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on Docker itself; Kubernetes, .NET application architecture, and broader distributed-systems topics have separate banks, though cross-references are noted where useful.
 
 ---
 
-## 2. Container Fundamentals
+## Table of Contents
 
-- **(J)** What is a container?
-  - What problem does it solve?
-- **(J)** What is the difference between an image and a container?
-- **(M)** How do containers differ from virtual machines?
-  - What is shared?
-  - What is isolated?
-- **(M)** What is a registry?
-  - What is a repository?
-- **(M)** What is a tag?
-  - What is an image digest?
-  - How do they differ?
-- **(S)** What is the container lifecycle?
-  - What states exist?
-- **(S)** What is the writable container layer?
-  - Why is it ephemeral?
-- **(S)** What data must survive container replacement?
-  - How would you persist it?
-- **(L)** How would you explain containers to a non-technical stakeholder?
-  - What analogy would you use?
-- **(A)** How would you decide whether to use containers for a workload?
-  - What factors matter?
-
----
-
-## 3. Docker Architecture
-
-- **(J)** What is the Docker CLI?
-  - What is the Docker daemon?
-- **(M)** How does the Docker CLI communicate with the daemon?
-  - What is the Docker socket?
-- **(M)** What is Docker Engine?
-  - What is `containerd`?
-- **(S)** How does Docker interact with a registry?
-  - What happens during `docker pull`?
-  - What happens during `docker push`?
-- **(S)** What is the OCI specification?
-  - What does it standardize?
-- **(S)** What is a low-level runtime?
-  - How does it relate to `containerd`?
-- **(L)** How would you describe the Docker architecture to a new team member?
-- **(A)** How would you choose between Docker Engine, containerd, and a managed container platform?
+1. [Linux & Container Fundamentals](#1-linux--container-fundamentals)
+2. [Docker Architecture](#2-docker-architecture)
+3. [Essential Commands & Container Lifecycle](#3-essential-commands--container-lifecycle)
+4. [Container Process Model & Signals](#4-container-process-model--signals)
+5. [Dockerfile Fundamentals](#5-dockerfile-fundamentals)
+6. [Image Construction, Layers & Build Cache](#6-image-construction-layers--build-cache)
+7. [Networking Fundamentals](#7-networking-fundamentals)
+8. [Storage Fundamentals](#8-storage-fundamentals)
+9. [Registry Workflow & Image Promotion](#9-registry-workflow--image-promotion)
+10. [Docker Compose Fundamentals](#10-docker-compose-fundamentals)
+11. [Dockerfile Design & Multi-Stage Builds](#11-dockerfile-design--multi-stage-builds)
+12. [.NET Container Images](#12-net-container-images)
+13. [Advanced Networking](#13-advanced-networking)
+14. [Advanced Storage & Stateful Workloads](#14-advanced-storage--stateful-workloads)
+15. [Health Checks, Lifecycle & Resource Management](#15-health-checks-lifecycle--resource-management)
+16. [Logging & Diagnostics](#16-logging--diagnostics)
+17. [Container Security Basics](#17-container-security-basics)
+18. [Development Workflow](#18-development-workflow)
+19. [CI/CD & Container Pipelines](#19-cicd--container-pipelines)
+20. [Container Internals](#20-container-internals)
+21. [BuildKit & Build Performance](#21-buildkit--build-performance)
+22. [Multi-Platform Images](#22-multi-platform-images)
+23. [Supply-Chain Security & Image Governance](#23-supply-chain-security--image-governance)
+24. [Runtime Hardening](#24-runtime-hardening)
+25. [.NET Diagnostics in Containers](#25-net-diagnostics-in-containers)
+26. [Production Troubleshooting](#26-production-troubleshooting)
+27. [Containerization Strategy & Platform Boundaries](#27-containerization-strategy--platform-boundaries)
+28. [Code Reading & Debugging](#28-code-reading--debugging)
+29. [Scenario-Based Interviews](#29-scenario-based-interviews)
 
 ---
 
-## 4. Essential Commands
+## 1. Linux & Container Fundamentals
 
-- **(J)** What does `docker pull` do?
-- **(J)** What does `docker build` do?
-- **(J)** What does `docker run` do?
-- **(J)** What does `docker ps` do?
-- **(M)** What does `docker logs` do?
-- **(M)** What does `docker exec` do?
-- **(M)** What does `docker inspect` do?
-- **(S)** What does `docker stop` do?
-  - What does `docker rm` do?
-  - How do they differ?
-- **(S)** What does `docker image ls` do?
-  - What does `docker image rm` do?
-- **(S)** A container starts and exits immediately with code 0.
-  - How would you determine whether the command, process model, or application behavior is responsible?
-- **(L)** How would you debug a container that won't start?
-  - What commands would you use?
+**Q1.1 [J]** What is a process, and what is a signal?
 
----
+**Q1.2 [J]** What are users and groups, and how do file permissions work?
 
-## 5. Running Containers
+**Q1.3 [M]** What is a filesystem, what is a path, and what is an environment variable?
 
-- **(J)** What is foreground mode?
-  - What is detached mode?
-- **(M)** How do you name a container?
-  - Why would you?
-- **(M)** How do you pass environment variables?
-- **(M)** How do you publish a port?
-- **(S)** What is a bind mount?
-  - What is a named volume?
-  - How do they differ?
-- **(S)** What is automatic removal?
-  - When would you use it?
-- **(S)** An ASP.NET Core container works locally but is unreachable through the published port.
-  - Which address binding and port mappings would you inspect?
-- **(S)** A container can reach services by IP but not by name.
-  - How would you troubleshoot its network and DNS configuration?
-- **(L)** How would you run a container for a production workload?
-  - What options would you set?
+**Q1.4 [M]** What is an IP address, what is a port, and what is DNS?
 
----
+**Q1.5 [M]** What is TCP, and what is TLS?
 
-## 6. Container Process Model
+**Q1.6 [S]** What is YAML, and why is it used for configuration?
 
-- **(J)** What is the main process?
-  - Why does a container have one?
-- **(M)** What happens when the main process exits?
-  - Why does the container stop?
-- **(M)** What is the ephemeral writable layer?
-  - What happens to data when the container is removed?
-- **(S)** What is PID 1?
-  - Why are its responsibilities important?
-- **(S)** What is signal forwarding?
-  - How does it work?
-- **(S)** What is zombie-process reaping?
-  - When does it matter?
-- **(S)** What is an init process?
-  - When would you use one?
-- **(S)** A container receives `SIGTERM` but does not shut down before being killed.
-  - What would you inspect in the entrypoint and application?
-- **(L)** How would you design a container for graceful shutdown?
-- **(A)** How would you handle process management across many containers?
+**Q1.7 [S]** What is a .NET build, and what do `dotnet restore`, `dotnet build`, and `dotnet publish` do?
+
+**Q1.8 [L] (Scenario)** You need to explain Linux process isolation to a developer who is new to containers.
+
+- **Q1.8.1:** What assumptions would you correct first?
+- **Q1.8.2:** Which analogy would you use to make it concrete?
+
+**Q1.9 [J]** What is a container, and what problem does it solve?
+
+**Q1.10 [J]** What is the difference between an image and a container?
+
+**Q1.11 [M]** How do containers differ from virtual machines?
+
+- **Q1.11.1:** What is shared between containers on the same host?
+- **Q1.11.2:** What is isolated?
+
+**Q1.12 [M]** What is a registry, and what is a repository?
+
+**Q1.13 [M]** What is a tag, and what is an image digest, and how do they differ?
+
+**Q1.14 [S]** What is the container lifecycle, and what states exist?
+
+**Q1.15 [S]** What is the writable container layer, and why is it ephemeral?
+
+**Q1.16 [S]** What data must survive container replacement, and how would you persist it?
+
+**Q1.17 [L] (Scenario)** You need to explain containers to a non-technical stakeholder.
+
+- **Q1.17.1:** What analogy would you use?
+- **Q1.17.2:** What misunderstanding would you try to prevent?
+
+**Q1.18 [A] (Scenario)** You are deciding whether to use containers for a specific workload.
+
+- **Q1.18.1:** What factors matter beyond portability?
+- **Q1.18.2:** When would containers be the wrong choice?
 
 ---
 
-## 7. Dockerfile Fundamentals
+## 2. Docker Architecture
 
-- **(J)** What is a Dockerfile?
-- **(J)** What does `FROM` do?
-- **(J)** What does `WORKDIR` do?
-- **(J)** What does `COPY` do?
-- **(M)** What does `RUN` do?
-- **(M)** What does `ENV` do?
-- **(M)** What does `EXPOSE` do?
-  - Does it publish a port?
-- **(S)** What does `USER` do?
-  - Why is it important?
-- **(S)** What is `ENTRYPOINT`?
-  - What is `CMD`?
-  - How do they differ?
-- **(S)** What is exec form?
-  - What is shell form?
-  - When would you use each?
-- **(S)** A .NET image is several gigabytes and contains the SDK in production.
-  - How would you redesign its Dockerfile?
-- **(S)** Source changes invalidate `dotnet restore` on every build.
-  - How would you reorder Dockerfile instructions for better cache reuse?
-- **(L)** How would you review a Dockerfile?
-  - What would you check?
+**Q2.1 [J]** What is the Docker CLI, and what is the Docker daemon?
 
----
+**Q2.2 [M]** How does the Docker CLI communicate with the daemon, and what is the Docker socket?
 
-## 8. Image Construction
+**Q2.3 [M]** What is Docker Engine, and what is `containerd`?
 
-- **(J)** What is a build context?
-  - Why does it matter?
-- **(M)** What is `.dockerignore`?
-  - Why should a project use it?
-- **(M)** What is an image layer?
-  - How do layers work?
-- **(S)** How does the Docker build cache work?
-  - What invalidates a layer?
-- **(S)** What is an image tag?
-  - How would you tag images?
-- **(S)** A team uses `latest` for every deployment.
-  - What reproducibility and rollback problems does this create?
-- **(S)** Build times are slow across ephemeral CI agents.
-  - How would you design remote cache and layer reuse?
-- **(L)** How would you optimize a Docker build?
-  - What would you measure?
-- **(A)** How would you establish image build standards across a platform?
+**Q2.4 [S] (Scenario)** You need to explain what happens during `docker pull` and during `docker push` from the registry's perspective.
+
+- **Q2.4.1:** Which components participate in each operation?
+- **Q2.4.2:** What is cached, and where?
+
+**Q2.5 [S]** What is the OCI specification, and what does it standardize?
+
+**Q2.6 [S]** What is a low-level runtime, and how does it relate to `containerd`?
+
+**Q2.7 [L] (Scenario)** You are describing the Docker architecture to a new team member.
+
+- **Q2.7.1:** How would you draw the components and their interactions?
+- **Q2.7.2:** Which parts are commonly misunderstood?
+
+**Q2.8 [A] (Scenario)** You are choosing between Docker Engine, `containerd` directly, and a managed container platform.
+
+- **Q2.8.1:** What factors drive the choice?
+- **Q2.8.2:** How would you handle migration if the initial choice proves wrong?
 
 ---
 
-## 9. Basic Networking
+## 3. Essential Commands & Container Lifecycle
 
-- **(J)** What is a published host port?
-  - What is a container port?
-  - How do they differ?
-- **(M)** Why does `localhost` inside a container not refer to the host?
-- **(M)** What is the default bridge network?
-  - How does it work?
-- **(S)** What is a user-defined bridge network?
-  - How does it differ from the default?
-- **(S)** How do containers discover one another on a user-defined network?
-- **(S)** A service is accessible from the host but not from another container.
-  - How do published ports and container networks differ in this case?
-- **(S)** A host port remains unavailable after a container is removed.
-  - How would you identify whether another process or the Docker backend owns it?
-- **(L)** How would you design container networking?
-- **(A)** How would you govern networking across a platform?
+**Q3.1 [J]** What does `docker pull` do, what does `docker build` do, and what does `docker run` do?
 
----
+**Q3.2 [J]** What does `docker ps` do?
 
-## 10. Basic Storage
+**Q3.3 [M]** What does `docker logs` do?
 
-- **(J)** What is the writable container layer?
-- **(M)** What is a bind mount?
-  - When would you use one?
-- **(M)** What is a named volume?
-  - When would you use one?
-- **(S)** What are the differences between bind mounts and named volumes?
-- **(S)** A bind-mounted directory works on the host but produces permission errors in the container.
-  - How would you diagnose UID, GID, and mount permissions?
-- **(S)** Database performance is poor when its files are bind-mounted from a Windows or macOS host.
-  - What storage alternatives would you evaluate?
-- **(L)** How would you design storage for a stateful container?
-- **(A)** How would you govern data persistence across a platform?
+**Q3.4 [M]** What does `docker exec` do?
 
----
+**Q3.5 [M]** What does `docker inspect` do?
 
-## 11. Registry Workflow
+**Q3.6 [S]** What does `docker stop` do, what does `docker rm` do, and how do they differ?
 
-- **(J)** How do you log in to a registry?
-- **(M)** How do you tag an image?
-  - How do you push it?
-- **(M)** How do you pull an image?
-- **(S)** What is image promotion?
-  - Why should the same image be used across environments?
-- **(S)** A registry outage blocks all new deployments.
-  - Which caching, replication, and recovery measures would you design?
-- **(L)** How would you design a registry strategy?
-- **(A)** How would you govern registry operations across an enterprise?
+**Q3.7 [S]** What does `docker image ls` do, and what does `docker image rm` do?
 
----
+**Q3.8 [S] (Scenario)** A container starts and exits immediately with code 0.
 
-## 12. Docker Compose Fundamentals
+- **Q3.8.1:** How would you determine whether the command, the process model, or the application behavior is responsible?
+- **Q3.8.2:** What would you check first?
 
-- **(J)** What is Docker Compose?
-  - What problem does it solve?
-- **(M)** What is a service?
-  - How do you define one?
-- **(M)** How do you define images and builds?
-- **(M)** How do you define ports?
-  - How do you define environment variables?
-- **(S)** How do you define networks?
-  - How do you define volumes?
-- **(S)** How do you start, stop, and view logs?
-- **(S)** Two Compose services start together, but the API fails because the database is not ready.
-  - Why is startup order insufficient, and how would you handle readiness?
-- **(S)** Does `depends_on` guarantee that a dependency is ready?
-  - What would you use instead?
-- **(L)** How would you design a Compose-based development environment?
-- **(A)** How would you govern Compose usage across a platform?
+**Q3.9 [S]** What does `docker image prune` do, and what does `docker volume prune` do?
+
+**Q3.10 [L] (Scenario)** You are debugging a container that will not start.
+
+- **Q3.10.1:** What commands would you use, and in what order?
+- **Q3.10.2:** What evidence would you collect before changing anything?
+
+**Q3.11 [J]** What is foreground mode, and what is detached mode?
+
+**Q3.12 [M]** How do you name a container, and why would you?
+
+**Q3.13 [M]** How do you pass environment variables to a container?
+
+**Q3.14 [M]** How do you publish a port?
+
+**Q3.15 [S]** What is a bind mount, what is a named volume, and how do they differ?
+
+**Q3.16 [S]** What is automatic removal, and when would you use it?
+
+**Q3.17 [S] (Scenario)** An ASP.NET Core container works locally but is unreachable through the published port.
+
+- **Q3.17.1:** Which address binding and port mappings would you inspect?
+- **Q3.17.2:** What would you fix?
+
+**Q3.18 [S] (Scenario)** A container can reach services by IP but not by name.
+
+- **Q3.18.1:** How would you troubleshoot its network and DNS configuration?
+- **Q3.18.2:** What would you change?
+
+**Q3.19 [L] (Scenario)** You are running a container for a production workload.
+
+- **Q3.19.1:** What runtime options would you set, and why?
+- **Q3.19.2:** What would you deliberately leave out?
 
 ---
 
-## 13. Dockerfile Design
+## 4. Container Process Model & Signals
 
-- **(S)** What is a multi-stage build?
-  - Why is it useful?
-- **(S)** What is a build-stage dependency?
-  - What is a runtime-stage dependency?
-- **(S)** How would you order layers for cache reuse?
-- **(S)** Why pin base images and dependencies?
-- **(S)** What is the difference between `ARG` and `ENV`?
-- **(S)** Why run as a non-root user?
-- **(S)** What is a minimal runtime image?
-  - When would you use one?
-- **(S)** A secret passed as a build argument is visible in image history.
-  - How would you remove it and prevent future leakage?
-- **(S)** A security scan finds a critical vulnerability in the base image but not in application packages.
-  - What rebuild and validation process would you follow?
-- **(S)** A minimal image reduces vulnerabilities but lacks tools needed during incidents.
-  - How would you balance security, compatibility, and diagnostics?
-- **(L)** How would you design a production Dockerfile?
-- **(A)** How would you standardize Dockerfile design across an enterprise?
+**Q4.1 [J]** What is the main process, and why does a container have one?
 
----
+**Q4.2 [M]** What happens when the main process exits, and why does the container stop?
 
-## 14. .NET Container Images
+**Q4.3 [M]** What is the ephemeral writable layer, and what happens to data when the container is removed?
 
-- **(S)** What is the SDK image?
-  - What is the ASP.NET Core runtime image?
-  - How do they differ?
-- **(S)** What is a restore stage?
-  - What is a publish stage?
-- **(S)** Why copy project files before source for restore caching?
-- **(S)** What is framework-dependent publishing?
-- **(S)** How does ASP.NET Core choose its listening address and port in a container?
-- **(S)** How do .NET applications receive configuration and secrets in containers?
-- **(S)** What is a non-root .NET image?
-  - Why would you use one?
-- **(S)** How does the .NET GC respond to container memory limits?
-- **(S)** How do you persist ASP.NET Core Data Protection keys when required?
-- **(S)** How do you collect .NET traces, counters, and dumps from a container?
-- **(S)** An ASP.NET Core service exceeds its memory limit after moving into a container.
-  - How would you evaluate GC settings, allocations, and limit sizing?
-- **(L)** How would you design .NET container images?
-- **(A)** How would you standardize .NET container images across a platform?
+**Q4.4 [S]** What is PID 1, and why are its responsibilities important?
+
+**Q4.5 [S]** What is signal forwarding, and how does it work?
+
+**Q4.6 [S]** What is zombie-process reaping, and when does it matter?
+
+**Q4.7 [S]** What is an init process, and when would you use one?
+
+**Q4.8 [S] (Scenario)** A container receives `SIGTERM` but does not shut down before being killed.
+
+- **Q4.8.1:** What would you inspect in the entrypoint and in the application itself?
+- **Q4.8.2:** What would you change?
+
+**Q4.9 [L] (Scenario)** You are designing a container for graceful shutdown.
+
+- **Q4.9.1:** How would you handle signal propagation and cleanup?
+- **Q4.9.2:** How would you test the shutdown behavior?
+
+**Q4.10 [A] (Scenario)** You are managing process behavior across many containers.
+
+- **Q4.10.1:** What patterns would you standardize?
+- **Q4.10.2:** How would you detect deviations?
 
 ---
 
-## 15. Container Networking
+## 5. Dockerfile Fundamentals
 
-- **(S)** What is a user-defined bridge network?
-  - How does it work?
-- **(S)** What is automatic DNS by service name?
-- **(S)** What is port publishing and NAT?
-- **(S)** What is binding to loopback versus all interfaces?
-- **(S)** How would you access host services from a container?
-- **(S)** What is the difference between `EXPOSE` and published ports?
-- **(S)** A container can reach services by IP but not by name.
-  - How would you troubleshoot its network and DNS configuration?
-- **(S)** HTTPS calls fail only inside containers because the certificate issuer is untrusted.
-  - How would you identify the trust-chain or proxy issue?
-- **(L)** How would you design container networking for a platform?
-- **(A)** How would you govern networking across an enterprise?
+**Q5.1 [J]** What is a Dockerfile?
 
----
+**Q5.2 [J]** What does `FROM`, `WORKDIR`, and `COPY` do?
 
-## 16. Persistent Storage
+**Q5.3 [M]** What does `RUN` do, and what does `ENV` do?
 
-- **(S)** What is a bind mount?
-  - What is a named volume?
-- **(S)** What is a read-only mount?
-  - When would you use one?
-- **(S)** How do file ownership and permissions work?
-- **(S)** How would you back up a volume?
-  - How would you migrate it?
-- **(S)** How would you store database data in a volume?
-- **(S)** A named volume contains critical data, but the container must be replaced.
-  - How would you preserve, back up, and migrate the data?
-- **(S)** A container is CPU-throttled despite low average host CPU.
-  - Which limits and runtime metrics would you inspect?
-- **(L)** How would you design persistent storage for containers?
-- **(A)** How would you govern storage across an enterprise?
+**Q5.4 [M]** What does `EXPOSE` do, and does it publish a port?
+
+**Q5.5 [S]** What does `USER` do, and why is it important?
+
+**Q5.6 [S]** What is `ENTRYPOINT`, what is `CMD`, and how do they differ?
+
+**Q5.7 [S]** What is exec form, what is shell form, and when would you use each?
+
+**Q5.8 [S] (Scenario)** A .NET image is several gigabytes and contains the SDK in production.
+
+- **Q5.8.1:** How would you redesign its Dockerfile?
+- **Q5.8.2:** What would you measure before and after?
+
+**Q5.9 [S] (Scenario)** Source changes invalidate `dotnet restore` on every build.
+
+- **Q5.9.1:** How would you reorder Dockerfile instructions for better cache reuse?
+- **Q5.9.2:** What would you standardize across teams?
+
+**Q5.10 [L] (Scenario)** You are reviewing a Dockerfile.
+
+- **Q5.10.1:** What would you check for correctness and security?
+- **Q5.10.2:** What would you check for build performance?
 
 ---
 
-## 17. Docker Compose (Intermediate)
+## 6. Image Construction, Layers & Build Cache
 
-- **(S)** How does service-to-service discovery work?
-- **(S)** What are environment files?
-  - How does variable interpolation work?
-- **(S)** What is configuration precedence?
-  - How does it work?
-- **(S)** What is a health check?
-  - How would you define one?
-- **(S)** What is startup order?
-  - What is readiness?
-  - How do they differ?
-- **(S)** What is a restart policy?
-  - When would you use each?
-- **(S)** What are profiles?
-  - What are overrides?
-- **(S)** How should secrets and sensitive configuration be handled?
-- **(S)** Two Compose services start together, but the API fails because the database is not ready.
-  - Why is startup order insufficient, and how would you handle readiness?
-- **(L)** How would you design a Compose-based environment?
-- **(A)** How would you govern Compose usage across an enterprise?
+**Q6.1 [J]** What is a build context, and why does it matter?
 
----
+**Q6.2 [M]** What is `.dockerignore`, and why should a project use it?
 
-## 18. Health & Lifecycle
+**Q6.3 [M]** What is an image layer, and how do layers work?
 
-- **(S)** What is a container health check?
-  - How does it work?
-- **(S)** What is liveness?
-  - What is readiness?
-  - How do they differ?
-- **(S)** What is `SIGTERM`?
-  - How does graceful shutdown work?
-- **(S)** What is stop timeout?
-  - How would you configure it?
-- **(S)** What is restart behavior?
-  - When would you use each policy?
-- **(S)** A deployment enters a restart loop after a health check is added.
-  - How would you distinguish an incorrect check from an unhealthy application?
-- **(S)** What should a production container health check verify?
-- **(L)** How would you design health and lifecycle for a container?
-- **(A)** How would you govern lifecycle management across a platform?
+**Q6.4 [S]** How does the Docker build cache work, and what invalidates a layer?
+
+**Q6.5 [S]** What is an image tag, and how would you tag images?
+
+**Q6.6 [S] (Scenario)** A team uses `latest` for every deployment.
+
+- **Q6.6.1:** What reproducibility and rollback problems does this create?
+- **Q6.6.2:** What tagging strategy would you recommend?
+
+**Q6.7 [S] (Scenario)** Build times are slow across ephemeral CI agents.
+
+- **Q6.7.1:** How would you design remote cache and layer reuse?
+- **Q6.7.2:** What would you measure?
+
+**Q6.8 [L] (Scenario)** You are optimizing a Docker build.
+
+- **Q6.8.1:** What would you measure before optimizing?
+- **Q6.8.2:** What would you change first?
+
+**Q6.9 [A] (Scenario)** You are establishing image build standards across a platform.
+
+- **Q6.9.1:** What would you standardize, and what would you leave to teams?
+- **Q6.9.2:** How would you enforce the standards?
 
 ---
 
-## 19. Resource Management
+## 7. Networking Fundamentals
 
-- **(S)** What is a memory limit?
-  - What happens when it is exceeded?
-- **(S)** What is a CPU limit?
-  - How does it work?
-- **(S)** What is a process limit?
-- **(S)** What is OOM termination?
-  - How would you diagnose it?
-- **(S)** Container memory usage grows until the process is killed without an application exception.
-  - How would you confirm and investigate an OOM termination?
-- **(S)** A container is CPU-throttled despite low average host CPU.
-  - Which limits and runtime metrics would you inspect?
-- **(L)** How would you size container resources?
-- **(A)** How would you govern resource management across an enterprise?
+**Q7.1 [J]** What is a published host port, what is a container port, and how do they differ?
 
----
+**Q7.2 [M]** Why does `localhost` inside a container not refer to the host?
 
-## 20. Logging & Diagnostics
+**Q7.3 [M]** What is the default bridge network, and how does it work?
 
-- **(S)** What is standard output?
-  - What is standard error?
-- **(S)** What is a logging driver?
-  - How does it work?
-- **(S)** What is log rotation?
-  - Why is it important?
-- **(S)** What is an exit code?
-  - How would you use it?
-- **(S)** How would you inspect a container?
-  - How would you inspect an image?
-- **(S)** What is process and resource statistics?
-- **(S)** Thousands of containers create excessive logs and fill host disks.
-  - How would you design log collection and retention?
-- **(S)** How should logs be emitted and collected from containers?
-- **(L)** How would you design logging for containers?
-- **(A)** How would you govern observability across a platform?
+**Q7.4 [S]** What is a user-defined bridge network, and how does it differ from the default?
+
+**Q7.5 [S]** How do containers discover one another on a user-defined network?
+
+**Q7.6 [S] (Scenario)** A service is accessible from the host but not from another container.
+
+- **Q7.6.1:** How do published ports and container networks differ in this case?
+- **Q7.6.2:** What would you fix?
+
+**Q7.7 [S] (Scenario)** A host port remains unavailable after a container is removed.
+
+- **Q7.7.1:** How would you identify whether another process or the Docker backend owns it?
+- **Q7.7.2:** What would you do?
+
+**Q7.8 [L] (Scenario)** You are designing container networking for a platform.
+
+- **Q7.8.1:** What would you standardize?
+- **Q7.8.2:** How would you handle teams with unusual networking needs?
+
+**Q7.9 [A] (Scenario)** You are governing networking across an enterprise.
+
+- **Q7.9.1:** What governance would you put in place?
+- **Q7.9.2:** How would you measure compliance?
 
 ---
 
-## 21. Security Basics
+## 8. Storage Fundamentals
 
-- **(S)** What is a trusted base image?
-  - How would you verify one?
-- **(S)** What is a least-privilege user?
-  - Why is it important?
-- **(S)** What is secret injection?
-  - Why not bake secrets into images?
-- **(S)** What is image vulnerability scanning?
-  - When would you run it?
-- **(S)** What is the Docker socket risk?
-  - Why is mounting it dangerous?
-- **(S)** What is a read-only filesystem?
-  - When would you use one?
-- **(S)** A container requires privileged mode to access one host capability.
-  - How would you find a narrower permission model?
-- **(S)** An application mounts the Docker socket to start sibling containers.
-  - What security boundary does this bypass, and what alternatives exist?
-- **(L)** How would you secure a container?
-- **(A)** How would you govern container security across an enterprise?
+**Q8.1 [J]** What is the writable container layer?
 
----
+**Q8.2 [M]** What is a bind mount, and when would you use one?
 
-## 22. Development Workflow
+**Q8.3 [M]** What is a named volume, and when would you use one?
 
-- **(S)** What is a source bind mount?
-  - How does it help development?
-- **(S)** What is hot reload?
-  - How does it work?
-- **(S)** What is a development image?
-  - What is a production image?
-  - How do they differ?
-- **(S)** What is a reproducible local dependency?
-  - How would you implement it with Compose?
-- **(S)** Developers want production parity locally, but the production system has dozens of services.
-  - What would you reproduce and what would you simulate?
-- **(L)** How would you design a development workflow?
-- **(A)** How would you govern development workflows across an enterprise?
+**Q8.4 [S]** What are the differences between bind mounts and named volumes?
+
+**Q8.5 [S] (Scenario)** A bind-mounted directory works on the host but produces permission errors in the container.
+
+- **Q8.5.1:** How would you diagnose UID, GID, and mount permissions?
+- **Q8.5.2:** What would you change?
+
+**Q8.6 [S] (Scenario)** Database performance is poor when its files are bind-mounted from a Windows or macOS host.
+
+- **Q8.6.1:** What storage alternatives would you evaluate?
+- **Q8.6.2:** What would you recommend?
+
+**Q8.7 [L] (Scenario)** You are designing storage for a stateful container.
+
+- **Q8.7.1:** How would you handle durability, backup, and migration?
+- **Q8.7.2:** How would you test the design?
+
+**Q8.8 [A] (Scenario)** You are governing data persistence across a platform.
+
+- **Q8.8.1:** What standards would you set?
+- **Q8.8.2:** How would you handle teams that resist?
 
 ---
 
-## 23. CI/CD Workflow
+## 9. Registry Workflow & Image Promotion
 
-- **(S)** What are the stages of a container CI/CD pipeline?
-- **(S)** What is immutable image promotion?
-  - Why is it important?
-- **(S)** What are commit tags?
-  - What are release tags?
-- **(S)** What is registry authentication?
-  - How would you manage it?
-- **(S)** Build times are slow across ephemeral CI agents.
-  - How would you design remote cache and layer reuse?
-- **(L)** How would you design a CI/CD pipeline for containers?
-- **(A)** How would you govern CI/CD across an enterprise?
+**Q9.1 [J]** How do you log in to a registry?
 
----
+**Q9.2 [M]** How do you tag an image, and how do you push it?
 
-## 24. Container Internals
+**Q9.3 [M]** How do you pull an image?
 
-- **(S)** What is a Linux namespace?
-  - What does it isolate?
-- **(S)** What is a control group?
-  - What does it limit?
-- **(S)** What is an overlay filesystem?
-  - How does copy-on-write work?
-- **(S)** What is the OCI image specification?
-  - What is the OCI runtime specification?
-- **(S)** What is `containerd`?
-  - What is a low-level runtime?
-- **(S)** What is container isolation?
-  - How does it differ from virtualization?
-- **(S)** A container works on a developer's machine but fails with `exec format error` in CI.
-  - How would you diagnose the platform mismatch?
-- **(L)** How would you explain container internals to a team?
-- **(A)** How would you make architectural decisions based on container internals?
+**Q9.4 [S]** What is image promotion, and why should the same image be used across environments?
+
+**Q9.5 [S] (Scenario)** A registry outage blocks all new deployments.
+
+- **Q9.5.1:** Which caching, replication, and recovery measures would you design?
+- **Q9.5.2:** What would you implement first?
+
+**Q9.6 [L] (Scenario)** You are designing a registry strategy.
+
+- **Q9.6.1:** How would you handle availability, latency, and access control?
+- **Q9.6.2:** What would you standardize across the organization?
+
+**Q9.7 [A] (Scenario)** You are governing registry operations across an enterprise.
+
+- **Q9.7.1:** What governance would you put in place?
+- **Q9.7.2:** How would you measure effectiveness?
 
 ---
 
-## 25. BuildKit
+## 10. Docker Compose Fundamentals
 
-- **(S)** What is BuildKit?
-  - How does it differ from the legacy builder?
-- **(S)** What is parallel build execution?
-- **(S)** What is a cache mount?
-  - How would you use one?
-- **(S)** What is an external cache?
-  - What is a registry-backed cache?
-- **(S)** What is a build secret?
-  - How would you use one?
-- **(S)** What is an SSH mount?
-- **(S)** What is a named build stage?
-  - What is a target?
-- **(S)** What is a reproducible build?
-  - Why is it important?
-- **(S)** Build times are slow across ephemeral CI agents.
-  - How would you design remote cache and layer reuse?
-- **(L)** How would you optimize a BuildKit build?
-- **(A)** How would you govern BuildKit usage across an enterprise?
+**Q10.1 [J]** What is Docker Compose, and what problem does it solve?
 
----
+**Q10.2 [M]** What is a service, and how do you define one?
 
-## 26. Multi-Platform Images
+**Q10.3 [M]** How do you define images and builds?
 
-- **(S)** What is an image index?
-  - What is a manifest?
-- **(S)** What is `buildx`?
-  - How does it work?
-- **(S)** What is AMD64?
-  - What is ARM64?
-- **(S)** What is a native build?
-  - What is emulation?
-  - When would you use each?
-- **(S)** The same image must run on AMD64 and ARM64 hosts.
-  - How would you build, test, and publish it?
-- **(S)** An image works on a developer's machine but fails with `exec format error` in CI.
-  - How would you diagnose the platform mismatch?
-- **(L)** How would you design multi-platform builds?
-- **(A)** How would you govern multi-platform images across an enterprise?
+**Q10.4 [M]** How do you define ports and environment variables?
+
+**Q10.5 [S]** How do you define networks and volumes?
+
+**Q10.6 [S]** How do you start, stop, and view logs?
+
+**Q10.7 [S] (Scenario)** Two Compose services start together, but the API fails because the database is not ready.
+
+- **Q10.7.1:** Why is startup order insufficient, and how would you handle readiness?
+- **Q10.7.2:** What would you implement?
+
+**Q10.8 [S]** Does `depends_on` guarantee that a dependency is ready, and what would you use instead?
+
+**Q10.9 [L] (Scenario)** You are designing a Compose-based development environment.
+
+- **Q10.9.1:** What would you include, and what would you leave out?
+- **Q10.9.2:** How would you keep it fast for developers?
+
+**Q10.10 [A] (Scenario)** You are governing Compose usage across a platform.
+
+- **Q10.10.1:** Where would Compose be appropriate, and where would you discourage it?
+- **Q10.10.2:** How would you handle teams that want to use Compose in production?
 
 ---
 
-## 27. Advanced Networking
+## 11. Dockerfile Design & Multi-Stage Builds
 
-- **(S)** What is bridge networking?
-  - What is host networking?
-  - What is none networking?
-- **(S)** What is Docker DNS behavior?
-- **(S)** What is NAT?
-  - What are firewall rules?
-- **(S)** How would you troubleshoot a network namespace?
-- **(S)** What is MTU?
-  - What are proxy-related failures?
-- **(S)** A container can reach services by IP but not by name.
-  - How would you troubleshoot its network and DNS configuration?
-- **(S)** HTTPS calls fail only inside containers because the certificate issuer is untrusted.
-  - How would you identify the trust-chain or proxy issue?
-- **(L)** How would you design advanced networking?
-- **(A)** How would you govern networking across an enterprise?
+**Q11.1 [S]** What is a multi-stage build, and why is it useful?
 
----
+**Q11.2 [S]** What is a build-stage dependency, and what is a runtime-stage dependency?
 
-## 28. Advanced Storage
+**Q11.3 [S]** How would you order layers for cache reuse?
 
-- **(S)** What is overlay copy-on-write?
-  - How does it work?
-- **(S)** What is storage-driver performance?
-  - How would you measure it?
-- **(S)** What is a volume driver?
-  - When would you use one?
-- **(S)** What is a temporary filesystem?
-  - When would you use one?
-- **(S)** What is host and container UID/GID mapping?
-  - Why does it matter?
-- **(S)** Database performance is poor when its files are bind-mounted from a Windows or macOS host.
-  - What storage alternatives would you evaluate?
-- **(L)** How would you design advanced storage?
-- **(A)** How would you govern storage across an enterprise?
+**Q11.4 [S]** Why pin base images and dependencies?
 
----
+**Q11.5 [S]** What is the difference between `ARG` and `ENV`?
 
-## 29. Process & Signal Handling
+**Q11.6 [S]** Why run as a non-root user?
 
-- **(S)** What is PID 1?
-  - What are its responsibilities?
-- **(S)** What is signal forwarding?
-  - How would you implement it?
-- **(S)** What is zombie-process reaping?
-  - When does it matter?
-- **(S)** What is an init process?
-  - When would you use one?
-- **(S)** How does ASP.NET Core handle graceful shutdown?
-- **(S)** A container receives `SIGTERM` but does not shut down before being killed.
-  - What would you inspect in the entrypoint and application?
-- **(L)** How would you design process and signal handling?
-- **(A)** How would you govern process management across a platform?
+**Q11.7 [S]** What is a minimal runtime image, and when would you use one?
+
+**Q11.8 [S] (Scenario)** A secret passed as a build argument is visible in image history.
+
+- **Q11.8.1:** How would you remove it and prevent future leakage?
+- **Q11.8.2:** What would you use instead?
+
+**Q11.9 [S] (Scenario)** A security scan finds a critical vulnerability in the base image but not in application packages.
+
+- **Q11.9.1:** What rebuild and validation process would you follow?
+- **Q11.9.2:** What would you change about the base-image policy?
+
+**Q11.10 [S] (Scenario)** A minimal image reduces vulnerabilities but lacks tools needed during incidents.
+
+- **Q11.10.1:** How would you balance security, compatibility, and diagnostics?
+- **Q11.10.2:** What would you recommend?
+
+**Q11.11 [L] (Scenario)** You are designing a production Dockerfile for a new service.
+
+- **Q11.11.1:** What structure would you use?
+- **Q11.11.2:** What would you standardize across services?
+
+**Q11.12 [A] (Scenario)** You are standardizing Dockerfile design across an enterprise.
+
+- **Q11.12.1:** What standards would you enforce?
+- **Q11.12.2:** How would you handle teams that resist?
 
 ---
 
-## 30. Resource Behavior
+## 12. .NET Container Images
 
-- **(S)** What are CPU shares?
-  - What are CPU quotas?
-- **(S)** What are memory limits?
-  - How does OOM selection work?
-- **(S)** What is container-aware .NET GC?
-  - How does it work?
-- **(S)** What is file-descriptor exhaustion?
-  - What is process exhaustion?
-- **(S)** What is disk exhaustion?
-  - What is inode exhaustion?
-- **(S)** Docker reports no space left even though application data is small.
-  - Which image, layer, volume, log, and build-cache usage would you inspect?
-- **(L)** How would you design for resource behavior?
-- **(A)** How would you govern resource management across an enterprise?
+**Q12.1 [S]** What is the SDK image, what is the ASP.NET Core runtime image, and how do they differ?
 
----
+**Q12.2 [S]** What is a restore stage, and what is a publish stage?
 
-## 31. Image Optimization
+**Q12.3 [S]** Why copy project files before source for restore caching?
 
-- **(S)** How would you reduce build context?
-- **(S)** How would you reuse dependencies and layers?
-- **(S)** How would you remove unnecessary build tools?
-- **(S)** What is a distroless image?
-  - What is a .NET chiseled image?
-- **(S)** What is the trade-off between size and compatibility?
-  - What about diagnostics?
-- **(S)** A minimal image reduces vulnerabilities but lacks tools needed during incidents.
-  - How would you balance security, compatibility, and diagnostics?
-- **(S)** A .NET image is several gigabytes and contains the SDK in production.
-  - How would you redesign its Dockerfile?
-- **(L)** How would you optimize an image?
-- **(A)** How would you govern image optimization across an enterprise?
+**Q12.4 [S]** What is framework-dependent publishing?
 
----
+**Q12.5 [S]** How does ASP.NET Core choose its listening address and port in a container?
 
-## 32. Supply-Chain Security
+**Q12.6 [S]** How do .NET applications receive configuration and secrets in containers?
 
-- **(S)** What is an image digest?
-  - Why is it more secure than a tag?
-- **(S)** What is a software bill of materials?
-  - How would you generate one?
-- **(S)** What is image signing?
-  - What is provenance?
-- **(S)** What is vulnerability scanning?
-  - What is remediation?
-- **(S)** What is a base-image update strategy?
-- **(S)** How would you prevent secret leakage through layers and build history?
-- **(S)** A secret passed as a build argument is visible in image history.
-  - How would you remove it and prevent future leakage?
-- **(S)** A security scan finds a critical vulnerability in the base image but not in application packages.
-  - What rebuild and validation process would you follow?
-- **(L)** How would you design supply-chain security?
-- **(A)** How would you govern supply-chain security across an enterprise?
+**Q12.7 [S]** What is a non-root .NET image, and why would you use one?
+
+**Q12.8 [S]** How does the .NET GC respond to container memory limits?
+
+**Q12.9 [S]** How do you persist ASP.NET Core Data Protection keys when required?
+
+**Q12.10 [S]** How do you collect .NET traces, counters, and dumps from a container?
+
+**Q12.11 [S] (Scenario)** An ASP.NET Core service exceeds its memory limit after moving into a container.
+
+- **Q12.11.1:** How would you evaluate GC settings, allocations, and limit sizing?
+- **Q12.11.2:** What would you change?
+
+**Q12.12 [L] (Scenario)** You are designing .NET container images for a platform.
+
+- **Q12.12.1:** What base images, user defaults, and health checks would you standardize?
+- **Q12.12.2:** How would you keep images small and debuggable?
+
+**Q12.13 [A] (Scenario)** You are standardizing .NET container images across a platform.
+
+- **Q12.13.1:** What would you enforce, and what would you recommend?
+- **Q12.13.2:** How would you handle teams with unusual workloads?
 
 ---
 
-## 33. Runtime Hardening
+## 13. Advanced Networking
 
-- **(S)** What are Linux capabilities?
-  - How would you minimize them?
-- **(S)** What is seccomp?
-  - What is AppArmor?
-- **(S)** What is rootless Docker?
-  - When would you use it?
-- **(S)** What are user namespaces?
-- **(S)** What is `no-new-privileges`?
-- **(S)** What is a read-only root filesystem?
-- **(S)** A container requires privileged mode to access one host capability.
-  - How would you find a narrower permission model?
-- **(S)** A platform runs workloads from multiple teams on shared hosts.
-  - How would you assess whether container isolation is sufficient?
-- **(L)** How would you harden container runtime?
-- **(A)** How would you govern runtime hardening across an enterprise?
+**Q13.1 [S]** What is a user-defined bridge network, and how does it work?
 
----
+**Q13.2 [S]** What is automatic DNS by service name?
 
-## 34. .NET Diagnostics in Containers
+**Q13.3 [S]** What is port publishing and NAT?
 
-- **(S)** How do you collect runtime counters?
-  - How do you collect traces?
-- **(S)** How do you capture a memory dump?
-- **(S)** What diagnostic tooling is available in minimal images?
-- **(S)** How would you diagnose thread-pool starvation?
-- **(S)** What is Data Protection key persistence?
-  - How would you handle it in containers?
-- **(S)** How do you collect .NET traces, counters, and dumps from a container?
-- **(L)** How would you design .NET diagnostics for containers?
-- **(A)** How would you govern diagnostics across a platform?
+**Q13.4 [S]** What is binding to loopback versus all interfaces?
 
----
+**Q13.5 [S]** How would you access host services from a container?
 
-## 35. Production Troubleshooting
+**Q13.6 [S]** What is the difference between `EXPOSE` and published ports?
 
-- **(S)** How would you diagnose a container exit?
-  - What about a restart loop?
-- **(S)** How would you diagnose a failed health check?
-- **(S)** How would you diagnose a port conflict?
-- **(S)** How would you diagnose DNS failure?
-  - What about connectivity failure?
-- **(S)** How would you diagnose a volume permission failure?
-- **(S)** How would you diagnose an image architecture mismatch?
-- **(S)** How would you diagnose a certificate trust failure?
-- **(S)** How would you reclaim disk space?
-- **(S)** A container starts and exits immediately with code 0.
-  - How would you determine whether the command, process model, or application behavior is responsible?
-- **(S)** Container memory usage grows until the process is killed without an application exception.
-  - How would you confirm and investigate an OOM termination?
-- **(L)** How would you lead a production troubleshooting effort?
-- **(A)** How would you build a troubleshooting methodology?
+**Q13.7 [S] (Scenario)** A container can reach services by IP but not by name.
+
+- **Q13.7.1:** How would you troubleshoot its network and DNS configuration?
+- **Q13.7.2:** What would you fix?
+
+**Q13.8 [S] (Scenario)** HTTPS calls fail only inside containers because the certificate issuer is untrusted.
+
+- **Q13.8.1:** How would you identify the trust-chain or proxy issue?
+- **Q13.8.2:** What would you change?
+
+**Q13.9 [S]** What is bridge networking, host networking, and none networking?
+
+**Q13.10 [S]** What is MTU, and what are proxy-related failures?
+
+**Q13.11 [L] (Scenario)** You are designing container networking for a platform.
+
+- **Q13.11.1:** What would you standardize?
+- **Q13.11.2:** How would you handle teams with unusual networking needs?
+
+**Q13.12 [A] (Scenario)** You are governing networking across an enterprise.
+
+- **Q13.12.1:** What governance would you put in place?
+- **Q13.12.2:** How would you measure compliance?
 
 ---
 
-## 36. Production Image Engineering
+## 14. Advanced Storage & Stateful Workloads
 
-- **(S)** What is a deterministic build?
-  - What is an auditable build?
-- **(S)** What is a minimal trusted base-image inventory?
-- **(S)** What is a patch and rebuild cadence?
-- **(S)** How would you test compatibility across base-image updates?
-- **(S)** How would you create debuggable production images without unnecessary attack surface?
-- **(S)** A security scan finds a critical vulnerability in the base image but not in application packages.
-  - What rebuild and validation process would you follow?
-- **(L)** How would you engineer production images?
-- **(A)** How would you govern image engineering across an enterprise?
+**Q14.1 [S]** What is overlay copy-on-write, and how does it work?
 
----
+**Q14.2 [S]** What is storage-driver performance, and how would you measure it?
 
-## 37. Build-Performance Engineering
+**Q14.3 [S]** What is a volume driver, and when would you use one?
 
-- **(S)** What is cache-key analysis?
-  - How would you perform it?
-- **(S)** What is remote BuildKit cache?
-  - How would you use it?
-- **(S)** What is a monorepo build context?
-  - How would you optimize it?
-- **(S)** What is a multi-platform build pipeline?
-- **(S)** What is build parallelism?
-  - What is registry bandwidth?
-- **(S)** Build times are slow across ephemeral CI agents.
-  - How would you design remote cache and layer reuse?
-- **(L)** How would you optimize build performance?
-- **(A)** How would you govern build performance across an enterprise?
+**Q14.4 [S]** What is a temporary filesystem, and when would you use one?
 
----
+**Q14.5 [S]** What is host and container UID/GID mapping, and why does it matter?
 
-## 38. Container Performance
+**Q14.6 [S] (Scenario)** Database performance is poor when its files are bind-mounted from a Windows or macOS host.
 
-- **(S)** What is startup latency?
-  - What is image-pull latency?
-- **(S)** What is filesystem overhead?
-  - What is bind-mount overhead?
-- **(S)** What is CPU throttling?
-- **(S)** What is memory pressure?
-  - How does GC behavior affect it?
-- **(S)** What is network overhead?
-  - What is DNS overhead?
-- **(S)** How would you measure host versus container bottlenecks?
-- **(S)** A container is CPU-throttled despite low average host CPU.
-  - Which limits and runtime metrics would you inspect?
-- **(S)** An ASP.NET Core service exceeds its memory limit after moving into a container.
-  - How would you evaluate GC settings, allocations, and limit sizing?
-- **(L)** How would you optimize container performance?
-- **(A)** How would you govern performance across an enterprise?
+- **Q14.6.1:** What storage alternatives would you evaluate?
+- **Q14.6.2:** What would you change?
+
+**Q14.7 [S] (Scenario)** A named volume contains critical data, but the container must be replaced.
+
+- **Q14.7.1:** How would you preserve, back up, and migrate the data?
+- **Q14.7.2:** How would you verify the backup?
+
+**Q14.8 [S] (Scenario)** A stateful production database currently runs in Compose on one host.
+
+- **Q14.8.1:** What durability, failover, backup, and operational risks would you address?
+- **Q14.8.2:** What would you change?
+
+**Q14.9 [L] (Scenario)** You are designing persistent storage for a stateful container.
+
+- **Q14.9.1:** How would you handle durability, backup, and migration?
+- **Q14.9.2:** How would you test the design?
+
+**Q14.10 [A] (Scenario)** You are governing storage across an enterprise.
+
+- **Q14.10.1:** What standards would you set?
+- **Q14.10.2:** How would you handle teams that need stateful workloads?
 
 ---
 
-## 39. Runtime Security Decisions
+## 15. Health Checks, Lifecycle & Resource Management
 
-- **(S)** When would you choose rootless operation?
-  - When rootful?
-- **(S)** How would you minimize capabilities and syscalls?
-- **(S)** What is workload identity?
-  - Why is it better than static credentials?
-- **(S)** What is admission control?
-  - What is policy enforcement?
-- **(S)** What is incident response for a compromised image?
-- **(S)** A platform runs workloads from multiple teams on shared hosts.
-  - How would you assess whether container isolation is sufficient?
-- **(L)** How would you make runtime security decisions?
-- **(A)** How would you govern runtime security across an enterprise?
+**Q15.1 [S]** What is a container health check, and how does it work?
 
----
+**Q15.2 [S]** What is liveness, what is readiness, and how do they differ?
 
-## 40. Registry Operations
+**Q15.3 [S]** What is `SIGTERM`, and how does graceful shutdown work?
 
-- **(S)** What is registry availability?
-  - What is geographic replication?
-- **(S)** What is retention?
-  - What is garbage collection?
-- **(S)** What is an immutability policy?
-- **(S)** What is access control?
-  - What are audit logs?
-- **(S)** How would you recover from a registry outage?
-- **(S)** A registry outage blocks all new deployments.
-  - Which caching, replication, and recovery measures would you design?
-- **(L)** How would you design registry operations?
-- **(A)** How would you govern registry operations across an enterprise?
+**Q15.4 [S]** What is stop timeout, and how would you configure it?
 
----
+**Q15.5 [S]** What is restart behavior, and when would you use each policy?
 
-## 41. Stateful Workload Decisions
+**Q15.6 [S] (Scenario)** A deployment enters a restart loop after a health check is added.
 
-- **(S)** What is data durability?
-  - Who owns backup?
-- **(S)** What is volume failure?
-  - How would you migrate?
-- **(S)** When would you run a database in a container?
-  - When would you not?
-- **(S)** What are external managed storage trade-offs?
-- **(S)** A stateful production database currently runs in Compose on one host.
-  - What durability, failover, backup, and operational risks would you address?
-- **(L)** How would you design for stateful workloads?
-- **(A)** How would you govern stateful workloads across an enterprise?
+- **Q15.6.1:** How would you distinguish an incorrect check from an unhealthy application?
+- **Q15.6.2:** What would you fix?
 
----
+**Q15.7 [S]** What should a production container health check verify?
 
-## 42. Reliability & Operability
+**Q15.8 [S]** What is a memory limit, and what happens when it is exceeded?
 
-- **(S)** What is graceful deployment?
-  - What is graceful termination?
-- **(S)** What is health-check quality?
-- **(S)** How would you collect logs and metrics?
-- **(S)** How would you handle host and runtime upgrades?
-- **(S)** What is capacity and disk management?
-- **(S)** How would you design reliability and operability?
-- **(S)** Thousands of containers create excessive logs and fill host disks.
-  - How would you design log collection and retention?
-- **(L)** How would you build reliability and operability?
-- **(A)** How would you govern reliability across an enterprise?
+**Q15.9 [S]** What is a CPU limit, and how does it work?
+
+**Q15.10 [S]** What is a process limit?
+
+**Q15.11 [S]** What is OOM termination, and how would you diagnose it?
+
+**Q15.12 [S] (Scenario)** Container memory usage grows until the process is killed without an application exception.
+
+- **Q15.12.1:** How would you confirm and investigate an OOM termination?
+- **Q15.12.2:** What would you change?
+
+**Q15.13 [S] (Scenario)** A container is CPU-throttled despite low average host CPU.
+
+- **Q15.13.1:** Which limits and runtime metrics would you inspect?
+- **Q15.13.2:** What would you change?
+
+**Q15.14 [S]** What are CPU shares, and what are CPU quotas?
+
+**Q15.15 [S]** What is container-aware .NET GC, and how does it work?
+
+**Q15.16 [S] (Scenario)** Docker reports no space left even though application data is small.
+
+- **Q15.16.1:** Which image, layer, volume, log, and build-cache usage would you inspect?
+- **Q15.16.2:** What would you clean up?
+
+**Q15.17 [L] (Scenario)** You are sizing container resources for a workload.
+
+- **Q15.17.1:** How would you determine the right limits?
+- **Q15.17.2:** How would you validate them in production?
+
+**Q15.18 [A] (Scenario)** You are governing resource management across an enterprise.
+
+- **Q15.18.1:** What standards would you set?
+- **Q15.18.2:** How would you handle teams that resist?
 
 ---
 
-## 43. Troubleshooting Methodology
+## 16. Logging & Diagnostics
 
-- **(S)** How would you separate image faults?
-  - Runtime faults?
-  - Network faults?
-  - Storage faults?
-  - Host faults?
-  - Application faults?
-- **(S)** How would you reproduce with the exact image digest and configuration?
-- **(S)** How would you inspect namespace and cgroup state?
-- **(S)** How would you collect evidence before container replacement?
-- **(S)** A container starts and exits immediately with code 0.
-  - How would you determine whether the command, process model, or application behavior is responsible?
-- **(L)** How would you build a troubleshooting methodology?
-- **(A)** How would you govern troubleshooting across an enterprise?
+**Q16.1 [S]** What is standard output, and what is standard error?
 
----
+**Q16.2 [S]** What is a logging driver, and how does it work?
 
-## 44. Container Boundary Decisions
+**Q16.3 [S]** What is log rotation, and why is it important?
 
-- **(S)** What belongs in one container?
-  - What belongs in another?
-- **(S)** What is a sidecar?
-  - When would you use one?
-- **(S)** What are shared lifecycle and scaling requirements?
-- **(S)** How would you avoid containers as lightweight virtual machines?
-- **(S)** A company wants every process placed in its own container.
-  - How would lifecycle, scaling, communication, and operability guide the boundary?
-- **(L)** How would you make container boundary decisions?
-- **(A)** How would you govern container boundaries across an enterprise?
+**Q16.4 [S]** What is an exit code, and how would you use it?
 
----
+**Q16.5 [S]** How would you inspect a container, and how would you inspect an image?
 
-## 45. Containerization Strategy
+**Q16.6 [S]** What is process and resource statistics?
 
-- **(S)** Which workloads benefit from containers?
-  - Which do not?
-- **(S)** When would you use containers?
-  - When virtual machines?
-  - When serverless?
-- **(S)** What is developer portability?
-  - What is production complexity?
-- **(S)** What are standardization goals?
-  - How would you measure them?
-- **(S)** A legacy .NET Framework application depends on Windows-only components.
-  - How would you evaluate Windows containers, modernization, or virtual machines?
-- **(L)** How would you define a containerization strategy?
-- **(A)** How would you govern containerization across an enterprise?
+**Q16.7 [S] (Scenario)** Thousands of containers create excessive logs and fill host disks.
+
+- **Q16.7.1:** How would you design log collection and retention?
+- **Q16.7.2:** What would you change?
+
+**Q16.8 [S]** How should logs be emitted and collected from containers?
+
+**Q16.9 [L] (Scenario)** You are designing logging for containers.
+
+- **Q16.9.1:** What would you standardize across services?
+- **Q16.9.2:** How would you balance detail against cost?
+
+**Q16.10 [A] (Scenario)** You are governing observability across a platform.
+
+- **Q16.10.1:** What would you enforce, and what would you recommend?
+- **Q16.10.2:** How would you measure effectiveness?
 
 ---
 
-## 46. Platform Boundaries
+## 17. Container Security Basics
 
-- **(S)** What are Docker Engine responsibilities?
-  - What are Compose responsibilities?
-- **(S)** What are orchestrator responsibilities?
-- **(S)** What are managed container-platform trade-offs?
-- **(S)** How would you avoid environment-specific image rebuilds?
-- **(S)** An organization treats Docker Compose as its production orchestrator for critical multi-host workloads.
-  - Which platform capabilities are missing?
-- **(L)** How would you define platform boundaries?
-- **(A)** How would you govern platform boundaries across an enterprise?
+**Q17.1 [S]** What is a trusted base image, and how would you verify one?
 
----
+**Q17.2 [S]** What is a least-privilege user, and why is it important?
 
-## 47. Image & Registry Governance
+**Q17.3 [S]** What is secret injection, and why not bake secrets into images?
 
-- **(S)** What is an approved base image?
-  - How would you enforce it?
-- **(S)** What is an internal registry?
-  - What is a mirror?
-- **(S)** What is signing?
-  - What is provenance?
-  - What is SBOM policy?
-- **(S)** What is vulnerability response SLA?
-- **(S)** What is image lifecycle?
-  - What is retention?
-- **(S)** Teams build from arbitrary public base images.
-  - How would you establish trusted-image and patch governance?
-- **(L)** How would you govern images and registries?
-- **(A)** How would you build an image governance model?
+**Q17.4 [S]** What is image vulnerability scanning, and when would you run it?
 
----
+**Q17.5 [S]** What is the Docker socket risk, and why is mounting it dangerous?
 
-## 48. Security Architecture
+**Q17.6 [S]** What is a read-only filesystem, and when would you use one?
 
-- **(S)** What is a host trust boundary?
-  - What is a daemon trust boundary?
-- **(S)** What is a rootless runtime?
-  - When would you use it?
-- **(S)** What is network segmentation?
-- **(S)** What is a secret system?
-  - What is a workload-identity system?
-- **(S)** What are multi-tenant isolation requirements?
-- **(S)** What is Docker socket policy?
-  - What is privileged-container policy?
-- **(S)** A company wants every process placed in its own container.
-  - How would lifecycle, scaling, communication, and operability guide the boundary?
-- **(S)** A platform runs workloads from multiple teams on shared hosts.
-  - How would you assess whether container isolation is sufficient?
-- **(L)** How would you design security architecture?
-- **(A)** How would you govern security across an enterprise?
+**Q17.7 [S] (Scenario)** A container requires privileged mode to access one host capability.
+
+- **Q17.7.1:** How would you find a narrower permission model?
+- **Q17.7.2:** What would you change?
+
+**Q17.8 [S] (Scenario)** An application mounts the Docker socket to start sibling containers.
+
+- **Q17.8.1:** What security boundary does this bypass?
+- **Q17.8.2:** What alternatives exist?
+
+**Q17.9 [S]** What are Linux capabilities, and how would you minimize them?
+
+**Q17.10 [S]** What is seccomp, and what is AppArmor?
+
+**Q17.11 [S]** What is rootless Docker, and when would you use it?
+
+**Q17.12 [S]** What are user namespaces?
+
+**Q17.13 [S]** What is `no-new-privileges`?
+
+**Q17.14 [S] (Scenario)** A platform runs workloads from multiple teams on shared hosts.
+
+- **Q17.14.1:** How would you assess whether container isolation is sufficient?
+- **Q17.14.2:** What would you change?
+
+**Q17.15 [L] (Scenario)** You are securing a container for a production workload.
+
+- **Q17.15.1:** What controls would you apply?
+- **Q17.15.2:** How would you verify them?
+
+**Q17.16 [A] (Scenario)** You are governing container security across an enterprise.
+
+- **Q17.16.1:** What would you standardize?
+- **Q17.16.2:** How would you handle teams that resist?
 
 ---
 
-## 49. Networking Architecture
+## 18. Development Workflow
 
-- **(S)** What is ingress?
-  - What is egress?
-- **(S)** What is service discovery?
-- **(S)** What is TLS?
-  - What is certificate management?
-- **(S)** What is proxy integration?
-  - What is corporate network integration?
-- **(S)** Who owns network policy?
-- **(S)** A service is accessible from the host but not from another container.
-  - How do published ports and container networks differ in this case?
-- **(L)** How would you design networking architecture?
-- **(A)** How would you govern networking across an enterprise?
+**Q18.1 [S]** What is a source bind mount, and how does it help development?
 
----
+**Q18.2 [S]** What is hot reload, and how does it work?
 
-## 50. Storage Architecture
+**Q18.3 [S]** What is a development image, what is a production image, and how do they differ?
 
-- **(S)** What is a stateless workload?
-  - Why prefer it?
-- **(S)** What is a persistent volume?
-  - What is a backup strategy?
-- **(S)** What is data locality?
-- **(S)** What is disaster recovery?
-- **(S)** Where would you place stateful services?
-- **(S)** Database performance is poor when its files are bind-mounted from a Windows or macOS host.
-  - What storage alternatives would you evaluate?
-- **(S)** A named volume contains critical data, but the container must be replaced.
-  - How would you preserve, back up, and migrate the data?
-- **(L)** How would you design storage architecture?
-- **(A)** How would you govern storage across an enterprise?
+**Q18.4 [S]** What is a reproducible local dependency, and how would you implement it with Compose?
+
+**Q18.5 [S] (Scenario)** Developers want production parity locally, but the production system has dozens of services.
+
+- **Q18.5.1:** What would you reproduce, and what would you simulate?
+- **Q18.5.2:** What would you recommend?
+
+**Q18.6 [L] (Scenario)** You are designing a development workflow for a containerized system.
+
+- **Q18.6.1:** What would you prioritize for developer productivity?
+- **Q18.6.2:** How would you keep the local environment close to production?
+
+**Q18.7 [A] (Scenario)** You are governing development workflows across an enterprise.
+
+- **Q18.7.1:** What would you standardize?
+- **Q18.7.2:** How would you handle teams with different tooling preferences?
 
 ---
 
-## 51. .NET Container Platform Standards
+## 19. CI/CD & Container Pipelines
 
-- **(S)** What are supported .NET versions?
-  - What are supported base-image versions?
-- **(S)** What is a multi-stage Dockerfile template?
-- **(S)** What are non-root defaults?
-  - What are health-check defaults?
-- **(S)** What are OpenTelemetry standards?
-  - What are diagnostics standards?
-- **(S)** What are GC and resource-limit guidelines?
-- **(S)** How would you design .NET container platform standards?
-  - How would you enforce them?
-- **(L)** How would you govern .NET container standards?
-- **(A)** How would you build a .NET container platform?
+**Q19.1 [S]** What are the stages of a container CI/CD pipeline?
 
----
+**Q19.2 [S]** What is immutable image promotion, and why is it important?
 
-## 52. Developer Experience
+**Q19.3 [S]** What are commit tags, and what are release tags?
 
-- **(S)** What is a reproducible local environment?
-- **(S)** What is a Compose-based dependency stack?
-- **(S)** What is a fast inner-loop build?
-- **(S)** What is a standard debugging workflow?
-- **(S)** How would you achieve production parity without reproducing the entire platform locally?
-- **(S)** Developers want production parity locally, but the production system has dozens of services.
-  - What would you reproduce and what would you simulate?
-- **(L)** How would you design developer experience?
-- **(A)** How would you govern developer experience across an enterprise?
+**Q19.4 [S]** What is registry authentication, and how would you manage it?
+
+**Q19.5 [S] (Scenario)** Build times are slow across ephemeral CI agents.
+
+- **Q19.5.1:** How would you design remote cache and layer reuse?
+- **Q19.5.2:** What would you change?
+
+**Q19.6 [L] (Scenario)** You are designing a CI/CD pipeline for containers.
+
+- **Q19.6.1:** What would you standardize across services?
+- **Q19.6.2:** How would you balance speed against safety?
+
+**Q19.7 [A] (Scenario)** You are governing CI/CD across an enterprise.
+
+- **Q19.7.1:** What would you enforce, and what would you recommend?
+- **Q19.7.2:** How would you measure effectiveness?
 
 ---
 
-## 53. Migration & Operations
+## 20. Container Internals
 
-- **(S)** What is incremental container adoption?
-- **(S)** What is legacy application compatibility?
-- **(S)** What is a runtime upgrade?
-  - What is a base-image upgrade?
-- **(S)** What is rollback strategy?
-- **(S)** How would you measure cost, reliability, and security?
-- **(S)** A legacy .NET Framework application depends on Windows-only components.
-  - How would you evaluate Windows containers, modernization, or virtual machines?
-- **(L)** How would you design a migration?
-- **(A)** How would you govern migration across an enterprise?
+**Q20.1 [S]** What is a Linux namespace, and what does it isolate?
 
----
+**Q20.2 [S]** What is a control group, and what does it limit?
 
-## 54. Scenario-Based Questions — Debugging & Production Failures
+**Q20.3 [S]** What is an overlay filesystem, and how does copy-on-write work?
 
-**S1. Container Exits Immediately**
-A container starts and exits immediately with code 0.
-- How would you determine whether the command, process model, or application behavior is responsible?
-- What would you check?
+**Q20.4 [S]** What is the OCI image specification, and what is the OCI runtime specification?
 
-**S2. Unreachable Published Port**
-An ASP.NET Core container works locally but is unreachable through the published port.
-- Which address binding and port mappings would you inspect?
-- What would you fix?
+**Q20.5 [S]** What is `containerd`, and what is a low-level runtime?
 
-**S3. localhost Database Connection**
-An application tries to connect to a database at `localhost` from inside its container and fails.
-- How should the connection be configured?
-- What would you change?
+**Q20.6 [S]** What is container isolation, and how does it differ from virtualization?
 
-**S4. Database Not Ready**
-Two Compose services start together, but the API fails because the database is not ready.
-- Why is startup order insufficient, and how would you handle readiness?
-- What would you implement?
+**Q20.7 [S] (Scenario)** A container works on a developer's machine but fails with `exec format error` in CI.
 
-**S5. DNS Fails by Name**
-A container can reach services by IP but not by name.
-- How would you troubleshoot its network and DNS configuration?
-- What would you fix?
+- **Q20.7.1:** How would you diagnose the platform mismatch?
+- **Q20.7.2:** What would you fix?
 
-**S6. Bind Mount Permission Errors**
-A bind-mounted directory works on the host but produces permission errors in the container.
-- How would you diagnose UID, GID, and mount permissions?
-- What would you change?
+**Q20.8 [L] (Scenario)** You are explaining container internals to a team.
 
-**S7. Restart Loop After Health Check**
-A deployment enters a restart loop after a health check is added.
-- How would you distinguish an incorrect check from an unhealthy application?
-- What would you fix?
+- **Q20.8.1:** Which internals matter most for practical engineering decisions?
+- **Q20.8.2:** Which are commonly misunderstood?
 
-**S8. SIGTERM Not Handled**
-A container receives `SIGTERM` but does not shut down before being killed.
-- What would you inspect in the entrypoint and application?
-- What would you change?
+**Q20.9 [A] (Scenario)** You are making architectural decisions based on container internals.
 
-**S9. exec format error**
-An image works on a developer's machine but fails with `exec format error` in CI.
-- How would you diagnose the platform mismatch?
-- What would you fix?
-
-**S10. OOM Kill Without Exception**
-Container memory usage grows until the process is killed without an application exception.
-- How would you confirm and investigate an OOM termination?
-- What would you change?
-
-**S11. No Space Left**
-Docker reports no space left even though application data is small.
-- Which image, layer, volume, log, and build-cache usage would you inspect?
-- What would you clean up?
-
-**S12. Untrusted Certificate**
-HTTPS calls fail only inside containers because the certificate issuer is untrusted.
-- How would you identify the trust-chain or proxy issue?
-- What would you fix?
+- **Q20.9.1:** Which internals drive your decisions about isolation, performance, and security?
+- **Q20.9.2:** How would you document the trade-offs?
 
 ---
 
-## 55. Scenario-Based Questions — Build & Image Decisions
+## 21. BuildKit & Build Performance
 
-**S13. Giant .NET Image**
-A .NET image is several gigabytes and contains the SDK in production.
-- How would you redesign its Dockerfile?
-- What would you change?
+**Q21.1 [S]** What is BuildKit, and how does it differ from the legacy builder?
 
-**S14. Restore Cache Invalidated**
-Source changes invalidate `dotnet restore` on every build.
-- How would you reorder Dockerfile instructions for better cache reuse?
-- What would you change?
+**Q21.2 [S]** What is parallel build execution?
 
-**S15. Secret in Build History**
-A secret passed as a build argument is visible in image history.
-- How would you remove it and prevent future leakage?
-- What would you change?
+**Q21.3 [S]** What is a cache mount, and how would you use one?
 
-**S16. latest Tag**
-A team uses `latest` for every deployment.
-- What reproducibility and rollback problems does this create?
-- What would you change?
+**Q21.4 [S]** What is an external cache, and what is a registry-backed cache?
 
-**S17. Base Image Vulnerability**
-A security scan finds a critical vulnerability in the base image but not in application packages.
-- What rebuild and validation process would you follow?
-- What would you do?
+**Q21.5 [S]** What is a build secret, and how would you use one?
 
-**S18. Minimal Image Lacks Tools**
-A minimal image reduces vulnerabilities but lacks tools needed during incidents.
-- How would you balance security, compatibility, and diagnostics?
-- What would you change?
+**Q21.6 [S]** What is an SSH mount?
 
-**S19. Multi-Platform Build**
-The same image must run on AMD64 and ARM64 hosts.
-- How would you build, test, and publish it?
-- What would you implement?
+**Q21.7 [S]** What is a named build stage, and what is a target?
 
-**S20. Slow CI Build**
-Build times are slow across ephemeral CI agents.
-- How would you design remote cache and layer reuse?
-- What would you change?
+**Q21.8 [S]** What is a reproducible build, and why is it important?
 
----
+**Q21.9 [S] (Scenario)** Build times are slow across ephemeral CI agents.
 
-## 56. Scenario-Based Questions — Networking, Storage & Performance
+- **Q21.9.1:** How would you design remote cache and layer reuse?
+- **Q21.9.2:** What would you measure?
 
-**S21. Container Cannot Reach Container**
-A service is accessible from the host but not from another container.
-- How do published ports and container networks differ in this case?
-- What would you fix?
+**Q21.10 [S]** What is cache-key analysis, and how would you perform it?
 
-**S22. Port Already in Use**
-A host port remains unavailable after a container is removed.
-- How would you identify whether another process or the Docker backend owns it?
-- What would you do?
+**Q21.11 [S]** What is remote BuildKit cache, and how would you use it?
 
-**S23. Bind Mount Performance**
-Database performance is poor when its files are bind-mounted from a Windows or macOS host.
-- What storage alternatives would you evaluate?
-- What would you change?
+**Q21.12 [S]** What is a monorepo build context, and how would you optimize it?
 
-**S24. CPU Throttling with Low Host CPU**
-A container is CPU-throttled despite low average host CPU.
-- Which limits and runtime metrics would you inspect?
-- What would you change?
+**Q21.13 [S]** What is build parallelism, and what is registry bandwidth?
 
-**S25. Memory Limit Exceeded**
-An ASP.NET Core service exceeds its memory limit after moving into a container.
-- How would you evaluate GC settings, allocations, and limit sizing?
-- What would you change?
+**Q21.14 [L] (Scenario)** You are optimizing a BuildKit build.
 
-**S26. Image Pulls Dominate**
-Image pulls dominate deployment time.
-- How would you reduce transfer size and improve registry locality without unsafe caching?
-- What would you change?
+- **Q21.14.1:** What would you measure first?
+- **Q21.14.2:** What would you change?
 
-**S27. Volume Data Preservation**
-A named volume contains critical data, but the container must be replaced.
-- How would you preserve, back up, and migrate the data?
-- What would you do?
+**Q21.15 [A] (Scenario)** You are governing BuildKit usage across an enterprise.
 
-**S28. Logs Fill Host Disk**
-Thousands of containers create excessive logs and fill host disks.
-- How would you design log collection and retention?
-- What would you change?
+- **Q21.15.1:** What would you standardize?
+- **Q21.15.2:** How would you handle teams that want different tooling?
 
 ---
 
-## 57. Scenario-Based Questions — Security & Architecture
+## 22. Multi-Platform Images
 
-**S29. Privileged Mode Required**
-A container requires privileged mode to access one host capability.
-- How would you find a narrower permission model?
-- What would you change?
+**Q22.1 [S]** What is an image index, and what is a manifest?
 
-**S30. Docker Socket Mounted**
-An application mounts the Docker socket to start sibling containers.
-- What security boundary does this bypass, and what alternatives exist?
-- What would you change?
+**Q22.2 [S]** What is `buildx`, and how does it work?
 
-**S31. Multi-Team Shared Hosts**
-A platform runs workloads from multiple teams on shared hosts.
-- How would you assess whether container isolation is sufficient?
-- What would you change?
+**Q22.3 [S]** What is AMD64, and what is ARM64?
 
-**S32. Every Process in Its Own Container**
-A company wants every process placed in its own container.
-- How would lifecycle, scaling, communication, and operability guide the boundary?
-- What would you recommend?
+**Q22.4 [S]** What is a native build, what is emulation, and when would you use each?
 
-**S33. Stateful Database in Compose**
-A stateful production database currently runs in Compose on one host.
-- What durability, failover, backup, and operational risks would you address?
-- What would you change?
+**Q22.5 [S] (Scenario)** The same image must run on AMD64 and ARM64 hosts.
 
-**S34. Arbitrary Public Base Images**
-Teams build from arbitrary public base images.
-- How would you establish trusted-image and patch governance?
-- What would you do?
+- **Q22.5.1:** How would you build, test, and publish it?
+- **Q22.5.2:** What would you implement?
 
-**S35. Registry Outage**
-A registry outage blocks all new deployments.
-- Which caching, replication, and recovery measures would you design?
-- What would you implement?
+**Q22.6 [S] (Scenario)** An image works on a developer's machine but fails with `exec format error` in CI.
 
-**S36. Production Parity Locally**
-Developers want production parity locally, but the production system has dozens of services.
-- What would you reproduce and what would you simulate?
-- What would you recommend?
+- **Q22.6.1:** How would you diagnose the platform mismatch?
+- **Q22.6.2:** What would you fix?
 
-**S37. Legacy Windows-Only App**
-A legacy .NET Framework application depends on Windows-only components.
-- How would you evaluate Windows containers, modernization, or virtual machines?
-- What would you recommend?
+**Q22.7 [L] (Scenario)** You are designing multi-platform builds for a platform.
 
-**S38. Compose as Production Orchestrator**
-An organization treats Docker Compose as its production orchestrator for critical multi-host workloads.
-- Which platform capabilities are missing?
-- What would you recommend?
+- **Q22.7.1:** How would you handle emulation, testing, and publishing?
+- **Q22.7.2:** What would you standardize?
+
+**Q22.8 [A] (Scenario)** You are governing multi-platform images across an enterprise.
+
+- **Q22.8.1:** What governance would you put in place?
+- **Q22.8.2:** How would you measure compliance?
 
 ---
 
-## 58. Code Reading & Debugging
+## 23. Supply-Chain Security & Image Governance
 
-Read each snippet. What is wrong, and how would you fix it?
+**Q23.1 [S]** What is an image digest, and why is it more secure than a tag?
 
-**(S)** Container exits immediately
+**Q23.2 [S]** What is a Software Bill of Materials, and how would you generate one?
+
+**Q23.3 [S]** What is image signing, and what is provenance?
+
+**Q23.4 [S]** What is vulnerability scanning, and what is remediation?
+
+**Q23.5 [S]** What is a base-image update strategy?
+
+**Q23.6 [S]** How would you prevent secret leakage through layers and build history?
+
+**Q23.7 [S] (Scenario)** A secret passed as a build argument is visible in image history.
+
+- **Q23.7.1:** How would you remove it and prevent future leakage?
+- **Q23.7.2:** What would you use instead?
+
+**Q23.8 [S] (Scenario)** A security scan finds a critical vulnerability in the base image but not in application packages.
+
+- **Q23.8.1:** What rebuild and validation process would you follow?
+- **Q23.8.2:** What would you change?
+
+**Q23.9 [S]** What is a deterministic build, and what is an auditable build?
+
+**Q23.10 [S]** What is a minimal trusted base-image inventory?
+
+**Q23.11 [S]** What is a patch and rebuild cadence?
+
+**Q23.12 [S]** How would you test compatibility across base-image updates?
+
+**Q23.13 [S] (Scenario)** Teams build from arbitrary public base images.
+
+- **Q23.13.1:** How would you establish trusted-image and patch governance?
+- **Q23.13.2:** What would you do?
+
+**Q23.14 [L] (Scenario)** You are designing supply-chain security for container images.
+
+- **Q23.14.1:** What standards and tooling would you require?
+- **Q23.14.2:** How would you sequence adoption?
+
+**Q23.15 [L] (Scenario)** You are engineering production images.
+
+- **Q23.15.1:** How would you balance security, diagnostics, and compatibility?
+- **Q23.15.2:** What would you standardize?
+
+**Q23.16 [A] (Scenario)** You are governing supply-chain security across an enterprise.
+
+- **Q23.16.1:** What governance would you put in place?
+- **Q23.16.2:** How would you handle teams that resist?
+
+**Q23.17 [A] (Scenario)** You are governing image engineering across an enterprise.
+
+- **Q23.17.1:** What would you standardize?
+- **Q23.17.2:** How would you measure effectiveness?
+
+---
+
+## 24. Runtime Hardening
+
+**Q24.1 [S]** What are Linux capabilities, and how would you minimize them?
+
+**Q24.2 [S]** What is seccomp, and what is AppArmor?
+
+**Q24.3 [S]** What is rootless Docker, and when would you use it?
+
+**Q24.4 [S]** What are user namespaces?
+
+**Q24.5 [S]** What is `no-new-privileges`?
+
+**Q24.6 [S]** What is a read-only root filesystem?
+
+**Q24.7 [S] (Scenario)** A container requires privileged mode to access one host capability.
+
+- **Q24.7.1:** How would you find a narrower permission model?
+- **Q24.7.2:** What would you change?
+
+**Q24.8 [S] (Scenario)** A platform runs workloads from multiple teams on shared hosts.
+
+- **Q24.8.1:** How would you assess whether container isolation is sufficient?
+- **Q24.8.2:** What would you change?
+
+**Q24.9 [S]** When would you choose rootless operation, and when rootful?
+
+**Q24.10 [S]** How would you minimize capabilities and syscalls?
+
+**Q24.11 [S]** What is workload identity, and why is it better than static credentials?
+
+**Q24.12 [S]** What is admission control, and what is policy enforcement?
+
+**Q24.13 [S]** What is incident response for a compromised image?
+
+**Q24.14 [L] (Scenario)** You are hardening a container runtime for a platform.
+
+- **Q24.14.1:** What controls would you standardize?
+- **Q24.14.2:** How would you test them?
+
+**Q24.15 [A] (Scenario)** You are governing runtime security across an enterprise.
+
+- **Q24.15.1:** What would you enforce, and what would you recommend?
+- **Q24.15.2:** How would you handle teams that need privileged access?
+
+---
+
+## 25. .NET Diagnostics in Containers
+
+**Q25.1 [S]** How do you collect runtime counters, and how do you collect traces?
+
+**Q25.2 [S]** How do you capture a memory dump?
+
+**Q25.3 [S]** What diagnostic tooling is available in minimal images?
+
+**Q25.4 [S]** How would you diagnose thread-pool starvation?
+
+**Q25.5 [S]** What is Data Protection key persistence, and how would you handle it in containers?
+
+**Q25.6 [S] (Scenario)** You need to collect .NET traces, counters, and dumps from a container.
+
+- **Q25.6.1:** What tooling would you use?
+- **Q25.6.2:** How would you do it without degrading the running service?
+
+**Q25.7 [L] (Scenario)** You are designing .NET diagnostics for containers across a platform.
+
+- **Q25.7.1:** What tooling and access would you standardize?
+- **Q25.7.2:** How would you balance security against diagnostic capability?
+
+**Q25.8 [A] (Scenario)** You are governing diagnostics across a platform.
+
+- **Q25.8.1:** What would you require, and what would you recommend?
+- **Q25.8.2:** How would you measure effectiveness?
+
+---
+
+## 26. Production Troubleshooting
+
+**Q26.1 [S]** How would you diagnose a container exit, and what about a restart loop?
+
+**Q26.2 [S]** How would you diagnose a failed health check?
+
+**Q26.3 [S]** How would you diagnose a port conflict?
+
+**Q26.4 [S]** How would you diagnose DNS failure and connectivity failure?
+
+**Q26.5 [S]** How would you diagnose a volume permission failure?
+
+**Q26.6 [S]** How would you diagnose an image architecture mismatch?
+
+**Q26.7 [S]** How would you diagnose a certificate trust failure?
+
+**Q26.8 [S]** How would you reclaim disk space?
+
+**Q26.9 [S] (Scenario)** A container starts and exits immediately with code 0.
+
+- **Q26.9.1:** How would you determine whether the command, process model, or application behavior is responsible?
+- **Q26.9.2:** What would you check?
+
+**Q26.10 [S] (Scenario)** Container memory usage grows until the process is killed without an application exception.
+
+- **Q26.10.1:** How would you confirm and investigate an OOM termination?
+- **Q26.10.2:** What would you change?
+
+**Q26.11 [S]** How would you separate image faults, runtime faults, network faults, storage faults, host faults, and application faults?
+
+**Q26.12 [S]** How would you reproduce with the exact image digest and configuration?
+
+**Q26.13 [S]** How would you inspect namespace and cgroup state?
+
+**Q26.14 [S]** How would you collect evidence before container replacement?
+
+**Q26.15 [L] (Scenario)** You are leading a production troubleshooting effort across a containerized system.
+
+- **Q26.15.1:** How would you organize the investigation?
+- **Q26.15.2:** How would you communicate progress to stakeholders?
+
+**Q26.16 [A] (Scenario)** You are building a troubleshooting methodology for a platform.
+
+- **Q26.16.1:** What would you standardize across teams?
+- **Q26.16.2:** How would you measure effectiveness?
+
+---
+
+## 27. Containerization Strategy & Platform Boundaries
+
+**Q27.1 [S]** Which workloads benefit from containers, and which do not?
+
+**Q27.2 [S]** When would you use containers, when virtual machines, and when serverless?
+
+**Q27.3 [S]** What is developer portability, and what is production complexity?
+
+**Q27.4 [S]** What are standardization goals, and how would you measure them?
+
+**Q27.5 [S] (Scenario)** A legacy .NET Framework application depends on Windows-only components.
+
+- **Q27.5.1:** How would you evaluate Windows containers, modernization, or virtual machines?
+- **Q27.5.2:** What would you recommend?
+
+**Q27.6 [S] (Scenario)** An organization treats Docker Compose as its production orchestrator for critical multi-host workloads.
+
+- **Q27.6.1:** Which platform capabilities are missing?
+- **Q27.6.2:** What would you recommend?
+
+**Q27.7 [S] (Scenario)** A company wants every process placed in its own container.
+
+- **Q27.7.1:** How would lifecycle, scaling, communication, and operability guide the boundary?
+- **Q27.7.2:** What would you recommend?
+
+**Q27.8 [S]** What are Docker Engine responsibilities, Compose responsibilities, and orchestrator responsibilities?
+
+**Q27.9 [S]** What are managed container-platform trade-offs?
+
+**Q27.10 [S]** How would you avoid environment-specific image rebuilds?
+
+**Q27.11 [S]** What is a stateless workload, and why prefer it?
+
+**Q27.12 [S]** What is a persistent volume, and what is a backup strategy?
+
+**Q27.13 [S]** What is data locality, and what is disaster recovery?
+
+**Q27.14 [S]** Where would you place stateful services?
+
+**Q27.15 [S] (Scenario)** An organization has hundreds of containers across multiple hosts, and image availability, networking, and storage are becoming inconsistent.
+
+- **Q27.15.1:** What platform boundaries would you define?
+- **Q27.15.2:** What would you standardize?
+
+**Q27.16 [L] (Scenario)** You are defining a containerization strategy for an organization.
+
+- **Q27.16.1:** Which workloads would you containerize first?
+- **Q27.16.2:** How would you sequence adoption?
+
+**Q27.17 [L] (Scenario)** You are defining platform boundaries across Docker, Compose, and an orchestrator.
+
+- **Q27.17.1:** What belongs at each layer?
+- **Q27.17.2:** How would you handle migration between them?
+
+**Q27.18 [A] (Scenario)** You are governing containerization across an enterprise.
+
+- **Q27.18.1:** What governance would you put in place?
+- **Q27.18.2:** How would you measure success?
+
+**Q27.19 [A] (Scenario)** You are governing platform boundaries across an enterprise.
+
+- **Q27.19.1:** What would you standardize, and what would you leave to teams?
+- **Q27.19.2:** How would you handle teams that need different platforms?
+
+---
+
+## 28. Code Reading & Debugging
+
+For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+
+**Q28.1 [S] (Code)** What is wrong with this Dockerfile?
+
 ```dockerfile
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 COPY . /app
@@ -1244,7 +1128,10 @@ WORKDIR /app
 # No ENTRYPOINT or CMD
 ```
 
-**(S)** Wrong port binding
+- **Q28.1.1:** What happens when this image is run?
+
+**Q28.2 [S] (Code)** What is wrong with this port configuration?
+
 ```dockerfile
 EXPOSE 8080
 ```
@@ -1253,12 +1140,18 @@ EXPOSE 8080
 app.Run("http://localhost:5000");
 ```
 
-**(S)** localhost database
+- **Q28.2.1:** What would you change?
+
+**Q28.3 [S] (Code)** What is wrong with this connection string?
+
 ```csharp
 var connectionString = "Server=localhost;Database=Orders;...";
 ```
 
-**(S)** depends_on without health check
+- **Q28.3.1:** What should it be in a container?
+
+**Q28.4 [S] (Code)** What is wrong with this Compose setup?
+
 ```yaml
 services:
   api:
@@ -1266,18 +1159,27 @@ services:
       - db
 ```
 
-**(S)** Secret in build arg
+- **Q28.4.1:** What failure does this cause?
+
+**Q28.5 [S] (Code)** What is wrong with this Dockerfile?
+
 ```dockerfile
 ARG DB_PASSWORD
 RUN echo "password=$DB_PASSWORD" > config
 ```
 
-**(S)** latest tag
+- **Q28.5.1:** Where is the secret visible?
+
+**Q28.6 [S] (Code)** What is wrong with this base image tag?
+
 ```dockerfile
 FROM mcr.microsoft.com/dotnet/aspnet:latest
 ```
 
-**(S)** Root user
+- **Q28.6.1:** What reproducibility problems does this create?
+
+**Q28.7 [S] (Code)** What is wrong with this Dockerfile?
+
 ```dockerfile
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 COPY . /app
@@ -1285,22 +1187,28 @@ WORKDIR /app
 ENTRYPOINT ["dotnet", "app.dll"]
 ```
 
-**(S)** No .dockerignore
+- **Q28.7.1:** What runs as the container user, and why does it matter?
+
+**Q28.8 [S] (Code)** What is wrong with this build?
+
 ```dockerfile
 COPY . .
 ```
-```
-# No .dockerignore file
-```
 
-**(S)** Restore before copy project files
+- **Q28.8.1:** What is missing, and what impact does it have?
+
+**Q28.9 [S] (Code)** What is wrong with this build order?
+
 ```dockerfile
 COPY . .
 RUN dotnet restore
 RUN dotnet build
 ```
 
-**(S)** Missing WORKDIR
+- **Q28.9.1:** What caching behavior results?
+
+**Q28.10 [S] (Code)** What is wrong with this Dockerfile?
+
 ```dockerfile
 FROM mcr.microsoft.com/dotnet/sdk:10.0
 COPY . .
@@ -1308,12 +1216,18 @@ RUN dotnet publish -c Release -o /app
 ENTRYPOINT ["dotnet", "app.dll"]
 ```
 
-**(S)** Shell form ENTRYPOINT
+- **Q28.10.1:** What is missing, and what problems does it cause?
+
+**Q28.11 [S] (Code)** What is wrong with this entrypoint form?
+
 ```dockerfile
 ENTRYPOINT dotnet app.dll
 ```
 
-**(S)** No non-root user
+- **Q28.11.1:** How does signal handling differ?
+
+**Q28.12 [S] (Code)** What is wrong with this container user?
+
 ```dockerfile
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 COPY . /app
@@ -1322,25 +1236,37 @@ USER root
 ENTRYPOINT ["dotnet", "app.dll"]
 ```
 
-**(S)** Bind mount in production
+- **Q28.12.1:** What security risk does it introduce?
+
+**Q28.13 [S] (Code)** What is wrong with this volume configuration?
+
 ```yaml
 volumes:
   - ./data:/app/data
 ```
 
-**(S)** Named volume without backup
+- **Q28.13.1:** When is this appropriate, and when is it not?
+
+**Q28.14 [S] (Code)** What is wrong with this named volume setup?
+
 ```yaml
 volumes:
   - db-data:/var/lib/postgresql/data
 ```
 
-**(S)** Published port binding to all interfaces
+- **Q28.14.1:** What is missing from this configuration?
+
+**Q28.15 [S] (Code)** What is wrong with this published port?
+
 ```yaml
 ports:
   - "5432:5432"
 ```
 
-**(S)** No health check
+- **Q28.15.1:** What is exposed, and how would you restrict it?
+
+**Q28.16 [S] (Code)** What is missing from this service?
+
 ```yaml
 services:
   api:
@@ -1349,7 +1275,10 @@ services:
       - "8080:8080"
 ```
 
-**(S)** No restart policy
+- **Q28.16.1:** What operational feature is missing?
+
+**Q28.17 [S] (Code)** What is missing from this Compose service?
+
 ```yaml
 services:
   api:
@@ -1357,13 +1286,19 @@ services:
     # No restart policy
 ```
 
-**(S)** Secrets in environment variables
+- **Q28.17.1:** What behavior results on failure?
+
+**Q28.18 [S] (Code)** What is wrong with this configuration?
+
 ```yaml
 environment:
   - DB_PASSWORD=secret123
 ```
 
-**(S)** Multi-stage build without copy from build stage
+- **Q28.18.1:** Where is the secret visible, and what would you use instead?
+
+**Q28.19 [S] (Code)** What is wrong with this multi-stage build?
+
 ```dockerfile
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
@@ -1376,12 +1311,18 @@ WORKDIR /app
 ENTRYPOINT ["dotnet", "app.dll"]
 ```
 
-**(S)** No cache mount for NuGet
+- **Q28.19.1:** What is missing?
+
+**Q28.20 [S] (Code)** What is wrong with this restore step?
+
 ```dockerfile
 RUN dotnet restore
 ```
 
-**(S)** Running as root with read-write filesystem
+- **Q28.20.1:** What would improve build performance?
+
+**Q28.21 [S] (Code)** What is wrong with this runtime configuration?
+
 ```dockerfile
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 COPY . /app
@@ -1389,128 +1330,289 @@ WORKDIR /app
 ENTRYPOINT ["dotnet", "app.dll"]
 ```
 
----
-
-## 59. Real-World Scenario Scripts
-
-**S39. The Container That Won't Start**
-A container exits immediately.
-- How would you investigate?
-- What would you check?
-- How would you fix it?
-
-**S40. The Unreachable App**
-An ASP.NET Core container is unreachable.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
-
-**S41. The Database Connection Failure**
-An app cannot reach its database.
-- How would you investigate?
-- What would you fix?
-- How would you prevent recurrence?
-
-**S42. The Startup Race**
-Services start in the wrong order.
-- How would you diagnose?
-- What would you implement?
-- How would you test?
-
-**S43. The DNS Failure**
-Containers cannot resolve each other.
-- How would you investigate?
-- What would you fix?
-- How would you prevent recurrence?
-
-**S44. The Permission Error**
-A bind mount fails with permission errors.
-- How would you diagnose?
-- What would you fix?
-- How would you prevent recurrence?
-
-**S45. The OOM Kill**
-A container is killed without an exception.
-- How would you investigate?
-- What would you change?
-- How would you prevent recurrence?
-
-**S46. The Slow Build**
-CI builds take too long.
-- How would you diagnose?
-- What would you optimize?
-- How would you measure improvement?
-
-**S47. The Giant Image**
-An image is several gigabytes.
-- How would you analyze?
-- What would you change?
-- How would you prevent recurrence?
-
-**S48. The Secret Leak**
-A secret is exposed in image history.
-- How would you contain?
-- What would you fix?
-- How would you prevent recurrence?
-
-**S49. The Registry Outage**
-A registry is unavailable.
-- How would you recover?
-- What would you change?
-- How would you prevent recurrence?
-
-**S50. The Security Scan**
-A scan finds critical vulnerabilities.
-- How would you prioritize?
-- What would you fix first?
-- How would you prevent recurrence?
-
-**S51. The Log Flood**
-Logs fill the host disk.
-- How would you diagnose?
-- What would you change?
-- How would you prevent recurrence?
-
-**S52. The Volume Migration**
-A volume must be moved to a new host.
-- How would you plan?
-- What would you do?
-- How would you validate?
-
-**S53. The Multi-Platform Build**
-An image must run on ARM64.
-- How would you build?
-- What would you test?
-- How would you publish?
-
-**S54. The Production Parity Gap**
-Developers cannot reproduce production locally.
-- How would you diagnose?
-- What would you change?
-- How would you measure improvement?
-
-**S55. The Legacy Migration**
-A legacy application must be containerized.
-- How would you assess?
-- What would you change?
-- How would you validate?
-
-**S56. The Platform Decision**
-A team must choose between Docker, Kubernetes, and serverless.
-- How would you evaluate?
-- What would you recommend?
-- What would you consider?
-
-**S57. The Governance Problem**
-Teams use inconsistent base images.
-- How would you diagnose?
-- What would you change?
-- How would you govern?
-
-**S58. The Cost Problem**
-Container infrastructure costs grow.
-- How would you analyze?
-- What would you optimize?
-- How would you govern?
+- **Q28.21.1:** What user runs the application, and what security risk does that introduce?
 
 ---
+
+## 29. Scenario-Based Interviews
+
+Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+
+**Q29.1 [S] (Scenario)** A container starts and exits immediately with code 0.
+
+*Short alternative (optional):* "Tell me how you've debugged a container that won't stay running."
+
+- **Q29.1.1:** How would you determine whether the command, process model, or application behavior is responsible?
+- **Q29.1.2:** What commands would you use, and in what order?
+- **Q29.1.3:** How would you prevent the issue in future Dockerfiles?
+
+**Q29.2 [S] (Scenario)** An ASP.NET Core container works locally but is unreachable through the published port.
+
+- **Q29.2.1:** Which address binding and port mappings would you inspect?
+- **Q29.2.2:** What would you fix?
+- **Q29.2.3:** How would you prevent recurrence?
+
+**Q29.3 [S] (Scenario)** An application tries to connect to a database at `localhost` from inside its container and fails.
+
+- **Q29.3.1:** How should the connection be configured?
+- **Q29.3.2:** What would you change?
+- **Q29.3.3:** How would you make this discovery easier for developers?
+
+**Q29.4 [S] (Scenario)** Two Compose services start together, but the API fails because the database is not ready.
+
+- **Q29.4.1:** Why is startup order insufficient?
+- **Q29.4.2:** How would you handle readiness?
+- **Q29.4.3:** How would you test the fix?
+
+**Q29.5 [S] (Scenario)** A container can reach services by IP but not by name.
+
+- **Q29.5.1:** How would you troubleshoot its network and DNS configuration?
+- **Q29.5.2:** What would you fix?
+- **Q29.5.3:** How would you prevent recurrence?
+
+**Q29.6 [S] (Scenario)** A bind-mounted directory works on the host but produces permission errors in the container.
+
+- **Q29.6.1:** How would you diagnose UID, GID, and mount permissions?
+- **Q29.6.2:** What would you change?
+- **Q29.6.3:** How would you standardize this for the team?
+
+**Q29.7 [S] (Scenario)** A deployment enters a restart loop after a health check is added.
+
+- **Q29.7.1:** How would you distinguish an incorrect check from an unhealthy application?
+- **Q29.7.2:** What would you fix?
+- **Q29.7.3:** How would you prevent recurrence?
+
+**Q29.8 [S] (Scenario)** A container receives `SIGTERM` but does not shut down before being killed.
+
+- **Q29.8.1:** What would you inspect in the entrypoint and application?
+- **Q29.8.2:** What would you change?
+- **Q29.8.3:** How would you test graceful shutdown?
+
+**Q29.9 [S] (Scenario)** An image works on a developer's machine but fails with `exec format error` in CI.
+
+- **Q29.9.1:** How would you diagnose the platform mismatch?
+- **Q29.9.2:** What would you fix?
+- **Q29.9.3:** How would you prevent recurrence?
+
+**Q29.10 [S] (Scenario)** Container memory usage grows until the process is killed without an application exception.
+
+- **Q29.10.1:** How would you confirm and investigate an OOM termination?
+- **Q29.10.2:** What would you change?
+- **Q29.10.3:** How would you prevent recurrence?
+
+**Q29.11 [S] (Scenario)** Docker reports no space left even though application data is small.
+
+- **Q29.11.1:** Which image, layer, volume, log, and build-cache usage would you inspect?
+- **Q29.11.2:** What would you clean up?
+- **Q29.11.3:** How would you prevent recurrence?
+
+**Q29.12 [S] (Scenario)** HTTPS calls fail only inside containers because the certificate issuer is untrusted.
+
+- **Q29.12.1:** How would you identify the trust-chain or proxy issue?
+- **Q29.12.2:** What would you fix?
+- **Q29.12.3:** How would you handle this for future images?
+
+**Q29.13 [S] (Scenario)** A .NET image is several gigabytes and contains the SDK in production.
+
+- **Q29.13.1:** How would you redesign its Dockerfile?
+- **Q29.13.2:** What would you measure before and after?
+- **Q29.13.3:** How would you standardize this for other services?
+
+**Q29.14 [S] (Scenario)** Source changes invalidate `dotnet restore` on every build.
+
+- **Q29.14.1:** How would you reorder Dockerfile instructions for better cache reuse?
+- **Q29.14.2:** What would you change?
+- **Q29.14.3:** How would you measure the improvement?
+
+**Q29.15 [S] (Scenario)** A secret passed as a build argument is visible in image history.
+
+- **Q29.15.1:** How would you remove it and prevent future leakage?
+- **Q29.15.2:** What would you use instead?
+- **Q29.15.3:** How would you audit the current image estate for the same issue?
+
+**Q29.16 [S] (Scenario)** A team uses `latest` for every deployment.
+
+- **Q29.16.1:** What reproducibility and rollback problems does this create?
+- **Q29.16.2:** What tagging strategy would you recommend?
+- **Q29.16.3:** How would you migrate existing deployments?
+
+**Q29.17 [S] (Scenario)** A security scan finds a critical vulnerability in the base image but not in application packages.
+
+- **Q29.17.1:** What rebuild and validation process would you follow?
+- **Q29.17.2:** What would you change about the base-image policy?
+- **Q29.17.3:** How would you communicate the fix to stakeholders?
+
+**Q29.18 [S] (Scenario)** A minimal image reduces vulnerabilities but lacks tools needed during incidents.
+
+- **Q29.18.1:** How would you balance security, compatibility, and diagnostics?
+- **Q29.18.2:** What would you recommend?
+- **Q29.18.3:** How would you test the balance?
+
+**Q29.19 [S] (Scenario)** The same image must run on AMD64 and ARM64 hosts.
+
+- **Q29.19.1:** How would you build, test, and publish it?
+- **Q29.19.2:** What would you implement?
+- **Q29.19.3:** How would you verify both architectures work?
+
+**Q29.20 [S] (Scenario)** Build times are slow across ephemeral CI agents.
+
+- **Q29.20.1:** How would you design remote cache and layer reuse?
+- **Q29.20.2:** What would you change?
+- **Q29.20.3:** How would you measure improvement?
+
+**Q29.21 [S] (Scenario)** A service is accessible from the host but not from another container.
+
+- **Q29.21.1:** How do published ports and container networks differ in this case?
+- **Q29.21.2:** What would you fix?
+- **Q29.21.3:** How would you prevent recurrence?
+
+**Q29.22 [S] (Scenario)** A host port remains unavailable after a container is removed.
+
+- **Q29.22.1:** How would you identify whether another process or the Docker backend owns it?
+- **Q29.22.2:** What would you do?
+- **Q29.22.3:** How would you prevent recurrence?
+
+**Q29.23 [S] (Scenario)** Database performance is poor when its files are bind-mounted from a Windows or macOS host.
+
+- **Q29.23.1:** What storage alternatives would you evaluate?
+- **Q29.23.2:** What would you change?
+- **Q29.23.3:** How would you communicate the trade-off to developers?
+
+**Q29.24 [S] (Scenario)** A container is CPU-throttled despite low average host CPU.
+
+- **Q29.24.1:** Which limits and runtime metrics would you inspect?
+- **Q29.24.2:** What would you change?
+- **Q29.24.3:** How would you verify the fix?
+
+**Q29.25 [S] (Scenario)** An ASP.NET Core service exceeds its memory limit after moving into a container.
+
+- **Q29.25.1:** How would you evaluate GC settings, allocations, and limit sizing?
+- **Q29.25.2:** What would you change?
+- **Q29.25.3:** How would you prevent recurrence?
+
+**Q29.26 [S] (Scenario)** A named volume contains critical data, but the container must be replaced.
+
+- **Q29.26.1:** How would you preserve, back up, and migrate the data?
+- **Q29.26.2:** How would you verify the backup?
+- **Q29.26.3:** How would you standardize this for the team?
+
+**Q29.27 [S] (Scenario)** Thousands of containers create excessive logs and fill host disks.
+
+- **Q29.27.1:** How would you design log collection and retention?
+- **Q29.27.2:** What would you change?
+- **Q29.27.3:** How would you prevent recurrence?
+
+**Q29.28 [S] (Scenario)** A container requires privileged mode to access one host capability.
+
+- **Q29.28.1:** How would you find a narrower permission model?
+- **Q29.28.2:** What would you change?
+- **Q29.28.3:** How would you verify the change?
+
+**Q29.29 [S] (Scenario)** An application mounts the Docker socket to start sibling containers.
+
+- **Q29.29.1:** What security boundary does this bypass?
+- **Q29.29.2:** What alternatives exist?
+- **Q29.29.3:** How would you migrate the application?
+
+**Q29.30 [S] (Scenario)** A platform runs workloads from multiple teams on shared hosts.
+
+- **Q29.30.1:** How would you assess whether container isolation is sufficient?
+- **Q29.30.2:** What would you change?
+- **Q29.30.3:** How would you test isolation?
+
+**Q29.31 [S] (Scenario)** A company wants every process placed in its own container.
+
+- **Q29.31.1:** How would lifecycle, scaling, communication, and operability guide the boundary?
+- **Q29.31.2:** What would you recommend?
+- **Q29.31.3:** How would you justify the recommendation?
+
+**Q29.32 [S] (Scenario)** A stateful production database currently runs in Compose on one host.
+
+- **Q29.32.1:** What durability, failover, backup, and operational risks would you address?
+- **Q29.32.2:** What would you change?
+- **Q29.32.3:** How would you migrate without downtime?
+
+**Q29.33 [S] (Scenario)** Teams build from arbitrary public base images.
+
+- **Q29.33.1:** How would you establish trusted-image and patch governance?
+- **Q29.33.2:** What would you do?
+- **Q29.33.3:** How would you enforce it?
+
+**Q29.34 [S] (Scenario)** A registry outage blocks all new deployments.
+
+- **Q29.34.1:** Which caching, replication, and recovery measures would you design?
+- **Q29.34.2:** What would you implement?
+- **Q29.34.3:** How would you test the design?
+
+**Q29.35 [S] (Scenario)** Developers want production parity locally, but the production system has dozens of services.
+
+- **Q29.35.1:** What would you reproduce and what would you simulate?
+- **Q29.35.2:** What would you recommend?
+- **Q29.35.3:** How would you measure developer productivity?
+
+**Q29.36 [S] (Scenario)** A legacy .NET Framework application depends on Windows-only components.
+
+- **Q29.36.1:** How would you evaluate Windows containers, modernization, or virtual machines?
+- **Q29.36.2:** What would you recommend?
+- **Q29.36.3:** How would you sequence the migration?
+
+**Q29.37 [S] (Scenario)** An organization treats Docker Compose as its production orchestrator for critical multi-host workloads.
+
+- **Q29.37.1:** Which platform capabilities are missing?
+- **Q29.37.2:** What would you recommend?
+- **Q29.37.3:** How would you sequence the migration?
+
+**Q29.38 [L] (Scenario)** You are defining a containerization strategy for an organization with mixed workloads, legacy systems, and multiple teams.
+
+- **Q29.38.1:** Which workloads would you containerize first?
+- **Q29.38.2:** How would you sequence adoption?
+- **Q29.38.3:** How would you handle workloads that cannot easily be containerized?
+- **Q29.38.4:** How would you measure success?
+
+**Q29.39 [L] (Scenario)** You are defining platform boundaries across Docker, Compose, and an orchestrator.
+
+- **Q29.39.1:** What belongs at each layer?
+- **Q29.39.2:** How would you handle migration between them?
+- **Q29.39.3:** How would you govern consistency across teams?
+
+**Q29.40 [L] (Scenario)** You are standardizing .NET container images across a platform with many services and teams.
+
+- **Q29.40.1:** What base images, user defaults, and health checks would you standardize?
+- **Q29.40.2:** How would you handle teams with unusual workloads?
+- **Q29.40.3:** How would you measure adoption?
+
+**Q29.41 [L] (Scenario)** You are designing supply-chain security for container images across an enterprise.
+
+- **Q29.41.1:** What standards and tooling would you require?
+- **Q29.41.2:** How would you sequence adoption?
+- **Q29.41.3:** How would you handle teams that resist?
+
+**Q29.42 [L] (Scenario)** You are building a troubleshooting methodology for a containerized platform.
+
+- **Q29.42.1:** How would you organize the investigation process?
+- **Q29.42.2:** What would you standardize across teams?
+- **Q29.42.3:** How would you measure effectiveness?
+
+**Q29.43 [A] (Scenario)** You are governing containerization across an enterprise with many teams, workloads, and regulatory obligations.
+
+- **Q29.43.1:** What would you standardize, and what would you leave to teams?
+- **Q29.43.2:** How would you handle regulated workloads?
+- **Q29.43.3:** How would you measure whether the strategy is succeeding?
+- **Q29.43.4:** How would you evolve the standards over time without breaking teams?
+
+**Q29.44 [A] (Scenario)** You are deciding whether containers, virtual machines, or serverless is the right platform for a new workload.
+
+- **Q29.44.1:** What evidence would you require?
+- **Q29.44.2:** What alternatives would you evaluate?
+- **Q29.44.3:** How would you sequence adoption if containers are chosen?
+- **Q29.44.4:** How would you measure whether the choice was right?
+
+**Q29.45 [A] (Scenario)** You are governing supply-chain security across an enterprise with many registries, base images, and external dependencies.
+
+- **Q29.45.1:** What governance would you put in place?
+- **Q29.45.2:** How would you handle teams that cannot meet the standard?
+- **Q29.45.3:** How would you measure effectiveness?
+
+---
+
+*End of question bank.*

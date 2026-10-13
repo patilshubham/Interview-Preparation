@@ -1,5 +1,3 @@
-# Interview-Preparation
-
 # 🚀 Software Engineering Interview Preparation
 
 Welcome to the **Software Engineering Interview Preparation** repository! 
@@ -10,50 +8,97 @@ This repository is a comprehensive, curated collection of interview questions, a
 
 ## 📂 Repository Structure
 
-The repository is organized into 28 markdown files, grouped by domain, to make your study sessions focused and structured.
+The repository is organized into two main directories: **`Questions`** and **`Answers`**. Both directories contain 28 markdown files grouped by domain, allowing you to test yourself before reviewing the solutions.
 
 ### 💻 Core Fundamentals & Languages
-*   **[01 - CSharp.md](./01%20-%20CSharp.md)** – C# language features, memory management, and advanced concepts.
-*   **[02 - Object-Oriented Programming (OOP).md](./02%20-%20Object-Oriented%20Programming%20(OOP).md)** – Encapsulation, inheritance, polymorphism, and abstraction.
-*   **[03 - SOLID Principles.md](./03%20-%20SOLID%20Principles.md)** – Design principles for maintainable and scalable software.
-*   **[04 - Design Patterns.md](./04%20-%20Design%20Patterns.md)** – Creational, structural, and behavioral patterns.
-*   **[05 - Data Structures, Algorithms, and Coding Interviews.md](./05%20-%20Data%20Structures,%20Algorithms,%20and%20Coding%20Interviews.md)** – Problem-solving techniques, complexity analysis, and common coding challenges.
+*   C# language features, memory management, and advanced concepts.
+*   Object-Oriented Programming (OOP), SOLID principles, and Design Patterns.
+*   Data Structures, Algorithms, and Coding Interview techniques.
 
 ### 🌐 Web, Data & Core Technologies
-*   **[06 - Web Platform, HTTP, and Networking Fundamentals.md](./06%20-%20Web%20Platform,%20HTTP,%20and%20Networking%20Fundamentals.md)** – DNS, TCP/IP, REST, and web protocols.
-*   **[07 - SQL.md](./07%20-%20SQL.md)** – Relational databases, query optimization, indexing, and transactions.
-*   **[08 - .NET and ASP.NET Core.md](./08%20-%20.NET%20and%20ASP.NET%20Core.md)** – Building modern web APIs and applications.
-*   **[09 - EF Core.md](./09%20-%20EF%20Core.md)** – Object-relational mapping, migrations, and performance tuning.
-*   **[10 - OAuth 2.0, Authentication and Authorization.md](./10%20-%20OAuth%202.0,%20Authentication%20and%20Authorization.md)** – Identity, tokens, OIDC, and security flows.
-*   **[11 - OWASP Top 10.md](./11%20-%20OWASP%20Top%2010.md)** – Web application security vulnerabilities and mitigation.
-*   **[12 - Software Testing for Web and Backend Developers.md](./12%20-%20Software%20Testing%20for%20Web%20and%20Backend%20Developers.md)** – Unit, integration, and end-to-end testing strategies.
-*   **[13 - JavaScript and TypeScript.md](./13%20-%20JavaScript%20and%20TypeScript.md)** – Modern front-end/back-end JS/TS concepts.
-*   **[14 - Angular.md](./14%20-%20Angular.md)** – Component architecture, state management, and RxJS.
+*   Web Platform fundamentals, HTTP, DNS, TCP/IP, and REST.
+*   SQL, relational databases, indexing, and transactions.
+*   .NET, ASP.NET Core, and Entity Framework Core.
+*   OAuth 2.0, Authentication, Authorization, and OWASP Top 10 security vulnerabilities.
+*   Software Testing strategies (Unit, Integration, E2E).
+*   JavaScript, TypeScript, and Angular.
 
 ### 🏗️ Architecture & System Design
-*   **[15 - Domain-Driven Design.md](./15%20-%20Domain-Driven%20Design.md)** – Bounded contexts, aggregates, and ubiquitous language.
-*   **[16 - Microservices.md](./16%20-%20Microservices.md)** – Service decomposition, communication, and data consistency.
-*   **[17 - Microservices Design and Architectural Patterns.md](./17%20-%20Microservices%20Design%20and%20Architectural%20Patterns.md)** – Sagas, CQRS, Event Sourcing, and API Gateways.
-*   **[18 - Microfrontends Design and Architecture Patterns.md](./18%20-%20Microfrontends%20Design%20and%20Architecture%20Patterns.md)** – Scaling frontend development across teams.
-*   **[19 - Docker.md](./19%20-%20Docker.md)** – Containerization, images, volumes, and networking.
-*   **[20 - Operating System Fundamentals for Backend Developers.md](./20%20-%20Operating%20System%20Fundamentals%20for%20Backend%20Developers.md)** – Processes, threads, memory, and I/O.
-*   **[24 - Kubernetes, Helm, Flux GitOps, and Terraform.md](./24%20-%20Kubernetes,%20Helm,%20Flux%20GitOps,%20and%20Terraform.md)** – Container orchestration and Infrastructure as Code.
-*   **[25 - System Design.md](./25%20-%20System%20Design.md)** – Scalability, availability, caching, and distributed systems.
+*   Domain-Driven Design (DDD), Microservices, and Microfrontends.
+*   Microservices Design and Architectural Patterns (Sagas, CQRS, Event Sourcing).
+*   Docker, Kubernetes, Helm, Flux GitOps, and Terraform.
+*   Operating System Fundamentals for Backend Developers.
+*   System Design (Scalability, Availability, Caching, Distributed Systems).
 
 ### ☁️ Cloud, DevOps & Delivery
-*   **[21 - CI-CD and DevOps.md](./21%20-%20CI-CD%20and%20DevOps.md)** – Pipelines, automation, and delivery practices.
-*   **[22 - Azure for Web and Backend Developers.md](./22%20-%20Azure%20for%20Web%20and%20Backend%20Developers.md)** – Cloud-native services, App Services, and Azure architecture.
-*   **[23 - AWS for Web and Backend Developers.md](./23%20-%20AWS%20for%20Web%20and%20Backend%20Developers.md)** – EC2, Lambda, S3, and AWS architecture patterns.
+*   CI/CD pipelines, automation, and DevOps practices.
+*   Azure for Web and Backend Developers.
+*   AWS for Web and Backend Developers.
 
 ### 🧠 Process, Leadership & Behavioral
-*   **[26 - Agile and SDLC.md](./26%20-%20Agile%20and%20SDLC.md)** – Software Development Life Cycle, Scrum, and Kanban.
-*   **[27 - Staff Engineering and Technical Leadership.md](./27%20-%20Staff%20Engineering%20and%20Technical%20Leadership.md)** – Influence without authority, mentoring, and strategy.
-*   **[28 - Senior Staff and Architect Behavioral Interviews.md](./28%20-%20Senior%20Staff%20and%20Architect%20Behavioral%20Interviews.md)** – STAR method, storytelling, and executive communication.
+*   Agile and SDLC (Software Development Life Cycle).
+*   Staff Engineering and Technical Leadership (Influence, Mentoring, Strategy).
+*   Senior Staff and Architect Behavioral Interviews (STAR method, Storytelling).
+
+---
+
+## 📚 Complete File Index
+
+| Topic | Questions | Answers |
+| :--- | :--- | :--- |
+| **01 - CSharp** | [Questions](./Questions/01%20-%20CSharp.md) | [Answers](./Answers/01%20-%20CSharp.md) |
+| **02 - Object-Oriented Programming (OOP)** | [Questions](./Questions/02%20-%20Object-Oriented%20Programming%20(OOP).md) | [Answers](./Answers/02%20-%20Object-Oriented%20Programming%20(OOP).md) |
+| **03 - SOLID Principles** | [Questions](./Questions/03%20-%20SOLID%20Principles.md) | [Answers](./Answers/03%20-%20SOLID%20Principles.md) |
+| **04 - Design Patterns** | [Questions](./Questions/04%20-%20Design%20Patterns.md) | [Answers](./Answers/04%20-%20Design%20Patterns.md) |
+| **05 - Data Structures, Algorithms, and Coding Interviews** | [Questions](./Questions/05%20-%20Data%20Structures,%20Algorithms,%20and%20Coding%20Interviews.md) | [Answers](./Answers/05%20-%20Data%20Structures,%20Algorithms,%20and%20Coding%20Interviews.md) |
+| **06 - Web Platform, HTTP, and Networking Fundamentals** | [Questions](./Questions/06%20-%20Web%20Platform,%20HTTP,%20and%20Networking%20Fundamentals.md) | [Answers](./Answers/06%20-%20Web%20Platform,%20HTTP,%20and%20Networking%20Fundamentals.md) |
+| **07 - SQL** | [Questions](./Questions/07%20-%20SQL.md) | [Answers](./Answers/07%20-%20SQL.md) |
+| **08 - .NET and ASP.NET Core** | [Questions](./Questions/08%20-%20.NET%20and%20ASP.NET%20Core.md) | [Answers](./Answers/08%20-%20.NET%20and%20ASP.NET%20Core.md) |
+| **09 - EF Core** | [Questions](./Questions/09%20-%20EF%20Core.md) | [Answers](./Answers/09%20-%20EF%20Core.md) |
+| **10 - OAuth 2.0, Authentication and Authorization** | [Questions](./Questions/10%20-%20OAuth%202.0,%20Authentication%20and%20Authorization.md) | [Answers](./Answers/10%20-%20OAuth%202.0,%20Authentication%20and%20Authorization.md) |
+| **11 - OWASP Top 10** | [Questions](./Questions/11%20-%20OWASP%20Top%2010.md) | [Answers](./Answers/11%20-%20OWASP%20Top%2010.md) |
+| **12 - Software Testing for Web and Backend Developers** | [Questions](./Questions/12%20-%20Software%20Testing%20for%20Web%20and%20Backend%20Developers.md) | [Answers](./Answers/12%20-%20Software%20Testing%20for%20Web%20and%20Backend%20Developers.md) |
+| **13 - JavaScript and TypeScript** | [Questions](./Questions/13%20-%20JavaScript%20and%20TypeScript.md) | [Answers](./Answers/13%20-%20JavaScript%20and%20TypeScript.md) |
+| **14 - Angular** | [Questions](./Questions/14%20-%20Angular.md) | [Answers](./Answers/14%20-%20Angular.md) |
+| **15 - Domain-Driven Design** | [Questions](./Questions/15%20-%20Domain-Driven%20Design.md) | [Answers](./Answers/15%20-%20Domain-Driven%20Design.md) |
+| **16 - Microservices** | [Questions](./Questions/16%20-%20Microservices.md) | [Answers](./Answers/16%20-%20Microservices.md) |
+| **17 - Microservices Design and Architectural Patterns** | [Questions](./Questions/17%20-%20Microservices%20Design%20and%20Architectural%20Patterns.md) | [Answers](./Answers/17%20-%20Microservices%20Design%20and%20Architectural%20Patterns.md) |
+| **18 - Microfrontends Design and Architecture Patterns** | [Questions](./Questions/18%20-%20Microfrontends%20Design%20and%20Architecture%20Patterns.md) | [Answers](./Answers/18%20-%20Microfrontends%20Design%20and%20Architecture%20Patterns.md) |
+| **19 - Docker** | [Questions](./Questions/19%20-%20Docker.md) | [Answers](./Answers/19%20-%20Docker.md) |
+| **20 - Operating System Fundamentals for Backend Developers** | [Questions](./Questions/20%20-%20Operating%20System%20Fundamentals%20for%20Backend%20Developers.md) | [Answers](./Answers/20%20-%20Operating%20System%20Fundamentals%20for%20Backend%20Developers.md) |
+| **21 - CI-CD and DevOps** | [Questions](./Questions/21%20-%20CI-CD%20and%20DevOps.md) | [Answers](./Answers/21%20-%20CI-CD%20and%20DevOps.md) |
+| **22 - Azure for Web and Backend Developers** | [Questions](./Questions/22%20-%20Azure%20for%20Web%20and%20Backend%20Developers.md) | [Answers](./Answers/22%20-%20Azure%20for%20Web%20and%20Backend%20Developers.md) |
+| **23 - AWS for Web and Backend Developers** | [Questions](./Questions/23%20-%20AWS%20for%20Web%20and%20Backend%20Developers.md) | [Answers](./Answers/23%20-%20AWS%20for%20Web%20and%20Backend%20Developers.md) |
+| **24 - Kubernetes, Helm, Flux GitOps, and Terraform** | [Questions](./Questions/24%20-%20Kubernetes,%20Helm,%20Flux%20GitOps,%20and%20Terraform.md) | [Answers](./Answers/24%20-%20Kubernetes,%20Helm,%20Flux%20GitOps,%20and%20Terraform.md) |
+| **25 - System Design** | [Questions](./Questions/25%20-%20System%20Design.md) | [Answers](./Answers/25%20-%20System%20Design.md) |
+| **26 - Agile and SDLC** | [Questions](./Questions/26%20-%20Agile%20and%20SDLC.md) | [Answers](./Answers/26%20-%20Agile%20and%20SDLC.md) |
+| **27 - Staff Engineering and Technical Leadership** | [Questions](./Questions/27%20-%20Staff%20Engineering%20and%20Technical%20Leadership.md) | [Answers](./Answers/27%20-%20Staff%20Engineering%20and%20Technical%20Leadership.md) |
+| **28 - Senior Staff and Architect Behavioral Interviews** | [Questions](./Questions/28%20-%20Senior%20Staff%20and%20Architect%20Behavioral%20Interviews.md) | [Answers](./Answers/28%20-%20Senior%20Staff%20and%20Architect%20Behavioral%20Interviews.md) |
 
 ---
 
 ## 🎯 How to Use This Repository
 
 1. **Assess Your Level:** Start with the fundamentals and move toward architecture and leadership based on your target role (Junior, Mid, Senior, Staff, or Architect).
-2. **Focus on Scenarios:** Many files contain scenario-based questions. Don't just read the answers—practice explaining your thought process out loud.
-3. **Mock Interviews:** Use the behavioral files (27 & 28) to practice the STAR method with a peer.
+2. **Test Yourself First:** Open a file in the `Questions` folder and try to answer the questions out loud or in writing without looking at the answers.
+3. **Review the Answers:** Once you've formulated your response, open the corresponding file in the `Answers` folder to compare your approach, identify gaps, and refine your understanding.
+4. **Focus on Scenarios:** Many files contain scenario-based questions. Don't just read the answers—practice explaining your thought process and trade-offs clearly.
+5. **Mock Interviews:** Use the behavioral files (27 & 28) to practice the STAR method with a peer and get feedback on your storytelling and executive communication.
+
+---
+
+## 📝 Understanding the Question Levels
+
+Throughout the question banks, you will see tags indicating the expected depth of reasoning and experience level:
+
+*   **[J] Junior:** Foundational knowledge and basic concepts.
+*   **[M] Mid:** Practical application and understanding of common patterns.
+*   **[S] Senior:** Deep technical understanding, trade-offs, and independent problem-solving.
+*   **[L] Lead:** Team-level impact, mentoring, and project execution.
+*   **[A] Architect:** System-wide design, long-term strategy, and cross-organizational influence.
+
+*(Note: Questions marked with **(Scenario)** or **(Code)** indicate practical, real-world situations or code-reading exercises.)*
+
+---
+
+*Happy studying! Good luck with your interviews!*

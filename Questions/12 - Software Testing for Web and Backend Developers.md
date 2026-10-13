@@ -1,2169 +1,1205 @@
-# Software Testing for Web & Backend Developers — Complete Interview Questions
+# Software Testing for Web & Backend Developers — Interview Question Bank
 
-Practical questions only. No repetition. Levels: **J** Junior · **M** Mid · **S** Senior · **L** Lead · **A** Architect. Follow-ups indented where they naturally occur in a real interview.
+**Purpose:** A curated, interview-ready question bank covering testing fundamentals, test design, unit and integration testing, contract and browser testing, performance and security testing, resilience engineering, and quality governance for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+
+**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on testing and quality practices; ASP.NET Core hosting, EF Core, identity, and web platform topics have separate banks.
 
 ---
 
-## 1. Testing Fundamentals
+## Table of Contents
 
-- **(J)** Why do we test software?
-  - What is defect prevention versus defect detection?
-- **(J)** What is verification?
-  - What is validation?
-  - How do they differ?
-- **(J)** What is a test oracle?
-  - Why does it matter?
-- **(M)** What is a false positive?
-  - What is a false negative?
-  - Which is worse in a test suite?
-- **(M)** What is test coverage?
-  - How does it differ from test confidence?
-- **(M)** What is risk-based testing?
-  - How would you apply it to a new feature?
-- **(S)** How would you explain the difference between coverage and confidence to a product owner?
-  - What metrics would you use instead of coverage?
-- **(L)** How would you establish a testing culture in a team that has none?
-  - What would you do first?
+1. [Testing Fundamentals & Risk](#1-testing-fundamentals--risk)
+2. [Test Qualities & Structure](#2-test-qualities--structure)
+3. [Test Levels & Purposes](#3-test-levels--purposes)
+4. [Unit Testing](#4-unit-testing)
+5. [Integration & Database Testing](#5-integration--database-testing)
+6. [API & Contract Testing](#6-api--contract-testing)
+7. [Web UI, Browser E2E & Component Testing](#7-web-ui-browser-e2e--component-testing)
+8. [Test Doubles](#8-test-doubles)
+9. [Test Design Techniques & Test-First Practices](#9-test-design-techniques--test-first-practices)
+10. [Test Data & Environment Management](#10-test-data--environment-management)
+11. [CI Test Execution & Test Suite Performance](#11-ci-test-execution--test-suite-performance)
+12. [Performance Testing & Analysis](#12-performance-testing--analysis)
+13. [Security Testing](#13-security-testing)
+14. [Concurrency & Distributed-System Testing](#14-concurrency--distributed-system-testing)
+15. [Resilience, Chaos & Disaster-Recovery Testing](#15-resilience-chaos--disaster-recovery-testing)
+16. [Production Verification & Release Confidence](#16-production-verification--release-confidence)
+17. [.NET & ASP.NET Core Testing](#17-net--aspnet-core-testing)
+18. [Flaky Test Engineering](#18-flaky-test-engineering)
+19. [Test Architecture, Metrics & Governance](#19-test-architecture-metrics--governance)
+20. [Code Reading & Debugging](#20-code-reading--debugging)
+21. [Scenario-Based Interviews](#21-scenario-based-interviews)
+
+---
+
+## 1. Testing Fundamentals & Risk
+
+**Q1.1 [J]** Why do we test software?
+
+- **Q1.1.1:** What is the difference between defect prevention and defect detection, and which is more valuable?
+
+**Q1.2 [J]** What is verification, and what is validation, and how do they differ?
+
+**Q1.3 [J]** What is a test oracle, and why does it matter?
+
+**Q1.4 [M]** What is a false positive, and what is a false negative in a test suite?
+
+- **Q1.4.1:** Which is worse in a test suite, and why?
+
+**Q1.5 [M]** What is test coverage, and how does it differ from test confidence?
+
+**Q1.6 [M]** What is risk-based testing, and how would you apply it to a new feature?
+
+**Q1.7 [S] (Scenario)** A product owner asks you whether high code coverage means the application is safe to release.
+
+- **Q1.7.1:** How would you explain the difference between coverage and confidence?
+- **Q1.7.2:** What metrics would you use instead of coverage?
+
+**Q1.8 [L] (Scenario)** You need to establish a testing culture in a team that has none.
+
+- **Q1.8.1:** What would you do first?
+- **Q1.8.2:** How would you measure whether the culture is improving?
 
 ---
 
 ## 2. Test Qualities & Structure
 
-- **(J)** What makes a test deterministic?
-  - Why is determinism important?
-- **(J)** What makes a test repeatable?
-- **(M)** What does test isolation mean?
-  - Why is shared state dangerous?
-- **(M)** What does "fast enough for its feedback loop" mean?
-  - How fast should a unit test be? An integration test?
-- **(S)** What makes a test readable?
-  - What makes it maintainable?
-- **(S)** What makes a test diagnosable?
-  - What should a failure message include?
-- **(S)** What is Arrange, Act, Assert?
-  - How does it relate to Given, When, Then?
-- **(S)** Why should a test verify one clear behavior?
-  - When is it acceptable to assert multiple things?
-- **(S)** How would you name a test?
-  - What naming conventions would you use?
-- **(S)** Why must tests be independent?
-  - What happens when they are not?
-- **(L)** How would you review a test for quality?
-  - What would you check?
+**Q2.1 [J]** What makes a test deterministic, and why is determinism important?
 
----
+**Q2.2 [J]** What makes a test repeatable?
 
-## 3. Test Levels
-
-- **(J)** What is a unit test?
-  - What is an integration test?
-- **(J)** What is an end-to-end test?
-  - How does it differ from a unit test?
-- **(M)** What is a component test?
-  - How does it differ from a unit test?
-- **(M)** What is system testing?
-  - What is acceptance testing?
-- **(S)** How do you choose the right test level for a behavior?
-  - What factors matter?
-- **(S)** How do unit, integration, and E2E tests differ in cost and confidence?
-  - When would you use each?
-- **(S)** A team proposes full E2E coverage for every requirement.
-  - How would you balance confidence, feedback time, and maintenance cost?
-- **(L)** How would you design a test strategy across levels for a new system?
-- **(A)** How would you govern test-level standards across teams?
+**Q2.3 [M]** What does test isolation mean, and why is shared state dangerous?
 
----
+**Q2.4 [M]** What does "fast enough for its feedback loop" mean, and how fast should unit and integration tests be?
 
-## 4. Test Purposes
-
-- **(J)** What is functional testing?
-  - What is regression testing?
-- **(J)** What is smoke testing?
-  - What is sanity testing?
-- **(M)** What is exploratory testing?
-  - How does it differ from scripted testing?
-- **(M)** What is non-functional testing?
-  - Give examples.
-- **(S)** How do smoke, sanity, and regression testing differ?
-  - When would you run each?
-- **(S)** What is acceptance testing?
-  - How does it differ from functional testing?
-- **(S)** What is the role of exploratory testing in a highly automated suite?
-  - When is it most valuable?
-- **(L)** How would you decide which test purposes to prioritize for a release?
-- **(A)** How would you balance automated and manual testing across a portfolio?
+**Q2.5 [S]** What makes a test readable, maintainable, and diagnosable?
 
----
+- **Q2.5.1:** What should a failure message include so the reader can act on it?
 
-## 5. Unit Testing
-
-- **(J)** What is a unit test?
-  - What makes a good unit test?
-- **(J)** Why should unit tests be fast?
-- **(M)** What does "test public behavior, not implementation" mean?
-  - Why is it important?
-- **(M)** What is a pure function?
-  - Why is it easy to test?
-- **(M)** What are edge cases?
-  - How would you find them?
-- **(S)** How do you test dependency boundaries?
-  - When would you use a test double?
-- **(S)** Why can excessive mocking reduce confidence?
-  - How would you detect it?
-- **(S)** A unit test fails whenever a private helper method is refactored, although behavior is unchanged.
-  - How would you redesign the test boundary?
-- **(S)** A service has hundreds of mock expectations and small changes break dozens of tests.
-  - Which dependencies should remain mocked?
-- **(S)** A date-sensitive test fails after midnight or in another time zone.
-  - How would you control time and define the expected behavior?
-- **(S)** An async test passes locally but sometimes exits before background work completes in CI.
-  - Which awaiting and synchronization problem would you investigate?
-- **(S)** A retry test uses real delays and takes several seconds.
-  - How would controllable time or policy callbacks improve it?
-- **(S)** A test verifies that a repository method was called but never checks the resulting business outcome.
-  - What confidence is missing?
-- **(S)** Two tests pass alone but fail when run together.
-  - Which shared state, static data, environment, and cleanup causes would you inspect?
-- **(S)** Code coverage is high, but mutation testing shows many changes survive.
-  - What does that reveal about the assertions?
-- **(L)** How would you improve unit testing in a legacy codebase?
-- **(A)** What unit testing standards would you establish for a platform?
+**Q2.6 [S]** What is Arrange, Act, Assert, and how does it relate to Given, When, Then?
 
----
+**Q2.7 [S]** Why should a test verify one clear behavior, and when is it acceptable to assert multiple things?
 
-## 6. Integration Testing
-
-- **(J)** What is an integration test?
-  - How does it differ from a unit test?
-- **(M)** What is a component integration test?
-  - What is a system integration test?
-- **(M)** Why test database integration?
-  - Why test file or object storage integration?
-- **(S)** What is a message broker integration test?
-  - What would you verify?
-- **(S)** What is an external-service integration boundary?
-  - How would you test it?
-- **(S)** How do you decide the smallest realistic boundary for an integration test?
-  - What would you include?
-- **(S)** EF Core tests pass with an in-memory substitute but fail against SQL Server.
-  - Which relational behaviors were not exercised?
-- **(S)** Integration tests share one database and fail during parallel execution.
-  - How would you isolate data without making the suite prohibitively slow?
-- **(S)** A migration succeeds on an empty database but fails on realistic production data.
-  - What migration tests and datasets were missing?
-- **(S)** Tests roll back each transaction, but code opens a second connection that does not participate.
-  - How would you redesign isolation and cleanup?
-- **(S)** A test uses a mocked message broker and misses serialization incompatibility.
-  - Which real integration boundary should be added?
-- **(S)** A third-party sandbox is slow and unreliable.
-  - How would you divide contract, virtualized, and limited live integration tests?
-- **(S)** Containerized integration tests dominate CI startup time.
-  - How would fixture scope, reuse, and parallelism improve feedback safely?
-- **(S)** Database tests use one tiny dataset and never expose a missing index.
-  - Where should performance-realistic data be introduced?
-- **(L)** How would you design an integration testing strategy?
-- **(A)** How would you govern integration testing across a microservice estate?
+**Q2.8 [S]** How would you name a test, and what naming conventions would you use?
 
----
+**Q2.9 [S]** Why must tests be independent, and what happens when they are not?
+
+**Q2.10 [L] (Scenario)** You are reviewing a test for quality.
 
-## 7. Functional Testing
-
-- **(J)** What is functional testing?
-  - What does it verify?
-- **(M)** What is a happy path?
-  - What is a validation edge case?
-- **(M)** What is an error path?
-  - Why test it?
-- **(S)** What are user and business outcomes?
-  - How would you test them?
-- **(S)** How does functional testing differ at different test levels?
-  - Give examples.
-- **(S)** An endpoint returns `200` for every error and encodes failure in JSON.
-  - Which functional and contract assertions would detect the problem?
-- **(L)** How would you ensure functional coverage for a complex workflow?
-- **(A)** How would you map functional tests to business requirements?
+- **Q2.10.1:** What would you check for?
+- **Q2.10.2:** How would you coach the author without discouraging them?
 
 ---
 
-## 8. End-to-End Testing
-
-- **(J)** What is an end-to-end test?
-  - What does it cover?
-- **(M)** What is a complete user journey?
-  - How would you identify critical journeys?
-- **(M)** What are deployed-system boundaries?
-  - Why test them?
-- **(S)** What is a browser-to-backend flow?
-  - How would you test it?
-- **(S)** Why should E2E tests remain small?
-  - What is the cost of E2E tests?
-- **(S)** Browser tests create all prerequisites through the UI and take an hour.
-  - How would API-assisted setup preserve useful coverage?
-- **(S)** An E2E test uses fixed sleeps and fails under slower CI load.
-  - How would condition-based waiting and diagnostics replace them?
-- **(S)** Every service passes its own tests, but checkout fails after deployment.
-  - Which cross-service journey and contract boundaries need coverage?
-- **(S)** UI tests rely on CSS classes that designers frequently rename.
-  - Which user-facing or accessible locators are more stable?
-- **(S)** An E2E test retries three times and eventually passes, hiding a race condition.
-  - How should retries and quarantine be handled?
-- **(L)** How would you design a critical-journey E2E suite?
-- **(A)** How would you govern E2E testing across many teams?
+## 3. Test Levels & Purposes
 
----
+**Q3.1 [J]** What is a unit test, what is an integration test, and what is an end-to-end test?
 
-## 9. Acceptance Testing
-
-- **(M)** What is acceptance testing?
-  - How does it differ from functional testing?
-- **(M)** What are business acceptance criteria?
-  - How would you write them?
-- **(S)** What is the product-owner or stakeholder perspective?
-  - How would you test from it?
-- **(S)** What is User Acceptance Testing?
-  - When would you use it?
-- **(S)** When are automated acceptance tests valuable?
-  - When are they not?
-- **(L)** How would you integrate acceptance testing into a delivery process?
-- **(A)** How would you ensure acceptance criteria are testable?
+- **Q3.1.1:** How do they differ from each other?
 
----
+**Q3.2 [M]** What is a component test, and how does it differ from a unit test?
 
-## 10. Test Doubles
-
-- **(J)** What is a dummy?
-  - What is a stub?
-- **(J)** What is a mock?
-  - What is a fake?
-- **(M)** What is a spy?
-  - How does it differ from a mock?
-- **(M)** What is state-based verification?
-  - What is interaction-based verification?
-- **(S)** When should a dependency be mocked?
-  - When should it not?
-- **(S)** Why can excessive mocking reduce confidence?
-  - How would you detect it?
-- **(S)** What is a strict mock?
-  - What is a loose mock?
-  - When would you use each?
-- **(S)** How would you decide between a fake and a stub?
-  - What about a spy?
-- **(S)** Why should mocks be used at architectural boundaries?
-  - What happens if you mock value objects?
-- **(S)** What is the risk of overspecified tests?
-  - How would you prevent it?
-- **(S)** A test verifies that a repository method was called but never checks the resulting business outcome.
-  - What confidence is missing?
-- **(L)** What test-double standards would you establish?
-- **(A)** How would you balance test doubles against real integration?
+**Q3.3 [M]** What is system testing, and what is acceptance testing?
 
----
+**Q3.4 [S]** How do you choose the right test level for a behavior, and what factors matter?
 
-## 11. Test Pyramid & Portfolio
-
-- **(J)** What is the test pyramid?
-  - What does it represent?
-- **(M)** What is the shape of the pyramid?
-  - Why does it matter?
-- **(M)** What are the trade-offs between feedback speed and realism?
-  - How would you balance them?
-- **(S)** Is the testing pyramid always the right model?
-  - When would you use a different shape?
-- **(S)** How would you base test strategy on system risk rather than fixed ratios?
-  - What would you measure?
-- **(S)** Teams duplicate expensive E2E coverage for behavior already proven at lower levels.
-  - How would you rationalize the portfolio?
-- **(L)** How would you design a test portfolio for a new system?
-- **(A)** How would you govern test portfolio design across teams?
+**Q3.5 [S]** How do unit, integration, and E2E tests differ in cost and confidence, and when would you use each?
 
----
+**Q3.6 [S] (Scenario)** A team proposes full E2E coverage for every requirement.
 
-## 12. API Testing
-
-- **(J)** What should an API test verify?
-  - Status codes?
-  - Response body?
-- **(M)** What is schema validation?
-  - Why is it important?
-- **(M)** What headers should be tested?
-  - Which ones matter most?
-- **(S)** How would you test validation errors?
-  - What would you assert?
-- **(S)** How would you test authentication?
-  - How would you test authorization?
-- **(S)** What should an error response test verify?
-  - How would you ensure consistency?
-- **(S)** An endpoint returns `200` for every error and encodes failure in JSON.
-  - Which functional and contract assertions would detect the problem?
-- **(S)** A role-based test passes, but users can update resources owned by another tenant.
-  - How would you build the authorization matrix?
-- **(L)** How would you standardize API testing across a platform?
-- **(A)** How would you govern API contract testing?
+- **Q3.6.1:** How would you balance confidence, feedback time, and maintenance cost?
+- **Q3.6.2:** What alternative portfolio would you propose?
 
----
+**Q3.7 [J]** What is functional testing, and what is regression testing?
 
-## 13. Web UI Testing
-
-- **(J)** What should a UI test verify?
-  - User-visible behavior?
-- **(M)** What makes a stable element locator?
-  - Why does it matter?
-- **(M)** What is form validation testing?
-  - What would you cover?
-- **(S)** How would you test navigation?
-  - What about responsive behavior?
-- **(S)** What accessibility basics would you test?
-  - How would you automate them?
-- **(S)** UI tests rely on CSS classes that designers frequently rename.
-  - Which user-facing or accessible locators are more stable?
-- **(S)** How would you test authentication in E2E tests?
-  - What would you avoid?
-- **(L)** What UI testing standards would you establish?
-- **(A)** How would you balance UI testing across browsers and devices?
+**Q3.8 [J]** What is smoke testing, and what is sanity testing?
 
----
+**Q3.9 [M]** What is exploratory testing, and how does it differ from scripted testing?
 
-## 14. Performance Testing Terminology
-
-- **(J)** What is response time?
-  - What is latency?
-- **(J)** What is throughput?
-  - What is concurrency?
-- **(M)** What is error rate?
-  - What is resource utilization?
-- **(M)** What is the difference between average and percentile?
-  - Why do percentiles matter?
-- **(S)** Average latency meets the target, but users report frequent slow requests.
-  - Which percentile and workload data would you inspect?
-- **(L)** How would you establish performance baselines?
-- **(A)** How would you set performance SLOs for a system?
+**Q3.10 [M]** What is non-functional testing? Give examples.
 
----
+**Q3.11 [S]** How do smoke, sanity, and regression testing differ, and when would you run each?
 
-## 15. Common Testing Mistakes
-
-- **(J)** Why is testing private implementation details bad?
-  - What should you test instead?
-- **(J)** Why is shared mutable test state dangerous?
-  - How would you fix it?
-- **(M)** Why are arbitrary waits harmful?
-  - What should you use instead?
-- **(M)** Why are order-dependent tests problematic?
-  - How would you make tests independent?
-- **(S)** Why are real network calls in unit tests dangerous?
-  - How would you eliminate them?
-- **(S)** What is an assertion without business meaning?
-  - Why is it a problem?
-- **(S)** Why is ignoring failing or flaky tests dangerous?
-  - What should you do instead?
-- **(S)** A flaky test is retried until green and has failed intermittently for months.
-  - Which ownership, quarantine, and repair policy would you introduce?
-- **(L)** How would you address common testing mistakes across a team?
-- **(A)** How would you build a culture that avoids these mistakes?
+**Q3.12 [S] (Scenario)** A regulated system requires traceability from requirements to evidence.
 
----
+- **Q3.12.1:** How would you automate this without making tests implementation-bound?
 
-## 16. Unit Test Design Techniques
-
-- **(M)** What is equivalence partitioning?
-  - How would you use it?
-- **(M)** What is boundary-value analysis?
-  - Why is it important?
-- **(M)** What is a decision table?
-  - When would you use one?
-- **(S)** What is state-transition testing?
-  - When is it useful?
-- **(S)** How would you test error and exception paths?
-  - What would you cover?
-- **(S)** What is parameterized testing?
-  - When would you use it?
-- **(S)** How would you test async and cancellation behavior?
-  - What would you verify?
-- **(S)** How would you abstract time, randomness, and identifiers?
-  - Why is it important?
-- **(S)** A date-sensitive test fails after midnight or in another time zone.
-  - How would you control time and define the expected behavior?
-- **(L)** How would you teach unit test design techniques?
-- **(A)** How would you standardize unit test design?
+**Q3.13 [L] (Scenario)** You are designing a test strategy across levels for a new system.
 
----
+- **Q3.13.1:** How would you decide the shape of the portfolio?
+- **Q3.13.2:** How would you justify the choices to stakeholders?
 
-## 17. Test-First Practices
-
-- **(M)** What is Test-Driven Development?
-  - What is the cycle?
-- **(M)** Why write a failing test first?
-  - What does it prove?
-- **(S)** How does hard-to-test code provide design feedback?
-  - What would you change?
-- **(S)** What is Behavior-Driven Development?
-  - How does it differ from TDD?
-- **(S)** What are shared examples?
-  - When would you use them?
-- **(S)** When is test-first impractical?
-  - What would you do instead?
-- **(L)** How would you introduce TDD to a team?
-- **(A)** How would you balance test-first against other practices?
+**Q3.14 [L] (Scenario)** You must decide which test purposes to prioritize for a release with a short deadline.
 
----
+- **Q3.14.1:** What factors would drive prioritization?
 
-## 18. Test Double Decisions
-
-- **(S)** When should a dependency be mocked?
-  - When should it not?
-- **(S)** What is a fake?
-  - When would you use one over a mock?
-- **(S)** What is a stub?
-  - When would you use one?
-- **(S)** Why should value objects and pure logic not be mocked?
-  - What would you do instead?
-- **(S)** What is a strict mock?
-  - What is a loose mock?
-  - When would you use each?
-- **(S)** What is the risk of overspecified tests?
-  - How would you prevent it?
-- **(S)** How would you verify outcomes before interactions?
-  - Why is that better?
-- **(S)** A service has hundreds of mock expectations and small changes break dozens of tests.
-  - Which dependencies should remain mocked?
-- **(L)** What test-double guidelines would you establish?
-- **(A)** How would you govern test-double usage across a codebase?
+**Q3.15 [A] (Scenario)** You are governing test-level standards across teams.
 
+- **Q3.15.1:** What would you standardize, and what would you leave to each team?
+- **Q3.15.2:** How would you measure whether the standards are helping?
+
 ---
 
-## 19. Integration Test Scope
-
-- **(S)** What is the smallest realistic boundary for an integration test?
-  - How would you decide?
-- **(S)** When would you use a real database provider?
-  - When would you use a substitute?
-- **(S)** When would you use a real serializer?
-  - What about real middleware?
-- **(S)** What is a containerized infrastructure?
-  - When would you use it?
-- **(S)** What is a third-party service sandbox?
-  - What are its limitations?
-- **(S)** What is a local emulator?
-  - What are its limitations?
-- **(S)** What is service virtualization?
-  - When would you use it?
-- **(S)** How would you choose the smallest realistic boundary?
-  - What factors matter?
-- **(S)** A test uses a mocked message broker and misses serialization incompatibility.
-  - Which real integration boundary should be added?
-- **(L)** How would you design integration test scope for a complex system?
-- **(A)** How would you standardize integration testing?
+## 4. Unit Testing
 
----
+**Q4.1 [J]** What is a unit test, and what makes a good one?
 
-## 20. Database Testing
-
-- **(S)** What is schema validation?
-  - How would you test it?
-- **(S)** What is migration validation?
-  - What would you check?
-- **(S)** How would you test query and mapping behavior?
-  - What would you assert?
-- **(S)** How would you test constraints?
-  - How would you test transactions?
-- **(S)** How would you test optimistic concurrency?
-  - What would you simulate?
-- **(S)** How would you test isolation levels?
-  - What would you verify?
-- **(S)** What is seed data?
-  - How would you manage it?
-- **(S)** What is per-test data isolation?
-  - How would you implement it?
-- **(S)** What is a cleanup strategy?
-  - When would you use each?
-- **(S)** When would you use a real provider versus an in-memory substitute?
-  - What are the trade-offs?
-- **(S)** EF Core tests pass with an in-memory substitute but fail against SQL Server.
-  - Which relational behaviors were not exercised?
-- **(S)** Integration tests share one database and fail during parallel execution.
-  - How would you isolate data without making the suite prohibitively slow?
-- **(S)** A migration succeeds on an empty database but fails on realistic production data.
-  - What migration tests and datasets were missing?
-- **(S)** Tests roll back each transaction, but code opens a second connection that does not participate.
-  - How would you redesign isolation and cleanup?
-- **(L)** How would you design database testing for a high-volume application?
-- **(A)** How would you govern database testing across services?
+**Q4.2 [J]** Why should unit tests be fast?
 
----
+**Q4.3 [M]** What does "test public behavior, not implementation" mean, and why is it important?
 
-## 21. API Functional Testing
-
-- **(S)** How would you test routing and model binding?
-- **(S)** How would you test request validation?
-- **(S)** How would you test authentication challenges?
-- **(S)** How would you test authorization by role?
-  - What about resource and tenant?
-- **(S)** How would you test content negotiation?
-- **(S)** How would you test pagination?
-  - What about filtering and sorting?
-- **(S)** How would you test idempotency?
-  - What would you verify?
-- **(S)** How would you test concurrency conflicts?
-  - What would you simulate?
-- **(S)** How would you test consistent error contracts?
-  - What would you assert?
-- **(S)** How would you test rate-limit behavior?
-  - What would you verify?
-- **(S)** An endpoint returns `200` for every error and encodes failure in JSON.
-  - Which functional and contract assertions would detect the problem?
-- **(S)** A role-based test passes, but users can update resources owned by another tenant.
-  - How would you build the authorization matrix?
-- **(L)** How would you standardize API functional testing?
-- **(A)** How would you govern API testing across a platform?
+**Q4.4 [M]** What is a pure function, and why is it easy to test?
 
----
+**Q4.5 [M]** What are edge cases, and how would you find them?
 
-## 22. ASP.NET Core Integration Testing
-
-- **(S)** What is `WebApplicationFactory`?
-  - How does it work?
-- **(S)** What is an in-memory test host?
-  - What are its limitations?
-- **(S)** How would you replace dependencies through test services?
-  - What would you replace?
-- **(S)** How would you configure test authentication schemes?
-  - What would you avoid?
-- **(S)** How would you override configuration?
-  - What would you test?
-- **(S)** How would you test HTTP client behavior?
-  - What would you assert?
-- **(S)** How would you verify middleware order?
-  - Why does it matter?
-- **(S)** When would you use real infrastructure through containers?
-  - What would you test?
-- **(S)** An ASP.NET Core integration test replaces the database but accidentally bypasses authentication middleware.
-  - How would `WebApplicationFactory` setup preserve the pipeline?
-- **(S)** A test asserts an exact `ProblemDetails` timestamp and trace identifier.
-  - Which fields should remain flexible?
-- **(S)** An xUnit fixture shares mutable entities across tests.
-  - How would fixture scope and fresh test data change?
-- **(S)** A .NET test blocks on `.Result` and hangs under a synchronization context.
-  - How should async tests be written?
-- **(S)** A mocked EF Core `DbSet` passes LINQ behavior that the provider cannot translate.
-  - Which testing boundary is appropriate?
-- **(S)** A `BackgroundService` test relies on timing and never shuts down cleanly.
-  - How would cancellation and observable completion improve it?
-- **(S)** BenchmarkDotNet shows a method is faster, but the API load test does not improve.
-  - How do microbenchmark and system bottlenecks differ?
-- **(S)** A Testcontainers suite leaves resources after cancellation.
-  - Which lifecycle and CI cleanup controls are required?
-- **(L)** What is your ASP.NET Core integration testing standard?
-- **(A)** How would you govern ASP.NET Core testing across a platform?
+**Q4.6 [S] (Scenario)** A unit test fails whenever a private helper method is refactored, although behavior is unchanged.
 
----
+- **Q4.6.1:** How would you redesign the test boundary?
 
-## 23. Contract Testing
-
-- **(S)** What is a provider contract?
-  - What is a consumer contract?
-- **(S)** What is request and response compatibility?
-  - How would you test it?
-- **(S)** What is schema validation?
-  - When would you use it?
-- **(S)** What is consumer-driven contract testing?
-  - How does it differ from provider-driven?
-- **(S)** What is additive evolution?
-  - Why is it safer?
-- **(S)** How would you prevent integration drift?
-  - What would you automate?
-- **(S)** How do contract tests differ from end-to-end tests?
-  - When would you use each?
-- **(S)** A provider adds a required response field and independently deployed consumers fail.
-  - Which compatibility and contract policy was missing?
-- **(L)** How would you design a contract testing strategy?
-- **(A)** How would you govern API and event contracts across teams?
+**Q4.7 [S] (Scenario)** A service has hundreds of mock expectations, and small changes break dozens of tests.
 
----
+- **Q4.7.1:** Which dependencies should remain mocked?
+- **Q4.7.2:** How would you restructure the tests?
 
-## 24. Messaging & Event Testing
-
-- **(S)** How would you test message serialization?
-  - What would you assert?
-- **(S)** How would you test duplicate delivery?
-  - What would you verify?
-- **(S)** How would you test ordering assumptions?
-  - What would you simulate?
-- **(S)** How would you test retry behavior?
-  - What would you assert?
-- **(S)** How would you test dead-letter handling?
-  - What would you verify?
-- **(S)** How would you test idempotent consumers?
-  - What would you simulate?
-- **(S)** How would you test the transactional Outbox pattern?
-  - What would you verify?
-- **(S)** How would you test eventual consistency?
-  - What would you avoid?
-- **(S)** A payment consumer is tested only for one successful delivery.
-  - How would you test duplicates, redelivery, partial failure, and idempotency?
-- **(S)** An event-driven test uses a fixed wait and intermittently misses eventual completion.
-  - How would bounded polling and observability improve it?
-- **(L)** How would you design messaging and event testing?
-- **(A)** How would you govern event-driven testing across services?
+**Q4.8 [S] (Scenario)** A date-sensitive test fails after midnight or in another time zone.
 
----
+- **Q4.8.1:** How would you control time?
+- **Q4.8.2:** What behavior should the test actually verify?
 
-## 25. Browser End-to-End Testing
-
-- **(S)** What are critical user journeys?
-  - How would you identify them?
-- **(S)** What is Playwright-style browser automation?
-  - What does it provide?
-- **(S)** What are role-based locators?
-  - What are accessible locators?
-  - Why are they more stable?
-- **(S)** What is automatic waiting?
-  - Why is it better than fixed sleeps?
-- **(S)** What is browser context isolation?
-  - Why does it matter?
-- **(S)** What is API-assisted test setup?
-  - When would you use it?
-- **(S)** What evidence should be captured on failure?
-  - Screenshots? Video? Traces?
-- **(S)** How would you avoid UI setup for every prerequisite?
-  - What would you use instead?
-- **(S)** An E2E test uses fixed sleeps and fails under slower CI load.
-  - How would condition-based waiting and diagnostics replace them?
-- **(S)** UI tests rely on CSS classes that designers frequently rename.
-  - Which user-facing or accessible locators are more stable?
-- **(S)** An E2E test retries three times and eventually passes, hiding a race condition.
-  - How should retries and quarantine be handled?
-- **(L)** How would you design a browser E2E testing strategy?
-- **(A)** How would you govern browser testing across teams?
+**Q4.9 [S] (Scenario)** An async test passes locally but sometimes exits before background work completes in CI.
 
----
+- **Q4.9.1:** Which awaiting and synchronization problem would you investigate?
+- **Q4.9.2:** How would you rewrite the test?
 
-## 26. Frontend Component Testing
-
-- **(S)** What is component behavior?
-  - How would you test it?
-- **(S)** How would you test user interactions?
-  - What would you simulate?
-- **(S)** What are input and output contracts?
-  - How would you test them?
-- **(S)** What accessibility semantics would you verify?
-  - How would you automate them?
-- **(S)** What is network-boundary mocking?
-  - When would you use it?
-- **(S)** How do component tests differ from browser E2E tests?
-  - When would you use each?
-- **(S)** How would you test a component that depends on an API?
-  - What would you mock?
-- **(L)** How would you design frontend component testing?
-- **(A)** How would you balance component and E2E testing?
+**Q4.10 [S] (Scenario)** A retry test uses real delays and takes several seconds.
 
----
+- **Q4.10.1:** How would controllable time or policy callbacks improve it?
 
-## 27. Regression Suite Design
-
-- **(S)** How would you test a fixed defect?
-  - Why is it important?
-- **(S)** What is critical business behavior?
-  - How would you identify it?
-- **(S)** What is change-risk coverage?
-  - How would you prioritize?
-- **(S)** What is a fast pull-request suite?
-  - What should it include?
-- **(S)** What is a broader post-merge suite?
-  - What should it include?
-- **(S)** What is a scheduled long-running suite?
-  - What should it include?
-- **(S)** Teams duplicate expensive E2E coverage for behavior already proven at lower levels.
-  - How would you rationalize the portfolio?
-- **(L)** How would you design a regression suite for a large system?
-- **(A)** How would you govern regression testing across teams?
+**Q4.11 [S] (Scenario)** A test verifies that a repository method was called but never checks the resulting business outcome.
 
----
+- **Q4.11.1:** What confidence is missing?
+- **Q4.11.2:** How would you rewrite the assertion?
 
-## 28. Exploratory Testing
-
-- **(S)** What is a session charter?
-  - How would you write one?
-- **(S)** How would you focus on risk and edge cases?
-  - What would you explore?
-- **(S)** What is reproducible evidence?
-  - How would you capture it?
-- **(S)** How would exploratory findings feed into automated coverage?
-  - What would you automate?
-- **(S)** How does exploratory testing complement scripted tests?
-  - When is it most valuable?
-- **(S)** A regulated system requires traceability from requirements to evidence.
-  - How would you automate this without making tests implementation-bound?
-- **(L)** How would you introduce exploratory testing to a team?
-- **(A)** How would you balance exploratory and automated testing?
+**Q4.12 [S] (Scenario)** Two tests pass alone but fail when run together.
 
----
+- **Q4.12.1:** Which shared state, static data, environment, and cleanup causes would you inspect?
 
-## 29. Test Data Management
-
-- **(S)** What is a test data builder?
-  - What is a factory?
-- **(S)** What is minimal relevant data?
-  - Why does it matter?
-- **(S)** What is deterministic data generation?
-  - Why is it important?
-- **(S)** What are unique identifiers?
-  - Why would you use them?
-- **(S)** What is a production-like data distribution?
-  - How would you create one?
-- **(S)** How would you avoid sensitive data?
-  - What would you use instead?
-- **(S)** What is data lifecycle?
-  - What is cleanup?
-- **(S)** A database test uses one tiny dataset and never exposes a missing index.
-  - Where should performance-realistic data be introduced?
-- **(L)** How would you design a test data management strategy?
-- **(A)** How would you govern test data across a platform?
+**Q4.13 [S] (Scenario)** Code coverage is high, but mutation testing shows many changes survive.
 
----
+- **Q4.13.1:** What does that reveal about the assertions?
+- **Q4.13.2:** What would you change about the test suite?
 
-## 30. Test Environment Management
-
-- **(S)** What is environment parity?
-  - Why does it matter?
-- **(S)** What is an ephemeral environment?
-  - When would you use one?
-- **(S)** What is an isolated database or schema?
-  - How would you implement it?
-- **(S)** What is versioned dependencies?
-  - Why is it important?
-- **(S)** What is configuration consistency?
-  - How would you enforce it?
-- **(S)** What is an environment health check?
-  - What would you check?
-- **(S)** What is ownership and cost?
-  - How would you manage them?
-- **(S)** A shared staging environment is constantly broken by unrelated deployments.
-  - Would ephemeral environments solve the whole problem?
-- **(L)** How would you design a test environment strategy?
-- **(A)** How would you govern test environments across a platform?
+**Q4.14 [S]** How would you test dependency boundaries, and when would you use a test double?
 
----
+**Q4.15 [L] (Scenario)** You inherit a legacy codebase with almost no unit tests.
 
-## 31. CI Test Execution
-
-- **(S)** What is fast fail?
-  - Why is it important?
-- **(S)** What is parallel execution?
-  - What challenges does it create?
-- **(S)** What is test categorization?
-  - How would you categorize?
-- **(S)** How would you filter by scope?
-  - What would you run when?
-- **(S)** What is result and artifact publishing?
-  - What should be published?
-- **(S)** What is coverage reporting?
-  - How would you use it?
-- **(S)** When would you retry for infrastructure failures?
-  - When would you not?
-- **(S)** What is quarantine?
-  - What ownership and expiry should it have?
-- **(S)** Pull-request tests take 90 minutes, so developers batch changes and bypass checks.
-  - How would you redesign the feedback stages?
-- **(S)** Parallelizing the suite makes it faster but causes port, file, and database collisions.
-  - How would you make tests parallel-safe?
-- **(S)** A pull request changes only documentation but runs every performance and browser test.
-  - Where can risk-based selection reduce cost safely?
-- **(L)** How would you design CI test execution for a large system?
-- **(A)** How would you govern test execution across teams?
+- **Q4.15.1:** How would you introduce unit testing incrementally?
+- **Q4.15.2:** What would you avoid doing on day one?
 
----
+**Q4.16 [A] (Scenario)** You are establishing unit testing standards for a platform.
 
-## 32. Performance Test Types
-
-- **(M)** What is a baseline test?
-- **(M)** What is a load test?
-- **(M)** What is a stress test?
-- **(S)** What is a spike test?
-- **(S)** What is a soak or endurance test?
-- **(S)** What is a volume test?
-- **(S)** What is a scalability test?
-- **(S)** What is a capacity test?
-- **(S)** A five-minute load test passes, but memory grows until the service crashes after several hours.
-  - Which test type is needed?
-- **(L)** How would you design a performance test strategy?
-- **(A)** How would you govern performance testing across a platform?
+- **Q4.16.1:** What standards would you set, and what would you leave to team judgment?
 
 ---
 
-## 33. Performance Test Preparation
-
-- **(S)** What are service-level objectives?
-  - How do they relate to performance tests?
-- **(S)** What is a representative workload?
-  - How would you model it?
-- **(S)** What is realistic data volume?
-  - Why does it matter?
-- **(S)** What is warm-up?
-  - Why is it important?
-- **(S)** What is test duration?
-  - How would you choose it?
-- **(S)** What is load shape?
-  - How would you design it?
-- **(S)** What are production-like dependencies?
-  - Why do they matter?
-- **(S)** What monitoring should be in place during the test?
-  - What would you watch?
-- **(S)** A load test sends unrealistic uniform traffic across users and data.
-  - How could hot keys and production distributions change the result?
-- **(L)** How would you prepare a performance test?
-- **(A)** How would you govern performance test preparation?
+## 5. Integration & Database Testing
 
----
+**Q5.1 [J]** What is an integration test, and how does it differ from a unit test?
 
-## 34. Basic Security Testing
-
-- **(S)** What is an authentication and authorization matrix?
-  - How would you build it?
-- **(S)** How would you test input validation?
-  - What would you try?
-- **(S)** How would you test for injection?
-  - What would you use?
-- **(S)** What is dependency scanning?
-  - When would you run it?
-- **(S)** What is secret scanning?
-  - What would it catch?
-- **(S)** What is static analysis?
-  - What is dynamic scanning?
-- **(S)** What is a security regression test?
-  - When would you add one?
-- **(S)** A security scan finds no issue, but changing an object ID exposes another user's record.
-  - Which manual and automated tests should cover this?
-- **(L)** How would you integrate security testing into a pipeline?
-- **(A)** How would you build a security testing program?
+**Q5.2 [M]** What is a component integration test, and what is a system integration test?
 
----
+**Q5.3 [M]** Why test database integration, and why test file or object storage integration?
 
-## 35. .NET Testing Tools & Patterns
-
-- **(S)** What is xUnit?
-  - What is NUnit?
-  - What is MSTest?
-- **(S)** What is `dotnet test`?
-  - How would you filter tests?
-- **(S)** What are traits?
-  - How would you use them?
-- **(S)** What is a fixture?
-  - When would you use one?
-- **(S)** What is Testcontainers for .NET?
-  - When would you use it?
-- **(S)** What is `WebApplicationFactory`?
-  - What does it provide?
-- **(S)** What is Playwright for .NET?
-  - When would you use it?
-- **(S)** What is BenchmarkDotNet?
-  - When would you use it?
-- **(S)** What load-test tools would you use?
-  - When would you use each?
-- **(S)** A Testcontainers suite leaves resources after cancellation.
-  - Which lifecycle and CI cleanup controls are required?
-- **(L)** What .NET testing tools would you standardize?
-- **(A)** How would you govern .NET testing tooling?
+**Q5.4 [S] (Scenario)** EF Core tests pass with an in-memory substitute but fail against SQL Server.
 
----
+- **Q5.4.1:** Which relational behaviors were not exercised?
+- **Q5.4.2:** What real-provider or container-based testing would you introduce?
 
-## 36. Testability Architecture
-
-- **(S)** What is an explicit dependency boundary?
-  - Why does it matter?
-- **(S)** What is pure domain logic?
-  - Why is it easy to test?
-- **(S)** What are ports and adapters?
-  - How do they help testing?
-- **(S)** What are side effects behind interfaces?
-  - Why is that important?
-- **(S)** What are observable state transitions?
-  - How would you test them?
-- **(S)** How would you make time and randomness controllable?
-  - Why is it important?
-- **(S)** What is dependency injection without test-only production design?
-  - How would you achieve it?
-- **(S)** A unit test fails whenever a private helper method is refactored, although behavior is unchanged.
-  - How would you redesign the test boundary?
-- **(L)** How would you improve testability in a legacy system?
-- **(A)** How would you design for testability at an architecture level?
+**Q5.5 [S] (Scenario)** Integration tests share one database and fail during parallel execution.
 
----
+- **Q5.5.1:** How would you isolate data without making the suite prohibitively slow?
 
-## 37. Advanced Test Design
-
-- **(S)** What is property-based testing?
-  - When would you use it?
-- **(S)** What is model-based testing?
-  - When is it useful?
-- **(S)** What is mutation testing?
-  - What does it measure?
-- **(S)** What is fuzz testing?
-  - When would you use it?
-- **(S)** What is differential testing?
-  - When would you use it?
-- **(S)** What is metamorphic testing?
-  - When would you use it?
-- **(S)** What is a golden-master test?
-  - When would you use it for legacy characterization?
-- **(S)** What is snapshot testing?
-  - When would you use it?
-- **(S)** Code coverage is high, but mutation testing shows many changes survive.
-  - What does that reveal about the assertions?
-- **(L)** How would you introduce advanced test design techniques?
-- **(A)** How would you govern advanced test design?
+**Q5.6 [S] (Scenario)** A migration succeeds on an empty database but fails on realistic production data.
 
----
+- **Q5.6.1:** What migration tests and datasets were missing?
+- **Q5.6.2:** How would you add them to the pipeline?
 
-## 38. Concurrency Testing
-
-- **(S)** What is a race condition?
-  - How would you test for one?
-- **(S)** What is a lost update?
-  - How would you test it?
-- **(S)** What is a deadlock?
-  - How would you test for one?
-- **(S)** What is atomicity?
-  - How would you test it?
-- **(S)** What is idempotency?
-  - How would you test it?
-- **(S)** What is repeatable scheduling?
-  - Why is it challenging?
-- **(S)** What is a high-contention test?
-  - How would you design one?
-- **(S)** How would you test database and distributed-lock behavior?
-  - What would you simulate?
-- **(S)** Two concurrent requests redeem the same coupon.
-  - Which high-contention test would expose the violated invariant?
-- **(S)** A service retries after timeout and duplicates a side effect whose first result was unknown.
-  - What failure test demonstrates the need for idempotency?
-- **(L)** How would you design concurrency testing?
-- **(A)** How would you govern concurrency testing?
+**Q5.7 [S] (Scenario)** Tests roll back each transaction, but code opens a second connection that does not participate.
 
----
+- **Q5.7.1:** How would you redesign isolation and cleanup?
 
-## 39. Distributed-System Testing
-
-- **(S)** How would you test network latency and timeout?
-- **(S)** How would you test partial failure?
-- **(S)** How would you test duplicate messages?
-  - What about out-of-order messages?
-- **(S)** How would you test eventual consistency?
-  - What would you avoid?
-- **(S)** How would you test retry amplification?
-  - What would you simulate?
-- **(S)** How would you test clock skew?
-  - Why does it matter?
-- **(S)** How would you test dependency unavailability?
-- **(S)** How would you test split-brain?
-  - How would you test failover assumptions?
-- **(S)** An event-driven test uses a fixed wait and intermittently misses eventual completion.
-  - How would bounded polling and observability improve it?
-- **(L)** How would you design distributed-system testing?
-- **(A)** How would you govern distributed-system testing?
+**Q5.8 [S] (Scenario)** A test uses a mocked message broker and misses a serialization incompatibility.
 
----
+- **Q5.8.1:** Which real integration boundary should be added?
+- **Q5.8.2:** How would you keep the test fast enough for routine runs?
 
-## 40. Resilience Testing
-
-- **(S)** What is fault injection?
-  - When would you use it?
-- **(S)** What is dependency latency injection?
-  - What would you test?
-- **(S)** What is process termination?
-  - What would you verify?
-- **(S)** What is network interruption?
-  - What would you test?
-- **(S)** What is resource exhaustion?
-  - How would you simulate it?
-- **(S)** How would you test Circuit Breaker behavior?
-- **(S)** How would you test bulkhead isolation?
-- **(S)** How would you test graceful degradation?
-- **(S)** How would you verify recovery?
-- **(S)** The circuit breaker is unit-tested, but a real dependency returns slowly rather than failing.
-  - Which integration fault should be injected?
-- **(S)** A regional failover succeeds for compute but loses recent writes.
-  - Which recovery and data-consistency tests were missing?
-- **(L)** How would you design resilience testing?
-- **(A)** How would you govern resilience testing?
+**Q5.9 [S] (Scenario)** A third-party sandbox is slow and unreliable.
 
----
+- **Q5.9.1:** How would you divide contract, virtualized, and limited live integration tests?
 
-## 41. Chaos Engineering
-
-- **(S)** What is a steady-state hypothesis?
-  - How would you define one?
-- **(S)** What is controlled blast radius?
-  - How would you limit it?
-- **(S)** What is a production-like environment?
-  - Why is it important?
-- **(S)** What are abort conditions?
-  - How would you define them?
-- **(S)** What are observability prerequisites?
-  - Why are they necessary?
-- **(S)** How does learning differ from random failure?
-  - What is the goal?
-- **(S)** What is an automated recurring experiment?
-  - When would you use one?
-- **(S)** A chaos experiment terminates random instances but has no steady-state metric or abort condition.
-  - How would you redesign it?
-- **(L)** How would you introduce chaos engineering?
-- **(A)** How would you govern chaos engineering?
+**Q5.10 [S] (Scenario)** Containerized integration tests dominate CI startup time.
 
----
+- **Q5.10.1:** How would fixture scope, reuse, and parallelism improve feedback safely?
 
-## 42. Performance Test Methodology
-
-- **(S)** What is an open workload model?
-  - What is a closed workload model?
-- **(S)** What is arrival rate?
-  - What are virtual users?
-- **(S)** What is coordinated omission?
-  - Why is it dangerous?
-- **(S)** What is warm versus cold behavior?
-  - How would you test both?
-- **(S)** What is cache state?
-  - How does it affect results?
-- **(S)** What is ramp-up and steady state?
-  - How would you design them?
-- **(S)** What is test-generator capacity?
-  - How would you know it is the bottleneck?
-- **(S)** What is network placement?
-  - Why does it matter?
-- **(S)** What is repeatability and variance?
-  - How would you manage them?
-- **(S)** A closed-model test reports good latency, but production receives a fixed arrival rate and collapses.
-  - How did the workload model distort the result?
-- **(S)** A load test reaches the target request rate, but the load generator CPU is saturated.
-  - Can the result be trusted?
-- **(L)** How would you design a performance test methodology?
-- **(A)** How would you govern performance testing?
+**Q5.11 [S] (Scenario)** Database tests use one tiny dataset and never expose a missing index.
 
----
+- **Q5.11.1:** Where should performance-realistic data be introduced?
+- **Q5.11.2:** What would you standardize across the team?
 
-## 43. Performance Analysis
-
-- **(S)** What is median latency?
-  - What is P95?
-  - What is P99?
-  - What is maximum latency?
-- **(S)** What is throughput?
-  - What is error rate?
-- **(S)** What is saturation?
-  - What is queueing?
-- **(S)** What is Little's Law?
-  - How does it relate to concurrency, throughput, and latency?
-- **(S)** How would you analyze CPU?
-  - What about memory?
-  - What about allocation and garbage collection?
-  - What about thread pools?
-- **(S)** How would you analyze database waits?
-  - What about locks and connection pools?
-- **(S)** How would you analyze dependency latency?
-  - What about distributed traces?
-- **(S)** How would you confirm a bottleneck before optimizing?
-  - What would you measure?
-- **(S)** Throughput stops increasing while latency and queue depth rise.
-  - How would you identify the saturated resource?
-- **(S)** A database connection pool reaches its limit before CPU is busy.
-  - Which application and database metrics would confirm the bottleneck?
-- **(L)** How would you lead a performance investigation?
-- **(A)** How would you build performance analysis capability?
+**Q5.12 [S]** What is the smallest realistic boundary for an integration test, and what factors would you consider?
 
----
+**Q5.13 [L] (Scenario)** You are designing an integration testing strategy.
 
-## 44. Benchmarking
-
-- **(S)** What is a microbenchmark?
-  - How does it differ from a load test?
-- **(S)** What is a baseline?
-  - How would you compare statistically?
-- **(S)** What is warm-up?
-  - Why is it important?
-- **(S)** What is dead-code elimination?
-  - What is constant folding?
-- **(S)** How would you measure allocations?
-  - Why does it matter?
-- **(S)** What are representative inputs?
-  - Why are they important?
-- **(S)** What is BenchmarkDotNet?
-  - When would you use it?
-- **(S)** BenchmarkDotNet shows a method is faster, but the API load test does not improve.
-  - How do microbenchmark and system bottlenecks differ?
-- **(L)** How would you design a benchmarking strategy?
-- **(A)** How would you govern benchmarking?
+- **Q5.13.1:** What real dependencies would you exercise, and which would you virtualize?
+- **Q5.13.2:** How would you keep the suite fast and deterministic?
 
----
+**Q5.14 [A] (Scenario)** You are governing integration testing across a microservice estate.
 
-## 45. Contract & Compatibility Testing
-
-- **(S)** What is backward compatibility?
-  - What is forward compatibility?
-- **(S)** What is a version-skew matrix?
-  - How would you test it?
-- **(S)** What is a tolerant reader?
-  - Why is it important?
-- **(S)** What is event-schema evolution?
-  - How would you test it?
-- **(S)** What is database expand-and-contract?
-  - How would you test it?
-- **(S)** What is mobile and external-client compatibility?
-  - How would you test it?
-- **(S)** What is provider verification in CI?
-  - When would you run it?
-- **(S)** A provider adds a required response field and independently deployed consumers fail.
-  - Which compatibility and contract policy was missing?
-- **(L)** How would you design contract and compatibility testing?
-- **(A)** How would you govern compatibility across a platform?
+- **Q5.14.1:** What platform capabilities would you provide?
+- **Q5.14.2:** How would you detect teams whose integration tests are ineffective?
 
 ---
 
-## 46. Advanced API Testing
-
-- **(S)** How would you test property-level authorization?
-- **(S)** How would you test multi-tenant isolation?
-- **(S)** How would you test replay and idempotency keys?
-- **(S)** How would you test conditional requests and ETags?
-- **(S)** How would you test partial failure?
-- **(S)** How would you test large and malformed payloads?
-- **(S)** How would you test content-type confusion?
-- **(S)** How would you test timeout and cancellation propagation?
-- **(S)** A role-based test passes, but users can update resources owned by another tenant.
-  - How would you build the authorization matrix?
-- **(L)** How would you design advanced API testing?
-- **(A)** How would you govern API testing?
+## 6. API & Contract Testing
 
----
+**Q6.1 [J]** What should an API test verify — status codes, response body, headers?
 
-## 47. Security Testing Depth
-
-- **(S)** How would you derive tests from a threat model?
-- **(S)** How would you test broken access control?
-- **(S)** How would you test injection and output encoding?
-- **(S)** How would you test session and token handling?
-- **(S)** How would you test SSRF?
-  - How would you test unsafe outbound requests?
-- **(S)** How would you test rate-limit bypass?
-- **(S)** How would you test file upload abuse?
-- **(S)** How would you test software supply-chain controls?
-- **(S)** What are the boundaries of penetration testing?
-  - When would you use it?
-- **(S)** A security scan finds no issue, but changing an object ID exposes another user's record.
-  - Which manual and automated tests should cover this?
-- **(L)** How would you design security testing depth?
-- **(A)** How would you govern security testing?
+**Q6.2 [M]** What is schema validation, and why is it important?
 
----
+**Q6.3 [M]** What headers should be tested, and which ones matter most?
 
-## 48. Data & Migration Testing
-
-- **(S)** How would you test backward-compatible schema changes?
-- **(S)** How would you validate data backfill?
-- **(S)** How would you verify referential and business invariants?
-- **(S)** How would you test large-volume migration performance?
-- **(S)** How would you test rollback and roll-forward?
-- **(S)** How would you test dual-read or dual-write comparison?
-- **(S)** How would you test backup restoration?
-- **(S)** A migration succeeds on an empty database but fails on realistic production data.
-  - What migration tests and datasets were missing?
-- **(L)** How would you design data and migration testing?
-- **(A)** How would you govern data migration testing?
+**Q6.4 [S]** How would you test validation errors, and what would you assert?
 
----
+**Q6.5 [S]** How would you test authentication and authorization on an API?
 
-## 49. Production Verification
-
-- **(S)** What is a post-deployment smoke test?
-  - What would you include?
-- **(S)** What is synthetic monitoring?
-  - How does it differ from RUM?
-- **(S)** What is canary analysis?
-  - What would you measure?
-- **(S)** What is feature-flag validation?
-  - How would you test it?
-- **(S)** What is shadow traffic?
-  - When would you use it?
-- **(S)** What is Real User Monitoring?
-  - What does it provide?
-- **(S)** What is business KPI monitoring?
-  - Why is it important?
-- **(S)** What does testing in production mean?
-  - What guardrails are required?
-- **(S)** A canary has normal technical metrics but sharply lower checkout completion.
-  - Which business signal should control rollout?
-- **(S)** Post-deployment smoke tests mutate production data.
-  - How would you design safe synthetic transactions and cleanup?
-- **(L)** How would you design production verification?
-- **(A)** How would you govern production testing?
+**Q6.6 [S] (Scenario)** An endpoint returns `200` for every error and encodes failure in the JSON body.
 
----
+- **Q6.6.1:** Which functional and contract assertions would detect the problem?
+- **Q6.6.2:** What would you change about the API contract?
 
-## 50. Flaky Test Engineering
-
-- **(S)** How would you reproduce a flaky test?
-  - What evidence would you collect?
-- **(S)** What are timing and race causes?
-  - How would you diagnose them?
-- **(S)** What are shared-state causes?
-  - How would you fix them?
-- **(S)** What are environment and resource causes?
-  - How would you fix them?
-- **(S)** What is ownership and repair target?
-  - How would you assign it?
-- **(S)** What is quarantine?
-  - How would you prevent normalization?
-- **(S)** How would you track flake rate?
-  - How would you track affected feedback time?
-- **(S)** A flaky test is retried until green and has failed intermittently for months.
-  - Which ownership, quarantine, and repair policy would you introduce?
-- **(S)** An E2E test retries three times and eventually passes, hiding a race condition.
-  - How should retries and quarantine be handled?
-- **(L)** How would you build a flaky test program?
-- **(A)** How would you govern flaky test management?
+**Q6.7 [S] (Scenario)** A role-based test passes, but users can update resources owned by another tenant.
 
----
+- **Q6.7.1:** How would you build the authorization matrix?
+- **Q6.7.2:** How would you test across every role, resource, and tenant combination?
 
-## 51. Test Suite Performance
-
-- **(S)** What makes tests parallel-safe?
-  - How would you achieve it?
-- **(S)** What is sharding?
-  - When would you use it?
-- **(S)** What is fixture scope?
-  - How would you choose it?
-- **(S)** What are container reuse trade-offs?
-  - When would you reuse?
-- **(S)** What is test-impact analysis?
-  - How would you use it?
-- **(S)** How would you profile slow tests?
-  - What would you optimize?
-- **(S)** How would you remove redundant coverage?
-  - What would you keep?
-- **(S)** How would you preserve failure diagnostics?
-  - What would you capture?
-- **(S)** Pull-request tests take 90 minutes, so developers batch changes and bypass checks.
-  - How would you redesign the feedback stages?
-- **(S)** Parallelizing the suite makes it faster but causes port, file, and database collisions.
-  - How would you make tests parallel-safe?
-- **(L)** How would you optimize a slow test suite?
-- **(A)** How would you govern test suite performance?
+**Q6.8 [S]** What is a provider contract, and what is a consumer contract?
 
----
+**Q6.9 [S]** What is request and response compatibility, and how would you test it?
 
-## 52. Observability as Test Capability
-
-- **(S)** What is a correlation identifier?
-  - How would you use it in tests?
-- **(S)** What are structured logs?
-  - How would you assert on them?
-- **(S)** When would you assert on traces?
-  - What would you verify?
-- **(S)** What metrics indicate asynchronous completion?
-  - How would you use them?
-- **(S)** What deployment and version metadata would you capture?
-  - Why?
-- **(S)** How would you capture server diagnostics on failure?
-  - What would you capture?
-- **(S)** How would you avoid secrets and personal data in artifacts?
-  - What redaction would you apply?
-- **(S)** Test failures provide only an assertion message with no logs or request trace.
-  - Which artifacts should CI capture automatically?
-- **(L)** How would you use observability for testing?
-- **(A)** How would you govern test observability?
+**Q6.10 [S]** What is consumer-driven contract testing, and how does it differ from provider-driven?
 
----
+**Q6.11 [S]** What is additive evolution, and why is it safer?
 
-## 53. Risk-Based Test Strategy
-
-- **(S)** What is business criticality?
-  - How would you assess it?
-- **(S)** What is change frequency?
-  - How does it affect testing?
-- **(S)** What is failure impact?
-  - How would you measure it?
-- **(S)** What is technical complexity?
-  - How does it affect risk?
-- **(S)** What are regulatory obligations?
-  - How do they affect testing?
-- **(S)** What is existing control strength?
-  - How does it affect strategy?
-- **(S)** What is cost of detection at each stage?
-  - How would you optimize it?
-- **(L)** How would you design a risk-based test strategy?
-- **(A)** How would you govern risk-based testing?
+**Q6.12 [S] (Scenario)** A provider adds a required response field, and independently deployed consumers fail.
 
----
+- **Q6.12.1:** Which compatibility and contract policy was missing?
+- **Q6.12.2:** How would you prevent recurrence?
 
-## 54. Test Portfolio Design
-
-- **(S)** How would you balance unit, component, integration, contract, and E2E?
-  - What factors matter?
-- **(S)** How would you balance functional and non-functional coverage?
-  - What would you prioritize?
-- **(S)** How would you balance fast feedback versus realism?
-  - What trade-offs exist?
-- **(S)** How would you remove duplicate coverage?
-  - What would you keep?
-- **(S)** What are explicit gaps and accepted risks?
-  - How would you document them?
-- **(S)** What is test ownership?
-  - Who owns what?
-- **(S)** Teams duplicate expensive E2E coverage for behavior already proven at lower levels.
-  - How would you rationalize the portfolio?
-- **(L)** How would you design a test portfolio?
-- **(A)** How would you govern test portfolio design?
+**Q6.13 [S]** How do contract tests differ from end-to-end tests, and when would you use each?
 
----
+**Q6.14 [S] (Scenario)** You need to test property-level authorization on a shared API.
 
-## 55. Quality Model
-
-- **(S)** What is functional correctness?
-  - How would you test it?
-- **(S)** What is reliability?
-  - How would you test it?
-- **(S)** What is performance?
-  - How would you test it?
-- **(S)** What is security?
-  - How would you test it?
-- **(S)** What is accessibility?
-  - How would you test it?
-- **(S)** What is compatibility?
-  - How would you test it?
-- **(S)** What is operability?
-  - How would you test it?
-- **(S)** What is recoverability?
-  - How would you test it?
-- **(L)** How would you define a quality model?
-- **(A)** How would you govern quality across a platform?
+- **Q6.14.1:** What would you test, and what would you assert?
 
----
+**Q6.15 [S] (Scenario)** A provider and a consumer must remain compatible across multiple versions.
 
-## 56. Release Confidence
-
-- **(S)** What is change-risk classification?
-  - How would you classify?
-- **(S)** What are required checks by risk?
-  - How would you define them?
-- **(S)** What is progressive delivery?
-  - How does it build confidence?
-- **(S)** What are canary health criteria?
-  - What would you measure?
-- **(S)** What are automated rollback signals?
-  - When would you roll back?
-- **(S)** When is manual exploratory review valuable?
-  - How would you use it?
-- **(S)** What is production telemetry as evidence?
-  - How would you use it?
-- **(S)** A canary has normal technical metrics but sharply lower checkout completion.
-  - Which business signal should control rollout?
-- **(L)** How would you build release confidence?
-- **(A)** How would you govern release confidence?
+- **Q6.15.1:** How would you test version skew?
+- **Q6.15.2:** Where would you run the checks?
 
----
+**Q6.16 [L] (Scenario)** You are designing a contract-testing strategy for a platform.
 
-## 57. Test Architecture
-
-- **(S)** What is shared test infrastructure?
-  - What would you share?
-- **(S)** What are domain-specific test helpers?
-  - When would you create them?
-- **(S)** What are stable abstraction boundaries?
-  - How would you define them?
-- **(S)** What is a contract registry?
-  - How would you use it?
-- **(S)** What is environment provisioning?
-  - How would you automate it?
-- **(S)** What are test-data services?
-  - When would you use them?
-- **(S)** What are diagnostic artifact standards?
-  - What would you standardize?
-- **(L)** How would you design test architecture?
-- **(A)** How would you govern test architecture?
+- **Q6.16.1:** What would you standardize across teams?
+- **Q6.16.2:** How would you handle providers or consumers that cannot adopt the standard immediately?
 
----
+**Q6.17 [A] (Scenario)** You are governing API and event contracts across many teams.
 
-## 58. Quality Metrics
-
-- **(S)** What are escaped defects?
-  - How would you measure them?
-- **(S)** What is change failure rate?
-  - How would you measure it?
-- **(S)** What is detection and repair time?
-  - How would you measure it?
-- **(S)** What is flake rate?
-  - How would you measure it?
-- **(S)** What is test feedback time?
-  - How would you measure it?
-- **(S)** What is critical-journey coverage?
-  - How would you measure it?
-- **(S)** What is mutation score?
-  - When is it useful?
-- **(S)** Why avoid coverage percentage as a target?
-  - What would you use instead?
-- **(S)** Leadership uses code coverage as the primary quality target.
-  - Which outcome and risk metrics would you propose instead?
-- **(L)** How would you define quality metrics?
-- **(A)** How would you govern quality measurement?
+- **Q6.17.1:** What governance would you put in place?
+- **Q6.17.2:** How would you measure whether contracts are holding?
 
 ---
 
-## 59. Performance Engineering
-
-- **(S)** How would you model workload from production evidence?
-- **(S)** How would you forecast capacity?
-- **(S)** What is a performance budget?
-  - How would you enforce it?
-- **(S)** What is a baseline and regression threshold?
-  - How would you set them?
-- **(S)** What is shared dependency capacity?
-  - How would you test it?
-- **(S)** What is cost-per-transaction?
-  - How would you measure it?
-- **(S)** What is continuous performance testing?
-  - How would you implement it?
-- **(S)** A performance improvement lowers latency but doubles infrastructure cost.
-  - Which cost-per-transaction decision should be made?
-- **(S)** P99 regresses by 20 percent between releases, but natural variance is high.
-  - How would baselines, repeats, and thresholds establish confidence?
-- **(L)** How would you build performance engineering capability?
-- **(A)** How would you govern performance engineering?
+## 7. Web UI, Browser E2E & Component Testing
 
----
+**Q7.1 [J]** What should a UI test verify — user-visible behavior, layout, or both?
 
-## 60. Reliability Assurance
-
-- **(S)** What is a failure-mode catalog?
-  - How would you build one?
-- **(S)** How would you test dependency failure?
-  - How would you test regional failure?
-- **(S)** What are Recovery Time and Recovery Point Objectives?
-  - How would you test them?
-- **(S)** What are backup and restore exercises?
-  - How would you run them?
-- **(S)** What are chaos experiments?
-  - When would you use them?
-- **(S)** What are incident regression tests?
-  - When would you add them?
-- **(S)** What is a game day?
-  - How would you run one?
-- **(S)** A regional failover succeeds for compute but loses recent writes.
-  - Which recovery and data-consistency tests were missing?
-- **(S)** Disaster-recovery documentation exists, but no restore has been attempted.
-  - How would you build recurring, auditable evidence?
-- **(L)** How would you build reliability assurance?
-- **(A)** How would you govern reliability assurance?
+**Q7.2 [M]** What makes a stable element locator, and why does it matter?
 
----
+**Q7.3 [M]** What is form validation testing, and what would you cover?
 
-## 61. Security Assurance
-
-- **(S)** What is threat-model traceability?
-  - How would you achieve it?
-- **(S)** What are automated security checks?
-  - What would you automate?
-- **(S)** What is an authorization test matrix?
-  - How would you build it?
-- **(S)** What is dependency and artifact integrity?
-  - How would you verify it?
-- **(S)** When would you use manual penetration testing?
-  - What would it find that automation misses?
-- **(S)** What is remediation verification?
-  - How would you verify?
-- **(S)** What is risk-acceptance expiry?
-  - How would you manage it?
-- **(S)** A dependency vulnerability has a high severity score but is unreachable in the application.
-  - How would reachability and threat context affect prioritization?
-- **(S)** A production incident recurs because the fix has no regression test.
-  - At which test level should the failure be captured?
-- **(L)** How would you build security assurance?
-- **(A)** How would you govern security assurance?
+**Q7.4 [S]** How would you test navigation, and what about responsive behavior?
 
----
+**Q7.5 [S]** What accessibility basics would you test, and how would you automate them?
 
-## 62. Test Environment Strategy
-
-- **(S)** What is local realism?
-  - How would you achieve it?
-- **(S)** What is an ephemeral integration environment?
-  - When would you use one?
-- **(S)** What are shared staging constraints?
-  - How would you manage them?
-- **(S)** What is production-like scale?
-  - How would you achieve it?
-- **(S)** What are third-party sandboxes?
-  - What are their limitations?
-- **(S)** What is cost and lifecycle management?
-  - How would you manage it?
-- **(S)** What is environment drift prevention?
-  - How would you detect and prevent drift?
-- **(S)** A shared staging environment is constantly broken by unrelated deployments.
-  - Would ephemeral environments solve the whole problem?
-- **(S)** A feature works in staging but fails under production Content Security Policy.
-  - Which environment and browser tests should detect it earlier?
-- **(L)** How would you design a test environment strategy?
-- **(A)** How would you govern test environments?
+**Q7.6 [S] (Scenario)** Browser tests create all prerequisites through the UI and take an hour.
 
----
+- **Q7.6.1:** How would API-assisted setup preserve useful coverage?
+- **Q7.6.2:** What would you reserve for true end-to-end?
 
-## 63. Team & Organizational Practices
-
-- **(S)** Who should own automated tests?
-  - Why?
-- **(S)** What is the role of quality engineers?
-  - How does it differ from developers?
-- **(S)** What is product ownership of acceptance criteria?
-  - Why is it important?
-- **(S)** How do security and operations collaborate?
-  - What would you change?
-- **(S)** What is quality coaching?
-  - How would you provide it?
-- **(S)** What is blameless defect learning?
-  - How would you implement it?
-- **(S)** How would you avoid a separate quality gatekeeping silo?
-  - What would you do instead?
-- **(S)** Teams disagree whether quality engineers or developers own automation.
-  - How would responsibilities be structured?
-- **(L)** How would you build a quality culture?
-- **(A)** How would you govern quality across an organization?
+**Q7.7 [S] (Scenario)** An E2E test uses fixed sleeps and fails under slower CI load.
 
----
+- **Q7.7.1:** How would condition-based waiting and diagnostics replace them?
+- **Q7.7.2:** What evidence would you capture on failure?
 
-## 64. Enterprise Quality Strategy
-
-- **(S)** What are risk tiers by system and change?
-  - How would you define them?
-- **(S)** What are minimum verification standards?
-  - How would you enforce them?
-- **(S)** What are domain-specific extensions?
-  - When would you allow them?
-- **(S)** What is evidence and traceability?
-  - How would you automate it?
-- **(S)** What is exception governance?
-  - How would you manage exceptions?
-- **(S)** What is quality ownership model?
-  - Who owns what?
-- **(S)** A regulated system requires traceability from requirements to evidence.
-  - How would you automate this without making tests implementation-bound?
-- **(L)** How would you design an enterprise quality strategy?
-- **(A)** How would you govern enterprise quality?
+**Q7.8 [S] (Scenario)** Every service passes its own tests, but checkout fails after deployment.
 
----
+- **Q7.8.1:** Which cross-service journey and contract boundaries need coverage?
+- **Q7.8.2:** Where would you add that coverage without duplicating lower-level tests?
 
-## 65. Test Platform Architecture
-
-- **(S)** What is self-service environment provisioning?
-  - How would you build it?
-- **(S)** What are standard test runners and templates?
-  - What would you provide?
-- **(S)** What are containerized dependencies?
-  - How would you manage them?
-- **(S)** What is a contract-testing platform?
-  - How would you build it?
-- **(S)** What is test-data management?
-  - How would you provide it?
-- **(S)** What is result and artifact retention?
-  - How would you manage it?
-- **(S)** What is flake and performance analytics?
-  - How would you build it?
-- **(S)** Test infrastructure costs keep rising while release confidence remains flat.
-  - How would you identify redundant suites and low-value environments?
-- **(L)** How would you design a test platform?
-- **(A)** How would you govern a test platform?
+**Q7.9 [S] (Scenario)** UI tests rely on CSS classes that designers frequently rename.
 
----
+- **Q7.9.1:** Which user-facing or accessible locators are more stable?
+- **Q7.9.2:** How would you enforce their use?
 
-## 66. CI/CD Verification Architecture
-
-- **(S)** What is pull-request feedback?
-  - What should it include?
-- **(S)** What is post-merge integration?
-  - What should it include?
-- **(S)** What is pre-production qualification?
-  - What should it include?
-- **(S)** What is progressive production verification?
-  - How would you implement it?
-- **(S)** What are scheduled resilience and performance tests?
-  - When would you run them?
-- **(S)** What are risk-based deployment gates?
-  - How would you define them?
-- **(S)** What is fast rollback or roll-forward?
-  - How would you decide?
-- **(S)** Teams disable pipeline security checks because they are slow and noisy.
-  - How would you improve signal, feedback speed, exception handling, and ownership?
-- **(L)** How would you design CI/CD verification architecture?
-- **(A)** How would you govern verification across a delivery pipeline?
+**Q7.10 [S] (Scenario)** An E2E test retries three times and eventually passes, hiding a race condition.
 
----
+- **Q7.10.1:** How should retries and quarantine be handled?
+- **Q7.10.2:** How would you find the underlying race?
 
-## 67. Test Data Architecture
-
-- **(S)** What is synthetic data generation?
-  - How would you implement it?
-- **(S)** What are referentially valid datasets?
-  - Why are they important?
-- **(S)** What is data masking?
-  - When would you use it?
-- **(S)** What is tenant isolation?
-  - How would you enforce it in test data?
-- **(S)** What is retention and deletion?
-  - How would you manage it?
-- **(S)** What are regulatory constraints?
-  - How do they affect test data?
-- **(S)** What are repeatable large-volume datasets?
-  - How would you create them?
-- **(S)** Test infrastructure costs keep rising while release confidence remains flat.
-  - How would you identify redundant suites and low-value environments?
-- **(L)** How would you design test data architecture?
-- **(A)** How would you govern test data?
+**Q7.11 [S]** What is component behavior, and how would you test it?
 
----
+**Q7.12 [S]** How do component tests differ from browser E2E tests, and when would you use each?
 
-## 68. Environment Architecture
-
-- **(S)** What are local developer dependencies?
-  - How would you provide them?
-- **(S)** What are ephemeral per-change environments?
-  - How would you implement them?
-- **(S)** What are shared integration environments?
-  - When would you use them?
-- **(S)** What are production-like performance environments?
-  - How would you build one?
-- **(S)** What are region and failure-domain tests?
-  - How would you run them?
-- **(S)** What are cost controls?
-  - How would you manage them?
-- **(S)** What is environment ownership?
-  - Who owns what?
-- **(S)** A critical platform has no production-like performance environment.
-  - How would you obtain trustworthy capacity evidence safely?
-- **(L)** How would you design environment architecture?
-- **(A)** How would you govern environments?
+**Q7.13 [S]** How would you test a frontend component that depends on an API, and what would you mock?
 
----
+**Q7.14 [S]** What is network-boundary mocking, and when would you use it?
 
-## 69. Contract Governance
-
-- **(S)** What are API and event schemas?
-  - How would you manage them?
-- **(S)** What are consumer-driven expectations?
-  - How would you collect them?
-- **(S)** What is a compatibility policy?
-  - How would you define one?
-- **(S)** What are deprecation windows?
-  - How would you enforce them?
-- **(S)** What is version-skew testing?
-  - How would you test it?
-- **(S)** What are provider and consumer ownership?
-  - Who owns what?
-- **(S)** Hundreds of microservices share no contract-testing strategy and integration failures occur weekly.
-  - What platform and governance would you establish?
-- **(L)** How would you govern contracts?
-- **(A)** How would you build a contract governance program?
+**Q7.15 [L] (Scenario)** You are designing a critical-journey E2E suite for a large application.
 
----
+- **Q7.15.1:** How would you identify the journeys worth automating?
+- **Q7.15.2:** How would you keep the suite fast and stable?
+
+**Q7.16 [A] (Scenario)** You are governing E2E and UI testing across many teams.
 
-## 70. Performance & Capacity Architecture
-
-- **(S)** What are user-journey SLOs?
-  - How would you define them?
-- **(S)** What are workload and growth models?
-  - How would you build them?
-- **(S)** What is shared-platform capacity?
-  - How would you test it?
-- **(S)** What are bottleneck and saturation tests?
-  - How would you run them?
-- **(S)** What are cost-performance goals?
-  - How would you balance them?
-- **(S)** What are release regression budgets?
-  - How would you set them?
-- **(S)** What is a capacity review cadence?
-  - How would you run it?
-- **(S)** A critical platform has no production-like performance environment.
-  - How would you obtain trustworthy capacity evidence safely?
-- **(L)** How would you design performance and capacity architecture?
-- **(A)** How would you govern performance and capacity?
+- **Q7.16.1:** What would you standardize, and what would you leave local?
+- **Q7.16.2:** How would you balance browser and device coverage against cost?
 
 ---
+
+## 8. Test Doubles
+
+**Q8.1 [J]** What is a dummy, a stub, a mock, and a fake?
+
+**Q8.2 [M]** What is a spy, and how does it differ from a mock?
+
+**Q8.3 [M]** What is state-based verification, and what is interaction-based verification?
+
+**Q8.4 [S]** When should a dependency be mocked, and when should it not be?
+
+**Q8.5 [S] (Scenario)** A service has hundreds of mock expectations, and small changes break dozens of tests.
+
+- **Q8.5.1:** Which dependencies should remain mocked, and which should be replaced with a fake?
+- **Q8.5.2:** How would you restructure the tests?
+
+**Q8.6 [S]** What is a strict mock, what is a loose mock, and when would you use each?
+
+**Q8.7 [S]** How would you decide between a fake, a stub, and a spy?
+
+**Q8.8 [S]** Why should mocks be reserved for architectural boundaries, and what happens if you mock value objects?
+
+**Q8.9 [S]** What is the risk of overspecified tests, and how would you prevent it?
+
+**Q8.10 [S] (Scenario)** A test verifies that a repository method was called but never checks the resulting business outcome.
+
+- **Q8.10.1:** What confidence is missing, and how would you rewrite it?
+
+**Q8.11 [S]** How would you verify outcomes before interactions, and why is that usually better?
 
-## 71. Resilience & Disaster-Recovery Assurance
-
-- **(S)** What are failure-mode-driven experiments?
-  - How would you design them?
-- **(S)** What is dependency degradation?
-  - How would you test it?
-- **(S)** What is zone and region loss?
-  - How would you test it?
-- **(S)** What is data recovery?
-  - How would you test it?
-- **(S)** What are operational runbooks?
-  - How would you validate them?
-- **(S)** What are failover and restore exercises?
-  - How often would you run them?
-- **(S)** What is verified RTO and RPO?
-  - How would you verify?
-- **(S)** Disaster-recovery documentation exists, but no restore has been attempted.
-  - How would you build recurring, auditable evidence?
-- **(L)** How would you design resilience and DR assurance?
-- **(A)** How would you govern resilience and DR?
+**Q8.12 [L] (Scenario)** You are establishing test-double standards for a codebase.
 
+- **Q8.12.1:** What guidelines would you set?
+- **Q8.12.2:** How would you enforce them?
+
+**Q8.13 [A] (Scenario)** You must balance test doubles against real integration across a platform.
+
+- **Q8.13.1:** Where would you insist on real integration?
+- **Q8.13.2:** How would you keep the cost manageable?
+
 ---
+
+## 9. Test Design Techniques & Test-First Practices
+
+**Q9.1 [M]** What is equivalence partitioning, and how would you use it?
+
+**Q9.2 [M]** What is boundary-value analysis, and why is it important?
+
+**Q9.3 [M]** What is a decision table, and when would you use one?
+
+**Q9.4 [S]** What is state-transition testing, and when is it useful?
+
+**Q9.5 [S]** How would you test error and exception paths, and what would you cover?
+
+**Q9.6 [S]** What is parameterized testing, and when would you use it?
+
+**Q9.7 [S]** How would you test async and cancellation behavior, and what would you verify?
+
+**Q9.8 [S]** How would you abstract time, randomness, and identifiers to make tests controllable?
+
+**Q9.9 [S] (Scenario)** A date-sensitive test fails after midnight or in another time zone.
+
+- **Q9.9.1:** How would you control time?
+- **Q9.9.2:** What behavior should the test actually verify?
+
+**Q9.10 [M]** What is Test-Driven Development, and what is the cycle?
+
+**Q9.11 [M]** Why write a failing test first, and what does it prove?
+
+**Q9.12 [S]** How does hard-to-test code provide design feedback, and what would you change?
+
+**Q9.13 [S]** What is Behavior-Driven Development, and how does it differ from TDD?
+
+**Q9.14 [S]** When is test-first impractical, and what would you do instead?
+
+**Q9.15 [S]** What is property-based testing, and when would you use it?
+
+**Q9.16 [S]** What is mutation testing, and what does it measure?
+
+**Q9.17 [S]** What is a golden-master test, and when would you use it for legacy characterization?
+
+**Q9.18 [S]** What is snapshot testing, and when would you use it?
+
+**Q9.19 [S] (Scenario)** Code coverage is high, but mutation testing shows many changes survive.
+
+- **Q9.19.1:** What does that reveal about the assertions?
+- **Q9.19.2:** What would you change about the test suite?
+
+**Q9.20 [L] (Scenario)** You want to introduce TDD to a team that has never tried it.
+
+- **Q9.20.1:** How would you introduce it incrementally?
+- **Q9.20.2:** How would you handle resistance?
 
-## 72. Security Assurance Architecture
-
-- **(S)** What are secure SDLC controls?
-  - How would you integrate them?
-- **(S)** What is threat-model-derived testing?
-  - How would you implement it?
-- **(S)** What is identity and tenant-boundary verification?
-  - How would you test it?
-- **(S)** What is supply-chain testing?
-  - How would you implement it?
-- **(S)** What is continuous exposure validation?
-  - How would you build it?
-- **(S)** When would you use independent penetration testing?
-  - What would it cover?
-- **(S)** What are incident-response exercises?
-  - How would you run them?
-- **(S)** A dependency vulnerability has a high severity score but is unreachable in the application.
-  - How would reachability and threat context affect prioritization?
-- **(L)** How would you design security assurance architecture?
-- **(A)** How would you govern security assurance?
+**Q9.21 [L] (Scenario)** You are teaching unit test design techniques to a team.
 
+- **Q9.21.1:** Which techniques would you prioritize?
+- **Q9.21.2:** How would you measure adoption?
+
+**Q9.22 [A] (Scenario)** You are standardizing unit test design across a platform.
+
+- **Q9.22.1:** What would you standardize, and what would you leave to team judgment?
+
 ---
+
+## 10. Test Data & Environment Management
+
+**Q10.1 [S]** What is a test data builder, and what is a factory?
+
+**Q10.2 [S]** What is minimal relevant data, and why does it matter?
+
+**Q10.3 [S]** What is deterministic data generation, and why is it important?
+
+**Q10.4 [S]** What are unique identifiers in tests, and why would you use them?
+
+**Q10.5 [S]** What is a production-like data distribution, and how would you create one?
+
+**Q10.6 [S]** How would you avoid sensitive data in test datasets, and what would you use instead?
+
+**Q10.7 [S]** What is data lifecycle, and what is cleanup?
+
+**Q10.8 [S] (Scenario)** A database test uses one tiny dataset and never exposes a missing index.
+
+- **Q10.8.1:** Where should performance-realistic data be introduced?
+
+**Q10.9 [S]** What is environment parity, and why does it matter?
+
+**Q10.10 [S]** What is an ephemeral environment, and when would you use one?
+
+**Q10.11 [S]** What is an isolated database or schema, and how would you implement it?
+
+**Q10.12 [S]** What is versioned dependency management, and why is it important?
+
+**Q10.13 [S]** What is configuration consistency, and how would you enforce it?
+
+**Q10.14 [S]** What is an environment health check, and what would you check?
+
+**Q10.15 [S]** What is environment ownership and cost, and how would you manage them?
+
+**Q10.16 [S] (Scenario)** A shared staging environment is constantly broken by unrelated deployments.
+
+- **Q10.16.1:** Would ephemeral environments solve the whole problem?
+- **Q10.16.2:** What would you change about how environments are used?
+
+**Q10.17 [S]** What is synthetic data generation, and how would you implement it?
+
+**Q10.18 [S]** What is data masking, and when would you use it?
+
+**Q10.19 [S]** What are regulatory constraints on test data, and how do they affect what you can use?
+
+**Q10.20 [L] (Scenario)** You are designing a test data management strategy.
 
-## 73. Governance Outcomes
-
-- **(S)** What is release confidence?
-  - How would you measure it?
-- **(S)** What is fast feedback?
-  - How would you measure it?
-- **(S)** What is low escaped-defect impact?
-  - How would you measure it?
-- **(S)** What is predictable performance?
-  - How would you measure it?
-- **(S)** What is recoverability?
-  - How would you measure it?
-- **(S)** What is developer productivity?
-  - How would you measure it?
-- **(S)** What is sustainable test cost?
-  - How would you measure it?
-- **(S)** Leadership uses code coverage as the primary quality target.
-  - Which outcome and risk metrics would you propose instead?
-- **(L)** How would you define governance outcomes?
-- **(A)** How would you measure quality program success?
+- **Q10.20.1:** What would you provide to teams?
+- **Q10.20.2:** How would you balance realism against cost and privacy?
 
+**Q10.21 [L] (Scenario)** You are designing a test environment strategy.
+
+- **Q10.21.1:** What environment types would you provide?
+- **Q10.21.2:** How would you keep them usable and affordable?
+
+**Q10.22 [A] (Scenario)** You are governing test data and environments across a platform.
+
+- **Q10.22.1:** What standards would you enforce?
+- **Q10.22.2:** How would you detect drift?
+
 ---
+
+## 11. CI Test Execution & Test Suite Performance
+
+**Q11.1 [S]** What is fast fail, and why is it important?
+
+**Q11.2 [S]** What is parallel execution, and what challenges does it create?
+
+**Q11.3 [S]** What is test categorization, and how would you categorize tests?
+
+**Q11.4 [S]** How would you filter by scope, and what would you run when?
+
+**Q11.5 [S]** What is result and artifact publishing, and what should be published?
+
+**Q11.6 [S]** What is coverage reporting, and how would you use it?
+
+**Q11.7 [S]** When would you retry for infrastructure failures, and when would you not?
+
+**Q11.8 [S]** What is quarantine for flaky tests, and what ownership and expiry should it have?
+
+**Q11.9 [S] (Scenario)** Pull-request tests take 90 minutes, so developers batch changes and bypass checks.
+
+- **Q11.9.1:** How would you redesign the feedback stages?
+- **Q11.9.2:** What would you keep in the pull-request path?
+
+**Q11.10 [S] (Scenario)** Parallelizing the suite makes it faster, but causes port, file, and database collisions.
+
+- **Q11.10.1:** How would you make tests parallel-safe?
+- **Q11.10.2:** What shared resources need coordination?
+
+**Q11.11 [S] (Scenario)** A pull request changes only documentation, but runs every performance and browser test.
+
+- **Q11.11.1:** Where can risk-based selection reduce cost safely?
+
+**Q11.12 [S]** What makes tests parallel-safe, and how would you achieve it?
+
+**Q11.13 [S]** What is sharding, and when would you use it?
+
+**Q11.14 [S]** What is fixture scope, and how would you choose it?
+
+**Q11.15 [S]** What is test-impact analysis, and how would you use it?
+
+**Q11.16 [S]** How would you profile slow tests, and what would you optimize?
+
+**Q11.17 [S]** How would you remove redundant coverage while preserving diagnostics?
+
+**Q11.18 [S] (Scenario)** Test failures provide only an assertion message with no logs or request trace.
+
+- **Q11.18.1:** Which artifacts should CI capture automatically?
 
-## 74. Scenario-Based Questions — Unit Tests & Test Design
-
-**S1. Private Helper Refactor Breaks Test**
-A unit test fails whenever a private helper method is refactored, although behavior is unchanged.
-- How would you redesign the test boundary?
-- What would you change?
-
-**S2. Hundreds of Mock Expectations**
-A service has hundreds of mock expectations and small changes break dozens of tests.
-- Which dependencies should remain mocked?
-- How would you fix it?
-
-**S3. Date-Sensitive Test Fails After Midnight**
-A date-sensitive test fails after midnight or in another time zone.
-- How would you control time and define the expected behavior?
-- What would you change?
-
-**S4. Async Test Exits Before Completion**
-An async test passes locally but sometimes exits before background work completes in CI.
-- Which awaiting and synchronization problem would you investigate?
-- What would you fix?
-
-**S5. Retry Test Uses Real Delays**
-A retry test uses real delays and takes several seconds.
-- How would controllable time or policy callbacks improve it?
-- What would you change?
-
-**S6. Mock Verification Without Outcome**
-A test verifies that a repository method was called but never checks the resulting business outcome.
-- What confidence is missing?
-- What would you change?
-
-**S7. Tests Pass Alone but Fail Together**
-Two tests pass alone but fail when run together.
-- Which shared state, static data, environment, and cleanup causes would you inspect?
-- What would you fix?
-
-**S8. High Coverage, Low Mutation Score**
-Code coverage is high, but mutation testing shows many changes survive.
-- What does that reveal about the assertions?
-- What would you change?
+**Q11.19 [S] (Scenario)** Tests are green because a required external sandbox silently returns canned success.
 
+- **Q11.19.1:** How would environment health validation expose it?
+
+**Q11.20 [L] (Scenario)** You are designing CI test execution for a large system.
+
+- **Q11.20.1:** How would you structure the stages?
+- **Q11.20.2:** How would you balance speed against confidence?
+
+**Q11.21 [L] (Scenario)** You are optimizing a slow test suite.
+
+- **Q11.21.1:** Where would you start?
+- **Q11.21.2:** How would you measure success?
+
+**Q11.22 [A] (Scenario)** You are governing test execution across many teams.
+
+- **Q11.22.1:** What would you standardize, and what would you leave local?
+
 ---
+
+## 12. Performance Testing & Analysis
+
+**Q12.1 [J]** What is response time, and what is latency?
+
+**Q12.2 [J]** What is throughput, and what is concurrency?
+
+**Q12.3 [M]** What is error rate, and what is resource utilization?
+
+**Q12.4 [M]** What is the difference between an average and a percentile, and why do percentiles matter?
+
+**Q12.5 [S] (Scenario)** Average latency meets the target, but users report frequent slow requests.
+
+- **Q12.5.1:** Which percentile and workload data would you inspect?
+
+**Q12.6 [M]** What is a baseline test, what is a load test, and what is a stress test?
+
+**Q12.7 [S]** What is a spike test, what is a soak test, and what is a scalability test?
+
+**Q12.8 [S]** What is a volume test, and what is a capacity test?
+
+**Q12.9 [S] (Scenario)** A five-minute load test passes, but memory grows until the service crashes after several hours.
+
+- **Q12.9.1:** Which test type is needed?
+- **Q12.9.2:** What would you measure throughout the test?
+
+**Q12.10 [S]** What are service-level objectives, and how do they relate to performance tests?
+
+**Q12.11 [S]** What is a representative workload, and how would you model it?
+
+**Q12.12 [S]** What is realistic data volume, and why does it matter?
+
+**Q12.13 [S]** What is warm-up, and why is it important?
+
+**Q12.14 [S]** What is test duration, and how would you choose it?
+
+**Q12.15 [S]** What is load shape, and how would you design it?
+
+**Q12.16 [S]** What are production-like dependencies, and why do they matter?
+
+**Q12.17 [S]** What monitoring should be in place during a performance test?
+
+**Q12.18 [S]** What is an open workload model, and what is a closed workload model?
+
+**Q12.19 [S]** What is arrival rate, and what are virtual users?
+
+**Q12.20 [S]** What is coordinated omission, and why is it dangerous?
+
+**Q12.21 [S]** What is warm versus cold behavior, and how would you test both?
+
+**Q12.22 [S]** What is cache state, and how does it affect results?
+
+**Q12.23 [S]** What is ramp-up and steady state, and how would you design them?
+
+**Q12.24 [S]** What is test-generator capacity, and how would you know it is the bottleneck?
+
+**Q12.25 [S]** What is repeatability and variance in performance tests, and how would you manage them?
+
+**Q12.26 [S] (Scenario)** A closed-model test reports good latency, but production receives a fixed arrival rate and collapses.
+
+- **Q12.26.1:** How did the workload model distort the result?
+- **Q12.26.2:** What would you change?
+
+**Q12.27 [S] (Scenario)** A load test reaches the target request rate, but the load-generator CPU is saturated.
+
+- **Q12.27.1:** Can the result be trusted?
+- **Q12.27.2:** What would you change?
+
+**Q12.28 [S] (Scenario)** Throughput stops increasing while latency and queue depth rise.
+
+- **Q12.28.1:** How would you identify the saturated resource?
+- **Q12.28.2:** What would you measure?
+
+**Q12.29 [S]** What is median latency, P95, P99, and maximum latency, and when does each matter?
+
+**Q12.30 [S]** What is saturation, and what is queueing?
+
+**Q12.31 [S]** What is Little's Law, and how does it relate concurrency, throughput, and latency?
+
+**Q12.32 [S]** How would you analyze CPU, memory, allocation, and GC pressure in a performance investigation?
+
+**Q12.33 [S]** How would you analyze database waits, locks, and connection pool pressure?
+
+**Q12.34 [S]** How would you analyze dependency latency using distributed traces?
+
+**Q12.35 [S] (Scenario)** A database connection pool reaches its limit before CPU is busy.
+
+- **Q12.35.1:** Which application and database metrics would confirm the bottleneck?
+
+**Q12.36 [S] (Scenario)** A performance improvement lowers latency but doubles infrastructure cost.
+
+- **Q12.36.1:** Which cost-per-transaction decision should be made?
+
+**Q12.37 [S] (Scenario)** P99 regresses by 20 percent between releases, but natural variance is high.
+
+- **Q12.37.1:** How would baselines, repeats, and thresholds establish confidence?
+
+**Q12.38 [S] (Scenario)** A load test sends unrealistic uniform traffic across users and data.
 
-## 75. Scenario-Based Questions — Integration & Database Testing
-
-**S9. In-Memory Passes, SQL Server Fails**
-EF Core tests pass with an in-memory substitute but fail against SQL Server.
-- Which relational behaviors were not exercised?
-- What would you change?
-
-**S10. Parallel Database Test Failures**
-Integration tests share one database and fail during parallel execution.
-- How would you isolate data without making the suite prohibitively slow?
-- What would you change?
-
-**S11. Migration Fails on Realistic Data**
-A migration succeeds on an empty database but fails on realistic production data.
-- What migration tests and datasets were missing?
-- What would you change?
-
-**S12. Second Connection Not in Transaction**
-Tests roll back each transaction, but code opens a second connection that does not participate.
-- How would you redesign isolation and cleanup?
-- What would you change?
-
-**S13. Mocked Broker Misses Serialization**
-A test uses a mocked message broker and misses serialization incompatibility.
-- Which real integration boundary should be added?
-- What would you change?
-
-**S14. Unreliable Third-Party Sandbox**
-A third-party sandbox is slow and unreliable.
-- How would you divide contract, virtualized, and limited live integration tests?
-- What would you change?
-
-**S15. Slow Container Startup**
-Containerized integration tests dominate CI startup time.
-- How would fixture scope, reuse, and parallelism improve feedback safely?
-- What would you change?
-
-**S16. Tiny Dataset Hides Missing Index**
-Database tests use one tiny dataset and never expose a missing index.
-- Where should performance-realistic data be introduced?
-- What would you change?
+- **Q12.38.1:** How could hot keys and production distributions change the result?
 
+**Q12.39 [S]** What is a microbenchmark, and how does it differ from a load test?
+
+**Q12.40 [S]** What is warm-up in a benchmark, and why is it important?
+
+**Q12.41 [S]** What is dead-code elimination, and what is constant folding, and why do they matter for benchmarks?
+
+**Q12.42 [S]** How would you measure allocations in a benchmark, and why does it matter?
+
+**Q12.43 [S] (Scenario)** BenchmarkDotNet shows a method is faster, but the API load test does not improve.
+
+- **Q12.43.1:** How do microbenchmark and system bottlenecks differ?
+- **Q12.43.2:** What would you investigate next?
+
+**Q12.44 [L] (Scenario)** You are designing a performance test strategy.
+
+- **Q12.44.1:** What test types would you include, and how often would you run them?
+- **Q12.44.2:** How would you communicate results to stakeholders?
+
+**Q12.45 [L] (Scenario)** You are leading a performance investigation.
+
+- **Q12.45.1:** How would you confirm the bottleneck before optimizing?
+
+**Q12.46 [L] (Scenario)** You are building performance engineering capability across a team.
+
+- **Q12.46.1:** What would you provide, and how would you measure adoption?
+
+**Q12.47 [A] (Scenario)** You are setting performance SLOs for a critical system.
+
+- **Q12.47.1:** How would SLOs shape the test strategy?
+- **Q12.47.2:** How would you enforce them across teams?
+
 ---
+
+## 13. Security Testing
+
+**Q13.1 [S]** What is an authentication and authorization matrix, and how would you build it?
+
+**Q13.2 [S]** How would you test input validation, and what would you try?
+
+**Q13.3 [S]** How would you test for injection, and what tools would you use?
+
+**Q13.4 [S]** What is dependency scanning, and when would you run it?
+
+**Q13.5 [S]** What is secret scanning, and what would it catch?
+
+**Q13.6 [S]** What is static analysis, and what is dynamic scanning?
+
+**Q13.7 [S]** What is a security regression test, and when would you add one?
+
+**Q13.8 [S] (Scenario)** A security scan finds no issue, but changing an object ID exposes another user's record.
+
+- **Q13.8.1:** Which manual and automated tests should cover this?
+- **Q13.8.2:** How would you extend the test suite for the whole class of bug?
+
+**Q13.9 [S]** How would you derive tests from a threat model?
+
+**Q13.10 [S]** How would you test broken access control, session handling, and token handling?
 
-## 76. Scenario-Based Questions — API, Contract & E2E Testing
-
-**S17. 200 for Every Error**
-An endpoint returns `200` for every error and encodes failure in JSON.
-- Which functional and contract assertions would detect the problem?
-- What would you change?
-
-**S18. Cross-Tenant Resource Update**
-A role-based test passes, but users can update resources owned by another tenant.
-- How would you build the authorization matrix?
-- What would you change?
-
-**S19. Required Field Breaks Consumers**
-A provider adds a required response field and independently deployed consumers fail.
-- Which compatibility and contract policy was missing?
-- What would you change?
-
-**S20. UI Prerequisites Slow Tests**
-Browser tests create all prerequisites through the UI and take an hour.
-- How would API-assisted setup preserve useful coverage?
-- What would you change?
-
-**S21. Fixed Sleeps Flaky Under Load**
-An E2E test uses fixed sleeps and fails under slower CI load.
-- How would condition-based waiting and diagnostics replace them?
-- What would you change?
-
-**S22. Cross-Service Checkout Failure**
-Every service passes its own tests, but checkout fails after deployment.
-- Which cross-service journey and contract boundaries need coverage?
-- What would you change?
-
-**S23. CSS Class Locators Break**
-UI tests rely on CSS classes that designers frequently rename.
-- Which user-facing or accessible locators are more stable?
-- What would you change?
-
-**S24. E2E Retry Hides Race Condition**
-An E2E test retries three times and eventually passes, hiding a race condition.
-- How should retries and quarantine be handled?
-- What would you change?
+**Q13.11 [S]** How would you test SSRF, rate-limit bypass, and file upload abuse?
 
+**Q13.12 [S]** How would you test software supply-chain controls?
+
+**Q13.13 [S]** What are the boundaries of penetration testing, and when would you use it?
+
+**Q13.14 [S] (Scenario)** A dependency vulnerability has a high severity score but is unreachable in the application.
+
+- **Q13.14.1:** How would reachability and threat context affect prioritization?
+
+**Q13.15 [S] (Scenario)** A production incident recurs because the fix has no regression test.
+
+- **Q13.15.1:** At which test level should the failure be captured?
+
+**Q13.16 [L] (Scenario)** You are integrating security testing into a pipeline.
+
+- **Q13.16.1:** What would you automate, and what would you leave manual?
+- **Q13.16.2:** How would you control false positives?
+
+**Q13.17 [A] (Scenario)** You are building a security testing program.
+
+- **Q13.17.1:** What would the program own, and what would it delegate?
+- **Q13.17.2:** How would you measure whether the program is reducing risk?
+
 ---
+
+## 14. Concurrency & Distributed-System Testing
+
+**Q14.1 [S]** What is a race condition, and how would you test for one?
+
+**Q14.2 [S]** What is a lost update, and how would you test it?
+
+**Q14.3 [S]** What is a deadlock, and how would you test for one?
+
+**Q14.4 [S]** What is atomicity, and how would you test it?
+
+**Q14.5 [S]** What is idempotency, and how would you test it?
+
+**Q14.6 [S]** What is repeatable scheduling, and why is it challenging to test?
+
+**Q14.7 [S]** What is a high-contention test, and how would you design one?
+
+**Q14.8 [S]** How would you test database and distributed-lock behavior?
+
+**Q14.9 [S] (Scenario)** Two concurrent requests redeem the same coupon.
+
+- **Q14.9.1:** Which high-contention test would expose the violated invariant?
+
+**Q14.10 [S] (Scenario)** A service retries after a timeout and duplicates a side effect whose first result was unknown.
+
+- **Q14.10.1:** What failure test demonstrates the need for idempotency?
+
+**Q14.11 [S]** How would you test network latency and timeout, and how would you test partial failure?
+
+**Q14.12 [S]** How would you test duplicate and out-of-order messages?
+
+**Q14.13 [S]** How would you test eventual consistency, and what would you avoid?
+
+**Q14.14 [S]** How would you test retry amplification?
 
-## 77. Scenario-Based Questions — Performance & Load Testing
-
-**S25. Average Latency Good, Users Complain**
-Average latency meets the target, but users report frequent slow requests.
-- Which percentile and workload data would you inspect?
-- What would you change?
-
-**S26. Load Generator CPU Saturated**
-A load test reaches the target request rate, but the load generator CPU is saturated.
-- Can the result be trusted?
-- What would you change?
-
-**S27. Throughput Plateau**
-Throughput stops increasing while latency and queue depth rise.
-- How would you identify the saturated resource?
-- What would you change?
-
-**S28. Closed-Model Distortion**
-A closed-model test reports good latency, but production receives a fixed arrival rate and collapses.
-- How did the workload model distort the result?
-- What would you change?
-
-**S29. Memory Grows Over Hours**
-A five-minute load test passes, but memory grows until the service crashes after several hours.
-- Which test type is needed?
-- What would you change?
-
-**S30. Cold-Start Latency**
-Cache-warmed tests look fast, but a deployment causes severe cold-start latency.
-- How would you test both states?
-- What would you change?
-
-**S31. Connection Pool Exhaustion**
-A database connection pool reaches its limit before CPU is busy.
-- Which application and database metrics would confirm the bottleneck?
-- What would you change?
-
-**S32. Cost-Per-Transaction Trade-Off**
-A performance improvement lowers latency but doubles infrastructure cost.
-- Which cost-per-transaction decision should be made?
-- What would you change?
-
-**S33. Unrealistic Uniform Traffic**
-A load test sends unrealistic uniform traffic across users and data.
-- How could hot keys and production distributions change the result?
-- What would you change?
-
-**S34. P99 Regression with High Variance**
-P99 regresses by 20 percent between releases, but natural variance is high.
-- How would baselines, repeats, and thresholds establish confidence?
-- What would you change?
+**Q14.15 [S]** How would you test clock skew, and why does it matter?
 
+**Q14.16 [S]** How would you test dependency unavailability and split-brain conditions?
+
+**Q14.17 [S] (Scenario)** An event-driven test uses a fixed wait and intermittently misses eventual completion.
+
+- **Q14.17.1:** How would bounded polling and observability improve it?
+
+**Q14.18 [S] (Scenario)** A payment consumer is tested only for one successful delivery.
+
+- **Q14.18.1:** How would you test duplicates, redelivery, partial failure, and idempotency?
+
+**Q14.19 [S] (Scenario)** A dead-letter queue path has never run outside production.
+
+- **Q14.19.1:** What messages, alerts, and replay behavior should be exercised?
+
+**Q14.20 [S] (Scenario)** A provider and consumer must remain compatible across multiple versions.
+
+- **Q14.20.1:** How would you test version skew?
+
+**Q14.21 [L] (Scenario)** You are designing concurrency testing for a high-contention system.
+
+- **Q14.21.1:** How would you make races reproducible?
+- **Q14.21.2:** What tests would you require?
+
+**Q14.22 [L] (Scenario)** You are designing distributed-system testing for a microservice estate.
+
+- **Q14.22.1:** What failure modes would you prioritize?
+- **Q14.22.2:** How would you simulate them realistically?
+
+**Q14.23 [A] (Scenario)** You are governing distributed-system testing across teams.
+
+- **Q14.23.1:** What would you standardize?
+
 ---
+
+## 15. Resilience, Chaos & Disaster-Recovery Testing
+
+**Q15.1 [S]** What is fault injection, and when would you use it?
+
+**Q15.2 [S]** What is dependency latency injection, and what would you test?
+
+**Q15.3 [S]** What is process termination in a test context, and what would you verify?
+
+**Q15.4 [S]** What is network interruption testing, and what would you test?
+
+**Q15.5 [S]** What is resource exhaustion in a test context, and how would you simulate it?
+
+**Q15.6 [S]** How would you test Circuit Breaker behavior?
+
+**Q15.7 [S]** How would you test bulkhead isolation?
+
+**Q15.8 [S]** How would you test graceful degradation, and how would you verify recovery?
+
+**Q15.9 [S] (Scenario)** The circuit breaker is unit-tested, but a real dependency returns slowly rather than failing.
+
+- **Q15.9.1:** Which integration fault should be injected?
+
+**Q15.10 [S] (Scenario)** A regional failover succeeds for compute but loses recent writes.
 
-## 78. Scenario-Based Questions — Messaging, Concurrency & Failure Testing
-
-**S35. Duplicate Delivery**
-A payment consumer is tested only for one successful delivery.
-- How would you test duplicates, redelivery, partial failure, and idempotency?
-- What would you change?
-
-**S36. Fixed Wait for Eventual Completion**
-An event-driven test uses a fixed wait and intermittently misses eventual completion.
-- How would bounded polling and observability improve it?
-- What would you change?
-
-**S37. Concurrent Coupon Redemption**
-Two concurrent requests redeem the same coupon.
-- Which high-contention test would expose the violated invariant?
-- What would you change?
-
-**S38. Retry Duplicates Side Effect**
-A service retries after timeout and duplicates a side effect whose first result was unknown.
-- What failure test demonstrates the need for idempotency?
-- What would you change?
-
-**S39. Slow Dependency Not Failing**
-The circuit breaker is unit-tested, but a real dependency returns slowly rather than failing.
-- Which integration fault should be injected?
-- What would you change?
-
-**S40. Dead-Letter Path Never Exercised**
-A dead-letter queue path has never run outside production.
-- What messages, alerts, and replay behavior should be exercised?
-- What would you change?
-
-**S41. Regional Failover Loses Writes**
-A regional failover succeeds for compute but loses recent writes.
-- Which recovery and data-consistency tests were missing?
-- What would you change?
-
-**S42. Chaos Without Steady State**
-A chaos experiment terminates random instances but has no steady-state metric or abort condition.
-- How would you redesign it?
-- What would you change?
+- **Q15.10.1:** Which recovery and data-consistency tests were missing?
+- **Q15.10.2:** What would you add?
 
+**Q15.11 [S]** What is a steady-state hypothesis, and how would you define one?
+
+**Q15.12 [S]** What is controlled blast radius, and how would you limit it?
+
+**Q15.13 [S]** What is a production-like environment for chaos, and why is it important?
+
+**Q15.14 [S]** What are abort conditions in a chaos experiment, and how would you define them?
+
+**Q15.15 [S]** What observability prerequisites are needed for chaos experiments, and why?
+
+**Q15.16 [S] (Scenario)** A chaos experiment terminates random instances but has no steady-state metric or abort condition.
+
+- **Q15.16.1:** How would you redesign it?
+
+**Q15.17 [S]** What is a failure-mode catalog, and how would you build one?
+
+**Q15.18 [S]** How would you test dependency failure, and how would you test regional failure?
+
+**Q15.19 [S]** What are Recovery Time and Recovery Point Objectives, and how would you test them?
+
+**Q15.20 [S] (Scenario)** Disaster-recovery documentation exists, but no restore has been attempted.
+
+- **Q15.20.1:** How would you build recurring, auditable evidence?
+
+**Q15.21 [S]** What is a game day, and how would you run one?
+
+**Q15.22 [S] (Scenario)** A critical platform has no production-like performance environment.
+
+- **Q15.22.1:** How would you obtain trustworthy capacity evidence safely?
+
+**Q15.23 [L] (Scenario)** You are introducing chaos engineering to an organization.
+
+- **Q15.23.1:** How would you start safely?
+- **Q15.23.2:** How would you scale it as trust grows?
+
+**Q15.24 [L] (Scenario)** You are building resilience assurance for a critical system.
+
+- **Q15.24.1:** What failure modes would you target first?
+- **Q15.24.2:** How would you measure improvement?
+
+**Q15.25 [A] (Scenario)** You are governing resilience and disaster-recovery testing across a platform.
+
+- **Q15.25.1:** What evidence would you require from each team?
+- **Q15.25.2:** How would you handle teams that cannot meet the requirements?
+
 ---
+
+## 16. Production Verification & Release Confidence
+
+**Q16.1 [S]** What is a post-deployment smoke test, and what would you include?
+
+**Q16.2 [S]** What is synthetic monitoring, and how does it differ from Real User Monitoring?
+
+**Q16.3 [S]** What is canary analysis, and what would you measure?
+
+**Q16.4 [S]** What is feature-flag validation, and how would you test it?
+
+**Q16.5 [S]** What is shadow traffic, and when would you use it?
 
-## 79. Scenario-Based Questions — Security & Production Verification
-
-**S43. Authentication Passes, Authorization Missed**
-Authentication tests pass, but an ordinary user can call an admin operation directly.
-- Which distinction between authentication and authorization was missed?
-- What would you change?
-
-**S44. Scan Clean, IDOR Exists**
-A security scan finds no issue, but changing an object ID exposes another user's record.
-- Which manual and automated tests should cover this?
-- What would you change?
-
-**S45. Tokens in Test Logs**
-Logs generated during tests contain tokens and personal data.
-- How would artifact and redaction controls change?
-- What would you change?
-
-**S46. Canary Metrics Normal, Business KPI Down**
-A canary has normal technical metrics but sharply lower checkout completion.
-- Which business signal should control rollout?
-- What would you change?
-
-**S47. Smoke Tests Mutate Production**
-Post-deployment smoke tests mutate production data.
-- How would you design safe synthetic transactions and cleanup?
-- What would you change?
-
-**S48. CSP Fails in Production**
-A feature works in staging but fails under production Content Security Policy.
-- Which environment and browser tests should detect it earlier?
-- What would you change?
-
-**S49. High CVSS but Unreachable**
-A dependency vulnerability has a high severity score but is unreachable in the application.
-- How would reachability and threat context affect prioritization?
-- What would you change?
-
-**S50. Recurring Incident Without Regression Test**
-A production incident recurs because the fix has no regression test.
-- At which test level should the failure be captured?
-- What would you change?
+**Q16.6 [S]** What is business KPI monitoring, and why is it important?
 
+**Q16.7 [S]** What does testing in production mean, and what guardrails are required?
+
+**Q16.8 [S] (Scenario)** A canary has normal technical metrics but sharply lower checkout completion.
+
+- **Q16.8.1:** Which business signal should control rollout?
+- **Q16.8.2:** How would you integrate business signals into rollout decisions?
+
+**Q16.9 [S] (Scenario)** Post-deployment smoke tests mutate production data.
+
+- **Q16.9.1:** How would you design safe synthetic transactions and cleanup?
+
+**Q16.10 [S]** What is change-risk classification, and how would you classify?
+
+**Q16.11 [S]** What are required checks by risk, and how would you define them?
+
+**Q16.12 [S]** What is progressive delivery, and how does it build confidence?
+
+**Q16.13 [S]** What are canary health criteria, and what would you measure?
+
+**Q16.14 [S]** What are automated rollback signals, and when would you roll back?
+
+**Q16.15 [S]** What is production telemetry as evidence, and how would you use it?
+
+**Q16.16 [L] (Scenario)** You are building release confidence for a critical system.
+
+- **Q16.16.1:** What automated gates and manual reviews would you require?
+- **Q16.16.2:** How would you balance speed against safety?
+
+**Q16.17 [A] (Scenario)** You are governing release confidence across a platform.
+
+- **Q16.17.1:** What would you standardize, and what would you leave local?
+
 ---
+
+## 17. .NET & ASP.NET Core Testing
+
+**Q17.1 [S]** What is xUnit, NUnit, or MSTest, and how do they compare?
+
+**Q17.2 [S]** What is `dotnet test`, and how would you filter tests?
+
+**Q17.3 [S]** What are traits, and how would you use them?
+
+**Q17.4 [S]** What is a fixture, and when would you use one?
+
+**Q17.5 [S]** What is Testcontainers for .NET, and when would you use it?
+
+**Q17.6 [S]** What is `WebApplicationFactory`, and what does it provide?
+
+**Q17.7 [S]** What is an in-memory test host, and what are its limitations?
+
+**Q17.8 [S]** How would you replace dependencies through test services, and what would you replace?
+
+**Q17.9 [S]** How would you configure test authentication schemes, and what would you avoid?
+
+**Q17.10 [S]** How would you override configuration in a test, and what would you test?
+
+**Q17.11 [S]** How would you test HTTP client behavior, and what would you assert?
 
-## 80. Scenario-Based Questions — CI, Flakiness & Test Operations
-
-**S51. 90-Minute PR Tests**
-Pull-request tests take 90 minutes, so developers batch changes and bypass checks.
-- How would you redesign the feedback stages?
-- What would you change?
-
-**S52. Flaky Test Retried Until Green**
-A flaky test is retried until green and has failed intermittently for months.
-- Which ownership, quarantine, and repair policy would you introduce?
-- What would you change?
-
-**S53. Parallel Collisions**
-Parallelizing the suite makes it faster but causes port, file, and database collisions.
-- How would you make tests parallel-safe?
-- What would you change?
-
-**S54. Shared Staging Broken**
-A shared staging environment is constantly broken by unrelated deployments.
-- Would ephemeral environments solve the whole problem?
-- What would you change?
-
-**S55. No Failure Artifacts**
-Test failures provide only an assertion message with no logs or request trace.
-- Which artifacts should CI capture automatically?
-- What would you change?
-
-**S56. Duplicate Expensive Coverage**
-Teams duplicate expensive E2E coverage for behavior already proven at lower levels.
-- How would you rationalize the portfolio?
-- What would you change?
-
-**S57. Docs Change Runs Everything**
-A pull request changes only documentation but runs every performance and browser test.
-- Where can risk-based selection reduce cost safely?
-- What would you change?
-
-**S58. Canned Success from Sandbox**
-Tests are green because a required external sandbox silently returns canned success.
-- How would environment health validation expose it?
-- What would you change?
+**Q17.12 [S]** How would you verify middleware order, and why does it matter?
 
+**Q17.13 [S]** When would you use real infrastructure through containers, and what would you test?
+
+**Q17.14 [S] (Scenario)** An ASP.NET Core integration test replaces the database but accidentally bypasses authentication middleware.
+
+- **Q17.14.1:** How would `WebApplicationFactory` setup preserve the pipeline?
+
+**Q17.15 [S] (Scenario)** A test asserts an exact `ProblemDetails` timestamp and trace identifier.
+
+- **Q17.15.1:** Which fields should remain flexible?
+
+**Q17.16 [S] (Scenario)** An xUnit fixture shares mutable entities across tests.
+
+- **Q17.16.1:** How would fixture scope and fresh test data change?
+
+**Q17.17 [S] (Scenario)** A .NET test blocks on `.Result` and hangs under a synchronization context.
+
+- **Q17.17.1:** How should async tests be written?
+
+**Q17.18 [S] (Scenario)** A mocked EF Core `DbSet` passes LINQ behavior that the provider cannot translate.
+
+- **Q17.18.1:** Which testing boundary is appropriate?
+
+**Q17.19 [S] (Scenario)** A `BackgroundService` test relies on timing and never shuts down cleanly.
+
+- **Q17.19.1:** How would cancellation and observable completion improve it?
+
+**Q17.20 [S] (Scenario)** A Testcontainers suite leaves resources after cancellation.
+
+- **Q17.20.1:** Which lifecycle and CI cleanup controls are required?
+
+**Q17.21 [S]** What is Playwright for .NET, and when would you use it?
+
+**Q17.22 [S]** What is BenchmarkDotNet, and when would you use it?
+
+**Q17.23 [S]** What load-testing tools would you use for .NET services?
+
+**Q17.24 [L] (Scenario)** You are standardizing ASP.NET Core integration testing.
+
+- **Q17.24.1:** What would you standardize?
+- **Q17.24.2:** What would you leave to team judgment?
+
+**Q17.25 [L] (Scenario)** You are standardizing .NET testing tooling.
+
+- **Q17.25.1:** What tools would you standardize?
+- **Q17.25.2:** How would you manage tool evolution?
+
+**Q17.26 [A] (Scenario)** You are governing .NET testing across a platform.
+
+- **Q17.26.1:** What would you require, and what would you recommend?
+
 ---
+
+## 18. Flaky Test Engineering
+
+**Q18.1 [S]** How would you reproduce a flaky test, and what evidence would you collect?
+
+**Q18.2 [S]** What are timing and race causes of flakiness, and how would you diagnose them?
 
-## 81. Scenario-Based Questions — .NET Implementation
-
-**S59. Auth Middleware Bypassed**
-An ASP.NET Core integration test replaces the database but accidentally bypasses authentication middleware.
-- How would `WebApplicationFactory` setup preserve the pipeline?
-- What would you change?
-
-**S60. Exact ProblemDetails Assertions**
-A test asserts an exact `ProblemDetails` timestamp and trace identifier.
-- Which fields should remain flexible?
-- What would you change?
-
-**S61. Shared Mutable Fixture**
-An xUnit fixture shares mutable entities across tests.
-- How would fixture scope and fresh test data change?
-- What would you change?
-
-**S62. .Result Deadlock**
-A .NET test blocks on `.Result` and hangs under a synchronization context.
-- How should async tests be written?
-- What would you change?
-
-**S63. Mocked DbSet Misleads**
-A mocked EF Core `DbSet` passes LINQ behavior that the provider cannot translate.
-- Which testing boundary is appropriate?
-- What would you change?
-
-**S64. BackgroundService Timing Test**
-A `BackgroundService` test relies on timing and never shuts down cleanly.
-- How would cancellation and observable completion improve it?
-- What would you change?
-
-**S65. Microbenchmark vs Load Test**
-BenchmarkDotNet shows a method is faster, but the API load test does not improve.
-- How do microbenchmark and system bottlenecks differ?
-- What would you change?
-
-**S66. Testcontainers Resource Leak**
-A Testcontainers suite leaves resources after cancellation.
-- Which lifecycle and CI cleanup controls are required?
-- What would you change?
+**Q18.3 [S]** What are shared-state causes of flakiness, and how would you fix them?
 
+**Q18.4 [S]** What are environment and resource causes of flakiness, and how would you fix them?
+
+**Q18.5 [S]** What is quarantine, and how would you prevent it from normalizing flakiness?
+
+**Q18.6 [S]** How would you track flake rate and its impact on feedback time?
+
+**Q18.7 [S] (Scenario)** A flaky test is retried until green and has failed intermittently for months.
+
+- **Q18.7.1:** Which ownership, quarantine, and repair policy would you introduce?
+- **Q18.7.2:** How would you prevent this from becoming normal?
+
+**Q18.8 [S] (Scenario)** An E2E test retries three times and eventually passes, hiding a race condition.
+
+- **Q18.8.1:** How should retries and quarantine be handled?
+- **Q18.8.2:** How would you find the underlying race?
+
+**Q18.9 [L] (Scenario)** You are building a flaky test program for a large codebase.
+
+- **Q18.9.1:** What would the program own?
+- **Q18.9.2:** How would you measure progress?
+
+**Q18.10 [A] (Scenario)** You are governing flaky test management across many teams.
+
+- **Q18.10.1:** What policies would you enforce?
+- **Q18.10.2:** How would you handle teams that repeatedly let flakiness accumulate?
+
 ---
+
+## 19. Test Architecture, Metrics & Governance
+
+**Q19.1 [S]** What is shared test infrastructure, and what would you share?
+
+**Q19.2 [S]** What are domain-specific test helpers, and when would you create them?
+
+**Q19.3 [S]** What are stable abstraction boundaries for testing, and how would you define them?
+
+**Q19.4 [S]** What is a contract registry, and how would you use it?
+
+**Q19.5 [S]** What is environment provisioning, and how would you automate it?
+
+**Q19.6 [S]** What are test-data services, and when would you use them?
+
+**Q19.7 [S]** What are diagnostic artifact standards, and what would you standardize?
+
+**Q19.8 [S]** What is a correlation identifier in tests, and how would you use it?
+
+**Q19.9 [S]** How would you assert on structured logs and traces in tests?
+
+**Q19.10 [S]** How would you capture server diagnostics on failure, and what would you capture?
+
+**Q19.11 [S]** How would you avoid secrets and personal data in test artifacts?
+
+**Q19.12 [S]** What are escaped defects, and how would you measure them?
+
+**Q19.13 [S]** What is change failure rate, and how would you measure it?
+
+**Q19.14 [S]** What is detection and repair time, and how would you measure it?
+
+**Q19.15 [S]** What is flake rate, and how would you measure it?
 
-## 82. Scenario-Based Questions — Senior & Architect
-
-**S67. Full E2E for Every Requirement**
-A team proposes full E2E coverage for every requirement.
-- How would you balance confidence, feedback time, and maintenance cost?
-- What would you recommend?
-
-**S68. Regulated Traceability**
-A regulated system requires traceability from requirements to evidence.
-- How would you automate this without making tests implementation-bound?
-- What would you do?
-
-**S69. No Contract-Testing Strategy**
-Hundreds of microservices share no contract-testing strategy and integration failures occur weekly.
-- What platform and governance would you establish?
-- What would you do?
-
-**S70. No Production-Like Performance Environment**
-A critical platform has no production-like performance environment.
-- How would you obtain trustworthy capacity evidence safely?
-- What would you do?
-
-**S71. Coverage as Primary Target**
-Leadership uses code coverage as the primary quality target.
-- Which outcome and risk metrics would you propose instead?
-- What would you do?
-
-**S72. Ownership Disagreement**
-Teams disagree whether quality engineers or developers own automation.
-- How would responsibilities be structured?
-- What would you do?
-
-**S73. Untested Disaster Recovery**
-Disaster-recovery documentation exists, but no restore has been attempted.
-- How would you build recurring, auditable evidence?
-- What would you do?
-
-**S74. Rising Test Infrastructure Costs**
-Test infrastructure costs keep rising while release confidence remains flat.
-- How would you identify redundant suites and low-value environments?
-- What would you do?
+**Q19.16 [S]** What is test feedback time, and how would you measure it?
 
+**Q19.17 [S]** What is critical-journey coverage, and how would you measure it?
+
+**Q19.18 [S]** What is mutation score, and when is it useful?
+
+**Q19.19 [S]** Why should coverage percentage be avoided as a target, and what would you use instead?
+
+**Q19.20 [S] (Scenario)** Leadership uses code coverage as the primary quality target.
+
+- **Q19.20.1:** Which outcome and risk metrics would you propose instead?
+- **Q19.20.2:** How would you communicate the change?
+
+**Q19.21 [S]** Who should own automated tests, and why?
+
+**Q19.22 [S]** What is the role of quality engineers, and how does it differ from developers?
+
+**Q19.23 [S]** What is product ownership of acceptance criteria, and why is it important?
+
+**Q19.24 [S]** What is quality coaching, and how would you provide it?
+
+**Q19.25 [S] (Scenario)** Teams disagree whether quality engineers or developers own automation.
+
+- **Q19.25.1:** How would responsibilities be structured?
+- **Q19.25.2:** How would you resolve the disagreement without creating a silo?
+
+**Q19.26 [S]** What are risk tiers by system and change, and how would you define them?
+
+**Q19.27 [S]** What are minimum verification standards, and how would you enforce them?
+
+**Q19.28 [S]** What is exception governance, and how would you manage exceptions?
+
+**Q19.29 [S] (Scenario)** Test infrastructure costs keep rising while release confidence remains flat.
+
+- **Q19.29.1:** How would you identify redundant suites and low-value environments?
+- **Q19.29.2:** What would you do about them?
+
+**Q19.30 [S] (Scenario)** A critical platform has no production-like performance environment.
+
+- **Q19.30.1:** How would you obtain trustworthy capacity evidence safely?
+
+**Q19.31 [L] (Scenario)** You are designing a test platform for an organization.
+
+- **Q19.31.1:** What would the platform provide, and what would it require?
+- **Q19.31.2:** How would you keep it from becoming a bottleneck?
+
+**Q19.32 [L] (Scenario)** You are designing an enterprise quality strategy.
+
+- **Q19.32.1:** What risk tiers and minimum standards would you define?
+- **Q19.32.2:** How would you handle domain-specific extensions?
+
+**Q19.33 [L] (Scenario)** You are building a quality culture in an organization that treats testing as a gatekeeping activity.
+
+- **Q19.33.1:** What would you change about who owns quality?
+- **Q19.33.2:** How would you measure cultural change?
+
+**Q19.34 [A] (Scenario)** You are governing quality across an enterprise with many teams, systems, and regulatory requirements.
+
+- **Q19.34.1:** What would you standardize, and what would you leave to teams?
+- **Q19.34.2:** How would you handle regulated systems with stricter requirements?
+- **Q19.34.3:** How would you measure program success beyond technical metrics?
+
 ---
+
+## 20. Code Reading & Debugging
 
-## 83. Code Reading & Debugging
+For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
 
-Read each snippet. What is wrong, and how would you fix it?
+**Q20.1 [S] (Code)** What is wrong with this test, and how would you fix it?
 
-**(S)** Test verifies private method
 ```csharp
 [Fact]
 public void CalculateDiscount_ReturnsCorrectValue()
@@ -2174,7 +1210,10 @@ public void CalculateDiscount_ReturnsCorrectValue()
 }
 ```
 
-**(S)** Fixed sleep in async test
+- **Q20.1.1:** What boundary should the test target instead?
+
+**Q20.2 [S] (Code)** What is wrong with this test, and how would you fix it?
+
 ```csharp
 [Fact]
 public async Task Order_Completes_Async()
@@ -2185,7 +1224,10 @@ public async Task Order_Completes_Async()
 }
 ```
 
-**(S)** Shared mutable state
+- **Q20.2.1:** What synchronization approach would you use?
+
+**Q20.3 [S] (Code)** What is wrong with this test setup?
+
 ```csharp
 private static List<Order> _orders = new();
 
@@ -2196,7 +1238,10 @@ public void Test1() { _orders.Add(new Order()); }
 public void Test2() { Assert.Single(_orders); }
 ```
 
-**(S)** Test depends on execution order
+- **Q20.3.1:** How would you make the tests independent?
+
+**Q20.4 [S] (Code)** What is wrong with these tests?
+
 ```csharp
 [Fact]
 public void CreateUser() { _userId = _service.Create("a@b.com"); }
@@ -2205,19 +1250,28 @@ public void CreateUser() { _userId = _service.Create("a@b.com"); }
 public void GetUser() { Assert.NotNull(_service.Get(_userId)); }
 ```
 
-**(S)** Mocking pure value object
+- **Q20.4.1:** What happens when the test runner parallelizes or reorders them?
+
+**Q20.5 [S] (Code)** What is wrong with this mock setup?
+
 ```csharp
 var mockMoney = new Mock<Money>();
 mockMoney.Setup(m => m.Amount).Returns(100);
 ```
 
-**(S)** Assertion without business meaning
+- **Q20.5.1:** What should be mocked instead?
+
+**Q20.6 [S] (Code)** What is missing from these assertions?
+
 ```csharp
 Assert.NotNull(result);
 Assert.True(result.Id > 0);
 ```
 
-**(S)** Real network call in unit test
+- **Q20.6.1:** What business outcome would you assert?
+
+**Q20.7 [S] (Code)** What is wrong with this test?
+
 ```csharp
 [Fact]
 public async Task GetWeather_ReturnsData()
@@ -2228,19 +1282,28 @@ public async Task GetWeather_ReturnsData()
 }
 ```
 
-**(S)** Database test with in-memory provider
+- **Q20.7.1:** How would you eliminate the external dependency?
+
+**Q20.8 [S] (Code)** What is wrong with this test setup?
+
 ```csharp
 var options = new DbContextOptionsBuilder<AppDbContext>()
     .UseInMemoryDatabase("test")
     .Options;
 ```
 
-**(S)** E2E test with CSS locator
+- **Q20.8.1:** What relational behavior is not exercised?
+
+**Q20.9 [S] (Code)** What is wrong with this UI locator?
+
 ```csharp
 await page.ClickAsync(".btn-primary.submit-order");
 ```
 
-**(S)** Test retries without condition
+- **Q20.9.1:** What locator would be more stable?
+
+**Q20.10 [S] (Code)** What is wrong with this retry pattern in a test?
+
 ```csharp
 [Fact]
 public async Task Flaky_Test()
@@ -2253,12 +1316,18 @@ public async Task Flaky_Test()
 }
 ```
 
-**(S)** Assertion on exact timestamp
+- **Q20.10.1:** What does this pattern hide, and how would you fix it?
+
+**Q20.11 [S] (Code)** What is wrong with this assertion?
+
 ```csharp
 Assert.Equal("2025-01-01T00:00:00Z", problem.Timestamp);
 ```
 
-**(S)** Blocking on async
+- **Q20.11.1:** Which fields should remain flexible?
+
+**Q20.12 [S] (Code)** What is wrong with this test?
+
 ```csharp
 [Fact]
 public void GetData_Returns()
@@ -2268,7 +1337,10 @@ public void GetData_Returns()
 }
 ```
 
-**(S)** Test without cleanup
+- **Q20.12.1:** How should async tests be written?
+
+**Q20.13 [S] (Code)** What is wrong with this test?
+
 ```csharp
 [Fact]
 public async Task CreateOrder()
@@ -2279,7 +1351,10 @@ public async Task CreateOrder()
 }
 ```
 
-**(S)** Coverage-only assertion
+- **Q20.13.1:** What cleanup or isolation is missing?
+
+**Q20.14 [S] (Code)** What is wrong with this test?
+
 ```csharp
 [Fact]
 public void Process_DoesNotThrow()
@@ -2288,7 +1363,10 @@ public void Process_DoesNotThrow()
 }
 ```
 
-**(S)** Test with hardcoded date
+- **Q20.14.1:** What behavior should be asserted?
+
+**Q20.15 [S] (Code)** What is wrong with this test?
+
 ```csharp
 [Fact]
 public void IsExpired_ReturnsTrue()
@@ -2298,7 +1376,10 @@ public void IsExpired_ReturnsTrue()
 }
 ```
 
-**(S)** Missing cancellation
+- **Q20.15.1:** What time-control approach would you use?
+
+**Q20.16 [S] (Code)** What is wrong with this test?
+
 ```csharp
 [Fact]
 public async Task LongRunning_Completes()
@@ -2307,12 +1388,18 @@ public async Task LongRunning_Completes()
 }
 ```
 
-**(S)** Test asserts implementation detail
+- **Q20.16.1:** How would you test cancellation?
+
+**Q20.17 [S] (Code)** What is wrong with this verification?
+
 ```csharp
 mockRepo.Verify(r => r.SaveAsync(It.IsAny<Order>()), Times.Once);
 ```
 
-**(S)** Parallel-unsafe test
+- **Q20.17.1:** What is missing from the assertion?
+
+**Q20.18 [S] (Code)** What is wrong with this test?
+
 ```csharp
 [Fact]
 public async Task WritesToSharedFile()
@@ -2321,7 +1408,10 @@ public async Task WritesToSharedFile()
 }
 ```
 
-**(S)** Test without meaningful input
+- **Q20.18.1:** What parallel-safety issue does this introduce?
+
+**Q20.19 [S] (Code)** What is wrong with this test?
+
 ```csharp
 [Fact]
 public void Calculate_ReturnsZero()
@@ -2330,104 +1420,173 @@ public void Calculate_ReturnsZero()
 }
 ```
 
----
+- **Q20.19.1:** What inputs would give more confidence?
 
-## 84. Real-World Scenario Scripts
+**Q20.20 [S] (Code)** What is wrong with this error response test?
 
-**S75. The Flaky E2E Suite**
-An E2E suite fails 20% of the time in CI.
-- How would you diagnose?
-- What would you change?
-- How would you prevent recurrence?
+```csharp
+var response = await _client.GetAsync("/orders/999");
+Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
+```
 
-**S76. The Slow Test Suite**
-The test suite takes 90 minutes and developers avoid it.
-- How would you profile?
-- What would you optimize?
-- What would you change?
-
-**S77. The False Confidence**
-Tests pass but production defects escape.
-- How would you investigate?
-- What would you change?
-- How would you measure improvement?
-
-**S78. The Database Test Isolation Problem**
-Integration tests interfere with each other.
-- How would you diagnose?
-- What would you change?
-- How would you verify?
-
-**S79. The Contract Drift**
-Services integrate successfully in tests but fail in production.
-- How would you detect?
-- What would you add?
-- How would you prevent?
-
-**S80. The Performance Regression**
-Performance degrades after a release.
-- How would you detect?
-- What would you measure?
-- How would you prevent?
-
-**S81. The Security Gap**
-A penetration test finds a vulnerability missed by automation.
-- How would you investigate?
-- What would you add?
-- How would you prevent?
-
-**S82. The Coverage Illusion**
-Coverage is high but bugs escape.
-- How would you investigate?
-- What would you change?
-- What metrics would you use instead?
-
-**S83. The Migration Failure**
-A database migration fails in production.
-- How would you recover?
-- What would you change?
-- How would you test?
-
-**S84. The Chaos Experiment**
-A chaos experiment causes an outage.
-- How would you investigate?
-- What would you change?
-- How would you prevent?
-
-**S85. The Test Data Problem**
-Test data is inconsistent or sensitive.
-- How would you fix?
-- What would you change?
-- How would you govern?
-
-**S86. The Environment Drift**
-Staging behaves differently from production.
-- How would you detect?
-- What would you fix?
-- How would you prevent?
-
-**S87. The Observability Gap**
-You cannot diagnose a test failure.
-- What would you add?
-- How would you capture it?
-- How would you standardize?
-
-**S88. The Legacy Test Suite**
-You inherit a legacy test suite with no documentation.
-- How would you assess it?
-- What would you keep?
-- What would you modernize?
-
-**S89. The Quality Culture**
-A team treats testing as a gatekeeping activity.
-- How would you change the culture?
-- What would you do first?
-- How would you measure success?
-
-**S90. The Test Platform**
-Multiple teams duplicate test infrastructure.
-- How would you consolidate?
-- What would you provide?
-- How would you govern?
+- **Q20.20.1:** What status code would be correct, and what would you assert?
 
 ---
+
+## 21. Scenario-Based Interviews
+
+Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+
+**Q21.1 [S] (Scenario)** An E2E suite fails 20% of the time in CI.
+
+*Short alternative (optional):* "Tell me how you've handled a flaky test suite."
+
+- **Q21.1.1:** How would you diagnose the causes?
+- **Q21.1.2:** What would you change first?
+- **Q21.1.3:** How would you prevent recurrence?
+
+**Q21.2 [S] (Scenario)** The test suite takes 90 minutes, and developers avoid running it.
+
+- **Q21.2.1:** How would you profile the slowdown?
+- **Q21.2.2:** What would you optimize?
+- **Q21.2.3:** How would you restructure the feedback stages?
+
+**Q21.3 [S] (Scenario)** Tests pass, but production defects escape.
+
+- **Q21.3.1:** How would you investigate the gap between tests and defects?
+- **Q21.3.2:** What would you change about the portfolio?
+- **Q21.3.3:** How would you measure improvement?
+
+**Q21.4 [S] (Scenario)** Integration tests interfere with each other and fail intermittently.
+
+- **Q21.4.1:** How would you diagnose the interference?
+- **Q21.4.2:** What isolation strategy would you use?
+- **Q21.4.3:** How would you verify the fix?
+
+**Q21.5 [S] (Scenario)** Services integrate successfully in tests but fail in production.
+
+- **Q21.5.1:** How would you detect the gap?
+- **Q21.5.2:** What contract or integration testing would you add?
+- **Q21.5.3:** How would you prevent recurrence?
+
+**Q21.6 [S] (Scenario)** Performance degrades after a release.
+
+- **Q21.6.1:** How would you detect and diagnose the regression?
+- **Q21.6.2:** What would you measure?
+- **Q21.6.3:** How would you prevent regressions?
+
+**Q21.7 [S] (Scenario)** A penetration test finds a vulnerability that automation missed.
+
+- **Q21.7.1:** How would you investigate the gap?
+- **Q21.7.2:** What tests would you add?
+- **Q21.7.3:** How would you prevent the same class of issue elsewhere?
+
+**Q21.8 [S] (Scenario)** Coverage is high, but bugs still escape.
+
+- **Q21.8.1:** How would you investigate what coverage is missing?
+- **Q21.8.2:** What would you change about the assertions?
+- **Q21.8.3:** What metrics would you use instead?
+
+**Q21.9 [S] (Scenario)** A database migration fails in production.
+
+- **Q21.9.1:** How would you recover?
+- **Q21.9.2:** What would you change about migration testing?
+- **Q21.9.3:** How would you prevent recurrence?
+
+**Q21.10 [S] (Scenario)** A chaos experiment causes an outage.
+
+- **Q21.10.1:** How would you investigate what went wrong?
+- **Q21.10.2:** What would you change about the experiment?
+- **Q21.10.3:** How would you prevent recurrence?
+
+**Q21.11 [S] (Scenario)** Test data is inconsistent, out of date, or contains sensitive information.
+
+- **Q21.11.1:** How would you fix the current data?
+- **Q21.11.2:** What would you change about data management?
+- **Q21.11.3:** How would you govern test data going forward?
+
+**Q21.12 [S] (Scenario)** Staging behaves differently from production.
+
+- **Q21.12.1:** How would you detect the drift?
+- **Q21.12.2:** What would you fix?
+- **Q21.12.3:** How would you prevent drift?
+
+**Q21.13 [S] (Scenario)** You cannot diagnose a test failure from the CI output.
+
+- **Q21.13.1:** What artifacts would you capture automatically?
+- **Q21.13.2:** How would you standardize diagnostics?
+
+**Q21.14 [S] (Scenario)** You inherit a legacy test suite with no documentation.
+
+- **Q21.14.1:** How would you assess it?
+- **Q21.14.2:** What would you keep, and what would you modernize?
+- **Q21.14.3:** How would you sequence the changes?
+
+**Q21.15 [S] (Scenario)** A team treats testing as a gatekeeping activity rather than a shared responsibility.
+
+- **Q21.15.1:** How would you change the culture?
+- **Q21.15.2:** What would you do first?
+- **Q21.15.3:** How would you measure success?
+
+**Q21.16 [S] (Scenario)** Multiple teams duplicate test infrastructure, and costs keep rising.
+
+- **Q21.16.1:** How would you consolidate?
+- **Q21.16.2:** What would the shared platform provide?
+- **Q21.16.3:** How would you govern it?
+
+**Q21.17 [L] (Scenario)** A team proposes full E2E coverage for every requirement.
+
+- **Q21.17.1:** How would you balance confidence, feedback time, and maintenance cost?
+- **Q21.17.2:** What portfolio would you recommend instead?
+- **Q21.17.3:** How would you explain the trade-off to the team?
+
+**Q21.18 [L] (Scenario)** A regulated system requires traceability from requirements to evidence.
+
+- **Q21.18.1:** How would you automate traceability without making tests implementation-bound?
+- **Q21.18.2:** What tooling or conventions would you use?
+
+**Q21.19 [L] (Scenario)** Hundreds of microservices share no contract-testing strategy, and integration failures occur weekly.
+
+- **Q21.19.1:** What platform and governance would you establish?
+- **Q21.19.2:** How would you sequence adoption?
+- **Q21.19.3:** How would you measure whether the strategy is working?
+
+**Q21.20 [L] (Scenario)** A critical platform has no production-like performance environment.
+
+- **Q21.20.1:** How would you obtain trustworthy capacity evidence safely?
+- **Q21.20.2:** What would you build, and what would you buy?
+- **Q21.20.3:** How would you keep costs manageable?
+
+**Q21.21 [L] (Scenario)** Leadership uses code coverage as the primary quality target.
+
+- **Q21.21.1:** Which outcome and risk metrics would you propose instead?
+- **Q21.21.2:** How would you handle pushback from leadership?
+- **Q21.21.3:** How would you measure whether the new metrics are improving outcomes?
+
+**Q21.22 [L] (Scenario)** Teams disagree about whether quality engineers or developers own automation.
+
+- **Q21.22.1:** How would you structure responsibilities?
+- **Q21.22.2:** How would you prevent a quality-gate silo?
+
+**Q21.23 [L] (Scenario)** Disaster-recovery documentation exists, but no restore has ever been attempted.
+
+- **Q21.23.1:** How would you build recurring, auditable evidence?
+- **Q21.23.2:** How would you sequence the first test?
+- **Q21.23.3:** How would you incorporate findings into the plan?
+
+**Q21.24 [L] (Scenario)** Test infrastructure costs keep rising while release confidence remains flat.
+
+- **Q21.24.1:** How would you identify redundant suites and low-value environments?
+- **Q21.24.2:** What would you change?
+- **Q21.24.3:** How would you communicate the changes?
+
+**Q21.25 [A] (Scenario)** You are building a quality strategy for an enterprise with many teams, systems, and regulatory obligations.
+
+- **Q21.25.1:** What risk tiers and minimum verification standards would you define?
+- **Q21.25.2:** How would you handle domain-specific extensions?
+- **Q21.25.3:** How would you measure program success across the enterprise?
+- **Q21.25.4:** How would you balance central standards against team autonomy?
+
+---
+
+*End of question bank.*

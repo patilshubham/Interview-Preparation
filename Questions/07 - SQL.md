@@ -1,1288 +1,1148 @@
-# SQL & Relational Databases — Complete Interview Questions
+# SQL & Relational Databases — Interview Question Bank
 
-Practical questions only. No repetition. Levels: **J** Junior · **M** Mid · **S** Senior · **L** Lead · **A** Architect. Follow-ups indented where they naturally occur in a real interview.
+**Purpose:** A curated, interview-ready question bank covering SQL, relational modeling, transactions, indexing, query tuning, and production database engineering for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
+
+**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic.
 
 ---
 
-## 1. Prerequisites, Data Types & Database Interaction
+## Table of Contents
 
-- **(J)** What is a relation?
-  - What is a tuple?
-  - What is an attribute?
-- **(J)** What is cardinality in a relational table?
-  - How does it differ from degree?
-- **(J)** What is a Boolean predicate?
-  - How does SQL use predicates in `WHERE` and `ON`?
-- **(J)** What basic data types exist in a relational database?
-  - When would you choose integer, decimal, string, date, or Boolean?
-- **(M)** Why is `DECIMAL` often preferred over `FLOAT` for money?
-  - What errors can floating-point types introduce?
-- **(M)** What is a database connection?
-  - What is a command?
-  - What is a parameter?
-- **(M)** Why should application queries use parameters instead of string concatenation?
-  - How does that affect plan reuse?
-- **(M)** What does an async database call do in C#?
-  - What resources does it avoid blocking?
-- **(S)** How does a connection pool interact with database sessions?
-  - What happens when the pool is exhausted?
+1. [Prerequisites & Data Types](#1-prerequisites--data-types)
+2. [Relational Fundamentals & Keys](#2-relational-fundamentals--keys)
+3. [SQL Statement Categories](#3-sql-statement-categories)
+4. [SELECT Fundamentals](#4-select-fundamentals)
+5. [Filtering, NULL & Three-Valued Logic](#5-filtering-null--three-valued-logic)
+6. [Sorting, Limiting & Pagination](#6-sorting-limiting--pagination)
+7. [Aggregates & Grouping](#7-aggregates--grouping)
+8. [Joins](#8-joins)
+9. [Subqueries & Set Operations](#9-subqueries--set-operations)
+10. [Logical Query Processing Order](#10-logical-query-processing-order)
+11. [Data Modification](#11-data-modification)
+12. [Schema Objects](#12-schema-objects)
+13. [Common Table Expressions](#13-common-table-expressions)
+14. [Window Functions](#14-window-functions)
+15. [Conditional, NULL, Date, String & Type Operations](#15-conditional-null-date-string--type-operations)
+16. [Relational Schema Design & Normalization](#16-relational-schema-design--normalization)
+17. [Transactions & Isolation](#17-transactions--isolation)
+18. [Index Fundamentals & Advanced Index Design](#18-index-fundamentals--advanced-index-design)
+19. [Query Efficiency & Advanced Query Tuning](#19-query-efficiency--advanced-query-tuning)
+20. [Views, Stored Procedures, Functions & Triggers](#20-views-stored-procedures-functions--triggers)
+21. [Safe Application Access & Database Security](#21-safe-application-access--database-security)
+22. [SQL with .NET / EF Core](#22-sql-with-net--ef-core)
+23. [Execution Plans & Query Optimizer Inputs](#23-execution-plans--query-optimizer-inputs)
+24. [Concurrency Control & Reliable Data Modification](#24-concurrency-control--reliable-data-modification)
+25. [Advanced Query Patterns](#25-advanced-query-patterns)
+26. [Partitioning & Large-Data Operations](#26-partitioning--large-data-operations)
+27. [Production Troubleshooting & Workload Performance](#27-production-troubleshooting--workload-performance)
+28. [Data-Model Evolution](#28-data-model-evolution)
+29. [Availability, Recovery & Scaling](#29-availability-recovery--scaling)
+30. [Data Consistency Across Systems](#30-data-consistency-across-systems)
+31. [Multi-Tenant Data Design](#31-multi-tenant-data-design)
+32. [Data Lifecycle, Ownership & Governance](#32-data-lifecycle-ownership--governance)
+33. [Database Operability & Technology Choice](#33-database-operability--technology-choice)
+34. [Modernization Strategy](#34-modernization-strategy)
+35. [Code Reading & Debugging](#35-code-reading--debugging)
+36. [Scenario-Based Interviews](#36-scenario-based-interviews)
+
+---
+
+## 1. Prerequisites & Data Types
+
+**Q1.1 [J]** In relational terms, what is a relation, a tuple, and an attribute?
+
+**Q1.2 [J]** What is cardinality in a relational table, and how does it differ from degree?
+
+**Q1.3 [J]** What is a Boolean predicate, and how does SQL use predicates in `WHERE` and `ON`?
+
+**Q1.4 [J]** What basic data types exist in a relational database, and when would you choose integer, decimal, string, date, or Boolean?
+
+**Q1.5 [M]** Why is `DECIMAL` often preferred over `FLOAT` for money?
+
+- **Q1.5.1:** What kinds of errors can floating-point types introduce into financial calculations?
+
+**Q1.6 [M]** What is a database connection, a command, and a parameter?
+
+**Q1.7 [M]** Why should application queries use parameters instead of string concatenation?
+
+- **Q1.7.1:** How does parameterization affect plan reuse?
+
+**Q1.8 [M]** What does an asynchronous database call do in C#, and which resources does it avoid blocking?
+
+**Q1.9 [S]** How does a connection pool interact with database sessions, and what happens when the pool is exhausted?
 
 ---
 
 ## 2. Relational Fundamentals & Keys
 
-- **(J)** What is a table?
-  - What is a row?
-  - What is a column?
-- **(J)** What is a schema?
-  - Why separate objects into schemas?
-- **(J)** What is a primary key?
-  - Can it contain `NULL`?
-- **(J)** What is a foreign key?
-  - What does it enforce?
-- **(M)** What is a candidate key?
-  - How does it relate to a primary key?
-- **(M)** What is a composite key?
-  - When would you use one?
-- **(M)** What is an alternate key?
-  - How is it usually enforced?
-- **(M)** What is referential integrity?
-  - What actions can a foreign key take on delete or update?
-- **(S)** What is a natural key?
-  - What is a surrogate key?
-  - What are the trade-offs?
-- **(S)** Can a foreign key reference a non-primary unique key?
-  - What rules must hold?
-- **(S)** What happens when a foreign key column is nullable?
-  - How does that affect relationship semantics?
+**Q2.1 [J]** What is a table, a row, and a column?
+
+**Q2.2 [J]** What is a schema, and why separate objects into schemas?
+
+**Q2.3 [J]** What is a primary key, and can it contain `NULL`?
+
+**Q2.4 [J]** What is a foreign key, and what does it enforce?
+
+**Q2.5 [M]** What is a candidate key, and how does it relate to a primary key?
+
+**Q2.6 [M]** What is a composite key, and when would you use one?
+
+**Q2.7 [M]** What is an alternate key, and how is it usually enforced?
+
+**Q2.8 [M]** What is referential integrity, and what actions can a foreign key take on delete or update?
+
+**Q2.9 [S]** What is the difference between a natural key and a surrogate key, and what are the trade-offs?
+
+- **Q2.9.1:** How does each choice affect join stability over time?
+
+**Q2.10 [S]** Can a foreign key reference a non-primary unique key, and what rules must hold?
+
+**Q2.11 [S]** What happens when a foreign key column is nullable, and how does that affect relationship semantics?
 
 ---
 
 ## 3. SQL Statement Categories
 
-- **(J)** What is `SELECT` used for?
-- **(J)** What are `INSERT`, `UPDATE`, and `DELETE` used for?
-- **(J)** What are `CREATE`, `ALTER`, `DROP`, and `TRUNCATE` used for?
-- **(M)** What is the difference between DDL and DML?
-  - Which is transactional in common databases?
-- **(M)** What is DCL?
-  - What do `GRANT` and `REVOKE` do?
-- **(M)** What is TCL?
-  - What do `COMMIT` and `ROLLBACK` do?
-- **(S)** Why can `TRUNCATE` behave differently from `DELETE` in logging, triggers, and rollback?
-  - When would that matter in production?
+**Q3.1 [J]** What is `SELECT` used for, and what are `INSERT`, `UPDATE`, and `DELETE` used for?
+
+**Q3.2 [J]** What are `CREATE`, `ALTER`, `DROP`, and `TRUNCATE` used for?
+
+**Q3.3 [M]** What is the difference between DDL and DML, and which is transactional in common databases?
+
+**Q3.4 [M]** What is DCL, and what do `GRANT` and `REVOKE` do?
+
+**Q3.5 [M]** What is TCL, and what do `COMMIT` and `ROLLBACK` do?
+
+**Q3.6 [S]** Why can `TRUNCATE` behave differently from `DELETE` in logging, triggers, and rollback?
+
+- **Q3.6.1:** When would this behavioral difference matter in production?
 
 ---
 
 ## 4. SELECT Fundamentals
 
-- **(J)** How do you select specific columns?
-  - Why avoid `SELECT *` in application code?
-- **(J)** What is a column alias?
-  - What is a table alias?
-- **(M)** How do you write a calculated column?
-  - What naming rules apply to aliases?
-- **(M)** What does `DISTINCT` do?
-  - How does it affect performance?
-- **(S)** When does `DISTINCT` hide a join or grain problem?
-  - How would you find the real duplication source?
-- **(S)** What is a deterministic projection?
-  - Why does it matter for reporting?
-- **(M)** What is the difference between an expression in `SELECT` and a stored computed column?
-  - When would you use each?
+**Q4.1 [J]** How do you select specific columns, and why avoid `SELECT *` in application code?
+
+**Q4.2 [J]** What is a column alias, and what is a table alias?
+
+**Q4.3 [M]** How do you write a calculated column, and what naming rules apply to aliases?
+
+**Q4.4 [M]** What does `DISTINCT` do, and how does it affect performance?
+
+**Q4.5 [S]** When does `DISTINCT` hide a join or grain problem, and how would you find the real duplication source?
+
+**Q4.6 [S]** What is a deterministic projection, and why does it matter for reporting?
+
+**Q4.7 [M]** What is the difference between an expression in `SELECT` and a stored computed column?
+
+- **Q4.7.1:** When would you use each?
 
 ---
 
-## 5. Filtering & NULL
+## 5. Filtering, NULL & Three-Valued Logic
 
-- **(J)** What does `WHERE` do?
-- **(J)** What comparison operators are available?
-  - How do logical operators combine predicates?
-- **(J)** What does `IN` do?
-  - What does `BETWEEN` do?
-  - What does `LIKE` do?
-- **(M)** What is `NULL`?
-  - How does it differ from zero or an empty string?
-- **(M)** What is three-valued logic?
-  - How does it affect `WHERE`, `ON`, and `CHECK`?
-- **(S)** Why does `NULL = NULL` not return true?
-  - How should you compare nullable values?
-- **(S)** Why can `NOT IN` with a `NULL` in the subquery return no rows?
-  - What alternatives are safer?
-- **(S)** How does `NULL` affect `COUNT`, `SUM`, and `AVG`?
-  - What about `COUNT(*)` versus `COUNT(column)`?
-- **(S)** What does `IS NULL` do that `= NULL` cannot?
-- **(S)** How do `AND` and `OR` behave with `NULL`?
-  - Give a predicate that surprises developers.
+**Q5.1 [J]** What does `WHERE` do, and what comparison and logical operators are available?
+
+**Q5.2 [J]** What do `IN`, `BETWEEN`, and `LIKE` do?
+
+**Q5.3 [M]** What is `NULL`, and how does it differ from zero or an empty string?
+
+**Q5.4 [M]** What is three-valued logic, and how does it affect `WHERE`, `ON`, and `CHECK`?
+
+**Q5.5 [S]** Why does `NULL = NULL` not return true, and how should you compare nullable values?
+
+**Q5.6 [S] (Scenario)** A query using `NOT IN` against a subquery that contains a `NULL` returns no rows.
+
+- **Q5.6.1:** What alternatives are safer, and how does `NOT EXISTS` change the result?
+
+**Q5.7 [S]** How does `NULL` affect `COUNT`, `SUM`, and `AVG`?
+
+- **Q5.7.1:** What is the difference between `COUNT(*)` and `COUNT(column)`?
+
+**Q5.8 [S]** What does `IS NULL` do that `= NULL` cannot?
+
+**Q5.9 [S]** How do `AND` and `OR` behave with `NULL`, and can you give a predicate that surprises developers?
 
 ---
 
 ## 6. Sorting, Limiting & Pagination
 
-- **(J)** What does `ORDER BY` do?
-- **(M)** Why is ordering without a unique tie-breaker non-deterministic?
-  - What production bug can that cause?
-- **(M)** How do you limit rows?
-  - How does that differ across SQL dialects?
-- **(S)** What is offset pagination?
-  - What are its performance and correctness problems?
-- **(S)** What is keyset pagination?
-  - When is it better than offset pagination?
-- **(S)** A pagination endpoint skips rows while new records are inserted.
-  - How would you make it stable?
-- **(S)** How does `ORDER BY` interact with indexes?
-  - When can an index avoid a sort?
+**Q6.1 [J]** What does `ORDER BY` do?
+
+**Q6.2 [M]** Why is ordering without a unique tie-breaker non-deterministic?
+
+- **Q6.2.1:** What production bug can that cause?
+
+**Q6.3 [M]** How do you limit rows, and how does that differ across SQL dialects?
+
+**Q6.4 [S]** What is offset pagination, and what are its performance and correctness problems?
+
+**Q6.5 [S]** What is keyset pagination, and when is it better than offset pagination?
+
+**Q6.6 [S] (Scenario)** A pagination endpoint skips or repeats rows while new records are inserted.
+
+- **Q6.6.1:** How would you make the pagination stable, and what cursor columns would you choose?
+
+**Q6.7 [S]** How does `ORDER BY` interact with indexes, and when can an index avoid a sort?
 
 ---
 
 ## 7. Aggregates & Grouping
 
-- **(J)** What do `COUNT`, `SUM`, `AVG`, `MIN`, and `MAX` do?
-- **(J)** What does `GROUP BY` do?
-- **(M)** What does `HAVING` do?
-  - How does it differ from `WHERE`?
-- **(M)** What is the difference between `COUNT(*)` and `COUNT(column)`?
-- **(M)** Can you select a non-aggregated column that is not in `GROUP BY`?
-  - What rules apply?
-- **(S)** How do you aggregate at the correct grain after joining?
-  - What happens if you aggregate after a one-to-many join?
-- **(S)** How would you calculate a percentage of total in one query?
-  - What window function or subquery would you use?
-- **(S)** What is a grouped aggregate with `FILTER` or conditional aggregation?
-  - When is it useful?
-- **(S)** Why can `AVG` on integers surprise you?
-  - How would you force decimal division?
+**Q7.1 [J]** What do `COUNT`, `SUM`, `AVG`, `MIN`, and `MAX` do?
+
+**Q7.2 [J]** What does `GROUP BY` do?
+
+**Q7.3 [M]** What does `HAVING` do, and how does it differ from `WHERE`?
+
+**Q7.4 [M]** What is the difference between `COUNT(*)` and `COUNT(column)`?
+
+**Q7.5 [M]** Can you select a non-aggregated column that is not in `GROUP BY`?
+
+- **Q7.5.1:** What rules apply?
+
+**Q7.6 [S] (Scenario)** After joining a parent table to a child table, a total is incorrect because aggregation happened at the wrong grain.
+
+- **Q7.6.1:** How would you aggregate at the correct grain, and what patterns help (pre-aggregation, window functions)?
+
+**Q7.7 [S]** How would you calculate a percentage of total in one query, using a window function or subquery?
+
+**Q7.8 [S]** What is conditional aggregation using `FILTER` or a `CASE` inside the aggregate, and when is it useful?
+
+**Q7.9 [S]** Why can `AVG` on integers surprise you, and how would you force decimal division?
 
 ---
 
 ## 8. Joins
 
-- **(J)** What is an `INNER JOIN`?
-- **(J)** What is a `LEFT JOIN`?
-- **(J)** What is a `RIGHT JOIN`?
-- **(M)** What is a `FULL OUTER JOIN`?
-- **(M)** What is a `CROSS JOIN`?
-  - When is it useful?
-- **(M)** What is a self join?
-  - Give a practical use case.
-- **(M)** What is a join condition?
-  - What happens if you omit it?
-- **(S)** How do duplicate rows appear after a join?
-  - How would you detect the relationship causing multiplication?
-- **(S)** What is the difference between filtering in `ON` and `WHERE` for an outer join?
-  - Give an example where the result changes.
-- **(S)** What is an accidental Cartesian product?
-  - How would you recognize it in a plan or row count?
-- **(S)** How would you join a table to only its latest child row per parent?
-  - What patterns are safe?
-- **(S)** What is a semi-join?
-  - How is it expressed with `EXISTS`?
-- **(S)** What is an anti-join?
-  - How is it expressed with `NOT EXISTS`?
+**Q8.1 [J]** What is an `INNER JOIN`, a `LEFT JOIN`, and a `RIGHT JOIN`?
+
+**Q8.2 [M]** What is a `FULL OUTER JOIN`, and what is a `CROSS JOIN`?
+
+- **Q8.2.1:** When is a `CROSS JOIN` useful?
+
+**Q8.3 [M]** What is a self join, and when would you use one?
+
+**Q8.4 [M]** What is a join condition, and what happens if you omit it?
+
+**Q8.5 [S] (Scenario)** A join returns duplicate customers even though customer IDs are unique.
+
+- **Q8.5.1:** How would you identify the relationship causing row multiplication?
+- **Q8.5.2:** What query would prove the true grain of each side of the join?
+
+**Q8.6 [S]** What is the difference between filtering in `ON` and filtering in `WHERE` for an outer join?
+
+- **Q8.6.1:** Give an example where the result changes.
+
+**Q8.7 [S] (Scenario)** A `LEFT JOIN` unexpectedly returns fewer rows after a filter is added to `WHERE`.
+
+- **Q8.7.1:** Why does this happen, and where should the predicate move?
+
+**Q8.8 [S]** What is an accidental Cartesian product, and how would you recognize one in a plan or row count?
+
+**Q8.9 [S]** How would you join a table to only its latest child row per parent, and what patterns are safe?
+
+**Q8.10 [S]** What is a semi-join, and how is it expressed with `EXISTS`?
+
+- **Q8.10.1:** What is an anti-join, and how is it expressed with `NOT EXISTS`?
 
 ---
 
-## 9. Subqueries
+## 9. Subqueries & Set Operations
 
-- **(J)** What is a subquery?
-- **(M)** What is a scalar subquery?
-  - What must it return?
-- **(M)** What is a multi-row subquery?
-  - How can it be used with `IN` or `ANY`?
-- **(S)** What is a correlated subquery?
-  - How does it differ from a non-correlated subquery?
-- **(S)** When can a correlated subquery be rewritten as a join?
-  - What are the trade-offs?
-- **(S)** How does `EXISTS` differ from `IN`?
-  - Which is safer with `NULL`?
-- **(S)** How does `NOT EXISTS` differ from `NOT IN`?
-  - Which better handles nullable columns?
-- **(S)** A scalar subquery returns more than one row.
-  - How would you fix it without hiding the data problem?
+**Q9.1 [J]** What is a subquery?
+
+**Q9.2 [M]** What is a scalar subquery, and what must it return?
+
+**Q9.3 [M]** What is a multi-row subquery, and how can it be used with `IN` or `ANY`?
+
+**Q9.4 [S]** What is a correlated subquery, and how does it differ from a non-correlated subquery?
+
+**Q9.5 [S]** When can a correlated subquery be rewritten as a join, and what are the trade-offs?
+
+**Q9.6 [S]** How does `EXISTS` differ from `IN`, and which is safer with `NULL`?
+
+- **Q9.6.1:** How does `NOT EXISTS` differ from `NOT IN`, and which better handles nullable columns?
+
+**Q9.7 [S] (Scenario)** A scalar subquery returns more than one row.
+
+- **Q9.7.1:** How would you fix it without hiding the underlying data problem?
+
+**Q9.8 [J]** What does `UNION` do, and what does `UNION ALL` do?
+
+- **Q9.8.1:** Which is usually faster, and why?
+
+**Q9.9 [M]** What do `INTERSECT` and `EXCEPT` do?
+
+**Q9.10 [S]** How do set operations treat duplicates and `NULL`, and how does that affect correctness?
+
+**Q9.11 [S]** When would `UNION ALL` plus aggregation beat `UNION`?
+
+**Q9.12 [S]** How do column order, count, and data types affect set operations, and what errors can occur?
 
 ---
 
-## 10. Set Operations
+## 10. Logical Query Processing Order
 
-- **(J)** What does `UNION` do?
-- **(M)** What is the difference between `UNION` and `UNION ALL`?
-  - Which is usually faster?
-- **(M)** What does `INTERSECT` do?
-- **(M)** What does `EXCEPT` do?
-- **(S)** How do set operations treat duplicates and `NULL`?
-  - How does that affect correctness?
-- **(S)** When would `UNION ALL` plus aggregation beat `UNION`?
-- **(S)** How do column order, count, and data types affect set operations?
-  - What errors can occur?
+**Q10.1 [M]** What is the logical processing order of a `SELECT` query?
+
+- **Q10.1.1:** Why does it matter if the database may optimize differently?
+
+**Q10.2 [M]** Why can you not use a `SELECT` alias in `WHERE` in many databases, and where can you use it?
+
+**Q10.3 [S]** Why does `HAVING` run after `GROUP BY`, and what errors appear if you confuse it with `WHERE`?
+
+**Q10.4 [S]** Why does `ORDER BY` normally run after `DISTINCT`, and how can that affect results?
+
+**Q10.5 [S]** How does row limiting fit into logical processing?
+
+**Q10.6 [S]** How does this order explain why a `LEFT JOIN` filter in `WHERE` can remove null-extended rows?
+
+**Q10.7 [L] (Scenario)** You need to debug a complex report query. How would you use the logical query order to reason about which step is producing the wrong result?
 
 ---
 
 ## 11. Data Modification
 
-- **(J)** How do you insert a row?
-- **(J)** How do you update a row?
-- **(J)** How do you delete a row?
-- **(M)** What is the difference between `DELETE` and `TRUNCATE`?
-  - Which can be rolled back?
-  - Which fires triggers?
-- **(M)** Why should you run a `SELECT` with the same `WHERE` before an `UPDATE` or `DELETE`?
-- **(S)** How would you safely batch a large delete?
-  - Why avoid deleting millions of rows in one transaction?
-- **(S)** What is an upsert?
-  - What race condition can it create?
-- **(S)** How do `MERGE` statements behave under concurrency?
-  - What alternatives are safer in some databases?
-- **(S)** What is an idempotent write?
-  - Why does it matter for retries?
-- **(S)** How would you update only the top N rows deterministically?
-  - What ordering and locking concerns exist?
+**Q11.1 [J]** How do you insert, update, and delete a row?
+
+**Q11.2 [M]** What is the difference between `DELETE` and `TRUNCATE`?
+
+- **Q11.2.1:** Which can be rolled back, and which fires triggers?
+
+**Q11.3 [M]** Why should you run a `SELECT` with the same `WHERE` before an `UPDATE` or `DELETE`?
+
+**Q11.4 [S] (Scenario)** A nightly cleanup must delete millions of rows, but a single large delete blocks production traffic and grows the transaction log.
+
+- **Q11.4.1:** How would you batch the delete safely?
+- **Q11.4.2:** What would you monitor during the process?
+
+**Q11.5 [S]** What is an upsert, and what race condition can it create?
+
+**Q11.6 [S]** How do `MERGE` statements behave under concurrency, and what alternatives are safer in some databases?
+
+**Q11.7 [S]** What is an idempotent write, and why does it matter for retries?
+
+**Q11.8 [S]** How would you update only the top N rows deterministically?
+
+- **Q11.8.1:** What ordering and locking concerns exist?
 
 ---
 
-## 12. Basic Schema Objects
+## 12. Schema Objects
 
-- **(J)** What is a table?
-- **(J)** What is a view?
-  - How does it differ from a table?
-- **(M)** What is an index?
-  - Why not index every column?
-- **(M)** What is a sequence?
-  - What is an identity column?
-- **(S)** What is a materialized view?
-  - How does it differ from a normal view?
-- **(S)** What is a synonym or alias object?
-  - When is it useful?
-- **(S)** When would you use a view for abstraction?
-  - When does a view hurt performance?
+**Q12.1 [J]** What is a table, and what is a view?
 
----
+- **Q12.1.1:** How does a view differ from a table?
 
-## 13. Logical Query Processing Order
+**Q12.2 [M]** What is an index, and why not index every column?
 
-- **(M)** What is the logical processing order of a `SELECT` query?
-  - Why does it matter if the database may optimize differently?
-- **(M)** Why can you not use a `SELECT` alias in `WHERE` in many databases?
-  - Where can you use it?
-- **(S)** Why does `HAVING` run after `GROUP BY`?
-  - What errors appear if you confuse it with `WHERE`?
-- **(S)** Why does `ORDER BY` normally run after `DISTINCT`?
-  - How can that affect results?
-- **(S)** How does row limiting fit into logical processing?
-- **(S)** How does this order explain why a `LEFT JOIN` filter in `WHERE` can remove null-extended rows?
-- **(L)** How would you teach logical query order to debug a complex report query?
+**Q12.3 [M]** What is a sequence, and what is an identity column?
+
+**Q12.4 [S]** What is a materialized view, and how does it differ from a normal view?
+
+**Q12.5 [S]** What is a synonym or alias object, and when is it useful?
+
+**Q12.6 [S]** When would you use a view for abstraction, and when does a view hurt performance?
 
 ---
 
-## 14. Join Reasoning & Relationship Cardinality
+## 13. Common Table Expressions
 
-- **(M)** What is a one-to-one join?
-  - How is it enforced?
-- **(M)** What is a one-to-many join?
-  - Which side multiplies rows?
-- **(S)** What is a many-to-many join?
-  - How does a junction table work?
-- **(S)** How would you verify join cardinality before writing a report?
-  - What queries would you run?
-- **(S)** How do you prevent fan-out when joining facts and dimensions?
-  - What pre-aggregation patterns help?
-- **(S)** A join returns duplicate customers even though customer IDs are unique.
-  - How would you identify the relationship causing row multiplication?
-- **(S)** How do `EXISTS` and `NOT EXISTS` avoid duplicate rows compared with joins?
-- **(S)** When is a `LATERAL` or `APPLY` join appropriate?
-  - What problem does it solve?
+**Q13.1 [M]** What is a CTE, and how does it differ from a subquery?
 
----
+**Q13.2 [M]** When does a CTE improve readability, and when does it not improve performance?
 
-## 15. Common Table Expressions
+**Q13.3 [S]** What is a recursive CTE, and what are the anchor and recursive members?
 
-- **(M)** What is a CTE?
-  - How does it differ from a subquery?
-- **(M)** When does a CTE improve readability?
-  - When does it not improve performance?
-- **(S)** What is a recursive CTE?
-  - What are the anchor and recursive members?
-- **(S)** How would you detect cycles in a recursive CTE?
-  - What guard columns or depth limits would you add?
-- **(S)** How do recursive CTEs behave with large hierarchies?
-  - What performance risks exist?
-- **(S)** What are the trade-offs between a CTE and a temporary table?
-- **(S)** Can a CTE be referenced multiple times efficiently?
-  - How does materialization differ across databases?
+**Q13.4 [S] (Scenario)** A recursive CTE never terminates for malformed hierarchy data.
+
+- **Q13.4.1:** How would you detect cycles and protect the query?
+- **Q13.4.2:** What depth or path guard would you add?
+
+**Q13.5 [S]** How do recursive CTEs behave with large hierarchies, and what performance risks exist?
+
+**Q13.6 [S]** What are the trade-offs between a CTE and a temporary table?
+
+**Q13.7 [S]** Can a CTE be referenced multiple times efficiently, and how does materialization differ across databases?
 
 ---
 
-## 16. Window Functions
+## 14. Window Functions
 
-- **(M)** What is a window function?
-  - How does it differ from `GROUP BY`?
-- **(M)** What do `OVER`, `PARTITION BY`, and window ordering do?
-- **(S)** What is the difference between `ROW_NUMBER`, `RANK`, and `DENSE_RANK`?
-  - Give a case where each is correct.
-- **(S)** What do `LAG` and `LEAD` do?
-  - How would you calculate change from the previous row?
-- **(S)** How do you calculate a running total?
-  - What frame clause do you need?
-- **(S)** What is a moving aggregate?
-  - How does the frame affect results?
-- **(S)** How would you get the top row per group?
-  - Compare `ROW_NUMBER`, `APPLY`, and correlated subquery approaches.
-- **(S)** Why can window functions not always appear in `WHERE`?
-  - How would you filter on a window result?
-- **(S)** How do window functions interact with indexes and sorting?
-  - When can they cause a large sort?
+**Q14.1 [M]** What is a window function, and how does it differ from `GROUP BY`?
 
----
+**Q14.2 [M]** What do `OVER`, `PARTITION BY`, and window ordering do?
 
-## 17. Conditional, NULL, Date, String & Type Operations
+**Q14.3 [S]** What is the difference between `ROW_NUMBER`, `RANK`, and `DENSE_RANK`?
 
-- **(M)** What does `CASE` do?
-  - How can it implement conditional aggregation?
-- **(M)** What does `COALESCE` do?
-  - How does it differ from `ISNULL` or `IFNULL`?
-- **(M)** What does `NULLIF` do?
-  - Give a practical use case.
-- **(S)** What is null propagation?
-  - How does it affect expressions and joins?
-- **(S)** How would you compare date ranges safely?
-  - Why is `BETWEEN` risky with datetime values?
-- **(S)** What is the difference between inclusive and exclusive date boundaries?
-  - Which is safer for end-of-month and midnight?
-- **(S)** How do string collations affect comparison, sorting, and `LIKE`?
-- **(S)** What are the risks of implicit conversion?
-  - How can it make an index unusable?
-- **(S)** How would you explicitly convert a value?
-  - What happens if conversion fails?
-- **(S)** How would you handle time zones in stored timestamps?
-  - What data type choices matter?
+- **Q14.3.1:** Give a case where each is the correct choice.
+
+**Q14.4 [S]** What do `LAG` and `LEAD` do, and how would you calculate change from the previous row?
+
+**Q14.5 [S]** How do you calculate a running total, and what frame clause do you need?
+
+**Q14.6 [S]** What is a moving aggregate, and how does the frame affect results?
+
+**Q14.7 [S] (Scenario)** You need the top row per group. How would you compare `ROW_NUMBER`, `APPLY`, and correlated subquery approaches?
+
+**Q14.8 [S]** Why can window functions not always appear in `WHERE`, and how would you filter on a window result?
+
+**Q14.9 [S]** How do window functions interact with indexes and sorting, and when can they cause a large sort?
 
 ---
 
-## 18. Relational Schema Design & Normalization
+## 15. Conditional, NULL, Date, String & Type Operations
 
-- **(M)** What is normalization?
-  - Why is it useful?
-- **(M)** What is first normal form?
-  - What violates it?
-- **(M)** What is second normal form?
-  - What partial dependency does it remove?
-- **(M)** What is third normal form?
-  - What transitive dependency does it remove?
-- **(S)** When is denormalization appropriate?
-  - What consistency risks does it introduce?
-- **(S)** What is a natural key versus a surrogate key?
-  - How do they affect joins and stability?
-- **(S)** How do you model one-to-many?
-  - How do you model many-to-many?
-- **(S)** What is a unique constraint?
-  - How does it differ from a primary key?
-- **(S)** What is a check constraint?
-  - When would you use one instead of application validation?
-- **(S)** How would you design a schema for flexible user-defined attributes?
-  - Compare normalized tables, JSON columns, and entity-attribute-value models.
-- **(L)** How do you balance normalization, query performance, and maintainability?
-  - What evidence would justify denormalization?
+**Q15.1 [M]** What does `CASE` do, and how can it implement conditional aggregation?
+
+**Q15.2 [M]** What does `COALESCE` do, and how does it differ from `ISNULL` or `IFNULL`?
+
+**Q15.3 [M]** What does `NULLIF` do, and what is a practical use case?
+
+**Q15.4 [S]** What is null propagation, and how does it affect expressions and joins?
+
+**Q15.5 [S] (Scenario)** A date filter misses records near midnight or at the end of a month.
+
+- **Q15.5.1:** How would you define safe inclusive and exclusive boundaries?
+- **Q15.5.2:** Why is `BETWEEN` risky with datetime values, and what data types matter?
+
+**Q15.6 [S]** How do string collations affect comparison, sorting, and `LIKE`?
+
+**Q15.7 [S]** What are the risks of implicit conversion, and how can it make an index unusable?
+
+**Q15.8 [S]** How would you explicitly convert a value, and what happens if conversion fails?
+
+**Q15.9 [S]** How would you handle time zones in stored timestamps, and what data type choices matter?
 
 ---
 
-## 19. Transactions & Isolation
+## 16. Relational Schema Design & Normalization
 
-- **(M)** What is a transaction?
-- **(M)** What are ACID properties?
-  - Give an example of each.
-- **(M)** What do `BEGIN`, `COMMIT`, and `ROLLBACK` do?
-- **(S)** What is a transaction boundary?
-  - Why should it not include remote API calls?
-- **(S)** What are standard isolation levels?
-  - How do they differ?
-- **(S)** What is a dirty read?
-  - What is a non-repeatable read?
-  - What is a phantom read?
-- **(S)** Which isolation level prevents each anomaly?
-  - What trade-offs appear?
-- **(S)** What is snapshot isolation?
-  - How does it differ from serializable?
-- **(S)** What is MVCC?
-  - How does it affect readers and writers?
-- **(S)** A long-running transaction blocks others and prevents log truncation.
-  - How would you find its owner and correct the workflow?
-- **(L)** How would you choose an isolation level for a high-throughput order system?
-  - What risks remain?
+**Q16.1 [M]** What is normalization, and why is it useful?
 
----
+**Q16.2 [M]** What is first normal form, and what violates it?
 
-## 20. Index Fundamentals
+**Q16.3 [M]** What is second normal form, and what partial dependency does it remove?
 
-- **(M)** What is a B-tree index?
-  - Why is it good for range queries?
-- **(M)** What is a clustered index?
-  - How does it differ from a nonclustered index?
-- **(M)** What is a composite index?
-  - Why does column order matter?
-- **(S)** What is a covering index?
-  - What are included columns?
-- **(S)** What is index selectivity?
-  - When is an index unlikely to help?
-- **(S)** What is the read benefit versus write cost of an index?
-  - How would you decide whether to keep one?
-- **(S)** How does an index support `ORDER BY`?
-  - When can it avoid a sort?
-- **(S)** Why can a function on an indexed column prevent index use?
-  - How would you rewrite the predicate?
-- **(S)** What is a filtered or partial index?
-  - When is it useful?
-- **(S)** What is an index seek versus a scan?
-  - Why is a scan not always bad?
-- **(S)** What is a key lookup or bookmark lookup?
-  - How would a covering index remove it?
-- **(L)** How would you review an index design for a write-heavy table?
-  - What would you remove or consolidate?
+**Q16.4 [M]** What is third normal form, and what transitive dependency does it remove?
+
+**Q16.5 [S]** When is denormalization appropriate, and what consistency risks does it introduce?
+
+**Q16.6 [S]** What is a natural key versus a surrogate key, and how do they affect joins and stability?
+
+**Q16.7 [S]** How do you model one-to-many and many-to-many relationships?
+
+**Q16.8 [S]** What is a unique constraint, and how does it differ from a primary key?
+
+**Q16.9 [S]** What is a check constraint, and when would you use one instead of application validation?
+
+**Q16.10 [S] (Scenario)** A new feature needs to store flexible user-defined attributes.
+
+- **Q16.10.1:** How would you compare normalized tables, JSON columns, and entity-attribute-value models?
+- **Q16.10.2:** What query and validation requirements drive the decision?
+
+**Q16.11 [L]** How do you balance normalization, query performance, and maintainability, and what evidence would justify denormalization?
 
 ---
 
-## 21. Query Efficiency
+## 17. Transactions & Isolation
 
-- **(M)** What does sargable mean?
-  - Give an example of a non-sargable predicate.
-- **(M)** Why select only required columns?
-  - How does that affect covering indexes and network cost?
-- **(S)** Why can unnecessary `DISTINCT` hurt performance?
-  - How would you remove it safely?
-- **(S)** How do `EXISTS`, `IN`, and joins compare?
-  - When does the optimizer treat them similarly?
-- **(S)** What is offset versus keyset pagination?
-  - Which scales better?
-- **(S)** What is the N+1 query problem?
-  - How would you detect and fix it in an ORM?
-- **(S)** What is a correlated subquery performance risk?
-  - How would you rewrite it?
-- **(S)** How would you measure logical reads, CPU, elapsed time, and returned rows?
-  - Which matters most for diagnosis?
-- **(S)** A query is fast with one parameter but slow with another.
-  - How would you diagnose a parameter-sensitive plan?
-- **(L)** How would you set query-review standards for a team?
-  - What automated checks would you use?
+**Q17.1 [M]** What is a transaction, and what are ACID properties?
 
----
+- **Q17.1.1:** Give an example of each property.
 
-## 22. Temporary Data
+**Q17.2 [M]** What do `BEGIN`, `COMMIT`, and `ROLLBACK` do?
 
-- **(M)** What is a temporary table?
-  - When would you use one?
-- **(M)** What is a table variable?
-  - How does it differ from a temporary table where supported?
-- **(S)** What are the trade-offs between a CTE, subquery, temporary table, and table variable?
-- **(S)** How do statistics affect temporary tables?
-  - Why can a temp table be faster than a CTE?
-- **(S)** What causes tempdb or temporary-space pressure?
-  - How would you reduce it?
-- **(S)** When would you avoid temporary tables in a high-concurrency query?
-  - What alternatives exist?
+**Q17.3 [S]** What is a transaction boundary, and why should it not include remote API calls?
+
+**Q17.4 [S]** What are the standard isolation levels, and how do they differ?
+
+**Q17.5 [S]** What is a dirty read, a non-repeatable read, and a phantom read?
+
+- **Q17.5.1:** Which isolation level prevents each anomaly, and what trade-offs appear?
+
+**Q17.6 [S]** What is snapshot isolation, and how does it differ from serializable?
+
+**Q17.7 [S]** What is MVCC, and how does it affect readers and writers?
+
+**Q17.8 [S] (Scenario)** A long-running transaction blocks others and prevents log truncation.
+
+- **Q17.8.1:** How would you find its owner?
+- **Q17.8.2:** How would you correct the workflow that produced it?
+
+**Q17.9 [L] (Scenario)** How would you choose an isolation level for a high-throughput order system, and what risks remain at the level you choose?
 
 ---
 
-## 23. Views, Stored Procedures, Functions & Triggers
+## 18. Index Fundamentals & Advanced Index Design
 
-- **(M)** What is a view?
-  - What abstraction does it provide?
-- **(M)** What is a stored procedure?
-  - What are its benefits and drawbacks?
-- **(S)** What is a user-defined function?
-  - Why can scalar UDFs hurt performance?
-- **(S)** What is a table-valued function?
-  - How does it differ from a view?
-- **(S)** What is a trigger?
-  - Why are triggers often avoided for business logic?
-- **(S)** How can triggers cause hidden behavior during deployments or bulk operations?
-- **(S)** How would you debug a production change caused by a trigger?
-  - What would you inspect?
-- **(L)** When would you allow stored procedures in an application architecture?
-  - What governance would you require?
+**Q18.1 [M]** What is a B-tree index, and why is it good for range queries?
 
----
+**Q18.2 [M]** What is a clustered index, and how does it differ from a nonclustered index?
 
-## 24. Safe Application Access & Security
+**Q18.3 [M]** What is a composite index, and why does column order matter?
 
-- **(M)** What is SQL injection?
-  - How do parameterized queries prevent it?
-- **(S)** Why can dynamic SQL still be dangerous inside a stored procedure?
-  - How would you make it safe?
-- **(S)** What is least privilege for a database user?
-  - How would you apply it to an application account?
-- **(M)** What is connection pooling?
-  - Why does it matter?
-- **(S)** What are command timeouts and cancellation?
-  - How should an application handle them?
-- **(S)** Who should own a transaction: application, ORM, or database procedure?
-  - Why does ownership matter?
-- **(S)** What is row-level security?
-  - When would you use it?
-- **(S)** What is data masking?
-  - How does it differ from encryption?
-- **(S)** What is encryption in transit and at rest?
-  - What threats does each address?
-- **(L)** How would you define secure database access standards for a platform?
+**Q18.4 [S]** What is a covering index, and what are included columns?
 
----
+**Q18.5 [S]** What is index selectivity, and when is an index unlikely to help?
 
-## 25. SQL with .NET / EF Core
+**Q18.6 [S]** What is the read benefit versus write cost of an index, and how would you decide whether to keep one?
 
-- **(M)** How does ADO.NET execute a query?
-  - What is a `DbCommand`?
-  - What is a `DbDataReader`?
-- **(M)** Why must connections and readers be disposed?
-  - What happens if they are not?
-- **(M)** How do parameter types and sizes affect query plans?
-  - Why can `NVARCHAR(MAX)` be a problem?
-- **(S)** How do async database calls work in .NET?
-  - What does cancellation do?
-- **(S)** What is EF Core generated SQL?
-  - How would you inspect it?
-- **(S)** What is the difference between tracking and no-tracking queries?
-  - When should you use `AsNoTracking`?
-- **(S)** Why are projections often better than loading full entities for reads?
-- **(S)** What is eager loading?
-  - How does it differ from lazy loading and explicit loading?
-- **(S)** What is the N+1 query problem in EF Core?
-  - How would you fix it?
-- **(S)** When would you choose EF Core, Dapper, or raw ADO.NET?
-  - What are the trade-offs?
-- **(S)** How do EF Core retries interact with explicit transactions?
-  - What execution strategy issues can occur?
-- **(L)** How would you prevent ORM abstractions from hiding bad database behavior?
+**Q18.7 [S]** How does an index support `ORDER BY`, and when can it avoid a sort?
+
+**Q18.8 [S]** Why can a function on an indexed column prevent index use, and how would you rewrite the predicate?
+
+**Q18.9 [S]** What is a filtered or partial index, and when is it useful?
+
+**Q18.10 [S]** What is an index seek versus a scan, and why is a scan not always bad?
+
+**Q18.11 [S]** What is a key lookup, and how would a covering index remove it?
+
+**Q18.12 [S]** What is an index intersection, and when can the optimizer use one?
+
+**Q18.13 [S]** What is a redundant index, and how would you identify one?
+
+**Q18.14 [S]** What is an unused index, and why can removing it be risky?
+
+**Q18.15 [S]** How do statistics maintenance and index maintenance differ, and what operations cause fragmentation?
+
+**Q18.16 [S]** How would you design an index for sorting and grouping, and what column order would you choose?
+
+**Q18.17 [S]** How do included columns change covering behavior, and what are the size trade-offs?
+
+**Q18.18 [S] (Scenario)** A multi-tenant table is frequently queried by tenant and then by status.
+
+- **Q18.18.1:** How would you design indexes for this access pattern, and why should the tenant key usually lead?
+
+**Q18.19 [L] (Scenario)** A table has twenty indexes and writes are slow.
+
+- **Q18.19.1:** How would you identify unused and redundant indexes?
+- **Q18.19.2:** What evidence would justify removal, and how would you roll back if needed?
 
 ---
 
-## 26. Execution Plans
+## 19. Query Efficiency & Advanced Query Tuning
 
-- **(S)** What is an execution plan?
-  - What is the difference between estimated and actual?
-- **(S)** What is an index seek?
-  - What is an index scan?
-- **(S)** What is a key lookup?
-  - How would you remove it?
-- **(S)** How do nested-loop, hash, and merge joins differ?
-  - When does each make sense?
-- **(S)** What is a sort operator?
-  - What is an aggregate operator?
-- **(S)** Why do estimated and actual row counts differ?
-  - What does that indicate?
-- **(S)** What is a memory grant?
-  - What is a spill?
-- **(S)** How would you read a plan from right to left or inside out?
-  - What operators would you inspect first?
-- **(S)** A query suddenly does a full scan and times out.
-  - Which plan changes would you compare?
-- **(L)** How would you teach plan reading to a team without over-indexing on one database vendor?
+**Q19.1 [M]** What does sargable mean, and what is an example of a non-sargable predicate?
 
----
+**Q19.2 [M]** Why select only required columns, and how does that affect covering indexes and network cost?
 
-## 27. Query Optimizer Inputs
+**Q19.3 [S]** Why can unnecessary `DISTINCT` hurt performance, and how would you remove it safely?
 
-- **(S)** What are statistics?
-  - Why do they matter to the optimizer?
-- **(S)** What is cardinality estimation?
-  - How does it affect join order and memory grants?
-- **(S)** What is predicate selectivity?
-  - How does it influence index choice?
-- **(S)** What is join order?
-  - Why can the optimizer choose a surprising order?
-- **(S)** What is parameter sniffing in SQL Server?
-  - How would you mitigate it?
-- **(S)** What is plan caching?
-  - What is recompilation?
-- **(S)** What are the trade-offs between cached plans and recompilation?
-- **(S)** How do data distribution changes cause plan regressions?
-  - What would you monitor?
-- **(L)** How would you investigate a workload-wide plan regression after an upgrade?
+**Q19.4 [S]** How do `EXISTS`, `IN`, and joins compare, and when does the optimizer treat them similarly?
 
----
+**Q19.5 [S]** What is offset versus keyset pagination, and which scales better?
 
-## 28. Advanced Index Design
+**Q19.6 [S]** What is the N+1 query problem, and how would you detect and fix it in an ORM?
 
-- **(S)** What is a filtered or partial index?
-  - When does it reduce maintenance cost?
-- **(S)** What is an index intersection?
-  - When can the optimizer use it?
-- **(S)** What is a redundant index?
-  - How would you identify one?
-- **(S)** What is an unused index?
-  - Why can removing it be risky?
-- **(S)** How do statistics maintenance and index maintenance differ?
-  - What operations cause fragmentation?
-- **(S)** How would you design an index for sorting and grouping?
-  - What column order would you choose?
-- **(S)** How do included columns change covering behavior?
-  - What are the size trade-offs?
-- **(S)** How would you design indexes for a multi-tenant table?
-  - Why should tenant key usually lead?
-- **(L)** How would you audit an index estate with hundreds of indexes?
-  - What metrics would drive recommendations?
+**Q19.7 [S]** What is a correlated subquery performance risk, and how would you rewrite it?
+
+**Q19.8 [S] (Scenario)** A query was fast yesterday but now performs a full scan and times out.
+
+- **Q19.8.1:** Which plan, statistics, parameter, and data-distribution changes would you inspect?
+- **Q19.8.2:** What would you compare first?
+
+**Q19.9 [S] (Scenario)** An index exists on a filtered column, but the optimizer does not use it.
+
+- **Q19.9.1:** How would you check sargability, data types, selectivity, and covering needs?
+- **Q19.9.2:** What rewrite would you try?
+
+**Q19.10 [S] (Scenario)** A query is fast with one parameter but slow with another.
+
+- **Q19.10.1:** How would you diagnose a parameter-sensitive plan, and what mitigations exist (`OPTION (RECOMPILE)`, `OPTIMIZE FOR`, plan guides)?
+
+**Q19.11 [S]** How would you write an optional-filter query, and what patterns avoid bad plans?
+
+**Q19.12 [S]** How do `OR` predicates affect plans, and what alternatives exist?
+
+**Q19.13 [S]** What execution statistics matter most — CPU, elapsed time, logical reads, physical reads, or returned rows?
+
+**Q19.14 [S]** How would you tune a query that spills to tempdb, and what would you change first?
+
+**Q19.15 [S]** How would you tune a query that is CPU-bound, and what plan operators would you inspect?
+
+**Q19.16 [S]** How would you tune a query that is I/O-bound, and what index or partitioning changes would you consider?
+
+**Q19.17 [L]** How would you prioritize query tuning across a production workload, and what data would you collect?
+
+- **Q19.17.1:** What is a workload baseline, and why is it necessary?
+
+**Q19.18 [L]** How would you set query-review standards for a team, and what automated checks would you use?
 
 ---
 
-## 29. Advanced Query Tuning
+## 20. Views, Stored Procedures, Functions & Triggers
 
-- **(S)** Why can a function on a column make a predicate non-sargable?
-  - How would you rewrite it?
-- **(S)** How do implicit conversions cause index scans?
-  - How would you detect the data-type mismatch?
-- **(S)** What is parameter sniffing?
-  - What are `OPTION (RECOMPILE)`, `OPTIMIZE FOR`, and plan guides?
-- **(S)** How would you write an optional-filter query?
-  - What patterns avoid bad plans?
-- **(S)** How do `OR` predicates affect plans?
-  - What alternatives exist?
-- **(S)** What execution statistics matter most?
-  - CPU, elapsed time, logical reads, physical reads, or returned rows?
-- **(S)** How would you tune a query that spills to tempdb?
-  - What would you change first?
-- **(S)** How would you tune a query that is CPU-bound?
-  - What plan operators would you inspect?
-- **(S)** How would you tune a query that is I/O-bound?
-  - What index or partitioning changes would you consider?
-- **(L)** How would you prioritize query tuning across a production workload?
+**Q20.1 [M]** What is a view, and what abstraction does it provide?
 
----
+**Q20.2 [M]** What is a stored procedure, and what are its benefits and drawbacks?
 
-## 30. Concurrency Control
+**Q20.3 [S]** What is a user-defined function, and why can scalar UDFs hurt performance?
 
-- **(S)** What is a lock?
-  - What is lock compatibility?
-- **(S)** What is lock escalation?
-  - Why can it cause blocking?
-- **(S)** What is blocking?
-  - What is deadlocking?
-- **(S)** How does deadlock detection choose a victim?
-  - How would you read a deadlock graph?
-- **(S)** What is MVCC?
-  - How does it reduce reader-writer blocking?
-- **(S)** What is snapshot isolation?
-  - What update conflicts can occur?
-- **(S)** What is optimistic concurrency?
-  - What is pessimistic concurrency?
-- **(S)** How do row-version concurrency tokens work?
-  - How would you implement one in .NET?
-- **(S)** Two users edit the same row and one silently overwrites the other.
-  - How would you prevent the lost update?
-- **(S)** Two transactions deadlock intermittently.
-  - How would you change access order, indexes, or transaction scope?
-- **(L)** How would you design a concurrency strategy for a high-contention inventory system?
+**Q20.4 [S]** What is a table-valued function, and how does it differ from a view?
+
+**Q20.5 [S]** What is a trigger, and why are triggers often avoided for business logic?
+
+- **Q20.5.1:** How can triggers cause hidden behavior during deployments or bulk operations?
+
+**Q20.6 [S] (Scenario)** A production change is suspected to be caused by a trigger.
+
+- **Q20.6.1:** What would you inspect to confirm the trigger is responsible?
+
+**Q20.7 [L] (Scenario)** A team wants to move business logic into stored procedures in the database.
+
+- **Q20.7.1:** When would you allow that, and what governance would you require?
 
 ---
 
-## 31. Reliable Data Modification
+## 21. Safe Application Access & Database Security
 
-- **(S)** What is a lost update?
-  - How do you prevent it?
-- **(S)** What is an atomic conditional update?
-  - How would you write one?
-- **(S)** What race condition exists in a naive upsert?
-  - How can a unique constraint protect correctness?
-- **(S)** How do unique constraints act as concurrency protection?
-- **(S)** What retry behavior is safe after a deadlock?
-  - What about serialization failure?
-- **(S)** What is an idempotent write?
-  - How would you design one for payment or order creation?
-- **(S)** A retry after timeout creates two orders.
-  - Which method semantics or idempotency mechanism were missing?
-- **(S)** How would you make a multi-step write reliable without distributed transactions?
-  - What patterns would you use?
-- **(S)** What is the transactional outbox pattern?
-  - How does it solve database-plus-message consistency?
-- **(L)** How would you review a critical write path for correctness under retries and concurrency?
+**Q21.1 [M]** What is SQL injection, and how do parameterized queries prevent it?
 
----
+**Q21.2 [S]** Why can dynamic SQL still be dangerous inside a stored procedure, and how would you make it safe?
 
-## 32. Advanced Query Patterns
+**Q21.3 [S]** What is least privilege for a database user, and how would you apply it to an application account?
 
-- **(S)** How do you find the top row per group?
-  - Compare window functions, `APPLY`, and correlated subqueries.
-- **(S)** How do you solve gaps and islands?
-  - What window functions help?
-- **(S)** How do you query hierarchical data?
-  - What are recursive CTEs used for?
-- **(S)** How do you calculate running totals?
-  - What frame clause is required?
-- **(S)** How do you de-duplicate rows safely?
-  - What ordering and key choices matter?
-- **(S)** What is relational division?
-  - How would you find customers who bought every product in a category?
-- **(S)** How would you find missing relationships between two tables?
-  - What anti-join pattern would you use?
-- **(S)** How would you implement a slowly changing dimension?
-  - What are Type 1 and Type 2 changes?
-- **(L)** How would you build a reusable query-pattern library for a team?
+**Q21.4 [M]** What is connection pooling, and why does it matter?
+
+**Q21.5 [S]** What are command timeouts and cancellation, and how should an application handle them?
+
+**Q21.6 [S]** Who should own a transaction — application, ORM, or database procedure — and why does ownership matter?
+
+**Q21.7 [S]** What is row-level security, and when would you use it?
+
+**Q21.8 [S]** What is data masking, and how does it differ from encryption?
+
+**Q21.9 [S]** What is encryption in transit and at rest, and what threats does each address?
+
+**Q21.10 [S] (Scenario)** A compliance audit requires proof of who changed financial records.
+
+- **Q21.10.1:** What auditing would you add, how would you protect audit data, and how would you query it efficiently?
+
+**Q21.11 [S] (Scenario)** A contractor needs read access to only one tenant's data.
+
+- **Q21.11.1:** How would you implement that securely?
+
+**Q21.12 [L]** How would you define secure database access standards for a platform?
 
 ---
 
-## 33. Partitioning
+## 22. SQL with .NET / EF Core
 
-- **(S)** What is horizontal table partitioning?
-  - What is a partition key?
-- **(S)** What is partition elimination?
-  - How does it improve performance?
-- **(S)** How do partitioning and indexing interact?
-  - What are aligned indexes?
-- **(S)** What are the operational trade-offs of partitioning?
-  - What maintenance becomes easier or harder?
-- **(S)** When would partitioning not help?
-  - What access patterns defeat it?
-- **(L)** How would you decide whether to partition a large table?
-  - What evidence would you require?
+**Q22.1 [M]** How does ADO.NET execute a query, and what are `DbCommand` and `DbDataReader`?
 
----
+**Q22.2 [M]** Why must connections and readers be disposed, and what happens if they are not?
 
-## 34. Large-Data Operations
+**Q22.3 [M]** How do parameter types and sizes affect query plans, and why can `NVARCHAR(MAX)` be a problem?
 
-- **(S)** How would you batch a large update or delete?
-  - Why avoid one huge transaction?
-- **(S)** What is bulk loading?
-  - How does it differ from row-by-row insert?
-- **(S)** What causes transaction-log growth?
-  - How would you control it?
-- **(S)** What are online schema and index operations?
-  - What are their limitations?
-- **(S)** How would you archive old data safely?
-  - What retention and verification steps are needed?
-- **(S)** A delete of old data blocks production traffic and grows the log.
-  - How would you batch and schedule it safely?
-- **(L)** How would you plan a multi-terabyte data migration with minimal downtime?
+**Q22.4 [S]** How do asynchronous database calls work in .NET, and what does cancellation do?
 
----
+**Q22.5 [S]** What is EF Core generated SQL, and how would you inspect it?
 
-## 35. Database Security
+**Q22.6 [S]** What is the difference between tracking and no-tracking queries, and when should you use `AsNoTracking`?
 
-- **(S)** What is least privilege?
-  - How would you apply it to application users?
-- **(S)** What are roles and permissions?
-  - How would you audit them?
-- **(S)** What is dynamic SQL safety?
-  - How do you prevent injection in dynamic statements?
-- **(S)** What is row-level security?
-  - When would you use it?
-- **(S)** What is encryption in transit?
-  - What is encryption at rest?
-- **(S)** What is sensitive-data masking?
-  - How does it differ from tokenization?
-- **(S)** What is auditing?
-  - What should be audited?
-- **(S)** A contractor needs read access to one tenant only.
-  - How would you implement that securely?
-- **(L)** How would you design database security governance across teams?
+**Q22.7 [S]** Why are projections often better than loading full entities for reads?
+
+**Q22.8 [S]** What is eager loading, and how does it differ from lazy loading and explicit loading?
+
+**Q22.9 [S] (Scenario)** An EF Core query produces N+1 database calls.
+
+- **Q22.9.1:** How would you detect the problem?
+- **Q22.9.2:** How would you fix it, and how would you prevent regression?
+
+**Q22.10 [S]** When would you choose EF Core, Dapper, or raw ADO.NET, and what are the trade-offs?
+
+**Q22.11 [S]** How do EF Core retries interact with explicit transactions, and what execution-strategy issues can occur?
+
+**Q22.12 [S]** How would you design repositories without creating a generic table wrapper?
+
+**Q22.13 [L]** How would you prevent ORM abstractions from hiding bad database behavior?
+
+**Q22.14 [A] (Scenario)** How would you decide between EF Core, Dapper, ADO.NET, and stored procedures at platform level?
 
 ---
 
-## 36. Production Troubleshooting
+## 23. Execution Plans & Query Optimizer Inputs
 
-- **(S)** How do you identify a slow query?
-  - What DMVs, logs, or query stores would you use?
-- **(S)** How do you analyze a blocking chain?
-  - What would you look for first?
-- **(S)** How do you read a deadlock graph?
-  - What changes would you propose?
-- **(S)** How do you distinguish CPU versus I/O bottlenecks?
-- **(S)** What causes memory pressure and spills?
-  - How would you reduce them?
-- **(S)** What is connection-pool exhaustion?
-  - How would you diagnose it?
-- **(S)** How do long-running or abandoned transactions affect production?
-  - How would you find and stop them safely?
-- **(S)** What do disk, log, and temporary-space pressure look like?
-  - How would you respond?
-- **(S)** Application requests time out, but database queries appear fast.
-  - How would you investigate pooling, blocking, and client-side delays?
-- **(L)** How would you run a production database incident review?
+**Q23.1 [S]** What is an execution plan, and what is the difference between estimated and actual plans?
 
----
+**Q23.2 [S]** What is an index seek, and what is an index scan?
 
-## 37. Workload-Level Performance Engineering
+**Q23.3 [S]** What is a key lookup, and how would you remove it?
 
-- **(S)** How do you tune the highest-impact queries first?
-  - What data would you collect?
-- **(S)** What is query-store or historical-plan analysis?
-  - How does it help with regressions?
-- **(S)** What is a plan regression?
-  - How would you detect and fix one?
-- **(S)** What is a workload baseline?
-  - Why is it necessary?
-- **(S)** How would you forecast capacity and growth?
-  - What metrics matter?
-- **(S)** How would you performance-test with realistic data distribution?
-  - Why is uniform test data misleading?
-- **(L)** How would you create a database performance review process?
-- **(A)** How would you align database performance engineering with SLOs?
+**Q23.4 [S]** How do nested-loop, hash, and merge joins differ, and when does each make sense?
 
----
+**Q23.5 [S]** What is a sort operator, and what is an aggregate operator?
 
-## 38. Data-Model Evolution
+**Q23.6 [S]** Why do estimated and actual row counts differ, and what does that indicate?
 
-- **(S)** How do you make a backward-compatible schema change?
-- **(S)** What is expand-and-contract migration?
-  - Why is it used for zero downtime?
-- **(S)** How would you backfill a large table?
-  - How would you verify correctness?
-- **(S)** What are dual-read and dual-write risks?
-  - When would you use them?
-- **(S)** How would you sequence a zero-downtime deployment with old and new app versions?
-- **(S)** What destructive changes require special review?
-  - How would you roll them back?
-- **(L)** How would you govern schema migrations across many services?
-- **(A)** How would you migrate a legacy schema incrementally without a big-bang rewrite?
+**Q23.7 [S]** What is a memory grant, and what is a spill?
+
+**Q23.8 [S]** How would you read a plan from right to left or inside out, and what operators would you inspect first?
+
+**Q23.9 [S] (Scenario)** A query suddenly does a full scan and times out.
+
+- **Q23.9.1:** Which plan changes would you compare?
+
+**Q23.10 [S]** What are statistics, and why do they matter to the optimizer?
+
+**Q23.11 [S]** What is cardinality estimation, and how does it affect join order and memory grants?
+
+**Q23.12 [S]** What is predicate selectivity, and how does it influence index choice?
+
+**Q23.13 [S]** What is join order, and why can the optimizer choose a surprising order?
+
+**Q23.14 [S]** What is parameter sniffing in SQL Server, and how would you mitigate it?
+
+**Q23.15 [S]** What is plan caching, and what is recompilation?
+
+- **Q23.15.1:** What are the trade-offs between cached plans and recompilation?
+
+**Q23.16 [S]** How do data distribution changes cause plan regressions, and what would you monitor?
+
+**Q23.17 [L] (Scenario)** After a database upgrade, a critical query uses a worse plan.
+
+- **Q23.17.1:** How would you compare old and new plans?
+- **Q23.17.2:** What statistics, hints, or query rewrites would you consider?
+- **Q23.17.3:** How would you prevent future regressions?
+
+**Q23.18 [L]** How would you teach plan reading to a team without over-indexing on one database vendor?
 
 ---
 
-## 39. Availability & Recovery
+## 24. Concurrency Control & Reliable Data Modification
 
-- **(S)** What is a backup?
-  - How do you validate a restore?
-- **(S)** What is point-in-time recovery?
-- **(S)** What is replication?
-  - What is failover?
-- **(S)** What are read replicas?
-  - What consistency issues do they introduce?
-- **(S)** What are RPO and RTO?
-  - How do they drive backup and replication design?
-- **(S)** How would you test disaster recovery?
-  - What would a realistic test include?
-- **(S)** A read replica serves stale data immediately after an account update.
-  - How would you meet read-after-write expectations?
-- **(L)** How would you design backup independence from replication?
-- **(A)** How would you turn a five-minute RPO and one-hour RTO into concrete architecture?
+**Q24.1 [S]** What is a lock, and what is lock compatibility?
 
----
+**Q24.2 [S]** What is lock escalation, and why can it cause blocking?
 
-## 40. Scaling Relational Databases
+**Q24.3 [S]** What is blocking, and what is deadlocking?
 
-- **(S)** What is scale-up?
-  - What are its limits?
-- **(S)** How do read replicas scale reads?
-  - What about write scaling?
-- **(S)** How does caching help?
-  - What invalidation problems arise?
-- **(S)** What is partitioning?
-  - How does it differ from sharding?
-- **(S)** What are sharding trade-offs?
-  - Why avoid premature sharding?
-- **(S)** How would you prevent hot partitions?
-- **(S)** How would you rebalance shards?
-- **(S)** A table approaches billions of rows.
-  - How would access patterns, retention, partitioning, and archival shape the design?
-- **(L)** What evidence would justify a sharding project?
-  - Which simpler options would you try first?
-- **(A)** How would you design a global relational data layer with regional read and write needs?
+**Q24.4 [S]** How does deadlock detection choose a victim, and how would you read a deadlock graph?
 
----
+**Q24.5 [S]** What is MVCC, and how does it reduce reader-writer blocking?
 
-## 41. Data Consistency Across Systems
+**Q24.6 [S]** What is snapshot isolation, and what update conflicts can occur?
 
-- **(S)** What is a local database transaction?
-  - What can it not cover?
-- **(S)** What is the transactional outbox pattern?
-- **(S)** What is change data capture?
-  - How does it differ from polling?
-- **(S)** What is eventual consistency?
-  - How would you explain it to a product owner?
-- **(S)** How would you reconcile and repair inconsistent data?
-- **(S)** A database commits an order, but the message announcing it is never published.
-  - How would the outbox pattern address the failure?
-- **(S)** How do CDC and outbox differ?
-  - When would you use each?
-- **(L)** How would you design consistency between an OLTP database and a search index?
-- **(A)** How would you handle cross-service reporting without shared table access?
+**Q24.7 [S]** What is optimistic concurrency, and what is pessimistic concurrency?
+
+**Q24.8 [S]** How do row-version concurrency tokens work, and how would you implement one in .NET?
+
+**Q24.9 [S] (Scenario)** Two users edit the same row and one silently overwrites the other.
+
+- **Q24.9.1:** How would you prevent the lost update?
+- **Q24.9.2:** What token or versioning strategy would you use?
+
+**Q24.10 [S] (Scenario)** Two transactions deadlock intermittently.
+
+- **Q24.10.1:** How would you read the deadlock graph and change access order, indexes, or transaction scope?
+- **Q24.10.2:** What retry behavior is safe?
+
+**Q24.11 [S]** What is an atomic conditional update, and how would you write one?
+
+**Q24.12 [S]** What race condition exists in a naive upsert, and how can a unique constraint protect correctness?
+
+**Q24.13 [S]** How do unique constraints act as concurrency protection?
+
+**Q24.14 [S]** What retry behavior is safe after a deadlock, and what about serialization failure?
+
+**Q24.15 [S]** What is an idempotent write, and how would you design one for payment or order creation?
+
+**Q24.16 [S] (Scenario)** An application retries after a timeout but cannot tell whether the insert committed.
+
+- **Q24.16.1:** How would you make the operation idempotent?
+- **Q24.16.2:** What unique key or request ID would you use?
+
+**Q24.17 [S] (Scenario)** An upsert occasionally creates duplicates under load.
+
+- **Q24.17.1:** Which constraint and atomic operation should protect correctness?
+- **Q24.17.2:** How would you handle a retry on unique violation?
+
+**Q24.18 [S]** How would you make a multi-step write reliable without distributed transactions, and what patterns would you use?
+
+**Q24.19 [S]** What is the transactional outbox pattern, and how does it solve database-plus-message consistency?
+
+**Q24.20 [L]** How would you design a concurrency strategy for a high-contention inventory system?
+
+**Q24.21 [L]** How would you review a critical write path for correctness under retries and concurrency?
 
 ---
 
-## 42. Multi-Tenant Data Design
+## 25. Advanced Query Patterns
 
-- **(S)** What are shared-schema, separate-schema, and separate-database tenancy models?
-  - What are the trade-offs?
-- **(S)** How do tenant keys affect index design?
-  - Why should the tenant key often lead?
-- **(S)** What is a noisy-neighbor risk?
-  - How would you isolate tenants?
-- **(S)** How would you enforce tenant-aware security?
-- **(S)** How would you handle a few very large tenants and many small ones?
-- **(S)** How would you move one tenant to another database?
-- **(L)** Which tenancy model would you choose for a multi-tenant SaaS product?
-  - What evidence would drive the decision?
-- **(A)** How would you design tenant isolation, operations, and billing together?
+**Q25.1 [S]** How do you find the top row per group, and how do window functions, `APPLY`, and correlated subqueries compare?
 
----
+**Q25.2 [S]** How do you solve gaps-and-islands problems, and what window functions help?
 
-## 43. Data Lifecycle
+**Q25.3 [S]** How do you query hierarchical data, and what are recursive CTEs used for?
 
-- **(S)** What is data retention?
-  - How would you enforce it?
-- **(S)** What is archival?
-  - How does it differ from backup?
-- **(S)** What are privacy and deletion requirements?
-  - How do they affect replicas, analytics, and backups?
-- **(S)** What is audit data?
-  - How long should it be kept?
-- **(S)** What is data classification?
-  - How does it affect storage and access?
-- **(S)** How would you reduce storage and backup cost?
-- **(S)** Privacy rules require deleting one customer's data across operational stores, replicas, analytics, and backups.
-  - How would you design the lifecycle?
-- **(L)** How would you implement retention and deletion as automated processes?
+**Q25.4 [S]** How do you calculate running totals, and what frame clause is required?
+
+**Q25.5 [S]** How do you de-duplicate rows safely, and what ordering and key choices matter?
+
+**Q25.6 [S]** What is relational division, and how would you find customers who bought every product in a category?
+
+**Q25.7 [S]** How would you find missing relationships between two tables, and what anti-join pattern would you use?
+
+**Q25.8 [S]** How would you implement a slowly changing dimension, and what are Type 1 and Type 2 changes?
+
+**Q25.9 [L]** How would you build a reusable query-pattern library for a team?
 
 ---
 
-## 44. Database Operability
+## 26. Partitioning & Large-Data Operations
 
-- **(S)** What database metrics should be monitored?
-  - What alert thresholds would you set?
-- **(S)** What are safe production diagnostics?
-  - What commands would you avoid during peak load?
-- **(S)** What maintenance should be automated?
-- **(S)** What belongs in an incident runbook?
-- **(S)** How would you plan an upgrade and compatibility test?
-- **(S)** How would you monitor query regressions after deployment?
-- **(L)** How would you make a database estate operable across teams?
-- **(A)** How would you design database operations for a regulated environment?
+**Q26.1 [S]** What is horizontal table partitioning, and what is a partition key?
 
----
+**Q26.2 [S]** What is partition elimination, and how does it improve performance?
 
-## 45. .NET Data-Access Architecture
+**Q26.3 [S]** How do partitioning and indexing interact, and what are aligned indexes?
 
-- **(S)** When would you choose EF Core?
-  - When direct SQL or a micro-ORM?
-- **(S)** What is a Unit of Work boundary?
-  - How does it relate to database transactions?
-- **(S)** When are compiled queries and batching justified?
-- **(S)** How do resilient retries interact with transactions?
-- **(S)** How would you prevent an ORM from hiding N+1 queries?
-- **(S)** How would you inspect and test generated SQL?
-- **(S)** How would you design repositories without creating a generic table wrapper?
-- **(L)** What is your standard data-access architecture for a .NET service?
-- **(A)** How would you decide between EF Core, Dapper, ADO.NET, and stored procedures at platform level?
+**Q26.4 [S]** What are the operational trade-offs of partitioning, and what maintenance becomes easier or harder?
 
----
+**Q26.5 [S]** When would partitioning not help, and what access patterns defeat it?
 
-## 46. Database Technology & Architecture
+**Q26.6 [S]** How would you batch a large update or delete, and why avoid one huge transaction?
 
-- **(S)** How do you choose between relational, document, key-value, search, and analytical stores?
-  - What access patterns drive the choice?
-- **(S)** What consistency requirements favor a relational database?
-  - When do they favor another store?
-- **(S)** What is polyglot persistence?
-  - What are its costs?
-- **(S)** Managed versus self-hosted database: what are the trade-offs?
-- **(S)** How do OLTP and OLAP workloads differ?
-- **(S)** What is a data warehouse or lakehouse?
-  - How does it integrate with OLTP?
-- **(S)** What are ETL and ELT?
-- **(S)** What are read models and materialized views?
-- **(L)** How would you standardize database choices across teams?
-  - Where would you allow exceptions?
-- **(A)** How would you design a data architecture for operational and analytical workloads together?
+**Q26.7 [S]** What is bulk loading, and how does it differ from row-by-row insert?
+
+**Q26.8 [S]** What causes transaction-log growth, and how would you control it?
+
+**Q26.9 [S]** What are online schema and index operations, and what are their limitations?
+
+**Q26.10 [S]** How would you archive old data safely, and what retention and verification steps are needed?
+
+**Q26.11 [S] (Scenario)** A nightly bulk import grows the transaction log and times out.
+
+- **Q26.11.1:** How would you batch it, and what logging and recovery-model considerations apply?
+- **Q26.11.2:** How would you validate loaded data?
+
+**Q26.12 [L] (Scenario)** How would you decide whether to partition a large table, and what evidence would you require?
+
+**Q26.13 [L] (Scenario)** A delete of old data blocks production traffic and grows the log.
+
+- **Q26.13.1:** How would you batch and schedule it safely, and how would you verify progress?
+
+**Q26.14 [L]** How would you plan a multi-terabyte data migration with minimal downtime?
 
 ---
 
-## 47. Data Ownership & Governance
+## 27. Production Troubleshooting & Workload Performance
 
-- **(S)** What does application or bounded-context ownership mean for data?
-- **(S)** What are the trade-offs of database per service?
-- **(S)** Why avoid cross-service table access?
-  - What alternatives exist?
-- **(S)** How would you support cross-domain reporting?
-- **(S)** What is migration ownership?
-- **(S)** What is a compatibility policy?
-- **(S)** How would you automate database change review?
-- **(S)** What destructive changes require manual approval?
-- **(S)** What are data-quality constraints?
-  - Where should they live?
-- **(L)** A shared database prevents teams from deploying independently.
-  - How would you separate ownership without a big-bang migration?
-- **(A)** How would you govern schema contracts across many services?
+**Q27.1 [S]** How do you identify a slow query, and what DMVs, logs, or query store would you use?
 
----
+**Q27.2 [S]** How do you analyze a blocking chain, and what would you look for first?
 
-## 48. High Availability, Scalability & Resilience Architecture
+**Q27.3 [S]** How do you read a deadlock graph, and what changes would you propose?
 
-- **(S)** What is replication topology?
-  - How does it affect failover?
-- **(S)** What is automatic failover?
-  - What split-brain risks exist?
-- **(S)** What are multi-zone and multi-region deployments?
-  - What consistency and latency trade-offs appear?
-- **(S)** How do caching and read replicas scale reads?
-- **(S)** How do partitioning and sharding differ architecturally?
-- **(S)** What is data locality?
-  - Why does it matter?
-- **(S)** How would you prevent hot partitions?
-- **(S)** How would you rebalance tenants?
-- **(S)** What are SLOs and error budgets for a database?
-- **(S)** How would you plan for vendor or regional outage?
-- **(L)** How would you design a multi-region relational architecture?
-- **(A)** How would you handle active-active relational writes across regions?
+**Q27.4 [S]** How do you distinguish CPU versus I/O bottlenecks?
 
----
+**Q27.5 [S]** What causes memory pressure and spills, and how would you reduce them?
 
-## 49. Modernization Strategy
+**Q27.6 [S] (Scenario)** The application occasionally cannot connect to the database.
 
-- **(S)** How would you assess a legacy schema?
-- **(S)** What is incremental decomposition?
-  - How does it reduce risk?
-- **(S)** How would you migrate and validate data?
-- **(S)** What is coexistence?
-  - What rollback plan is needed?
-- **(S)** When should you avoid rewriting a database?
-- **(S)** A legacy database contains business logic in triggers and stored procedures.
-  - How would you modernize it without breaking behavior?
-- **(L)** How would you modernize a legacy database incrementally?
-- **(A)** How would you decide whether to re-platform, refactor, or replace a database?
+- **Q27.6.1:** How would you distinguish pool exhaustion from database max sessions?
+- **Q27.6.2:** What would you inspect in the app and database?
+- **Q27.6.3:** How would you fix it?
+
+**Q27.7 [S]** How do long-running or abandoned transactions affect production, and how would you find and stop them safely?
+
+**Q27.8 [S] (Scenario)** Application requests time out, but database queries appear fast.
+
+- **Q27.8.1:** How would you investigate pooling, blocking, and client-side delays?
+- **Q27.8.2:** What counters would you check?
+
+**Q27.9 [S]** What do disk, log, and temporary-space pressure look like, and how would you respond?
+
+**Q27.10 [S]** What is query-store or historical-plan analysis, and how does it help with regressions?
+
+**Q27.11 [S]** What is a plan regression, and how would you detect and fix one?
+
+**Q27.12 [S] (Scenario)** A new index improves one report but significantly slows writes.
+
+- **Q27.12.1:** How would you decide whether to keep, change, or remove it?
+- **Q27.12.2:** What workload evidence would you collect?
+
+**Q27.13 [S] (Scenario)** A table and all its indexes no longer fit in memory.
+
+- **Q27.13.1:** Which workload and index changes would you consider before scaling hardware?
+- **Q27.13.2:** What would you archive?
+
+**Q27.14 [L]** How would you run a production database incident review?
+
+**Q27.15 [L]** How would you create a database performance review process?
+
+**Q27.16 [A]** How would you align database performance engineering with service-level objectives?
 
 ---
 
-## 50. Scenario-Based Questions — Query Correctness & Debugging
+## 28. Data-Model Evolution
 
-**S1. `LEFT JOIN` Loses Rows After `WHERE` Filter**
-A `LEFT JOIN` unexpectedly returns fewer rows after a filter is added to `WHERE`.
-- How would you explain and fix it?
-- Where should the predicate move?
+**Q28.1 [S]** How do you make a backward-compatible schema change?
 
-**S2. `NOT IN` Returns No Rows**
-A query using `NOT IN` returns no rows because the subquery contains `NULL`.
-- What alternative would you use?
-- How would `NOT EXISTS` change the result?
+**Q28.2 [S]** What is expand-and-contract migration, and why is it used for zero downtime?
 
-**S3. Duplicate Customers from a Join**
-A join returns duplicate customers even though customer IDs are unique.
-- How would you identify the relationship causing row multiplication?
-- What query would prove the grain?
+**Q28.3 [S]** How would you backfill a large table, and how would you verify correctness?
 
-**S4. Non-Deterministic `TOP`**
-A report gives inconsistent results because it uses `TOP` or `LIMIT` without deterministic ordering.
-- How would you correct it?
-- What tie-breaker would you add?
+**Q28.4 [S]** What are dual-read and dual-write risks, and when would you use them?
 
-**S5. Pagination Skips or Repeats Rows**
-A pagination endpoint skips or repeats rows while new records are inserted.
-- Would you change its ordering or use keyset pagination?
-- What cursor columns would you choose?
+**Q28.5 [S]** How would you sequence a zero-downtime deployment when old and new application versions must coexist?
 
-**S6. Incorrect Total After Joining Orders to Lines**
-A total is incorrect after joining an order table to order lines.
-- How would you prevent aggregation at the wrong grain?
-- Would you pre-aggregate or use a window function?
+**Q28.6 [S]** What destructive changes require special review, and how would you roll them back?
 
-**S7. Date Filter Misses Boundary Records**
-A date filter misses records near midnight or at the end of a month.
-- How would you define safe inclusive and exclusive boundaries?
-- What data types matter?
+**Q28.7 [L] (Scenario)** You must add a non-null column to a very large table with zero downtime.
 
-**S8. Recursive CTE Never Terminates**
-A recursive CTE never terminates for malformed hierarchy data.
-- How would you detect cycles and protect the query?
-- What depth or path guard would you add?
+- **Q28.7.1:** What is your expand-and-contract sequence?
+- **Q28.7.2:** How do you backfill and validate?
+- **Q28.7.3:** What is your rollback plan?
+
+**Q28.8 [L]** How would you govern schema migrations across many services?
+
+**Q28.9 [A]** How would you migrate a legacy schema incrementally without a big-bang rewrite?
 
 ---
 
-## 51. Scenario-Based Questions — Performance & Production
+## 29. Availability, Recovery & Scaling
 
-**S9. Query Was Fast Yesterday, Now Times Out**
-A query that was fast yesterday now performs a full scan and times out.
-- Which plan, statistics, parameter, and data-distribution changes would you inspect?
-- What would you compare first?
+**Q29.1 [S]** What is a backup, and how do you validate a restore?
 
-**S10. Index Exists but Is Not Used**
-An index exists on a filtered column, but the optimizer does not use it.
-- How would you check sargability, data types, selectivity, and covering needs?
-- What rewrite would you try?
+**Q29.2 [S]** What is point-in-time recovery?
 
-**S11. Parameter-Sensitive Plan**
-A query is fast with one parameter but slow with another.
-- How would you diagnose a parameter-sensitive plan?
-- What mitigations exist?
+**Q29.3 [S]** What is replication, and what is failover?
 
-**S12. High CPU, Low Storage Latency**
-CPU usage is high while storage latency is low.
-- Which execution-plan operators and query patterns would you investigate?
-- What would you measure?
+**Q29.4 [S]** What are read replicas, and what consistency issues do they introduce?
 
-**S13. I/O Spikes After EF Core Deployment**
-Database I/O spikes after a deployment that changed an EF Core query.
-- How would you compare generated SQL, plans, row counts, and N+1 behavior?
-- What would you revert or fix?
+**Q29.5 [S]** What are RPO and RTO, and how do they drive backup and replication design?
 
-**S14. Large Sort Spills to Tempdb**
-A large sort spills to temporary storage.
-- How would cardinality estimates, memory grants, indexing, and result size influence the fix?
-- What would you change first?
+**Q29.6 [S]** How would you test disaster recovery, and what would a realistic test include?
 
-**S15. App Timeouts but Fast Database Queries**
-Application requests time out, but database queries appear fast.
-- How would you investigate connection-pool exhaustion, blocking, and client-side delays?
-- What counters would you check?
+**Q29.7 [S] (Scenario)** A read replica serves stale data immediately after an account update.
 
-**S16. Large Delete Blocks Production**
-A delete of old data blocks production traffic and grows the transaction log.
-- How would you batch and schedule the operation safely?
-- How would you verify progress?
+- **Q29.7.1:** How would you meet read-after-write expectations?
+- **Q29.7.2:** Would you route the read to primary, use a token, or change the UX?
 
-**S17. New Index Slows Writes**
-A new index improves one report but significantly slows writes.
-- How would you decide whether to keep, change, or remove it?
-- What workload evidence would you collect?
+**Q29.8 [S]** What is scale-up, and what are its limits?
 
-**S18. Table and Indexes No Longer Fit in Memory**
-A table and all its indexes no longer fit in memory.
-- Which workload and index changes would you consider before scaling hardware?
-- What would you archive?
+**Q29.9 [S]** How do read replicas scale reads, and what about write scaling?
 
----
+**Q29.10 [S]** How does caching help, and what invalidation problems arise?
 
-## 52. Scenario-Based Questions — Transactions, Concurrency & Failures
+**Q29.11 [S]** What is partitioning, and how does it differ from sharding?
 
-**S19. Silent Overwrite**
-Two users edit the same row and one silently overwrites the other.
-- How would you implement optimistic concurrency?
-- What token would you use?
+**Q29.12 [S]** What are sharding trade-offs, and why avoid premature sharding?
 
-**S20. Intermittent Deadlocks**
-Two transactions deadlock intermittently.
-- How would you read the deadlock graph and change access order, indexes, or transaction scope?
-- What retry behavior is safe?
+**Q29.13 [S]** How would you prevent hot partitions, and how would you rebalance shards?
 
-**S21. API Call Inside Transaction**
-A transaction performs an API call while holding database locks.
-- What production risks does this create, and how would you redesign it?
-- Where should the external call move?
+**Q29.14 [S] (Scenario)** A table approaches billions of rows.
 
-**S22. Ambiguous Insert After Timeout**
-An application retries after a timeout but cannot tell whether the insert committed.
-- How would you make the operation idempotent?
-- What unique key or request ID would you use?
+- **Q29.14.1:** How would access patterns, retention, partitioning, and archival shape the design?
+- **Q29.14.2:** What would you measure before partitioning?
 
-**S23. Upsert Creates Duplicates**
-An upsert occasionally creates duplicates under load.
-- Which constraint and atomic operation should protect correctness?
-- How would you handle retry on unique violation?
+**Q29.15 [S]** What is replication topology, and how does it affect failover?
 
-**S24. Long-Running Transaction Blocks Log Truncation**
-A long-running transaction causes blocking and prevents log truncation.
-- How would you find its owner and correct the workflow?
-- What monitoring would prevent recurrence?
+**Q29.16 [S]** What is automatic failover, and what split-brain risks exist?
 
-**S25. Read Replica Serves Stale Data**
-A read replica serves stale data immediately after an account update.
-- How would you meet read-after-write expectations?
-- Would you route the read to primary, use a token, or change UX?
+**Q29.17 [S]** What are multi-zone and multi-region deployments, and what consistency and latency trade-offs appear?
 
-**S26. Order Committed but Message Not Published**
-The database commits an order, but the message announcing it is never published.
-- How would the Outbox pattern address the failure?
-- How would you publish and clean up outbox rows?
+**Q29.18 [S]** What are SLOs and error budgets for a database, and how would you plan for a vendor or regional outage?
+
+**Q29.19 [L]** What evidence would justify a sharding project, and which simpler options would you try first?
+
+**Q29.20 [L]** How would you design backup independence from replication?
+
+**Q29.21 [L]** How would you design a multi-region relational architecture?
+
+**Q29.22 [A]** How would you turn a five-minute RPO and one-hour RTO into concrete architecture?
+
+**Q29.23 [A]** How would you handle active-active relational writes across regions?
 
 ---
 
-## 53. Scenario-Based Questions — Design & Architecture
+## 30. Data Consistency Across Systems
 
-**S27. Flexible User-Defined Attributes**
-A new feature stores flexible user-defined attributes.
-- Would you normalize them, use JSON columns, or choose another store?
-- What query and validation requirements drive the decision?
+**Q30.1 [S]** What is a local database transaction, and what can it not cover?
 
-**S28. Full-Text Search with Relevance**
-A system needs full-text search with relevance ranking.
-- Would you rely on relational indexes or add a search engine?
-- How would you keep the index updated?
+**Q30.2 [S]** What is the transactional outbox pattern, and how does it prevent the database-commit-message-not-sent failure?
 
-**S29. Multi-Tenant SaaS with Uneven Tenants**
-A multi-tenant SaaS product has a few very large tenants and many small ones.
-- Which tenancy model would you choose?
-- How would you isolate noisy neighbors?
+**Q30.3 [S]** What is change data capture, and how does it differ from polling?
 
-**S30. Generic Repository for Every Table**
-A team proposes one generic repository for every table.
-- How would you evaluate its effect on queries, transactions, and domain boundaries?
-- What would you allow instead?
+**Q30.4 [S]** What is eventual consistency, and how would you explain it to a product owner?
 
-**S31. ORM Query Difficult to Optimize**
-An ORM-generated query is difficult to optimize.
-- When would you use projection, raw SQL, a stored procedure, or a read model?
-- How would you keep it maintainable?
+**Q30.5 [S]** How would you reconcile and repair inconsistent data?
 
-**S32. Reporting Affects OLTP**
-Reporting queries affect transactional performance.
-- How would you separate OLTP and analytical workloads?
-- Would you use replicas, CDC, a warehouse, or materialized views?
+**Q30.6 [S] (Scenario)** The database commits an order, but the message announcing it is never published.
 
-**S33. Table Approaching Billions of Rows**
-A table is approaching billions of rows.
-- How would access patterns, retention, partitioning, and archival shape the design?
-- What would you measure before partitioning?
+- **Q30.6.1:** How would the outbox pattern address the failure?
+- **Q30.6.2:** How would you publish and clean up outbox rows?
 
-**S34. Active-Active Writes in Multiple Regions**
-A global application requests active-active relational writes in multiple regions.
-- Which consistency and conflict trade-offs must be resolved?
-- What would you avoid?
+**Q30.7 [S]** How do CDC and outbox differ, and when would you use each?
+
+**Q30.8 [L] (Scenario)** A report needs data from five services with separate databases.
+
+- **Q30.8.1:** How would you avoid direct cross-database joins?
+- **Q30.8.2:** Would you use CDC, events, a warehouse, or read models?
+- **Q30.8.3:** How would you handle eventual consistency?
+
+**Q30.9 [L]** How would you design consistency between an OLTP database and a search index?
+
+**Q30.10 [A]** How would you handle cross-service reporting without shared table access?
 
 ---
 
-## 54. Scenario-Based Questions — Senior & Architect
+## 31. Multi-Tenant Data Design
 
-**S35. Shared Database Blocks Independent Deployment**
-A shared database prevents teams from deploying independently.
-- How would you separate ownership without a big-bang migration?
-- What contract and migration process would you introduce?
+**Q31.1 [S]** What are shared-schema, separate-schema, and separate-database tenancy models, and what are the trade-offs?
 
-**S36. Zero-Downtime Schema Migration**
-A database must be migrated with no downtime while old and new application versions run together.
-- How would you sequence the schema changes?
-- What expand-and-contract steps would you use?
+**Q31.2 [S]** How do tenant keys affect index design, and why should the tenant key often lead?
 
-**S37. Five-Minute RPO and One-Hour RTO**
-The business requests a five-minute RPO and one-hour RTO.
-- How would you turn these into backup, replication, and recovery tests?
-- What would you measure?
+**Q31.3 [S]** What is a noisy-neighbor risk, and how would you isolate tenants?
 
-**S38. Database Costs Grow Faster Than Traffic**
-Database costs grow faster than traffic.
-- How would you identify storage, compute, licensing, and workload drivers?
-- What optimization would you prioritize?
+**Q31.4 [S]** How would you enforce tenant-aware security?
 
-**S39. Proposed Sharding Project**
-A proposed sharding project adds major complexity.
-- What evidence would justify it, and which simpler options would you try first?
-- What would you prototype?
+**Q31.5 [S]** How would you handle a few very large tenants and many small ones?
 
-**S40. Privacy Deletion Across Systems**
-Privacy rules require deleting one customer's data across operational stores, replicas, analytics, and backups.
-- How would you design the lifecycle?
-- What can be deleted versus tombstoned?
+**Q31.6 [S]** How would you move one tenant to another database?
 
-**S41. Teams Choose Different Databases**
-Different teams choose different database technologies for similar workloads.
-- Where would you standardize and where would you permit exceptions?
-- How would you govern exceptions?
+**Q31.7 [S] (Scenario)** A multi-tenant query returns another tenant's rows.
 
-**S42. Legacy Logic in Triggers and Procedures**
-A legacy database contains business logic in triggers and stored procedures.
-- How would you modernize it without breaking behavior?
-- What characterization tests would you write?
+- **Q31.7.1:** How would you investigate the predicate, index, and security layer?
+- **Q31.7.2:** How would you enforce tenant isolation to prevent recurrence?
+
+**Q31.8 [L] (Scenario)** Which tenancy model would you choose for a multi-tenant SaaS product, and what evidence would drive the decision?
+
+**Q31.9 [A]** How would you design tenant isolation, operations, and billing together?
 
 ---
 
-## 55. Code Reading & Debugging
+## 32. Data Lifecycle, Ownership & Governance
 
-Read each snippet. What is wrong, and how would you fix it?
+**Q32.1 [S]** What is data retention, and how would you enforce it?
 
-**(S)** String-concatenated query
+**Q32.2 [S]** What is archival, and how does it differ from backup?
+
+**Q32.3 [S]** What are privacy and deletion requirements, and how do they affect replicas, analytics, and backups?
+
+**Q32.4 [S]** What is audit data, and how long should it be kept?
+
+**Q32.5 [S]** What is data classification, and how does it affect storage and access?
+
+**Q32.6 [S]** How would you reduce storage and backup cost?
+
+**Q32.7 [S] (Scenario)** Privacy rules require deleting one customer's data across operational stores, replicas, analytics, and backups.
+
+- **Q32.7.1:** How would you design the lifecycle?
+- **Q32.7.2:** What can be deleted versus tombstoned?
+
+**Q32.8 [S] (Scenario)** A customer requests deletion under privacy law.
+
+- **Q32.8.1:** What systems contain their data?
+- **Q32.8.2:** What can be deleted, anonymized, or retained, and how would you prove completion?
+
+**Q32.9 [S]** What does application or bounded-context ownership mean for data?
+
+**Q32.10 [S]** What are the trade-offs of database per service, and why avoid cross-service table access?
+
+- **Q32.10.1:** What alternatives exist for cross-domain reporting?
+
+**Q32.11 [S]** What is migration ownership, and what is a compatibility policy?
+
+**Q32.12 [S]** How would you automate database change review, and what destructive changes require manual approval?
+
+**Q32.13 [L] (Scenario)** A shared database prevents teams from deploying independently.
+
+- **Q32.13.1:** How would you separate ownership without a big-bang migration?
+- **Q32.13.2:** What contract and migration process would you introduce?
+
+**Q32.14 [L]** How would you implement retention and deletion as automated processes?
+
+**Q32.15 [L]** How would you govern schema contracts across many services?
+
+---
+
+## 33. Database Operability & Technology Choice
+
+**Q33.1 [S]** What database metrics should be monitored, and what alert thresholds would you set?
+
+**Q33.2 [S]** What are safe production diagnostics, and what commands would you avoid during peak load?
+
+**Q33.3 [S]** What maintenance should be automated, and what belongs in an incident runbook?
+
+**Q33.4 [S]** How would you plan an upgrade and compatibility test, and how would you monitor query regressions after deployment?
+
+**Q33.5 [S]** How do you choose between relational, document, key-value, search, and analytical stores, and what access patterns drive the choice?
+
+**Q33.6 [S]** What consistency requirements favor a relational database, and when do they favor another store?
+
+**Q33.7 [S]** What is polyglot persistence, and what are its costs?
+
+**Q33.8 [S]** Managed versus self-hosted database: what are the trade-offs?
+
+**Q33.9 [S]** How do OLTP and OLAP workloads differ, and what is a data warehouse or lakehouse?
+
+**Q33.10 [S]** What are ETL and ELT, and what are read models and materialized views?
+
+**Q33.11 [L]** How would you make a database estate operable across teams?
+
+**Q33.12 [L]** How would you standardize database choices across teams, and where would you allow exceptions?
+
+**Q33.13 [A]** How would you design database operations for a regulated environment?
+
+**Q33.14 [A]** How would you design a data architecture for operational and analytical workloads together?
+
+---
+
+## 34. Modernization Strategy
+
+**Q34.1 [S]** How would you assess a legacy schema?
+
+**Q34.2 [S]** What is incremental decomposition, and how does it reduce risk?
+
+**Q34.3 [S]** How would you migrate and validate data, and what is a coexistence plan with a rollback path?
+
+**Q34.4 [S]** When should you avoid rewriting a database?
+
+**Q34.5 [S] (Scenario)** A critical stored procedure has no documentation and many branches.
+
+- **Q34.5.1:** How would you characterize its behavior?
+- **Q34.5.2:** How would you refactor it safely, and what tests would you write?
+
+**Q34.6 [S] (Scenario)** A legacy database contains business logic in triggers and stored procedures.
+
+- **Q34.6.1:** How would you modernize it without breaking behavior?
+- **Q34.6.2:** What characterization tests would you write?
+
+**Q34.7 [L]** How would you modernize a legacy database incrementally?
+
+**Q34.8 [A]** How would you decide whether to re-platform, refactor, or replace a database?
+
+---
+
+## 35. Code Reading & Debugging
+
+For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+
+**Q35.1 [S] (Code)** What is wrong with this query, and how would you fix it?
+
 ```csharp
 var sql = "SELECT * FROM Users WHERE Email = '" + email + "'";
 var cmd = new SqlCommand(sql, connection);
 ```
 
-**(S)** Missing transaction around related writes
+- **Q35.1.1:** What attack does this enable, and how would you restructure it?
+
+**Q35.2 [S] (Code)** What is wrong with this write sequence?
+
 ```csharp
 await repo.InsertOrderAsync(order);
 await repo.InsertOrderLinesAsync(order.Lines);
 await repo.InsertPaymentAsync(order.Payment);
 ```
 
-**(S)** N+1 query in EF Core
+- **Q35.2.1:** What would happen if the second call fails?
+
+**Q35.3 [S] (Code)** What is wrong with this EF Core query pattern, and how would you fix it?
+
 ```csharp
 var orders = await db.Orders.ToListAsync();
 foreach (var order in orders)
@@ -1291,7 +1151,10 @@ foreach (var order in orders)
 }
 ```
 
-**(S)** `AsNoTracking` missing on read-only query
+- **Q35.3.1:** How would you rewrite it to eliminate the N+1 problem?
+
+**Q35.4 [S] (Code)** What is missing from this read-only query?
+
 ```csharp
 var users = await db.Users
     .Where(u => u.IsActive)
@@ -1299,14 +1162,18 @@ var users = await db.Users
 return Ok(users.Select(u => new UserDto(u.Id, u.Name)));
 ```
 
-**(S)** Non-sargable predicate
+- **Q35.4.1:** What is the performance impact of tracking entities that will not be modified?
+
+**Q35.5 [S] (Code)** Why is this predicate non-sargable, and how would you rewrite it?
+
 ```sql
 SELECT *
 FROM Orders
 WHERE YEAR(OrderDate) = 2025;
 ```
 
-**(S)** `LEFT JOIN` filtered in `WHERE`
+**Q35.6 [S] (Code)** What is wrong with this query, and how would you fix it?
+
 ```sql
 SELECT c.Name, o.Id
 FROM Customers c
@@ -1314,14 +1181,20 @@ LEFT JOIN Orders o ON o.CustomerId = c.Id
 WHERE o.Status = 'Open';
 ```
 
-**(S)** `NOT IN` with nullable subquery
+- **Q35.6.1:** Where should the predicate move?
+
+**Q35.7 [S] (Code)** What problem does this query have with nullable columns?
+
 ```sql
 SELECT *
 FROM Customers
 WHERE Id NOT IN (SELECT CustomerId FROM Orders);
 ```
 
-**(S)** Pagination without deterministic order
+- **Q35.7.1:** What alternative is safer?
+
+**Q35.8 [S] (Code)** What is wrong with this pagination query?
+
 ```sql
 SELECT *
 FROM Orders
@@ -1329,14 +1202,21 @@ ORDER BY OrderDate
 OFFSET 100 ROWS FETCH NEXT 20 ROWS ONLY;
 ```
 
-**(S)** Update without transaction or filter check
+- **Q35.8.1:** What tie-breaker would make the ordering deterministic?
+- **Q35.8.2:** What alternative handles concurrent inserts more robustly?
+
+**Q35.9 [S] (Code)** What is wrong with this update, and how would you fix it?
+
 ```sql
 UPDATE Accounts
 SET Balance = Balance - 100
 WHERE AccountId = @id;
 ```
 
-**(S)** Recursive CTE without cycle guard
+- **Q35.9.1:** What checks or guards would you add?
+
+**Q35.10 [S] (Code)** What is missing from this recursive CTE?
+
 ```sql
 WITH Tree AS (
     SELECT Id, ParentId, 1 AS Depth
@@ -1350,27 +1230,40 @@ WITH Tree AS (
 SELECT * FROM Tree;
 ```
 
-**(S)** Implicit conversion in predicate
+- **Q35.10.1:** What could go wrong with malformed hierarchy data?
+- **Q35.10.2:** What guard would you add?
+
+**Q35.11 [S] (Code)** Why is this predicate likely to prevent index use?
+
 ```sql
 SELECT *
 FROM Users
 WHERE NationalId = 123456789; -- NationalId is VARCHAR(20)
 ```
 
-**(S)** `COUNT(column)` where `COUNT(*)` intended
+- **Q35.11.1:** How would you fix the mismatch?
+
+**Q35.12 [S] (Code)** What does this query actually return, and why might it differ from intent?
+
 ```sql
 SELECT COUNT(ManagerId) AS EmployeeCount
 FROM Employees;
 ```
 
-**(S)** Missing concurrency token
+- **Q35.12.1:** What is the correct formulation when the intent is to count all rows?
+
+**Q35.13 [S] (Code)** What concurrency problem does this code have?
+
 ```csharp
 var product = await db.Products.FindAsync(id);
 product.Stock -= quantity;
 await db.SaveChangesAsync();
 ```
 
-**(S)** Retry without idempotency
+- **Q35.13.1:** How would you add optimistic concurrency protection?
+
+**Q35.14 [S] (Code)** What is wrong with this retry pattern?
+
 ```csharp
 for (int i = 0; i < 3; i++)
 {
@@ -1379,114 +1272,167 @@ for (int i = 0; i < 3; i++)
 }
 ```
 
----
-
-## 56. Real-World Scenario Scripts
-
-**S43. The Slow Report**
-A monthly report now takes hours and blocks other queries.
-- How would you capture the plan and baseline?
-- What indexes or rewrites would you try?
-- How would you isolate reporting from OLTP?
-
-**S44. The Deadlock Outage**
-A deployment introduces intermittent deadlocks during checkout.
-- How would you collect deadlock graphs?
-- What access-order or transaction-scope changes would you make?
-- How would you test the fix?
-
-**S45. The Migration With No Downtime**
-You must add a non-null column to a very large table with zero downtime.
-- What is your expand-and-contract sequence?
-- How do you backfill and validate?
-- What is your rollback plan?
-
-**S46. The Missing Index**
-Users complain that a search page is slow.
-- How would you find the query?
-- How would you prove an index helps?
-- How would you measure write impact?
-
-**S47. The Stale Read Replica**
-A user updates their profile, then immediately sees old data.
-- How would you route reads or use read-after-write tokens?
-- What consistency trade-off would you explain?
-
-**S48. The Runaway Transaction**
-A batch job opens a transaction and waits for user input.
-- How would you detect it?
-- How would you redesign the workflow?
-- What guardrails would prevent recurrence?
-
-**S49. The Tenant Data Leak**
-A multi-tenant query returns another tenant's rows.
-- How would you investigate the predicate, index, and security layer?
-- How would you enforce tenant isolation?
-
-**S50. The Archive Project**
-A transactional table has years of data and slow queries.
-- How would you decide what to archive?
-- How would you validate archival and retention?
-- How would you keep reporting working?
-
-**S51. The Plan Regression**
-After a database upgrade, a critical query uses a worse plan.
-- How would you compare old and new plans?
-- What statistics, hints, or query rewrites would you consider?
-- How would you prevent future regressions?
-
-**S52. The Connection Pool Exhaustion**
-The application occasionally cannot connect to the database.
-- How would you distinguish pool exhaustion from database max sessions?
-- What would you inspect in the app and database?
-- How would you fix it?
-
-**S53. The Bulk Import**
-A nightly bulk import grows the transaction log and times out.
-- How would you batch it?
-- What logging and recovery model considerations apply?
-- How would you validate loaded data?
-
-**S54. The Sensitive Data Audit**
-Auditors require proof of who changed financial records.
-- What auditing would you add?
-- How would you protect audit data?
-- How would you query it efficiently?
-
-**S55. The Cross-Service Report**
-A report needs data from five services with separate databases.
-- How would you avoid direct cross-database joins?
-- Would you use CDC, events, a warehouse, or read models?
-- How would you handle eventual consistency?
-
-**S56. The Legacy Stored Procedure**
-A critical stored procedure has no documentation and many branches.
-- How would you characterize its behavior?
-- How would you refactor it safely?
-- What tests would you write?
-
-**S57. The Global Failover**
-A region fails and traffic must move to another region.
-- What is the database failover sequence?
-- How do you handle replication lag and data loss?
-- How do you verify recovery?
-
-**S58. The Query Store Investigation**
-Performance degraded gradually over weeks.
-- How would you use query store or historical plan data?
-- What regressions would you look for?
-- How would you prioritize fixes?
-
-**S59. The Index Cleanup**
-A table has twenty indexes and writes are slow.
-- How would you identify unused and redundant indexes?
-- What evidence would justify removal?
-- How would you roll back if needed?
-
-**S60. The Data Deletion Request**
-A customer requests deletion under privacy law.
-- What systems contain their data?
-- What can be deleted, anonymized, or retained?
-- How would you prove completion?
+- **Q35.14.1:** What idempotency mechanism is missing?
+- **Q35.14.2:** How would you distinguish retryable from non-retryable failures?
 
 ---
+
+## 36. Scenario-Based Interviews
+
+Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+
+**Q36.1 [S] (Scenario)** A monthly report now takes hours and blocks other queries.
+
+*Short alternative (optional):* "Tell me how you've handled a slow report that starts affecting production."
+
+- **Q36.1.1:** How would you capture the plan and baseline?
+- **Q36.1.2:** What indexes or rewrites would you try?
+- **Q36.1.3:** How would you isolate reporting from OLTP?
+
+**Q36.2 [S] (Scenario)** A deployment introduces intermittent deadlocks during checkout.
+
+- **Q36.2.1:** How would you collect deadlock graphs?
+- **Q36.2.2:** What access-order or transaction-scope changes would you make?
+- **Q36.2.3:** How would you test the fix?
+
+**Q36.3 [S] (Scenario)** You must add a non-null column to a very large table with zero downtime.
+
+- **Q36.3.1:** What is your expand-and-contract sequence?
+- **Q36.3.2:** How do you backfill and validate?
+- **Q36.3.3:** What is your rollback plan?
+
+**Q36.4 [S] (Scenario)** Users complain that a search page is slow.
+
+- **Q36.4.1:** How would you find the query?
+- **Q36.4.2:** How would you prove an index helps?
+- **Q36.4.3:** How would you measure write impact?
+
+**Q36.5 [S] (Scenario)** A user updates their profile, then immediately sees old data when reading from a replica.
+
+- **Q36.5.1:** How would you route reads or use read-after-write tokens?
+- **Q36.5.2:** What consistency trade-off would you explain to the product owner?
+
+**Q36.6 [S] (Scenario)** A batch job opens a transaction and waits for user input.
+
+- **Q36.6.1:** How would you detect it?
+- **Q36.6.2:** How would you redesign the workflow?
+- **Q36.6.3:** What guardrails would prevent recurrence?
+
+**Q36.7 [S] (Scenario)** A multi-tenant query returns another tenant's rows.
+
+- **Q36.7.1:** How would you investigate the predicate, index, and security layer?
+- **Q36.7.2:** How would you enforce tenant isolation to prevent recurrence?
+
+**Q36.8 [S] (Scenario)** A transactional table has years of data and slow queries, and the team wants to archive.
+
+- **Q36.8.1:** How would you decide what to archive?
+- **Q36.8.2:** How would you validate archival and retention?
+- **Q36.8.3:** How would you keep reporting working?
+
+**Q36.9 [S] (Scenario)** After a database upgrade, a critical query uses a worse plan.
+
+- **Q36.9.1:** How would you compare old and new plans?
+- **Q36.9.2:** What statistics, hints, or query rewrites would you consider?
+- **Q36.9.3:** How would you prevent future regressions?
+
+**Q36.10 [S] (Scenario)** The application occasionally cannot connect to the database.
+
+- **Q36.10.1:** How would you distinguish pool exhaustion from database max sessions?
+- **Q36.10.2:** What would you inspect in the app and database?
+- **Q36.10.3:** How would you fix it?
+
+**Q36.11 [S] (Scenario)** A nightly bulk import grows the transaction log and times out.
+
+- **Q36.11.1:** How would you batch it, and what logging and recovery-model considerations apply?
+- **Q36.11.2:** How would you validate loaded data?
+
+**Q36.12 [S] (Scenario)** Auditors require proof of who changed financial records.
+
+- **Q36.12.1:** What auditing would you add, how would you protect audit data, and how would you query it efficiently?
+
+**Q36.13 [S] (Scenario)** A report needs data from five services with separate databases.
+
+- **Q36.13.1:** How would you avoid direct cross-database joins?
+- **Q36.13.2:** Would you use CDC, events, a warehouse, or read models?
+- **Q36.13.3:** How would you handle eventual consistency?
+
+**Q36.14 [S] (Scenario)** A critical stored procedure has no documentation and many branches.
+
+- **Q36.14.1:** How would you characterize its behavior?
+- **Q36.14.2:** How would you refactor it safely?
+- **Q36.14.3:** What tests would you write?
+
+**Q36.15 [S] (Scenario)** A region fails and traffic must move to another region.
+
+- **Q36.15.1:** What is the database failover sequence?
+- **Q36.15.2:** How do you handle replication lag and potential data loss?
+- **Q36.15.3:** How do you verify recovery?
+
+**Q36.16 [S] (Scenario)** Performance degraded gradually over weeks.
+
+- **Q36.16.1:** How would you use query-store or historical-plan data?
+- **Q36.16.2:** What regressions would you look for?
+- **Q36.16.3:** How would you prioritize fixes?
+
+**Q36.17 [S] (Scenario)** A table has twenty indexes and writes are slow.
+
+- **Q36.17.1:** How would you identify unused and redundant indexes?
+- **Q36.17.2:** What evidence would justify removal?
+- **Q36.17.3:** How would you roll back if needed?
+
+**Q36.18 [S] (Scenario)** A customer requests deletion under privacy law.
+
+- **Q36.18.1:** What systems contain their data?
+- **Q36.18.2:** What can be deleted, anonymized, or retained?
+- **Q36.18.3:** How would you prove completion?
+
+**Q36.19 [L] (Scenario)** A shared database prevents teams from deploying independently.
+
+- **Q36.19.1:** How would you separate ownership without a big-bang migration?
+- **Q36.19.2:** What contract and migration process would you introduce?
+
+**Q36.20 [L] (Scenario)** You must migrate a schema with no downtime while old and new application versions run together.
+
+- **Q36.20.1:** How would you sequence the schema changes?
+- **Q36.20.2:** What expand-and-contract steps would you use?
+
+**Q36.21 [L] (Scenario)** The business requests a five-minute RPO and one-hour RTO.
+
+- **Q36.21.1:** How would you turn these into backup, replication, and recovery tests?
+- **Q36.21.2:** What would you measure to prove they are met?
+
+**Q36.22 [L] (Scenario)** Database costs grow faster than traffic.
+
+- **Q36.22.1:** How would you identify storage, compute, licensing, and workload drivers?
+- **Q36.22.2:** What optimization would you prioritize?
+
+**Q36.23 [L] (Scenario)** A proposed sharding project adds major complexity.
+
+- **Q36.23.1:** What evidence would justify it?
+- **Q36.23.2:** Which simpler options would you try first?
+- **Q36.23.3:** What would you prototype before committing?
+
+**Q36.24 [L] (Scenario)** Privacy rules require deleting one customer's data across operational stores, replicas, analytics, and backups.
+
+- **Q36.24.1:** How would you design the lifecycle?
+- **Q36.24.2:** What can be deleted versus tombstoned?
+
+**Q36.25 [L] (Scenario)** Different teams choose different database technologies for similar workloads.
+
+- **Q36.25.1:** Where would you standardize and where would you permit exceptions?
+- **Q36.25.2:** How would you govern exceptions?
+
+**Q36.26 [A] (Scenario)** A global application requests active-active relational writes in multiple regions.
+
+- **Q36.26.1:** Which consistency and conflict trade-offs must be resolved?
+- **Q36.26.2:** What would you avoid?
+
+**Q36.27 [A] (Scenario)** You must decide between re-platforming, refactoring, or replacing a legacy database.
+
+- **Q36.27.1:** What evidence would drive each option?
+- **Q36.27.2:** What is the risk profile of each?
+- **Q36.27.3:** How would you sequence the migration?
+
+---
+
+*End of question bank.*

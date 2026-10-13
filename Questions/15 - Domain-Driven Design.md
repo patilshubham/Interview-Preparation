@@ -1,1186 +1,1048 @@
-# Domain-Driven Design (DDD) — Complete Interview Questions
+# Domain-Driven Design (DDD) — Interview Question Bank
 
-Practical questions only. No repetition. Levels: **J** Junior · **M** Mid · **S** Senior · **L** Lead · **A** Architect. Follow-ups indented where they naturally occur in a real interview.
+**Purpose:** A curated, interview-ready question bank covering strategic design, tactical patterns, domain modeling, and the practical engineering required to build and evolve a DDD-based system for software engineers, senior engineers, technical leads, and software architects. Questions are organized by topic, progress from fundamentals to architect-level reasoning, and include realistic scenario-based questions with structured follow-ups. Main questions are independently understandable; follow-ups explore depth, trade-offs, failure modes, and production implications.
 
----
-
-## 1. Prerequisites & OOP Foundations
-
-- **(J)** What is encapsulation?
-  - Why does it matter for domain modeling?
-- **(J)** What is composition?
-  - How does it differ from inheritance?
-- **(J)** What is an interface?
-  - When would you use one?
-- **(M)** What is dependency inversion?
-  - How does it relate to domain modeling?
-- **(M)** What is a C# record?
-  - How does value equality work?
-- **(M)** What is a value type?
-  - What is a reference type?
-  - How does equality differ?
-- **(S)** What is SOLID?
-  - How does each principle apply to domain design?
-- **(S)** What is the difference between atomicity and consistency?
-  - How does isolation affect concurrency?
-- **(L)** How would you explain the relationship between OOP and DDD to a junior developer?
-  - What misconceptions would you correct?
+**How to use:** Levels indicate the depth of reasoning expected — [J] Junior · [M] Mid · [S] Senior · [L] Lead · [A] Architect. Questions marked **(Scenario)** describe a realistic engineering situation. Questions marked **(Code)** include a snippet to read and critique. Short alternatives are optional, more conversational ways to open the same topic. This bank focuses on DDD itself; OOP, SQL, EF Core, and messaging topics have separate banks, though cross-references are noted where useful.
 
 ---
 
-## 2. Purpose & Scope of DDD
+## Table of Contents
 
-- **(J)** What is Domain-Driven Design?
-  - What problem does it solve?
-- **(J)** Why is DDD useful for complex business domains?
-  - What does it align?
-- **(M)** When does DDD add value?
-  - When is CRUD sufficient?
-- **(M)** What is a domain?
-  - What is a subdomain?
-- **(S)** What are core, supporting, and generic subdomains?
-  - How would you identify each?
-- **(S)** A simple administration screen uses aggregates, repositories, factories, specifications, and domain events.
-  - What would you remove?
-- **(S)** A bounded context has only straightforward CRUD behavior.
-  - Would you use a rich domain model there?
-- **(L)** How would you decide whether DDD is appropriate for a project?
-  - What factors matter?
-- **(A)** How would you introduce DDD into an organization without over-engineering?
-
----
-
-## 3. Domain Knowledge & Ubiquitous Language
-
-- **(J)** What is domain knowledge?
-  - Why does it matter?
-- **(J)** What is Ubiquitous Language?
-  - Who shares it?
-- **(M)** How is Ubiquitous Language reflected in code?
-  - In tests?
-- **(M)** What are business rules?
-  - What are invariants?
-- **(S)** How would you resolve ambiguous or conflicting terms?
-  - What would you do?
-- **(S)** Sales and Support use the word `Customer` differently.
-  - Should they share one model, and how would you define the boundary?
-- **(S)** How would you discover the Ubiquitous Language?
-  - What techniques would you use?
-- **(L)** How would you maintain a Ubiquitous Language across teams?
-  - What governance would you apply?
-- **(A)** How would you handle language evolution as the business changes?
+1. [DDD Fundamentals & Scope](#1-ddd-fundamentals--scope)
+2. [Ubiquitous Language & Domain Knowledge](#2-ubiquitous-language--domain-knowledge)
+3. [Domain Model](#3-domain-model)
+4. [Strategic Design & Bounded Contexts](#4-strategic-design--bounded-contexts)
+5. [Entities](#5-entities)
+6. [Value Objects](#6-value-objects)
+7. [Aggregates & Aggregate Roots](#7-aggregates--aggregate-roots)
+8. [Domain Services & Business Rules](#8-domain-services--business-rules)
+9. [Application, Domain & Infrastructure Layers](#9-application-domain--infrastructure-layers)
+10. [Repositories & Persistence Abstraction](#10-repositories--persistence-abstraction)
+11. [Domain Events & Integration Events](#11-domain-events--integration-events)
+12. [Reliable Event Publication & Cross-Aggregate Consistency](#12-reliable-event-publication--cross-aggregate-consistency)
+13. [Long-Running Processes & Sagas](#13-long-running-processes--sagas)
+14. [CQRS & Event Sourcing](#14-cqrs--event-sourcing)
+15. [Bounded-Context Integration](#15-bounded-context-integration)
+16. [Distributed Invariants & Consistency Architecture](#16-distributed-invariants--consistency-architecture)
+17. [EF Core Persistence for DDD](#17-ef-core-persistence-for-ddd)
+18. [Testing DDD Applications](#18-testing-ddd-applications)
+19. [Performance & Persistence Optimization](#19-performance--persistence-optimization)
+20. [Security & Tenancy Boundaries](#20-security--tenancy-boundaries)
+21. [Collaborative Discovery & Event Storming](#21-collaborative-discovery--event-storming)
+22. [Legacy Modernization & Boundary Evolution](#22-legacy-modernization--boundary-evolution)
+23. [Core-Domain Strategy & Investment](#23-core-domain-strategy--investment)
+24. [Enterprise Architecture, Data Ownership & Deployment Boundaries](#24-enterprise-architecture-data-ownership--deployment-boundaries)
+25. [Evolution & Governance](#25-evolution--governance)
+26. [Code Reading & Debugging](#26-code-reading--debugging)
+27. [Scenario-Based Interviews](#27-scenario-based-interviews)
 
 ---
 
-## 4. Domain Model
+## 1. DDD Fundamentals & Scope
 
-- **(J)** What is a domain model?
-  - What does it contain?
-- **(M)** Why is behavior more important than data in a domain model?
-  - What happens when the model is data-only?
-- **(M)** What is a valid state?
-  - What is a controlled state transition?
-- **(S)** How does a domain model evolve as understanding improves?
-  - What would you refactor?
-- **(S)** A domain service contains most business logic while entities expose only getters and setters.
-  - How would you decide whether the model is anemic?
-- **(S)** What is an anemic domain model?
-  - Is it always wrong?
-- **(L)** How would you improve a domain model?
-  - What would you look for first?
-- **(A)** How would you balance domain model richness against simplicity?
+**Q1.1 [J]** What is Domain-Driven Design, and what problem does it solve?
 
----
+**Q1.2 [J]** Why is DDD useful for complex business domains, and what does it align?
 
-## 5. Bounded Context
+**Q1.3 [M]** When does DDD add value, and when is CRUD sufficient?
 
-- **(J)** What is a Bounded Context?
-  - Why is it important?
-- **(M)** What is an explicit model boundary?
-  - Why does it matter?
-- **(M)** How can one term have different meanings in different contexts?
-  - Give an example.
-- **(S)** Who owns a model and its data?
-  - How would you enforce ownership?
-- **(S)** How would you discover a Bounded Context?
-  - What would you look for?
-- **(S)** What is the difference between a subdomain and a Bounded Context?
-  - How do they relate?
-- **(S)** A team creates one aggregate per database table.
-  - What questions would you ask to find the real consistency boundaries?
-- **(L)** How would you design Bounded Context boundaries?
-  - What factors matter?
-- **(A)** How would you evolve Bounded Contexts over time?
+**Q1.4 [M]** What is a domain, and what is a subdomain?
 
----
+**Q1.5 [S]** What are core, supporting, and generic subdomains, and how would you identify each?
 
-## 6. Entity
+**Q1.6 [S] (Scenario)** A simple administration screen uses aggregates, repositories, factories, specifications, and domain events.
 
-- **(J)** What is an Entity?
-  - What is identity?
-- **(M)** How does an Entity have a lifecycle?
-  - What does that mean?
-- **(M)** What is equality by identity?
-  - How does it differ from value equality?
-- **(S)** How does an Entity protect invariants?
-  - What would you encapsulate?
-- **(S)** What is stable identity?
-  - How would you generate it?
-- **(S)** How would you design a Factory method for valid construction?
-  - What would you validate?
-- **(L)** How would you design an Entity's lifecycle?
-  - What states would you model?
-- **(A)** How would you handle identity across systems?
+- **Q1.6.1:** What would you remove?
+- **Q1.6.2:** What would you keep, if anything?
+
+**Q1.7 [S] (Scenario)** A bounded context has only straightforward CRUD behavior.
+
+- **Q1.7.1:** Would you use a rich domain model there, and what would change?
+
+**Q1.8 [L] (Scenario)** You are deciding whether DDD is appropriate for a project.
+
+- **Q1.8.1:** What factors matter?
+- **Q1.8.2:** How would you justify the choice to stakeholders?
+
+**Q1.9 [A] (Scenario)** You are introducing DDD into an organization that has a history of over-engineering.
+
+- **Q1.9.1:** How would you introduce DDD incrementally without over-engineering?
+- **Q1.9.2:** What would you do first, and what would you explicitly avoid?
+
+**Q1.10 [J]** What is encapsulation, and why does it matter for domain modeling?
+
+**Q1.11 [J]** What is composition, and how does it differ from inheritance?
+
+**Q1.12 [M]** What is dependency inversion, and how does it relate to domain modeling?
+
+**Q1.13 [M]** What is a C# record, and how does value equality work in one?
+
+**Q1.14 [M]** What is the difference between a value type and a reference type, and how does equality differ?
+
+**Q1.15 [S]** How does each SOLID principle apply to domain design?
+
+**Q1.16 [S]** What is the difference between atomicity and consistency, and how does isolation affect concurrency?
+
+**Q1.17 [L] (Scenario)** You are explaining the relationship between OOP and DDD to a junior developer.
+
+- **Q1.17.1:** What misconceptions would you correct?
+- **Q1.17.2:** What would you have them focus on first?
 
 ---
 
-## 7. Value Object
+## 2. Ubiquitous Language & Domain Knowledge
 
-- **(J)** What is a Value Object?
-  - What is equality by value?
-- **(M)** Why should Value Objects be immutable?
-  - How would you enforce immutability?
-- **(M)** What is validation at creation?
-  - Why does it matter?
-- **(S)** What is primitive obsession?
-  - How would you replace it with Value Objects?
-- **(S)** How would you model `Money` in C#?
-  - What would you consider for currency, rounding, equality, and validation?
-- **(S)** When would you use a C# record for a Value Object?
-  - When would you use a class or struct?
-- **(S)** A `Money` type is represented by decimal values throughout the codebase.
-  - How would you model currency, rounding, equality, and validation?
-- **(S)** What is defensive copying?
-  - When is it needed?
-- **(L)** How would you design a Value Object library?
-  - What principles would you follow?
-- **(A)** How would you govern Value Object usage across a codebase?
+**Q2.1 [J]** What is domain knowledge, and why does it matter?
 
----
+**Q2.2 [J]** What is Ubiquitous Language, and who shares it?
 
-## 8. Aggregate & Aggregate Root
+**Q2.3 [M]** How is Ubiquitous Language reflected in code and tests?
 
-- **(J)** What is an Aggregate?
-  - What is an Aggregate Root?
-- **(M)** What is a consistency boundary?
-  - Why does it matter?
-- **(M)** Why is the Aggregate Root the entry point for state changes?
-  - What happens if you bypass it?
-- **(S)** How are invariants enforced inside an aggregate?
-  - What would you check?
-- **(S)** Why should aggregates reference other aggregates by identity?
-  - What problems does direct reference cause?
-- **(S)** An `Order` contains lines, discounts, payment status, shipment state, and customer details.
-  - Which concepts belong in the aggregate, and which should be separate?
-- **(S)** A business rule spans two candidate aggregate roots.
-  - Would you merge them, use eventual consistency, or redesign the invariant?
-- **(S)** A team creates one aggregate per database table.
-  - What questions would you ask to find the real consistency boundaries?
-- **(S)** What is a God aggregate?
-  - How would you recognize and fix one?
-- **(S)** How would you split an oversized aggregate?
-  - What would you consider?
-- **(L)** How would you design aggregate boundaries?
-  - What trade-offs exist?
-- **(A)** How would you balance invariants against transaction size and contention?
+**Q2.4 [M]** What are business rules, and what are invariants?
+
+**Q2.5 [S] (Scenario)** A team has discovered that the same term is used ambiguously across the business.
+
+- **Q2.5.1:** How would you resolve ambiguous or conflicting terms?
+- **Q2.5.2:** How would you decide whether the term should have different meanings in different contexts?
+
+**Q2.6 [S] (Scenario)** Sales and Support use the word `Customer` differently.
+
+- **Q2.6.1:** Should they share one model, and how would you define the boundary?
+- **Q2.6.2:** How would you translate between the two contexts when they must exchange data?
+
+**Q2.7 [S]** How would you discover the Ubiquitous Language, and what techniques would you use?
+
+**Q2.8 [L] (Scenario)** You need to maintain a Ubiquitous Language across several teams.
+
+- **Q2.8.1:** What governance would you apply?
+- **Q2.8.2:** How would you detect drift?
+
+**Q2.9 [A] (Scenario)** The business changes and language evolves over years.
+
+- **Q2.9.1:** How would you handle language evolution without breaking the domain model?
+- **Q2.9.2:** How would you keep old and new terminology understandable to the team?
 
 ---
 
-## 9. Domain Service
+## 3. Domain Model
 
-- **(J)** What is a Domain Service?
-  - When would you use one?
-- **(M)** When does domain behavior not naturally belong to one entity or value object?
-  - Give an example.
-- **(S)** What is the difference between a Domain Service and an Entity behavior?
-  - How would you decide?
-- **(S)** What is the difference between a Domain Service and an Application Service?
-  - Where should business decisions live?
-- **(S)** A business rule requires data from an external credit service before an order can be approved.
-  - Where should the rule and external call live?
-- **(S)** What is a Policy?
-  - What is a Specification?
-- **(L)** How would you design a Domain Service?
-  - What responsibilities would it have?
-- **(A)** How would you govern Domain Service usage?
+**Q3.1 [J]** What is a domain model, and what does it contain?
 
----
+**Q3.2 [M]** Why is behavior more important than data in a domain model, and what happens when the model is data-only?
 
-## 10. Repository
+**Q3.3 [M]** What is a valid state, and what is a controlled state transition?
 
-- **(J)** What is a Repository?
-  - What does it provide?
-- **(M)** Why should repositories provide collection-like access to aggregate roots?
-  - What does that mean?
-- **(S)** What is persistence abstraction?
-  - Why is it important?
-- **(S)** Should you have a Repository per aggregate root?
-  - Why or why not?
-- **(S)** What is a generic repository?
-  - What are its limitations?
-- **(S)** Is a repository abstraction always necessary when using EF Core?
-  - What are the trade-offs?
-- **(S)** How does `DbContext` relate to Repository and Unit of Work patterns?
-  - What would you use?
-- **(S)** What is a query need outside aggregate repositories?
-  - How would you address it?
-- **(S)** A repository returns partially initialized aggregates for performance.
-  - What correctness risks does this create, and what alternatives would you consider?
-- **(L)** How would you design a persistence architecture?
-  - What would you abstract?
-- **(A)** How would you govern repository usage across a platform?
+**Q3.4 [S]** How does a domain model evolve as understanding improves, and what would you refactor?
+
+**Q3.5 [S] (Scenario)** A domain service contains most business logic while entities expose only getters and setters.
+
+- **Q3.5.1:** How would you decide whether the model is anemic?
+- **Q3.5.2:** What would you change first?
+
+**Q3.6 [S]** What is an anemic domain model, and is it always wrong?
+
+**Q3.7 [S]** What is a rich domain model, and what is an anemic domain model?
+
+**Q3.8 [S]** What is the difference between a Domain Service and entity behavior?
+
+**Q3.9 [S]** What is a Policy, and what is a Specification?
+
+**Q3.10 [S]** How would you reuse business rules, and what patterns would you use?
+
+**Q3.11 [S]** How would you recognize accidental complexity in a domain model, and what would you simplify?
+
+**Q3.12 [L] (Scenario)** You need to improve an existing domain model.
+
+- **Q3.12.1:** What would you look for first?
+- **Q3.12.2:** How would you sequence the improvements without breaking behavior?
+
+**Q3.13 [A] (Scenario)** You are balancing domain model richness against simplicity across a codebase.
+
+- **Q3.13.1:** Where would you deliberately keep the model thin, and why?
+- **Q3.13.2:** How would you communicate that trade-off to teams?
 
 ---
 
-## 11. Domain Event
+## 4. Strategic Design & Bounded Contexts
 
-- **(J)** What is a Domain Event?
-  - What does it represent?
-- **(M)** Why use past-tense domain language?
-  - What does it communicate?
-- **(M)** What is a meaningful fact?
-  - How would you identify one?
-- **(S)** What is an in-process domain event?
-  - What is a cross-boundary integration event?
-  - How do they differ?
-- **(S)** What are side effects outside aggregates?
-  - How would you handle them?
-- **(S)** The database transaction commits, but the integration event is never published.
-  - How would you close the failure window?
-- **(S)** A domain event handler changes another aggregate inside the original transaction and creates deadlocks.
-  - What would you reconsider?
-- **(S)** Domain Events used as hidden control flow.
-  - What problems does this cause?
-- **(L)** How would you design a domain event architecture?
-- **(A)** How would you evolve event schemas across bounded contexts?
+**Q4.1 [J]** What is a Bounded Context, and why is it important?
 
----
+**Q4.2 [M]** What is an explicit model boundary, and why does it matter?
 
-## 12. Application, Domain & Infrastructure Responsibilities
+**Q4.3 [M]** How can one term have different meanings in different contexts? Give an example.
 
-- **(J)** What is the Application layer?
-  - What is the Domain layer?
-  - What is the Infrastructure layer?
-- **(M)** What is use-case orchestration?
-  - Where does it live?
-- **(M)** What are transaction boundaries?
-  - Where should they be?
-- **(S)** How would you call external systems through abstractions?
-  - What would you abstract?
-- **(S)** How would you keep business decisions in the domain model?
-  - What would you avoid in the application layer?
-- **(S)** A team puts business rules in controllers.
-  - What would you change?
-- **(L)** How would you design layer responsibilities?
-  - What dependencies are allowed?
-- **(A)** How would you enforce layer boundaries across a codebase?
+**Q4.4 [M]** What is the problem space, and what is the solution space?
 
----
+**Q4.5 [M]** How do you discover boundaries through language, and how through business capability?
 
-## 13. Strategic Design
+**Q4.6 [S]** Who owns a model and its data, and how would you enforce ownership?
 
-- **(M)** What is the problem space?
-  - What is the solution space?
-- **(M)** How do you discover boundaries through language?
-  - Through business capability?
-- **(S)** What is a Context Map?
-  - How would you create one?
-- **(S)** What is an upstream relationship?
-  - What is a downstream relationship?
-- **(S)** What is an Anti-Corruption Layer?
-  - When would you use one?
-- **(S)** What is a Shared Kernel?
-  - What are the trade-offs?
-- **(S)** What is a Published Language?
-  - What is an Open Host Service?
-- **(S)** A vendor model leaks into the core domain and changes frequently.
-  - Where would you place translation and compatibility logic?
-- **(L)** How would you design a strategic architecture?
-  - What would you consider?
-- **(A)** How would you govern strategic design across an enterprise?
+**Q4.7 [S]** How would you discover a Bounded Context, and what would you look for?
+
+**Q4.8 [S]** What is the difference between a subdomain and a Bounded Context, and how do they relate?
+
+**Q4.9 [S]** What is a Context Map, and how would you create one?
+
+**Q4.10 [S]** What is an upstream relationship, and what is a downstream relationship?
+
+**Q4.11 [S]** What is an Anti-Corruption Layer, and when would you use one?
+
+**Q4.12 [S]** What is a Shared Kernel, and what are the trade-offs?
+
+**Q4.13 [S]** What is a Published Language, and what is an Open Host Service?
+
+**Q4.14 [S] (Scenario)** A team creates one aggregate per database table.
+
+- **Q4.14.1:** What questions would you ask to find the real consistency boundaries?
+
+**Q4.15 [L] (Scenario)** You are designing Bounded Context boundaries for a new system.
+
+- **Q4.15.1:** What factors matter beyond the code itself?
+- **Q4.15.2:** How would you validate the boundaries before committing to them?
+
+**Q4.16 [A] (Scenario)** You are evolving Bounded Contexts over time as the business and teams change.
+
+- **Q4.16.1:** What would trigger a boundary to be reconsidered?
+- **Q4.16.2:** How would you handle a boundary change without freezing delivery?
 
 ---
 
-## 14. Entity Design
+## 5. Entities
 
-- **(S)** What is stable identity?
-  - How would you generate it?
-- **(S)** What is encapsulated state change?
-  - How would you enforce it?
-- **(S)** What is a Factory method?
-  - What would it validate?
-- **(S)** What is a lifecycle transition?
-  - How would you model it?
-- **(S)** How would you prevent invalid state?
-  - What would you check?
-- **(S)** A domain service contains most business logic while entities expose only getters and setters.
-  - How would you decide whether the model is anemic?
-- **(L)** How would you design an Entity?
-  - What principles would you follow?
-- **(A)** How would you govern Entity design across a codebase?
+**Q5.1 [J]** What is an Entity, and what is identity?
 
----
+**Q5.2 [M]** How does an Entity have a lifecycle, and what does that mean?
 
-## 15. Value Object Design in C#
+**Q5.3 [M]** What is equality by identity, and how does it differ from value equality?
 
-- **(S)** What is a record?
-  - How does it provide structural equality?
-- **(S)** What is immutability?
-  - How would you enforce it?
-- **(S)** What is defensive copying?
-  - When is it needed?
-- **(S)** What is Value Object validation?
-  - Where would you validate?
-- **(S)** When would you use a struct?
-  - When would you use a class?
-- **(S)** A `Money` type is represented by decimal values throughout the codebase.
-  - How would you model currency, rounding, equality, and validation?
-- **(L)** How would you design a Value Object?
-  - What principles would you follow?
-- **(A)** How would you govern Value Object design?
+**Q5.4 [S]** How does an Entity protect invariants, and what would you encapsulate?
 
----
+**Q5.5 [S]** What is stable identity, and how would you generate it?
 
-## 16. Aggregate Design
+**Q5.6 [S]** How would you design a factory method for valid construction, and what would you validate?
 
-- **(S)** How do you choose the aggregate root?
-  - What factors matter?
-- **(S)** What are transactional invariants?
-  - How would you enforce them?
-- **(S)** Why should aggregates be small?
-  - What happens if they are large?
-- **(S)** How do you avoid direct modification of child entities?
-  - What would you do instead?
-- **(S)** Why should aggregates reference other aggregates by ID?
-  - What problems does direct reference cause?
-- **(S)** A large aggregate takes seconds to load for every command.
-  - How would you decide whether to split it or optimize persistence?
-- **(S)** Inventory becomes a highly contended aggregate during a flash sale.
-  - How would you reduce contention without allowing overselling?
-- **(S)** What is aggregate boundary trade-off?
-  - How would you decide?
-- **(L)** How would you design an aggregate?
-  - What trade-offs exist?
-- **(A)** How would you balance consistency, availability, and contention?
+**Q5.7 [S]** What is encapsulated state change, and how would you enforce it?
+
+**Q5.8 [S]** What is a lifecycle transition, and how would you model it?
+
+**Q5.9 [S]** How would you prevent invalid state in an Entity, and what would you check?
+
+**Q5.10 [S] (Scenario)** A domain service contains most business logic while entities expose only getters and setters.
+
+- **Q5.10.1:** How would you decide whether the model is anemic?
+- **Q5.10.2:** What would you move into the Entity, and what would you leave in the service?
+
+**Q5.11 [S]** How would you ensure an Entity's identity is stable across persistence, integration, and reporting boundaries?
+
+**Q5.12 [L] (Scenario)** You are designing an Entity's lifecycle for a long-lived domain concept.
+
+- **Q5.12.1:** What states would you model?
+- **Q5.12.2:** How would you keep the lifecycle understandable as it grows?
+
+**Q5.13 [A] (Scenario)** You must handle identity across multiple systems and bounded contexts.
+
+- **Q5.13.1:** How would you decide between shared, translated, and context-specific identities?
+- **Q5.13.2:** How would you handle identity conflicts when systems merge?
 
 ---
 
-## 17. Domain Behavior
+## 6. Value Objects
 
-- **(S)** What is a rich domain model?
-  - What is an anemic domain model?
-- **(S)** What is the difference between a Domain Service and Entity behavior?
-- **(S)** What is a Policy?
-  - What is a Specification?
-- **(S)** How would you reuse business rules?
-  - What patterns would you use?
-- **(S)** A rule spans two candidate aggregate roots.
-  - Would you merge them, use eventual consistency, or redesign the invariant?
-- **(S)** How would you recognize accidental complexity?
-  - What would you simplify?
-- **(L)** How would you design domain behavior?
-  - What principles would you follow?
-- **(A)** How would you govern domain behavior across a codebase?
+**Q6.1 [J]** What is a Value Object, and what is equality by value?
 
----
+**Q6.2 [M]** Why should Value Objects be immutable, and how would you enforce immutability?
 
-## 18. Application Layer
+**Q6.3 [M]** What is validation at creation, and why does it matter?
 
-- **(S)** What is use-case orchestration?
-  - What does it coordinate?
-- **(S)** How would you load and save aggregates?
-  - What would you avoid?
-- **(S)** Where should transaction boundaries be?
-  - Why?
-- **(S)** How would you call external systems through abstractions?
-  - What would you abstract?
-- **(S)** How would you keep business decisions in the domain model?
-  - What would you avoid in the application layer?
-- **(S)** A team puts business rules in controllers.
-  - What would you change?
-- **(S)** One request makes synchronous calls through six bounded contexts.
-  - How would you redesign the interaction and failure handling?
-- **(L)** How would you design an application layer?
-  - What responsibilities would it have?
-- **(A)** How would you govern application layer design?
+**Q6.4 [S]** What is primitive obsession, and how would you replace it with Value Objects?
+
+**Q6.5 [S]** What is defensive copying, and when is it needed?
+
+**Q6.6 [S]** When would you use a C# record for a Value Object, and when would you use a class or struct?
+
+**Q6.7 [S] (Scenario)** A `Money` type is represented by decimal values throughout the codebase.
+
+- **Q6.7.1:** How would you model currency, rounding, equality, and validation?
+- **Q6.7.2:** How would you migrate existing call sites without breaking behavior?
+
+**Q6.8 [S]** What is Value Object validation, and where would you validate?
+
+**Q6.9 [S]** How would you model a `Money` type in C#, including currency, rounding, equality, and validation?
+
+**Q6.10 [L] (Scenario)** You are designing a Value Object library shared across a domain.
+
+- **Q6.10.1:** What principles would you follow?
+- **Q6.10.2:** How would you keep the library small and stable over time?
+
+**Q6.11 [A] (Scenario)** You are governing Value Object usage across a codebase.
+
+- **Q6.11.1:** What would you standardize, and what would you leave to teams?
+- **Q6.11.2:** How would you detect drift or ad-hoc reintroduction of primitives?
 
 ---
 
-## 19. Repository & Unit of Work
+## 7. Aggregates & Aggregate Roots
 
-- **(S)** What is a Repository?
-  - What is a Unit of Work?
-- **(S)** Why should repositories operate on aggregate roots?
-  - What happens if they don't?
-- **(S)** What is a specific repository?
-  - What is a generic repository?
-- **(S)** What are query needs outside aggregate repositories?
-  - How would you address them?
-- **(S)** What is the Unit of Work responsibility?
-  - How does `DbContext` relate?
-- **(S)** Is a repository abstraction always necessary?
-  - What are the trade-offs?
-- **(S)** A repository returns partially initialized aggregates for performance.
-  - What correctness risks does this create, and what alternatives would you consider?
-- **(L)** How would you design persistence?
-  - What would you abstract?
-- **(A)** How would you govern persistence across a platform?
+**Q7.1 [J]** What is an Aggregate, and what is an Aggregate Root?
 
----
+**Q7.2 [M]** What is a consistency boundary, and why does it matter?
 
-## 20. Domain Events & Integration Events
+**Q7.3 [M]** Why is the Aggregate Root the entry point for state changes, and what happens if you bypass it?
 
-- **(S)** What is an in-process domain event?
-  - What is a cross-boundary integration event?
-- **(S)** What is the difference?
-  - Why does it matter?
-- **(S)** What are side effects outside aggregates?
-  - How would you handle them?
-- **(S)** The database transaction commits, but the integration event is never published.
-  - How would you close the failure window?
-- **(S)** What is an Outbox?
-  - How would you implement it?
-- **(S)** A message broker redelivers a payment event and the customer is charged twice.
-  - How would you make processing safe?
-- **(S)** An event handler fails after completing one of several side effects.
-  - How would you design retries and compensation?
-- **(L)** How would you design event-driven architecture?
-- **(A)** How would you govern event contracts across a platform?
+**Q7.4 [S]** How are invariants enforced inside an Aggregate, and what would you check?
 
----
+**Q7.5 [S]** Why should Aggregates reference other Aggregates by identity, and what problems does direct reference cause?
 
-## 21. Persistence with EF Core
+**Q7.6 [S]** How do you choose the Aggregate Root, and what factors matter?
 
-- **(S)** What is persistence ignorance?
-  - How practical is it?
-- **(S)** How would you map private fields and constructors?
-  - What would you do?
-- **(S)** How would you map Value Objects as owned or complex types?
-  - What are the trade-offs?
-- **(S)** How would you map aggregates with navigation control?
-  - What would you configure?
-- **(S)** How does `DbContext` act as Unit of Work?
-  - What does it provide?
-- **(S)** What are repository abstraction trade-offs with EF Core?
-  - When would you use one?
-- **(S)** EF Core materializes an entity in a state its public API would never allow.
-  - How would you protect invariants without preventing persistence?
-- **(S)** Loading one aggregate produces hundreds of SQL queries.
-  - How would you diagnose its boundary and EF Core mapping?
-- **(S)** How would you handle N+1 queries?
-  - What would you change?
-- **(L)** How would you design EF Core persistence for a domain model?
-- **(A)** How would you balance domain purity with EF Core constraints?
+**Q7.7 [S]** What are transactional invariants, and how would you enforce them?
+
+**Q7.8 [S]** Why should Aggregates be small, and what happens if they are large?
+
+**Q7.9 [S]** How do you avoid direct modification of child entities, and what would you do instead?
+
+**Q7.10 [S] (Scenario)** An `Order` contains lines, discounts, payment status, shipment state, and customer details.
+
+- **Q7.10.1:** Which concepts belong in the Aggregate, and which should be separate?
+- **Q7.10.2:** How would you reorganize the model?
+
+**Q7.11 [S] (Scenario)** A business rule spans two candidate Aggregate Roots.
+
+- **Q7.11.1:** Would you merge them, use eventual consistency, or redesign the invariant?
+- **Q7.11.2:** What would you choose, and why?
+
+**Q7.12 [S] (Scenario)** A team creates one Aggregate per database table.
+
+- **Q7.12.1:** What questions would you ask to find the real consistency boundaries?
+
+**Q7.13 [S]** What is a God Aggregate, and how would you recognize and fix one?
+
+**Q7.14 [S]** How would you split an oversized Aggregate, and what would you consider?
+
+**Q7.15 [S] (Scenario)** A large Aggregate takes seconds to load for every command.
+
+- **Q7.15.1:** How would you decide whether to split it or optimize persistence?
+- **Q7.15.2:** What would you do first?
+
+**Q7.16 [S] (Scenario)** Inventory becomes a highly contended Aggregate during a flash sale.
+
+- **Q7.16.1:** How would you reduce contention without allowing overselling?
+- **Q7.16.2:** What patterns would you consider?
+
+**Q7.17 [S]** What is the aggregate boundary trade-off, and how would you decide?
+
+**Q7.18 [L] (Scenario)** You are designing Aggregate boundaries for a complex domain.
+
+- **Q7.18.1:** What trade-offs exist between invariants, transaction size, and contention?
+- **Q7.18.2:** How would you validate the boundaries in production?
+
+**Q7.19 [A] (Scenario)** You are balancing consistency, availability, and contention across a system.
+
+- **Q7.19.1:** Where would you relax consistency, and how would you explain it to the business?
+- **Q7.19.2:** How would you govern Aggregate design across teams?
 
 ---
 
-## 22. Testing Domain Models
+## 8. Domain Services & Business Rules
 
-- **(S)** How would you test aggregate invariants?
-  - What would you verify?
-- **(S)** How would you test Value Object equality?
-  - What would you check?
-- **(S)** How would you test an aggregate without infrastructure?
-  - What would you mock?
-- **(S)** How would you test an application layer with persistence boundaries?
-  - What would you verify?
-- **(S)** How would you test domain events?
-  - What would you assert?
-- **(S)** What is the difference between a domain behavior test and an integration test?
-  - When would you use each?
-- **(L)** How would you design a testing strategy for a DDD application?
-- **(A)** How would you govern testing across a DDD codebase?
+**Q8.1 [J]** What is a Domain Service, and when would you use one?
 
----
+**Q8.2 [M]** When does domain behavior not naturally belong to one entity or value object? Give an example.
 
-## 23. Aggregate Boundary Trade-offs
+**Q8.3 [S]** What is the difference between a Domain Service and entity behavior, and how would you decide?
 
-- **(S)** What is the trade-off between invariants and transaction size?
-  - How would you decide?
-- **(S)** What is the trade-off between consistency and availability?
-  - How would you decide?
-- **(S)** What is contention?
-  - How do hot aggregates cause it?
-- **(S)** What are large aggregate loading costs?
-  - How would you reduce them?
-- **(S)** How would you split aggregates safely?
-  - What would you consider?
-- **(S)** A simple administration screen uses aggregates, repositories, factories, specifications, and domain events.
-  - What would you remove?
-- **(S)** Inventory becomes a highly contended aggregate during a flash sale.
-  - How would you reduce contention without allowing overselling?
-- **(L)** How would you design aggregate boundaries?
-  - What trade-offs matter?
-- **(A)** How would you govern aggregate design across a platform?
+**Q8.4 [S]** What is the difference between a Domain Service and an Application Service, and where should business decisions live?
+
+**Q8.5 [S] (Scenario)** A business rule requires data from an external credit service before an order can be approved.
+
+- **Q8.5.1:** Where should the rule and external call live?
+- **Q8.5.2:** How would you separate the business decision from the integration concern?
+
+**Q8.6 [S]** What is a Policy, and what is a Specification?
+
+**Q8.7 [S]** How would you reuse business rules, and what patterns would you use?
+
+**Q8.8 [S] (Scenario)** A rule spans two candidate Aggregate Roots.
+
+- **Q8.8.1:** Would you merge them, use eventual consistency, or redesign the invariant?
+
+**Q8.9 [S]** How would you recognize accidental complexity, and what would you simplify?
+
+**Q8.10 [L] (Scenario)** You are designing a Domain Service for a complex rule.
+
+- **Q8.10.1:** What responsibilities would it have, and what would you keep out of it?
+- **Q8.10.2:** How would you keep it testable?
+
+**Q8.11 [A] (Scenario)** You are governing Domain Service usage across a codebase.
+
+- **Q8.11.1:** What would you standardize, and what would you leave to team judgment?
+- **Q8.11.2:** How would you prevent Domain Services from becoming anemic-domain workarounds?
 
 ---
 
-## 24. Consistency Across Aggregates
+## 9. Application, Domain & Infrastructure Layers
 
-- **(S)** What is eventual consistency?
-  - When is it acceptable?
-- **(S)** What is optimistic concurrency?
-  - How would you implement it?
-- **(S)** What is a version token?
-  - How would you use it?
-- **(S)** What is conflict handling?
-  - How would you resolve conflicts?
-- **(S)** What is a compensating business action?
-  - When would you use one?
-- **(S)** Two users update the same aggregate and one silently overwrites the other.
-  - How would you detect and handle the conflict?
-- **(S)** A process requires immediate consistency across geographically distributed services.
-  - How would you challenge or reshape the requirement?
-- **(L)** How would you design for cross-aggregate consistency?
-- **(A)** How would you govern consistency across bounded contexts?
+**Q9.1 [J]** What is the Application layer, the Domain layer, and the Infrastructure layer?
 
----
+**Q9.2 [M]** What is use-case orchestration, and where does it live?
 
-## 25. Reliable Event Publication
+**Q9.3 [M]** What are transaction boundaries, and where should they be?
 
-- **(S)** What is the failure window between database commit and message publication?
-  - How would you close it?
-- **(S)** What is a Transactional Outbox?
-  - How would you implement it?
-- **(S)** What is an Inbox?
-  - What is deduplication?
-- **(S)** What is an idempotent consumer?
-  - How would you implement one?
-- **(S)** An outbox table grows quickly and publishing falls behind.
-  - How would you investigate throughput, ordering, retention, and retries?
-- **(S)** A message broker redelivers a payment event and the customer is charged twice.
-  - How would you make processing safe?
-- **(L)** How would you design reliable event publication?
-- **(A)** How would you govern event delivery across a platform?
+**Q9.4 [S]** How would you call external systems through abstractions, and what would you abstract?
 
----
+**Q9.5 [S]** How would you keep business decisions in the domain model, and what would you avoid in the Application layer?
 
-## 26. Long-Running Business Processes
+**Q9.6 [S] (Scenario)** A team puts business rules in controllers.
 
-- **(S)** What is a Process Manager?
-  - What is a Saga?
-- **(S)** What is workflow state?
-  - How would you model it?
-- **(S)** What are timeouts?
-  - How would you handle them?
-- **(S)** What is compensation?
-  - When would you use it?
-- **(S)** What is the difference between business failure and technical failure?
-  - How would you handle each?
-- **(S)** A long-running saga remains stuck after one service becomes unavailable.
-  - What state, timeout, retry, and recovery information is required?
-- **(L)** How would you design a long-running business process?
-- **(A)** How would you govern Sagas across a platform?
+- **Q9.6.1:** What would you change?
+- **Q9.6.2:** How would you make the change incrementally?
+
+**Q9.7 [S]** What is use-case orchestration, and what does it coordinate?
+
+**Q9.8 [S]** How would you load and save Aggregates, and what would you avoid?
+
+**Q9.9 [S]** Where should transaction boundaries be, and why?
+
+**Q9.10 [S] (Scenario)** One request makes synchronous calls through six bounded contexts.
+
+- **Q9.10.1:** How would you redesign the interaction and failure handling?
+- **Q9.10.2:** What would you change?
+
+**Q9.11 [L] (Scenario)** You are designing an Application layer for a DDD system.
+
+- **Q9.11.1:** What responsibilities would it have, and what dependencies would it be allowed?
+- **Q9.11.2:** How would you keep it thin?
+
+**Q9.12 [A] (Scenario)** You are enforcing layer boundaries across a codebase.
+
+- **Q9.12.1:** What would you enforce, and how?
+- **Q9.12.2:** How would you handle legacy code that violates the boundaries?
 
 ---
 
-## 27. CQRS
+## 10. Repositories & Persistence Abstraction
 
-- **(S)** What is CQRS?
-  - What problem does it solve?
-- **(S)** What are separate command and query models?
-  - Why separate them?
-- **(S)** What are read models outside aggregate repositories?
-  - How would you build one?
-- **(S)** When is CQRS useful?
-  - When is it not?
-- **(S)** What are the operational and consistency costs?
-  - How would you manage them?
-- **(S)** Can you do DDD without CQRS?
-  - How?
-- **(S)** A reporting screen joins data from five bounded contexts.
-  - Should it call every service synchronously, share a database, or build a read model?
-- **(L)** How would you design a CQRS architecture?
-- **(A)** How would you govern CQRS across a platform?
+**Q10.1 [J]** What is a Repository, and what does it provide?
 
----
+**Q10.2 [M]** Why should Repositories provide collection-like access to Aggregate Roots, and what does that mean?
 
-## 28. Event Sourcing
+**Q10.3 [S]** What is persistence abstraction, and why is it important?
 
-- **(S)** What is Event Sourcing?
-  - How does it differ from state storage?
-- **(S)** How does aggregate rehydration work?
-  - What is a snapshot?
-- **(S)** What is event schema evolution?
-  - How would you handle it?
-- **(S)** What is auditability?
-  - What is temporal query?
-- **(S)** When is Event Sourcing unjustified?
-  - What would you use instead?
-- **(S)** What is the difference between Event Sourcing and Domain Events?
-  - How do they relate?
-- **(S)** A core workflow needs complete audit history.
-  - How would you choose among audit records, domain events, and event sourcing?
-- **(L)** How would you design an Event Sourcing architecture?
-- **(A)** How would you govern Event Sourcing across a platform?
+**Q10.4 [S]** Should you have a Repository per Aggregate Root, and why or why not?
 
----
+**Q10.5 [S]** What is a generic repository, and what are its limitations?
 
-## 29. Bounded-Context Integration
+**Q10.6 [S]** Is a Repository abstraction always necessary when using EF Core, and what are the trade-offs?
 
-- **(S)** What is synchronous API integration?
-  - What is asynchronous event integration?
-- **(S)** What is translation at context boundaries?
-  - Why does it matter?
-- **(S)** What is contract ownership?
-  - What is versioning?
-- **(S)** How do you avoid shared domain models?
-  - What problems do they cause?
-- **(S)** How would you handle partial failure?
-  - What would you design?
-- **(S)** Two services share the same domain assembly to avoid duplication.
-  - What coupling and deployment problems can result?
-- **(S)** An integration event schema must change while old consumers remain deployed.
-  - How would you evolve the contract?
-- **(L)** How would you design bounded-context integration?
-- **(A)** How would you govern contracts across bounded contexts?
+**Q10.7 [S]** How does `DbContext` relate to the Repository and Unit of Work patterns, and what would you use?
+
+**Q10.8 [S]** What is a query need outside Aggregate Repositories, and how would you address it?
+
+**Q10.9 [S] (Scenario)** A Repository returns partially initialized Aggregates for performance.
+
+- **Q10.9.1:** What correctness risks does this create?
+- **Q10.9.2:** What alternatives would you consider?
+
+**Q10.10 [S]** What is a specific Repository, and what is a generic Repository?
+
+**Q10.11 [S]** What are query needs outside Aggregate Repositories, and how would you address them?
+
+**Q10.12 [S]** What is the Unit of Work responsibility, and how does `DbContext` relate?
+
+**Q10.13 [L] (Scenario)** You are designing a persistence architecture for a DDD system.
+
+- **Q10.13.1:** What would you abstract, and what would you leave concrete?
+- **Q10.13.2:** How would you keep the design testable?
+
+**Q10.14 [A] (Scenario)** You are governing persistence across a platform.
+
+- **Q10.14.1:** What would you standardize, and what would you leave local?
+- **Q10.14.2:** How would you handle teams with different persistence needs?
 
 ---
 
-## 30. Performance & Persistence
+## 11. Domain Events & Integration Events
 
-- **(S)** What is an N+1 query?
-  - How would you detect it?
-- **(S)** What is accidental graph loading?
-  - How would you prevent it?
-- **(S)** What is command-side optimization?
-  - What is query-side optimization?
-- **(S)** What is projection-based reads?
-  - When would you use them?
-- **(S)** What is EF Core tracking?
-  - How does it affect performance?
-- **(S)** What is transaction scope?
-  - How would you manage it?
-- **(S)** What is chatty aggregate persistence?
-  - How would you avoid it?
-- **(S)** Loading one aggregate produces hundreds of SQL queries.
-  - How would you diagnose its boundary and EF Core mapping?
-- **(L)** How would you optimize a DDD application?
-- **(A)** How would you govern performance across a DDD platform?
+**Q11.1 [J]** What is a Domain Event, and what does it represent?
 
----
+**Q11.2 [M]** Why use past-tense domain language, and what does it communicate?
 
-## 31. Domain Model Troubleshooting
+**Q11.3 [M]** What is a meaningful fact, and how would you identify one?
 
-- **(S)** What are invariants enforced only in controllers?
-  - Why is that a problem?
-- **(S)** What are public setters?
-  - What is persistence leakage?
-- **(S)** What is a God aggregate?
-  - How would you recognize and fix one?
-- **(S)** What are generic repository limitations?
-- **(S)** What are domain events used as hidden control flow?
-  - What problems does this cause?
-- **(S)** What is excessive abstraction around simple rules?
-  - How would you simplify?
-- **(S)** EF Core materializes an entity in a state its public API would never allow.
-  - How would you protect invariants without preventing persistence?
-- **(L)** How would you troubleshoot a domain model?
-- **(A)** How would you govern domain model quality?
+**Q11.4 [S]** What is an in-process Domain Event, and what is a cross-boundary Integration Event, and how do they differ?
 
----
+**Q11.5 [S]** What are side effects outside Aggregates, and how would you handle them?
 
-## 32. Security-Relevant Domain Rules
+**Q11.6 [S] (Scenario)** The database transaction commits, but the integration event is never published.
 
-- **(S)** What is authorization policy?
-  - What is a business invariant?
-  - How do they differ?
-- **(S)** How is tenant ownership a domain boundary?
-  - How would you enforce it?
-- **(S)** How would you prevent state changes outside aggregate rules?
-- **(S)** Authorization rules differ by bounded context and include business state.
-  - Which checks belong at the edge, application layer, and domain model?
-- **(L)** How would you design security-relevant domain rules?
-- **(A)** How would you govern security across a DDD application?
+- **Q11.6.1:** How would you close the failure window?
+- **Q11.6.2:** What would you implement?
+
+**Q11.7 [S] (Scenario)** A Domain Event handler changes another Aggregate inside the original transaction and creates deadlocks.
+
+- **Q11.7.1:** What would you reconsider about the design?
+
+**Q11.8 [S]** What are Domain Events used as hidden control flow, and what problems does this cause?
+
+**Q11.9 [S]** What is the difference between a Domain Event and an Integration Event, and why does it matter?
+
+**Q11.10 [S] (Scenario)** An event handler fails after completing one of several side effects.
+
+- **Q11.10.1:** How would you design retries and compensation?
+- **Q11.10.2:** What would you change?
+
+**Q11.11 [L] (Scenario)** You are designing a Domain Event architecture.
+
+- **Q11.11.1:** How would you handle publication, ordering, and failure?
+- **Q11.11.2:** What would you standardize across the codebase?
+
+**Q11.12 [A] (Scenario)** You are evolving event schemas across bounded contexts.
+
+- **Q11.12.1:** How would you handle versioning, deprecation, and compatibility?
+- **Q11.12.2:** How would you govern the contracts across teams?
 
 ---
 
-## 33. Collaborative Domain Discovery
+## 12. Reliable Event Publication & Cross-Aggregate Consistency
 
-- **(S)** How would you collaborate with domain experts?
-  - What would you do?
-- **(S)** What is Event Storming?
-  - How would you run a session?
-- **(S)** What are commands?
-  - What are events?
-  - What are policies?
-  - What are hotspots?
-- **(S)** How would you model uncertainty explicitly?
-  - Why does it matter?
-- **(L)** How would you lead domain discovery?
-- **(A)** How would you scale domain discovery across an organization?
+**Q12.1 [S]** What is the failure window between database commit and message publication, and how would you close it?
 
----
+**Q12.2 [S]** What is a Transactional Outbox, and how would you implement it?
 
-## 34. Boundary Design
+**Q12.3 [S]** What is an Inbox, and what is deduplication?
 
-- **(S)** What factors influence boundary design?
-  - Language, ownership, change cadence, consistency?
-- **(S)** What is a business capability boundary?
-  - How would you identify one?
-- **(S)** Why avoid boundaries based only on tables or technical layers?
-  - What would you do instead?
-- **(S)** How do bounded contexts evolve?
-  - What would trigger a change?
-- **(S)** Multiple teams modify a shared `Customer` library and block one another.
-  - How would you use context mapping and ownership to reduce coupling?
-- **(L)** How would you design boundaries?
-  - What trade-offs matter?
-- **(A)** How would you govern boundaries across an enterprise?
+**Q12.4 [S]** What is an idempotent consumer, and how would you implement one?
 
----
+**Q12.5 [S] (Scenario)** An outbox table grows quickly and publishing falls behind.
 
-## 35. Core-Domain Strategy
+- **Q12.5.1:** How would you investigate throughput, ordering, retention, and retries?
+- **Q12.5.2:** What would you change?
 
-- **(S)** How would you identify differentiating business capability?
-  - What would you look for?
-- **(S)** How would you concentrate design effort on the core domain?
-  - What would you deprioritize?
-- **(S)** How would you buy or simplify generic subdomains?
-  - What would you consider?
-- **(S)** A legacy monolith has one shared database and unclear domain boundaries.
-  - What migration sequence would you choose?
-- **(L)** How would you design a core-domain strategy?
-- **(A)** How would you govern core-domain investment?
+**Q12.6 [S] (Scenario)** A message broker redelivers a payment event, and the customer is charged twice.
 
----
+- **Q12.6.1:** How would you make processing safe?
+- **Q12.6.2:** How would you audit for prior duplicate processing?
 
-## 36. Distributed Business Invariants
+**Q12.7 [S]** What is eventual consistency, and when is it acceptable?
 
-- **(S)** How would you decide which invariants require immediate consistency?
-  - What factors matter?
-- **(S)** How would you redesign impossible cross-service transactions?
-  - What alternatives exist?
-- **(S)** What is a reservation model?
-  - What is a confirmation model?
-  - What is a compensation model?
-- **(S)** A business requests zero duplicate processing, zero lost events, and immediate global consistency.
-  - How would you explain and design for the real guarantees available?
-- **(L)** How would you design distributed invariants?
-- **(A)** How would you govern consistency across an enterprise?
+**Q12.8 [S]** What is optimistic concurrency, and how would you implement it?
+
+**Q12.9 [S]** What is a version token, and how would you use it?
+
+**Q12.10 [S]** What is conflict handling, and how would you resolve conflicts?
+
+**Q12.11 [S]** What is a compensating business action, and when would you use one?
+
+**Q12.12 [S] (Scenario)** Two users update the same Aggregate and one silently overwrites the other.
+
+- **Q12.12.1:** How would you detect and handle the conflict?
+- **Q12.12.2:** What would you change?
+
+**Q12.13 [S] (Scenario)** A process requires immediate consistency across geographically distributed services.
+
+- **Q12.13.1:** How would you challenge or reshape the requirement?
+- **Q12.13.2:** What design would you propose?
+
+**Q12.14 [L] (Scenario)** You are designing for cross-Aggregate consistency across a system.
+
+- **Q12.14.1:** How would you decide between immediate and eventual consistency?
+- **Q12.14.2:** How would you make the trade-off visible to stakeholders?
+
+**Q12.15 [A] (Scenario)** You are governing consistency across bounded contexts.
+
+- **Q12.15.1:** What policies would you set?
+- **Q12.15.2:** How would you audit adherence?
 
 ---
 
-## 37. Integration Contract Evolution
+## 13. Long-Running Processes & Sagas
 
-- **(S)** What is a backward-compatible API?
-  - What is a backward-compatible event?
-- **(S)** What is a tolerant consumer?
-  - Why is it important?
-- **(S)** What is event versioning?
-  - How would you implement it?
-- **(S)** What is replay?
-  - What are migration implications?
-- **(S)** An integration event schema must change while old consumers remain deployed.
-  - How would you evolve the contract?
-- **(L)** How would you design contract evolution?
-- **(A)** How would you govern contracts across a platform?
+**Q13.1 [S]** What is a Process Manager, and what is a Saga?
 
----
+**Q13.2 [S]** What is workflow state, and how would you model it?
 
-## 38. Legacy Modernization
+**Q13.3 [S]** What are timeouts, and how would you handle them?
 
-- **(S)** How would you identify implicit domain boundaries?
-  - What would you look for?
-- **(S)** What are characterization tests?
-  - When would you use them?
-- **(S)** What is an Anti-Corruption Layer around a legacy model?
-  - How would you implement it?
-- **(S)** What is incremental extraction into modules?
-  - How would you sequence it?
-- **(S)** What is a Strangler migration?
-  - When would you use it?
-- **(S)** A legacy monolith has one shared database and unclear domain boundaries.
-  - What migration sequence would you choose?
-- **(L)** How would you modernize a legacy system with DDD?
-- **(A)** How would you govern modernization across an enterprise?
+**Q13.4 [S]** What is compensation, and when would you use it?
+
+**Q13.5 [S]** What is the difference between business failure and technical failure, and how would you handle each?
+
+**Q13.6 [S] (Scenario)** A long-running Saga remains stuck after one service becomes unavailable.
+
+- **Q13.6.1:** What state, timeout, retry, and recovery information is required?
+- **Q13.6.2:** How would you diagnose and recover it?
+
+**Q13.7 [S] (Scenario)** A Saga needs to compensate for a partial success.
+
+- **Q13.7.1:** How would you design the compensation?
+- **Q13.7.2:** How would you test it?
+
+**Q13.8 [L] (Scenario)** You are designing a long-running business process across several services.
+
+- **Q13.8.1:** How would you model workflow state and failure paths?
+- **Q13.8.2:** How would you handle partial failures and retries?
+
+**Q13.9 [A] (Scenario)** You are governing Sagas across a platform.
+
+- **Q13.9.1:** What conventions would you standardize?
+- **Q13.9.2:** How would you measure operational health?
 
 ---
 
-## 39. Domain Model Quality
+## 14. CQRS & Event Sourcing
 
-- **(S)** What is model usefulness over pattern compliance?
-  - Why does it matter?
-- **(S)** What is a behavior-rich model without artificial complexity?
-  - How would you achieve it?
-- **(S)** How would you recognize accidental complexity?
-  - What would you simplify?
-- **(S)** When would you choose transaction scripts over a rich domain model?
-  - What factors matter?
-- **(S)** A simple administration screen uses aggregates, repositories, factories, specifications, and domain events.
-  - What would you remove?
-- **(L)** How would you ensure domain model quality?
-- **(A)** How would you govern domain model quality across a platform?
+**Q14.1 [S]** What is CQRS, and what problem does it solve?
 
----
+**Q14.2 [S]** What are separate command and query models, and why separate them?
 
-## 40. Testing Strategy
+**Q14.3 [S]** What are read models outside Aggregate Repositories, and how would you build one?
 
-- **(S)** How would you test domain behavior?
-  - What would you cover?
-- **(S)** How would you test application and persistence integration?
-  - What would you verify?
-- **(S)** What are contract tests between contexts?
-  - When would you use them?
-- **(S)** How would you test message idempotency?
-  - How would you test failure paths?
-- **(S)** What is the difference between a domain behavior test and an integration test?
-  - When would you use each?
-- **(L)** How would you design a testing strategy?
-- **(A)** How would you govern testing across a DDD platform?
+**Q14.4 [S]** When is CQRS useful, and when is it not?
 
----
+**Q14.5 [S]** What are the operational and consistency costs, and how would you manage them?
 
-## 41. Production Operability
+**Q14.6 [S]** Can you do DDD without CQRS, and how?
 
-- **(S)** What is correlation across domain events?
-  - What is causation?
-- **(S)** How would you observe a long-running process?
-  - What would you monitor?
-- **(S)** What are safe retries?
-  - What is poison-message handling?
-- **(S)** How would you diagnose concurrency conflicts?
-  - What would you look for?
-- **(S)** A long-running saga remains stuck after one service becomes unavailable.
-  - What state, timeout, retry, and recovery information is required?
-- **(L)** How would you design production operability for a DDD application?
-- **(A)** How would you govern operability across a platform?
+**Q14.7 [S] (Scenario)** A reporting screen joins data from five bounded contexts.
 
----
+- **Q14.7.1:** Should it call every service synchronously, share a database, or build a read model?
+- **Q14.7.2:** What would you choose, and why?
 
-## 42. Strategic Architecture
+**Q14.8 [S]** What is Event Sourcing, and how does it differ from state storage?
 
-- **(S)** What is an enterprise context map?
-  - How would you create one?
-- **(S)** What is bounded-context ownership by teams?
-  - How would you assign it?
-- **(S)** What is Conway's Law?
-  - How does it relate to boundaries?
-- **(S)** What is governance of shared language?
-  - What is contract governance?
-- **(S)** Multiple teams modify a shared `Customer` library and block one another.
-  - How would you use context mapping and ownership to reduce coupling?
-- **(L)** How would you design a strategic architecture?
-- **(A)** How would you govern strategic architecture across an enterprise?
+**Q14.9 [S]** How does Aggregate rehydration work, and what is a snapshot?
+
+**Q14.10 [S]** What is event schema evolution, and how would you handle it?
+
+**Q14.11 [S]** What is auditability, and what is temporal query?
+
+**Q14.12 [S]** When is Event Sourcing unjustified, and what would you use instead?
+
+**Q14.13 [S]** What is the difference between Event Sourcing and Domain Events, and how do they relate?
+
+**Q14.14 [S] (Scenario)** A core workflow needs complete audit history.
+
+- **Q14.14.1:** How would you choose among audit records, Domain Events, and Event Sourcing?
+- **Q14.14.2:** What would you recommend?
+
+**Q14.15 [L] (Scenario)** You are designing a CQRS architecture for a complex domain.
+
+- **Q14.15.1:** How would you separate command and query paths?
+- **Q14.15.2:** How would you handle consistency between the two?
+
+**Q14.16 [L] (Scenario)** You are designing an Event Sourcing architecture.
+
+- **Q14.16.1:** How would you handle projections, snapshots, and schema evolution?
+- **Q14.16.2:** How would you keep the design operable?
+
+**Q14.17 [A] (Scenario)** You are governing CQRS and Event Sourcing across a platform.
+
+- **Q14.17.1:** Where would you allow them, and where would you discourage them?
+- **Q14.17.2:** How would you measure whether they are helping?
 
 ---
 
-## 43. Deployment-Boundary Decisions
+## 15. Bounded-Context Integration
 
-- **(S)** What is the difference between a bounded context and a deployable service?
-  - How would you decide?
-- **(S)** What is a modular monolith?
-  - What is a microservice?
-  - What are the trade-offs?
-- **(S)** What is independent deployment?
-  - What is operational cost?
-- **(S)** What is a distributed monolith?
-  - How would you avoid it?
-- **(S)** A company wants one microservice per bounded context.
-  - What evidence would you require before making each context independently deployable?
-- **(L)** How would you decide deployment boundaries?
-- **(A)** How would you govern deployment architecture?
+**Q15.1 [S]** What is synchronous API integration, and what is asynchronous event integration?
 
----
+**Q15.2 [S]** What is translation at context boundaries, and why does it matter?
 
-## 44. Data Ownership
+**Q15.3 [S]** What is contract ownership, and what is versioning?
 
-- **(S)** What is database ownership per bounded context?
-  - Why does it matter?
-- **(S)** How would you handle cross-context reporting?
-  - What would you build?
-- **(S)** What is data duplication?
-  - What is eventual consistency?
-- **(S)** How would you avoid cross-service table access?
-  - What would you do instead?
-- **(S)** A reporting screen joins data from five bounded contexts.
-  - Should it call every service synchronously, share a database, or build a read model?
-- **(L)** How would you design data ownership?
-- **(A)** How would you govern data across an enterprise?
+**Q15.4 [S]** How do you avoid shared domain models, and what problems do they cause?
 
----
+**Q15.5 [S]** How would you handle partial failure, and what would you design?
 
-## 45. Integration Architecture
+**Q15.6 [S] (Scenario)** Two services share the same domain assembly to avoid duplication.
 
-- **(S)** What is API integration?
-  - What is event integration?
-  - What is batch integration?
-- **(S)** What is an Anti-Corruption Layer at an external boundary?
-  - How would you implement it?
-- **(S)** What are message ordering, duplication, and delivery guarantees?
-  - How would you handle each?
-- **(S)** What is contract schema compatibility governance?
-  - How would you implement it?
-- **(S)** One request makes synchronous calls through six bounded contexts.
-  - How would you redesign the interaction and failure handling?
-- **(L)** How would you design an integration architecture?
-- **(A)** How would you govern integration across a platform?
+- **Q15.6.1:** What coupling and deployment problems can result?
+- **Q15.6.2:** What would you change?
+
+**Q15.7 [S] (Scenario)** An integration event schema must change while old consumers remain deployed.
+
+- **Q15.7.1:** How would you evolve the contract?
+- **Q15.7.2:** How would you test the compatibility across versions?
+
+**Q15.8 [S] (Scenario)** A vendor model leaks into the core domain and changes frequently.
+
+- **Q15.8.1:** Where would you place translation and compatibility logic?
+- **Q15.8.2:** What would you change?
+
+**Q15.9 [L] (Scenario)** You are designing bounded-context integration for a platform.
+
+- **Q15.9.1:** How would you choose between synchronous and asynchronous integration for each boundary?
+- **Q15.9.2:** How would you keep the contracts stable?
+
+**Q15.10 [A] (Scenario)** You are governing contracts across bounded contexts.
+
+- **Q15.10.1:** What governance would you put in place?
+- **Q15.10.2:** How would you detect and handle drift?
 
 ---
 
-## 46. Consistency Architecture
+## 16. Distributed Invariants & Consistency Architecture
 
-- **(S)** What is a local ACID transaction?
-  - What can it cover?
-- **(S)** What is an Outbox?
-  - What is an idempotent consumer?
-- **(S)** What is a Saga?
-  - What is compensation?
-- **(S)** What is business acceptance of eventual consistency?
-  - How would you explain it?
-- **(S)** A business requests zero duplicate processing, zero lost events, and immediate global consistency.
-  - How would you explain and design for the real guarantees available?
-- **(L)** How would you design a consistency architecture?
-- **(A)** How would you govern consistency across an enterprise?
+**Q16.1 [S]** How would you decide which invariants require immediate consistency, and what factors matter?
 
----
+**Q16.2 [S]** How would you redesign impossible cross-service transactions, and what alternatives exist?
 
-## 47. DDD with .NET Architecture
+**Q16.3 [S]** What is a reservation model, a confirmation model, and a compensation model?
 
-- **(S)** How would you structure ASP.NET Core endpoints and application use cases?
-  - What would you avoid?
-- **(S)** How would you keep the domain model independent of web and persistence frameworks?
-  - What would you abstract?
-- **(S)** How would you persist aggregates with EF Core?
-  - What would you configure?
-- **(S)** How would you implement background workers and message handlers?
-  - What would you consider?
-- **(S)** What is Vertical Slice Architecture?
-  - How does it relate to domain boundaries?
-- **(S)** A team organizes code by controllers, services, and repositories across the entire system.
-  - What would you change?
-- **(L)** How would you design a .NET DDD architecture?
-- **(A)** How would you govern .NET DDD architecture across a platform?
+**Q16.4 [S] (Scenario)** A business requests zero duplicate processing, zero lost events, and immediate global consistency.
+
+- **Q16.4.1:** How would you explain and design for the real guarantees available?
+- **Q16.4.2:** What would you propose instead?
+
+**Q16.5 [S]** What is a local ACID transaction, and what can it cover?
+
+**Q16.6 [S]** What is an Outbox, and what is an idempotent consumer?
+
+**Q16.7 [S]** What is a Saga, and what is compensation?
+
+**Q16.8 [S]** What is business acceptance of eventual consistency, and how would you explain it?
+
+**Q16.9 [L] (Scenario)** You are designing distributed invariants for a system that spans multiple services.
+
+- **Q16.9.1:** How would you decide which invariants require immediate consistency?
+- **Q16.9.2:** How would you design for the invariants that can be eventually consistent?
+
+**Q16.10 [A] (Scenario)** You are governing consistency across an enterprise.
+
+- **Q16.10.1:** What policies would you set?
+- **Q16.10.2:** How would you measure effectiveness?
 
 ---
 
-## 48. Security & Tenancy Boundaries
+## 17. EF Core Persistence for DDD
 
-- **(S)** Where should authentication live?
-  - Why outside the domain model?
-- **(S)** Where should authorization happen?
-  - At application and domain boundaries?
-- **(S)** How would you enforce tenant data ownership?
-  - What would you implement?
-- **(S)** What are auditable domain decisions?
-  - How would you log them?
-- **(S)** Authorization rules differ by bounded context and include business state.
-  - Which checks belong at the edge, application layer, and domain model?
-- **(L)** How would you design security and tenancy boundaries?
-- **(A)** How would you govern security across an enterprise?
+**Q17.1 [S]** What is persistence ignorance, and how practical is it?
 
----
+**Q17.2 [S]** How would you map private fields and constructors, and what would you do?
 
-## 49. Evolution & Governance
+**Q17.3 [S]** How would you map Value Objects as owned or complex types, and what are the trade-offs?
 
-- **(S)** What is an Architecture Decision Record?
-  - Why is it important?
-- **(S)** What is a boundary test?
-  - What is a dependency test?
-- **(S)** What is contract testing in CI?
-  - How would you implement it?
-- **(S)** What is an incremental modernization roadmap?
-  - How would you create one?
-- **(S)** How would you measure whether DDD reduces change cost?
-  - What metrics would you use?
-- **(S)** Teams use DDD terminology but still organize code by controllers, services, and repositories across the entire system.
-  - What would you change first?
-- **(L)** How would you govern DDD evolution?
-- **(A)** How would you measure DDD success across an enterprise?
+**Q17.4 [S]** How would you map Aggregates with navigation control, and what would you configure?
 
----
+**Q17.5 [S]** How does `DbContext` act as Unit of Work, and what does it provide?
 
-## 50. Scenario-Based Questions — Modeling & Design Decisions
+**Q17.6 [S]** What are Repository abstraction trade-offs with EF Core, and when would you use one?
 
-**S1. Order Aggregate Boundary**
-An `Order` contains lines, discounts, payment status, shipment state, and customer details.
-- Which concepts belong in the aggregate, and which should be separate?
-- What would you change?
+**Q17.7 [S] (Scenario)** EF Core materializes an entity in a state its public API would never allow.
 
-**S2. Customer Meaning Across Contexts**
-Sales and Support use the word `Customer` differently.
-- Should they share one model, and how would you define the boundary?
-- What would you do?
+- **Q17.7.1:** How would you protect invariants without preventing persistence?
+- **Q17.7.2:** What would you change?
 
-**S3. Money Value Object**
-A `Money` type is represented by decimal values throughout the codebase.
-- How would you model currency, rounding, equality, and validation?
-- What would you change?
+**Q17.8 [S] (Scenario)** Loading one Aggregate produces hundreds of SQL queries.
 
-**S4. External Credit Service**
-A business rule requires data from an external credit service before an order can be approved.
-- Where should the rule and external call live?
-- What would you change?
+- **Q17.8.1:** How would you diagnose its boundary and EF Core mapping?
+- **Q17.8.2:** What would you change?
 
-**S5. Anemic Domain Model**
-A domain service contains most business logic while entities expose only getters and setters.
-- How would you decide whether the model is anemic?
-- What would you change?
+**Q17.9 [S]** How would you handle N+1 queries, and what would you change?
 
-**S6. One Aggregate Per Table**
-A team creates one aggregate per database table.
-- What questions would you ask to find the real consistency boundaries?
-- What would you change?
+**Q17.10 [L] (Scenario)** You are designing EF Core persistence for a rich domain model.
 
-**S7. Over-Engineered Admin Screen**
-A simple administration screen uses aggregates, repositories, factories, specifications, and domain events.
-- What would you remove?
-- What would you keep?
+- **Q17.10.1:** How would you structure mapping, tracking, and loading?
+- **Q17.10.2:** How would you keep the domain model testable?
 
-**S8. Invariant Spanning Aggregates**
-A rule spans two candidate aggregate roots.
-- Would you merge them, use eventual consistency, or redesign the invariant?
-- What would you choose?
+**Q17.11 [A] (Scenario)** You are balancing domain purity with EF Core constraints across a platform.
+
+- **Q17.11.1:** Where would you accept compromises, and where would you not?
+- **Q17.11.2:** How would you communicate those trade-offs to teams?
 
 ---
 
-## 51. Scenario-Based Questions — Debugging & Production Failures
+## 18. Testing DDD Applications
 
-**S9. Silent Overwrite**
-Two users update the same aggregate and one silently overwrites the other.
-- How would you detect and handle the conflict?
-- What would you change?
+**Q18.1 [S]** How would you test Aggregate invariants, and what would you verify?
 
-**S10. Missing Integration Event**
-The database transaction commits, but the integration event is never published.
-- How would you close the failure window?
-- What would you implement?
+**Q18.2 [S]** How would you test Value Object equality, and what would you check?
 
-**S11. Duplicate Payment**
-A message broker redelivers a payment event and the customer is charged twice.
-- How would you make processing safe?
-- What would you change?
+**Q18.3 [S]** How would you test an Aggregate without infrastructure, and what would you mock?
 
-**S12. Partial Side Effects**
-An event handler fails after completing one of several side effects.
-- How would you design retries and compensation?
-- What would you change?
+**Q18.4 [S]** How would you test an Application layer with persistence boundaries, and what would you verify?
 
-**S13. Hundreds of SQL Queries**
-Loading one aggregate produces hundreds of SQL queries.
-- How would you diagnose its boundary and EF Core mapping?
-- What would you fix?
+**Q18.5 [S]** How would you test Domain Events, and what would you assert?
 
-**S14. Deadlocks from Event Handler**
-A domain event handler changes another aggregate inside the original transaction and creates deadlocks.
-- What would you reconsider?
-- What would you change?
+**Q18.6 [S]** What is the difference between a domain behavior test and an integration test, and when would you use each?
 
-**S15. Invalid Entity Materialization**
-EF Core materializes an entity in a state its public API would never allow.
-- How would you protect invariants without preventing persistence?
-- What would you change?
+**Q18.7 [S]** What is the difference between a domain behavior test and an integration test, and when would you use each?
 
-**S16. Partial Aggregate Loading**
-A repository returns partially initialized aggregates for performance.
-- What correctness risks does this create, and what alternatives would you consider?
-- What would you change?
+**Q18.8 [L] (Scenario)** You are designing a testing strategy for a DDD application.
 
-**S17. Stuck Saga**
-A long-running saga remains stuck after one service becomes unavailable.
-- What state, timeout, retry, and recovery information is required?
-- What would you change?
+- **Q18.8.1:** What would you test at each level?
+- **Q18.8.2:** How would you keep the tests fast and stable?
+
+**Q18.9 [A] (Scenario)** You are governing testing across a DDD codebase.
+
+- **Q18.9.1:** What would you require, and what would you recommend?
+- **Q18.9.2:** How would you measure quality outcomes?
 
 ---
 
-## 52. Scenario-Based Questions — Integration, Performance & Scalability
+## 19. Performance & Persistence Optimization
 
-**S18. Flash Sale Contention**
-Inventory becomes a highly contended aggregate during a flash sale.
-- How would you reduce contention without allowing overselling?
-- What would you change?
+**Q19.1 [S]** What is an N+1 query, and how would you detect it?
 
-**S19. Large Aggregate Load**
-A large aggregate takes seconds to load for every command.
-- How would you decide whether to split it or optimize persistence?
-- What would you change?
+**Q19.2 [S]** What is accidental graph loading, and how would you prevent it?
 
-**S20. Cross-Context Reporting**
-A reporting screen joins data from five bounded contexts.
-- Should it call every service synchronously, share a database, or build a read model?
-- What would you choose?
+**Q19.3 [S]** What is command-side optimization, and what is query-side optimization?
 
-**S21. Shared Domain Assembly**
-Two services share the same domain assembly to avoid duplication.
-- What coupling and deployment problems can result?
-- What would you change?
+**Q19.4 [S]** What is projection-based reads, and when would you use them?
 
-**S22. Six Synchronous Calls**
-One request makes synchronous calls through six bounded contexts.
-- How would you redesign the interaction and failure handling?
-- What would you change?
+**Q19.5 [S]** What is EF Core tracking, and how does it affect performance?
 
-**S23. Event Schema Evolution**
-An integration event schema must change while old consumers remain deployed.
-- How would you evolve the contract?
-- What would you change?
+**Q19.6 [S]** What is transaction scope, and how would you manage it?
 
-**S24. Outbox Backlog**
-An outbox table grows quickly and publishing falls behind.
-- How would you investigate throughput, ordering, retention, and retries?
-- What would you change?
+**Q19.7 [S]** What is chatty Aggregate persistence, and how would you avoid it?
 
-**S25. Distributed Immediate Consistency**
-A process requires immediate consistency across geographically distributed services.
-- How would you challenge or reshape the requirement?
-- What would you design?
+**Q19.8 [S] (Scenario)** Loading one Aggregate produces hundreds of SQL queries.
+
+- **Q19.8.1:** How would you diagnose its boundary and EF Core mapping?
+- **Q19.8.2:** What would you change?
+
+**Q19.9 [L] (Scenario)** You are optimizing a DDD application that has performance issues.
+
+- **Q19.9.1:** How would you decide between changing the model and changing persistence?
+- **Q19.9.2:** How would you measure improvement?
+
+**Q19.10 [A] (Scenario)** You are governing performance across a DDD platform.
+
+- **Q19.10.1:** What would you standardize, and what would you leave local?
+- **Q19.10.2:** How would you detect regressions?
 
 ---
 
-## 53. Scenario-Based Questions — Senior & Architect Decisions
+## 20. Security & Tenancy Boundaries
 
-**S26. One Microservice Per Context**
-A company wants one microservice per bounded context.
-- What evidence would you require before making each context independently deployable?
-- What would you recommend?
+**Q20.1 [S]** What is authorization policy, and what is a business invariant, and how do they differ?
 
-**S27. Legacy Monolith Migration**
-A legacy monolith has one shared database and unclear domain boundaries.
-- What migration sequence would you choose?
-- What would you do first?
+**Q20.2 [S]** How is tenant ownership a domain boundary, and how would you enforce it?
 
-**S28. Shared Customer Library**
-Multiple teams modify a shared `Customer` library and block one another.
-- How would you use context mapping and ownership to reduce coupling?
-- What would you change?
+**Q20.3 [S]** How would you prevent state changes outside Aggregate rules?
 
-**S29. Vendor Model Leakage**
-A vendor model leaks into the core domain and changes frequently.
-- Where would you place translation and compatibility logic?
-- What would you change?
+**Q20.4 [S] (Scenario)** Authorization rules differ by bounded context and include business state.
 
-**S30. Complete Audit History**
-A core workflow needs complete audit history.
-- How would you choose among audit records, domain events, and event sourcing?
-- What would you recommend?
+- **Q20.4.1:** Which checks belong at the edge, application layer, and domain model?
+- **Q20.4.2:** How would you design the split?
 
-**S31. Impossible Guarantees**
-A business requests zero duplicate processing, zero lost events, and immediate global consistency.
-- How would you explain and design for the real guarantees available?
-- What would you recommend?
+**Q20.5 [S]** Where should authentication live, and why outside the domain model?
 
-**S32. CRUD Bounded Context**
-A bounded context has only straightforward CRUD behavior.
-- Would you use a rich domain model there?
-- What would you recommend?
+**Q20.6 [S]** Where should authorization happen, and at application and domain boundaries?
 
-**S33. DDD Terminology Without Boundaries**
-Teams use DDD terminology but still organize code by controllers, services, and repositories across the entire system.
-- What would you change first?
-- What would you do?
+**Q20.7 [S]** How would you enforce tenant data ownership, and what would you implement?
 
-**S34. Authorization Across Boundaries**
-Authorization rules differ by bounded context and include business state.
-- Which checks belong at the edge, application layer, and domain model?
-- What would you design?
+**Q20.8 [S]** What are auditable domain decisions, and how would you log them?
+
+**Q20.9 [L] (Scenario)** You are designing security and tenancy boundaries for a DDD system.
+
+- **Q20.9.1:** How would you enforce tenant isolation across bounded contexts?
+- **Q20.9.2:** How would you keep the domain model testable while enforcing security?
+
+**Q20.10 [A] (Scenario)** You are governing security across an enterprise DDD platform.
+
+- **Q20.10.1:** What would you standardize?
+- **Q20.10.2:** How would you measure compliance?
 
 ---
 
-## 54. Code Reading & Debugging
+## 21. Collaborative Discovery & Event Storming
 
-Read each snippet. What is wrong, and how would you fix it?
+**Q21.1 [S]** How would you collaborate with domain experts, and what would you do?
 
-**(S)** Anemic domain model
+**Q21.2 [S]** What is Event Storming, and how would you run a session?
+
+**Q21.3 [S]** What are commands, events, policies, and hotspots in an Event Storming session?
+
+**Q21.4 [S]** How would you model uncertainty explicitly, and why does it matter?
+
+**Q21.5 [S]** What is a session charter, and how would you write one?
+
+**Q21.6 [S]** How would you focus a session on risk and edge cases, and what would you explore?
+
+**Q21.7 [L] (Scenario)** You are leading a domain discovery effort for a complex system.
+
+- **Q21.7.1:** How would you structure the discovery work?
+- **Q21.7.2:** How would you validate the results before committing to a design?
+
+**Q21.8 [A] (Scenario)** You are scaling domain discovery across an organization.
+
+- **Q21.8.1:** What practices would you standardize?
+- **Q21.8.2:** How would you keep the discovered language consistent across teams?
+
+---
+
+## 22. Legacy Modernization & Boundary Evolution
+
+**Q22.1 [S]** How would you identify implicit domain boundaries in a legacy system, and what would you look for?
+
+**Q22.2 [S]** What are characterization tests, and when would you use them?
+
+**Q22.3 [S]** What is an Anti-Corruption Layer around a legacy model, and how would you implement it?
+
+**Q22.4 [S]** What is incremental extraction into modules, and how would you sequence it?
+
+**Q22.5 [S]** What is a Strangler migration, and when would you use it?
+
+**Q22.6 [S] (Scenario)** A legacy monolith has one shared database and unclear domain boundaries.
+
+- **Q22.6.1:** What migration sequence would you choose?
+- **Q22.6.2:** What would you do first?
+
+**Q22.7 [S]** How would you identify implicit domain boundaries in a legacy system, and what would you look for?
+
+**Q22.8 [L] (Scenario)** You are modernizing a legacy system using DDD.
+
+- **Q22.8.1:** How would you sequence the work without stopping delivery?
+- **Q22.8.2:** How would you measure progress?
+
+**Q22.9 [A] (Scenario)** You are governing modernization across an enterprise.
+
+- **Q22.9.1:** What standards would you set?
+- **Q22.9.2:** How would you handle teams that cannot move at the same pace?
+
+---
+
+## 23. Core-Domain Strategy & Investment
+
+**Q23.1 [S]** How would you identify differentiating business capability, and what would you look for?
+
+**Q23.2 [S]** How would you concentrate design effort on the core domain, and what would you deprioritize?
+
+**Q23.3 [S]** How would you buy or simplify generic subdomains, and what would you consider?
+
+**Q23.4 [S] (Scenario)** A legacy monolith has one shared database and unclear domain boundaries.
+
+- **Q23.4.1:** What migration sequence would you choose?
+
+**Q23.5 [L] (Scenario)** You are designing a core-domain strategy.
+
+- **Q23.5.1:** How would you decide where to invest modeling effort?
+- **Q23.5.2:** How would you communicate the strategy to the business?
+
+**Q23.6 [A] (Scenario)** You are governing core-domain investment across an enterprise.
+
+- **Q23.6.1:** How would you measure return on modeling investment?
+- **Q23.6.2:** How would you prevent every team from claiming to own a core domain?
+
+---
+
+## 24. Enterprise Architecture, Data Ownership & Deployment Boundaries
+
+**Q24.1 [S]** What is an enterprise Context Map, and how would you create one?
+
+**Q24.2 [S]** What is bounded-context ownership by teams, and how would you assign it?
+
+**Q24.3 [S]** What is Conway's Law, and how does it relate to boundaries?
+
+**Q24.4 [S]** What is governance of shared language, and what is contract governance?
+
+**Q24.5 [S] (Scenario)** Multiple teams modify a shared `Customer` library and block one another.
+
+- **Q24.5.1:** How would you use context mapping and ownership to reduce coupling?
+- **Q24.5.2:** What would you change first?
+
+**Q24.6 [S]** What is the difference between a bounded context and a deployable service, and how would you decide?
+
+**Q24.7 [S]** What is a modular monolith, and what is a microservice, and what are the trade-offs?
+
+**Q24.8 [S]** What is independent deployment, and what is operational cost?
+
+**Q24.9 [S]** What is a distributed monolith, and how would you avoid it?
+
+**Q24.10 [S] (Scenario)** A company wants one microservice per bounded context.
+
+- **Q24.10.1:** What evidence would you require before making each context independently deployable?
+- **Q24.10.2:** What would you recommend?
+
+**Q24.11 [S]** What is database ownership per bounded context, and why does it matter?
+
+**Q24.12 [S]** How would you handle cross-context reporting, and what would you build?
+
+**Q24.13 [S]** What is data duplication, and what is eventual consistency?
+
+**Q24.14 [S]** How would you avoid cross-service table access, and what would you do instead?
+
+**Q24.15 [S] (Scenario)** A reporting screen joins data from five bounded contexts.
+
+- **Q24.15.1:** Should it call every service synchronously, share a database, or build a read model?
+- **Q24.15.2:** What would you choose?
+
+**Q24.16 [L] (Scenario)** You are designing a strategic architecture across an enterprise.
+
+- **Q24.16.1:** How would you map contexts, assign ownership, and govern contracts?
+- **Q24.16.2:** How would you sequence adoption?
+
+**Q24.17 [L] (Scenario)** You are deciding deployment boundaries for a platform.
+
+- **Q24.17.1:** What evidence would justify a microservice?
+- **Q24.17.2:** What evidence would justify a modular monolith?
+
+**Q24.18 [L] (Scenario)** You are designing data ownership across bounded contexts.
+
+- **Q24.18.1:** How would you handle cross-context reads and reporting?
+- **Q24.18.2:** How would you manage data lifecycle and deletion?
+
+**Q24.19 [A] (Scenario)** You are governing strategic architecture across an enterprise.
+
+- **Q24.19.1:** What governance would you put in place?
+- **Q24.19.2:** How would you measure effectiveness?
+
+**Q24.20 [A] (Scenario)** You are governing deployment architecture across an enterprise.
+
+- **Q24.20.1:** What would you standardize, and what would you leave local?
+- **Q24.20.2:** How would you handle teams with very different operational capabilities?
+
+---
+
+## 25. Evolution & Governance
+
+**Q25.1 [S]** What is an Architecture Decision Record, and why is it important?
+
+**Q25.2 [S]** What is a boundary test, and what is a dependency test?
+
+**Q25.3 [S]** What is contract testing in CI, and how would you implement it?
+
+**Q25.4 [S]** What is an incremental modernization roadmap, and how would you create one?
+
+**Q25.5 [S]** How would you measure whether DDD reduces change cost, and what metrics would you use?
+
+**Q25.6 [S] (Scenario)** Teams use DDD terminology but still organize code by controllers, services, and repositories across the entire system.
+
+- **Q25.6.1:** What would you change first?
+- **Q25.6.2:** How would you sequence the change?
+
+**Q25.7 [S]** What is model usefulness over pattern compliance, and why does it matter?
+
+**Q25.8 [S]** What is a behavior-rich model without artificial complexity, and how would you achieve it?
+
+**Q25.9 [S]** How would you recognize accidental complexity, and what would you simplify?
+
+**Q25.10 [S]** When would you choose transaction scripts over a rich domain model, and what factors matter?
+
+**Q25.11 [L] (Scenario)** You are ensuring domain model quality across a codebase.
+
+- **Q25.11.1:** How would you evaluate quality?
+- **Q25.11.2:** How would you intervene when quality degrades?
+
+**Q25.12 [L] (Scenario)** You are governing DDD evolution across an organization.
+
+- **Q25.12.1:** What governance would you put in place?
+- **Q25.12.2:** How would you handle teams that resist?
+
+**Q25.13 [A] (Scenario)** You are measuring whether DDD is succeeding across an enterprise.
+
+- **Q25.13.1:** What outcomes would you measure?
+- **Q25.13.2:** How would you avoid vanity metrics?
+
+---
+
+## 26. Code Reading & Debugging
+
+For each snippet: state what the code does, identify what is wrong or risky, and propose the fix.
+
+**Q26.1 [S] (Code)** What is wrong with this model?
+
 ```csharp
 public class Order
 {
@@ -1199,7 +1061,10 @@ public class OrderService
 }
 ```
 
-**(S)** Public setters everywhere
+- **Q26.1.1:** Where should the behavior live?
+
+**Q26.2 [S] (Code)** What is wrong with this design?
+
 ```csharp
 public class Customer
 {
@@ -1209,7 +1074,10 @@ public class Customer
 }
 ```
 
-**(S)** Primitive obsession
+- **Q26.2.1:** What invariants are unprotected?
+
+**Q26.3 [S] (Code)** What is wrong with this model?
+
 ```csharp
 public class Order
 {
@@ -1218,7 +1086,10 @@ public class Order
 }
 ```
 
-**(S)** Mutable value object
+- **Q26.3.1:** What primitive obsession does it represent?
+
+**Q26.4 [S] (Code)** What is wrong with this Value Object?
+
 ```csharp
 public class Money
 {
@@ -1227,7 +1098,10 @@ public class Money
 }
 ```
 
-**(S)** God aggregate
+- **Q26.4.1:** How would you make it a proper Value Object?
+
+**Q26.5 [S] (Code)** What is wrong with this Aggregate?
+
 ```csharp
 public class Order
 {
@@ -1240,7 +1114,10 @@ public class Order
 }
 ```
 
-**(S)** Direct reference to another aggregate
+- **Q26.5.1:** What concepts should be separate?
+
+**Q26.6 [S] (Code)** What is wrong with this reference?
+
 ```csharp
 public class Order
 {
@@ -1248,7 +1125,10 @@ public class Order
 }
 ```
 
-**(S)** Repository per table
+- **Q26.6.1:** What problem does a direct reference create?
+
+**Q26.7 [S] (Code)** What is wrong with this repository?
+
 ```csharp
 public interface IOrderLineRepository
 {
@@ -1257,7 +1137,10 @@ public interface IOrderLineRepository
 }
 ```
 
-**(S)** Domain event before persistence
+- **Q26.7.1:** What is the correct level of abstraction?
+
+**Q26.8 [S] (Code)** What is wrong with this event dispatch?
+
 ```csharp
 public async Task Handle(CreateOrderCommand command)
 {
@@ -1267,7 +1150,10 @@ public async Task Handle(CreateOrderCommand command)
 }
 ```
 
-**(S)** Business rule in controller
+- **Q26.8.1:** What failure does this create?
+
+**Q26.9 [S] (Code)** What is wrong with this placement of business rules?
+
 ```csharp
 [HttpPost]
 public IActionResult PlaceOrder(OrderRequest request)
@@ -1278,7 +1164,10 @@ public IActionResult PlaceOrder(OrderRequest request)
 }
 ```
 
-**(S)** Generic repository with leaky abstraction
+- **Q26.9.1:** Where should the rule live?
+
+**Q26.10 [S] (Code)** What is wrong with this abstraction?
+
 ```csharp
 public interface IRepository<T>
 {
@@ -1290,7 +1179,10 @@ public interface IRepository<T>
 }
 ```
 
-**(S)** Invariant not enforced
+- **Q26.10.1:** What leaks through the interface?
+
+**Q26.11 [S] (Code)** What invariant is unprotected?
+
 ```csharp
 public class Account
 {
@@ -1302,7 +1194,10 @@ public class Account
 }
 ```
 
-**(S)** Domain event as hidden control flow
+- **Q26.11.1:** What rule is missing?
+
+**Q26.12 [S] (Code)** What problem does this pattern introduce?
+
 ```csharp
 public class Order
 {
@@ -1314,7 +1209,10 @@ public class Order
 }
 ```
 
-**(S)** No factory method
+- **Q26.12.1:** When could this be problematic?
+
+**Q26.13 [S] (Code)** What is wrong with this construction?
+
 ```csharp
 var order = new Order();
 order.Id = Guid.NewGuid();
@@ -1322,7 +1220,10 @@ order.Status = OrderStatus.Draft;
 order.Lines = new List<OrderLine>();
 ```
 
-**(S)** Cross-aggregate transaction
+- **Q26.13.1:** What would you do instead?
+
+**Q26.14 [S] (Code)** What is wrong with this transaction?
+
 ```csharp
 public async Task Handle(PlaceOrderCommand command)
 {
@@ -1334,7 +1235,10 @@ public async Task Handle(PlaceOrderCommand command)
 }
 ```
 
-**(S)** Missing idempotency
+- **Q26.14.1:** What consistency and coupling issues does it introduce?
+
+**Q26.15 [S] (Code)** What is missing here?
+
 ```csharp
 public async Task Handle(PaymentReceivedEvent evt)
 {
@@ -1344,7 +1248,10 @@ public async Task Handle(PaymentReceivedEvent evt)
 }
 ```
 
-**(S)** Shared kernel coupling
+- **Q26.15.1:** What failure path is unprotected?
+
+**Q26.16 [S] (Code)** What is wrong with this shared model?
+
 ```csharp
 // Shared project referenced by all bounded contexts
 public class Customer
@@ -1359,7 +1266,10 @@ public class Customer
 }
 ```
 
-**(S)** Large aggregate with contention
+- **Q26.16.1:** What coupling does it create?
+
+**Q26.17 [S] (Code)** What is wrong with this Aggregate during a flash sale?
+
 ```csharp
 public class Inventory
 {
@@ -1373,7 +1283,10 @@ public class Inventory
 }
 ```
 
-**(S)** Value object with public setters
+- **Q26.17.1:** What problem occurs under high contention?
+
+**Q26.18 [S] (Code)** What is wrong with this record?
+
 ```csharp
 public record Address
 {
@@ -1382,7 +1295,10 @@ public record Address
 }
 ```
 
-**(S)** Domain service doing too much
+- **Q26.18.1:** What property of a Value Object does it violate?
+
+**Q26.19 [S] (Code)** What is wrong with this Domain Service?
+
 ```csharp
 public class OrderService
 {
@@ -1398,7 +1314,10 @@ public class OrderService
 }
 ```
 
-**(S)** Integration event with internal domain types
+- **Q26.19.1:** What responsibilities should be separated?
+
+**Q26.20 [S] (Code)** What is wrong with this integration event?
+
 ```csharp
 public class OrderPlacedIntegrationEvent
 {
@@ -1406,104 +1325,165 @@ public class OrderPlacedIntegrationEvent
 }
 ```
 
----
-
-## 55. Real-World Scenario Scripts
-
-**S35. The Anemic Model**
-A codebase has entities with only getters and setters, and all logic in services.
-- How would you diagnose?
-- What would you change?
-- How would you migrate?
-
-**S36. The God Aggregate**
-An aggregate has hundreds of properties and methods.
-- How would you identify boundaries?
-- What would you split?
-- How would you maintain consistency?
-
-**S37. The Duplicate Payment**
-A payment event is processed twice.
-- How would you investigate?
-- What would you fix?
-- How would you prevent?
-
-**S38. The Stuck Saga**
-A long-running process remains in progress indefinitely.
-- How would you diagnose?
-- What would you add?
-- How would you recover?
-
-**S39. The Shared Database**
-Multiple services access the same tables.
-- How would you untangle?
-- What would you change?
-- How would you migrate?
-
-**S40. The Legacy Migration**
-A monolith must be decomposed into bounded contexts.
-- How would you identify boundaries?
-- What would you migrate first?
-- How would you validate?
-
-**S41. The Event Schema Break**
-An event change breaks downstream consumers.
-- How would you detect?
-- What would you change?
-- How would you prevent?
-
-**S42. The Performance Problem**
-Aggregate loading causes performance issues.
-- How would you diagnose?
-- What would you optimize?
-- How would you redesign?
-
-**S43. The Missing Invariant**
-A business rule is violated in production.
-- How would you investigate?
-- What would you fix?
-- How would you prevent?
-
-**S44. The Cross-Context Report**
-A report needs data from multiple bounded contexts.
-- How would you design it?
-- What would you build?
-- How would you keep it consistent?
-
-**S45. The Context Map**
-An enterprise has many overlapping models.
-- How would you map them?
-- What relationships exist?
-- How would you govern them?
-
-**S46. The Vendor Integration**
-A vendor API changes frequently.
-- How would you protect the core domain?
-- What would you build?
-- How would you test?
-
-**S47. The Audit Requirement**
-A regulated system needs complete history.
-- How would you design it?
-- Would you use event sourcing?
-- What would you choose?
-
-**S48. The Microservice Decision**
-A team wants to extract a service from a monolith.
-- What evidence would you require?
-- What would you consider?
-- How would you sequence it?
-
-**S49. The DDD Adoption**
-A team wants to adopt DDD.
-- How would you introduce it?
-- What would you do first?
-- How would you measure success?
-
-**S50. The Model Evolution**
-The business changes and the model must evolve.
-- How would you identify changes?
-- What would you refactor?
-- How would you maintain compatibility?
+- **Q26.20.1:** What coupling does it introduce?
 
 ---
+
+## 27. Scenario-Based Interviews
+
+Long-form scenarios for a 20–40 minute interview conversation. Each opens with a realistic situation; follow-ups explore diagnosis, trade-offs, and prevention.
+
+**Q27.1 [S] (Scenario)** A codebase has entities with only getters and setters, and all logic in services.
+
+*Short alternative (optional):* "Tell me how you've handled an anemic domain model."
+
+- **Q27.1.1:** How would you diagnose?
+- **Q27.1.2:** What would you change, and how would you migrate?
+
+**Q27.2 [S] (Scenario)** An Aggregate has hundreds of properties and methods.
+
+- **Q27.2.1:** How would you identify boundaries?
+- **Q27.2.2:** What would you split?
+- **Q27.2.3:** How would you maintain consistency after the split?
+
+**Q27.3 [S] (Scenario)** A payment event is processed twice in production.
+
+- **Q27.3.1:** How would you investigate?
+- **Q27.3.2:** What would you fix?
+- **Q27.3.3:** How would you prevent recurrence?
+
+**Q27.4 [S] (Scenario)** A long-running process remains in progress indefinitely.
+
+- **Q27.4.1:** How would you diagnose?
+- **Q27.4.2:** What would you add?
+- **Q27.4.3:** How would you recover?
+
+**Q27.5 [S] (Scenario)** Multiple services access the same database tables.
+
+- **Q27.5.1:** How would you untangle the coupling?
+- **Q27.5.2:** What would you change?
+- **Q27.5.3:** How would you migrate without downtime?
+
+**Q27.6 [S] (Scenario)** A monolith must be decomposed into bounded contexts.
+
+- **Q27.6.1:** How would you identify boundaries?
+- **Q27.6.2:** What would you migrate first?
+- **Q27.6.3:** How would you validate the migration?
+
+**Q27.7 [S] (Scenario)** An event change breaks downstream consumers.
+
+- **Q27.7.1:** How would you detect the break?
+- **Q27.7.2:** What would you change?
+- **Q27.7.3:** How would you prevent recurrence?
+
+**Q27.8 [S] (Scenario)** Aggregate loading causes performance issues under load.
+
+- **Q27.8.1:** How would you diagnose?
+- **Q27.8.2:** What would you optimize?
+- **Q27.8.3:** How would you redesign if optimization is insufficient?
+
+**Q27.9 [S] (Scenario)** A business rule is violated in production.
+
+- **Q27.9.1:** How would you investigate?
+- **Q27.9.2:** What would you fix?
+- **Q27.9.3:** How would you prevent recurrence?
+
+**Q27.10 [S] (Scenario)** A report needs data from multiple bounded contexts.
+
+- **Q27.10.1:** How would you design it?
+- **Q27.10.2:** What would you build?
+- **Q27.10.3:** How would you keep it consistent?
+
+**Q27.11 [S] (Scenario)** An enterprise has many overlapping models.
+
+- **Q27.11.1:** How would you map them?
+- **Q27.11.2:** What relationships exist?
+- **Q27.11.3:** How would you govern them?
+
+**Q27.12 [S] (Scenario)** A vendor API changes frequently and threatens the core domain.
+
+- **Q27.12.1:** How would you protect the core domain?
+- **Q27.12.2:** What would you build?
+- **Q27.12.3:** How would you test it?
+
+**Q27.13 [S] (Scenario)** A regulated system needs complete history of every change.
+
+- **Q27.13.1:** How would you design it?
+- **Q27.13.2:** Would you use Event Sourcing?
+- **Q27.13.3:** What would you choose, and why?
+
+**Q27.14 [S] (Scenario)** A team wants to extract a service from a monolith.
+
+- **Q27.14.1:** What evidence would you require?
+- **Q27.14.2:** What would you consider?
+- **Q27.14.3:** How would you sequence it?
+
+**Q27.15 [S] (Scenario)** A team wants to adopt DDD but is unsure where to start.
+
+- **Q27.15.1:** How would you introduce it?
+- **Q27.15.2:** What would you do first?
+- **Q27.15.3:** How would you measure success?
+
+**Q27.16 [S] (Scenario)** The business changes and the domain model must evolve.
+
+- **Q27.16.1:** How would you identify the changes required?
+- **Q27.16.2:** What would you refactor?
+- **Q27.16.3:** How would you maintain compatibility?
+
+**Q27.17 [L] (Scenario)** A company wants one microservice per bounded context.
+
+- **Q27.17.1:** What evidence would you require before making each context independently deployable?
+- **Q27.17.2:** What would you recommend?
+- **Q27.17.3:** How would you sequence the extraction if it is justified?
+
+**Q27.18 [L] (Scenario)** A legacy monolith has one shared database and unclear domain boundaries.
+
+- **Q27.18.1:** What migration sequence would you choose?
+- **Q27.18.2:** What would you do first?
+- **Q27.18.3:** How would you keep the system shippable throughout?
+
+**Q27.19 [L] (Scenario)** Multiple teams modify a shared `Customer` library and block one another.
+
+- **Q27.19.1:** How would you use context mapping and ownership to reduce coupling?
+- **Q27.19.2:** What would you change?
+- **Q27.19.3:** How would you measure whether the coupling has been reduced?
+
+**Q27.20 [L] (Scenario)** A business requests zero duplicate processing, zero lost events, and immediate global consistency.
+
+- **Q27.20.1:** How would you explain the real guarantees available?
+- **Q27.20.2:** What would you design instead?
+- **Q27.20.3:** How would you communicate the trade-offs?
+
+**Q27.21 [L] (Scenario)** A core workflow needs complete audit history.
+
+- **Q27.21.1:** How would you choose among audit records, Domain Events, and Event Sourcing?
+- **Q27.21.2:** What would you recommend?
+- **Q27.21.3:** How would you handle schema evolution over years?
+
+**Q27.22 [L] (Scenario)** A bounded context has only straightforward CRUD behavior, but a team wants a rich domain model.
+
+- **Q27.22.1:** Would you use a rich domain model there?
+- **Q27.22.2:** What would you recommend, and why?
+
+**Q27.23 [L] (Scenario)** Teams use DDD terminology but still organize code by controllers, services, and repositories across the entire system.
+
+- **Q27.23.1:** What would you change first?
+- **Q27.23.2:** How would you sequence the change?
+- **Q27.23.3:** How would you measure whether the change is happening?
+
+**Q27.24 [L] (Scenario)** Authorization rules differ by bounded context and include business state.
+
+- **Q27.24.1:** Which checks belong at the edge, application layer, and domain model?
+- **Q27.24.2:** How would you design the split?
+- **Q27.24.3:** How would you keep the checks consistent?
+
+**Q27.25 [A] (Scenario)** You are designing a strategic architecture across an enterprise with many teams, legacy systems, and regulatory obligations.
+
+- **Q27.25.1:** How would you map contexts, assign ownership, and govern contracts?
+- **Q27.25.2:** How would you sequence adoption?
+- **Q27.25.3:** How would you handle regulated systems with stricter requirements?
+- **Q27.25.4:** How would you measure whether the architecture is succeeding?
+
+---
+
+*End of question bank.*
